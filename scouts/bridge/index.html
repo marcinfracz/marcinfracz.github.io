@@ -501,7 +501,7 @@ function clipPts(){const two=[...G.botS,...G.top2],src=two.length?two:[...G.bot,
 function clear(){sticks=[];anims=[];phys=[];sag=0;labels.forEach(l=>l.el.remove());labels=[];
  while(content.children.length){const c=content.children.pop();c.traverse(o=>{if(o.geometry&&!geoUsed(o.geometry))o.geometry.dispose()})}wi=0}
 function geoUsed(g){for(const v of geoC.values())if(v===g)return true;return false}
-const P={load:{t:[0,-0.5,0],r:30,th:.35,ph:1.25},kinds:{t:[0,1.2,0],r:58,th:.18,ph:1.3},trusses:{t:[0,7.5,0],r:40,th:.08,ph:1.45},hero:{t:[0,0.5,0],r:34,th:.6,ph:1.2},rules:{t:[0,3.2,0],r:42,th:.7,ph:1.15},win:{t:[0,-7,0],r:62,th:.45,ph:1.32},meet:{t:[0,1.6,0],r:29,th:.55,ph:1.12},tri:{t:[0,4.6,0],r:33,th:.12,ph:1.42},board:{t:[0,-3,2.5],r:44,th:.25,ph:.85},parts:{t:[0,1.4,0],r:30,th:.5,ph:1.1},layers:{t:[0,-0.3,0],r:19,th:.32,ph:1.22},flat:{t:[0,0,0],r:27,th:.05,ph:.62},flat2:{t:[0,0,-3],r:33,th:.05,ph:.62},match:{t:[0,1.8,0],r:25,th:.7,ph:1.15},stand:{t:[0,1.6,0],r:26,th:.6,ph:1.05},test:{t:[0,-7,0],r:62,th:.45,ph:1.32}};
+const P={load:{t:[0,-0.5,0],r:30,th:.35,ph:1.25},kinds:{t:[0,1.2,0],r:58,th:.18,ph:1.3},trusses:{t:[0,7.5,0],r:40,th:.08,ph:1.45},hero:{t:[0,0.5,0],r:34,th:.6,ph:1.2},rules:{t:[0,3.2,0],r:42,th:.7,ph:1.15},win:{t:[0,-7,0],r:62,th:.45,ph:1.32},meet:{t:[0,1.6,0],r:29,th:.55,ph:1.12},tri:{t:[0,6.3,0],r:37,th:.12,ph:1.42},board:{t:[0,-3,2.5],r:44,th:.25,ph:.85},parts:{t:[0,1.4,0],r:30,th:.5,ph:1.1},layers:{t:[0,-0.3,0],r:19,th:.32,ph:1.22},flat:{t:[0,0,0],r:27,th:.05,ph:.62},flat2:{t:[0,0,-3],r:33,th:.05,ph:.62},match:{t:[0,1.8,0],r:25,th:.7,ph:1.15},stand:{t:[0,1.6,0],r:26,th:.6,ph:1.05},test:{t:[0,-7,0],r:62,th:.45,ph:1.32}};
 const test={load:0,phase:'idle',bucket:null,sand:null,cone:null,bar:null,rope:null};
 const tri={t:1,run:false,sq:[],tr:[],arrows:[],labs:[],br:null,blabs:null};
 const ld={t:0,run:false,segs:[],w:null,labs:[]};
@@ -634,17 +634,17 @@ function trussScene(){setGround(-1.2);const PX=[0,4.5,9,13.5,18];
 function triScene(){setGround(-0.25);tri.t=1;tri.run=false;
  tri.sq=[0,1,2,3].map(()=>stick([0,0,0],[4,0,0],[0,0,1]));tri.tr=[0,1,2].map(()=>stick([0,0,0],[4,0,0],[0,0,1]));
  tri.pins=[...Array(7)].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.16,12,10),new THREE.MeshStandardMaterial({color:'#38414f'}));content.add(m);return m});
- tri.arrows=[-7.4,0.6].map(x=>{const g=new THREE.Group(),red=new THREE.MeshStandardMaterial({color:'#d6342a'});const c=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,1.4,10),red);c.rotation.z=Math.PI/2;g.add(c);
+ tri.arrows=[-8.4,1.6].map(x=>{const g=new THREE.Group(),red=new THREE.MeshStandardMaterial({color:'#d6342a'});const c=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,1.4,10),red);c.rotation.z=Math.PI/2;g.add(c);
   const h=new THREE.Mesh(new THREE.ConeGeometry(.32,.6,14),red);h.rotation.z=-Math.PI/2;h.position.x=.95;g.add(h);g.userData.x0=x;content.add(g);g.visible=false;return g});
- tri.labs=[lab('Square',[-4,5,0]),lab('Triangle',[4,4.6,0])];
+ tri.labs=[lab('Square',[-5,4.9,0]),lab('Triangle',[5,4.6,0])];
  // the same idea as whole bridges: squares vs triangles, same load
- const BY=6.6,H=2.4,pil=new THREE.MeshStandardMaterial({color:SUPC,roughness:.8});
+ const BY=7.8,H=2.4,pil=new THREE.MeshStandardMaterial({color:SUPC,roughness:.8});
  tri.br=[-5,5].map((cx,bi)=>{const nodes=[],mem=[],add=(x,y)=>nodes.push([x,y])-1;
   const b=[-3.5,-1.75,0,1.75,3.5].map(x=>add(cx+x,0));
   if(bi===0){const t=[-3.5,-1.75,0,1.75,3.5].map(x=>add(cx+x,H));for(let i=0;i<4;i++){mem.push([b[i],b[i+1]],[t[i],t[i+1]])}for(let i=0;i<5;i++)mem.push([b[i],t[i]])}
   else{const t=[-2.625,-0.875,0.875,2.625].map(x=>add(cx+x,H));for(let i=0;i<4;i++)mem.push([b[i],b[i+1]],[b[i],t[i]],[t[i],b[i+1]]);for(let i=0;i<3;i++)mem.push([t[i],t[i+1]])}
-  const sk=mem.map(()=>stick([0,0,0],[1,0,0],[0,0,1]));
-  [-1,1].forEach(sd=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.7,BY+0.05,2.2),pil);m.position.set(cx+sd*3.85,BY/2-0.25,0);m.castShadow=m.receiveShadow=true;content.add(m)});
+  const sk=mem.map(([i,j])=>stick([nodes[i][0],nodes[i][1],0],[nodes[j][0],nodes[j][1],0],[0,0,1]));
+  [-1,1].forEach(sd=>{const m=new THREE.Mesh(new THREE.BoxGeometry(1.1,1.5,2.2),pil);m.position.set(cx+sd*3.6,BY-0.75,0);m.castShadow=m.receiveShadow=true;content.add(m)});
   const w=box(1.3,1.3,1.3,'#56647a',cx,BY+H+0.75,0,{rough:.5});
   return{cx,nodes,mem,sk,w,y0:BY,sq:bi===0}});
  tri.blabs=[lab('Square bridge',[-5,BY+H+2.4,0]),lab('Triangle bridge',[5,BY+H+2.4,0])];
@@ -656,10 +656,10 @@ function bridgePose(k){if(!tri.br)return;const drop=Math.min(1,k*3),bend=Math.ma
   const top=B.sq?P[7][1]:(P[6][1]+P[7][1])/2;B.w.position.set(B.cx,top+0.75+(1-drop)*4.5,0)})}
 function triReset(){tri.t=0;tri.run=true;if(tri.blabs){tri.blabs[0].el.textContent='Square bridge';tri.blabs[0].el.className='lab';tri.blabs[1].el.textContent='Triangle bridge';tri.blabs[1].el.className='lab'}tri.labs[0].el.textContent='Square';tri.labs[0].el.className='lab';tri.labs[1].el.textContent='Triangle';tri.labs[1].el.className='lab';tri.arrows.forEach(a=>a.visible=true)}
 function triPose(k){bridgePose(k);const s=2.6*k,top=Math.sqrt(16-s*s),wob=0.05*Math.sin(k*30)*(k>0&&k<1?1:0);
- const A=[-6,0],B=[-2,0],C=[-2+s,top],D=[-6+s,top];[[A,B],[B,C],[C,D],[D,A]].forEach(([p,q],i)=>{const m=tri.sq[i];place(m,[p[0],p[1],0],[q[0],q[1],0],[0,0,1])});
- const E=[2,0],F=[6,0],G=[4+wob,3.46];[[E,F],[F,G],[G,E]].forEach(([p,q],i)=>place(tri.tr[i],[p[0],p[1],0],[q[0],q[1],0],[0,0,1]));
+ const A=[-7,0],B=[-3,0],C=[-3+s,top],D=[-7+s,top];[[A,B],[B,C],[C,D],[D,A]].forEach(([p,q],i)=>{const m=tri.sq[i];place(m,[p[0],p[1],0],[q[0],q[1],0],[0,0,1])});
+ const E=[3,0],F=[7,0],G=[5+wob,3.46];[[E,F],[F,G],[G,E]].forEach(([p,q],i)=>place(tri.tr[i],[p[0],p[1],0],[q[0],q[1],0],[0,0,1]));
  [A,B,C,D,E,F,G].forEach((p,i)=>tri.pins[i].position.set(p[0],p[1],0.12));
- tri.arrows[0].position.set(tri.arrows[0].userData.x0+s*.9,top,0);tri.arrows[1].position.set(2.6+wob,3.46,0)}
+ tri.arrows[0].position.set(tri.arrows[0].userData.x0+s*.9,top,0);tri.arrows[1].position.set(3.6+wob,3.46,0)}
 
 /* camera + input */
 function fitR(r){const a=camera.aspect||1.5;return r*Math.min(2.3,Math.max(1,1.35/a))}
