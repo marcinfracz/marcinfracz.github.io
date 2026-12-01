@@ -974,6 +974,10 @@ const TRIPS = [
     text: 'Korea, where both the Buick Encore GX and the Chevrolet Trailblazer are built.' }
 ];
 const TRIP = Object.fromEntries(TRIPS.map(p => [p.id, p]));
+/* v88: stories told on the Career timeline only (The Road keeps its own list) */
+const MORE_STORIES = {
+  shanghai: [{ t: 'Software that pays', text: 'Built the digital over-the-air product and software monetization strategy for SAIC-GM, giving features a path to revenue after the sale, and won JV board and senior-executive approval for it.' }]
+};
 const PINS = [
   { id: 'kettering', kind: 'deg', at: 2007, t: 'BSME, Kettering', sub: '2007' },
   { id: 'ross', kind: 'deg', at: 2014.25, t: 'MBA, Michigan Ross', sub: '2014' }
@@ -1751,9 +1755,10 @@ function roleHTML(id) {
     ...(TAGS[id] || [`<i></i>${esc(focusName(id))}`]).map(t => TAGS[id] ? `<li class="chip tag">${esc(t)}</li>` : `<li class="chip tag">${t}</li>`), e && `<li class="chip tag">Chapter ${e.n} · ${esc(e.short || e.label)}</li>`].filter(Boolean).join('') + flags;
   const stories = (s.callouts || []).map((c, k) => { const [t, lede] = splitCallout(c.text); const body = (p.stories && p.stories[k]) || lede;
     return `<li class="story"><span class="badge">${ico(pick(t) !== 'check' ? pick(t) : pick(body))}</span><div><b><small>${LET(k)}</small>${esc(t)}</b><p>${esc(body)}</p>${marksHTML(p, k)}</div></li>`; }).join('') +
+    (MORE_STORIES[id] || []).map((x, k) => `<li class="story"><span class="badge">${ico(pick(x.t) !== 'check' ? pick(x.t) : pick(x.text))}</span><div><b><small>${LET((s.callouts || []).length + k)}</small>${esc(x.t)}</b><p>${esc(x.text)}</p></div></li>`).join('') +
     /* v84: trips abroad for this role, told as stories with their flag */
-    TRIPS.filter(tr => tr.role === id && !tr.told).map((tr, k) => `<li class="story trip"><span class="badge flagb"><img src="${flagURL(tr.c)}" alt=""></span><div><b><small>${LET((s.callouts || []).length + k)}</small>${esc(tr.t)} · ${esc(tr.sub)}</b><p>${esc(tr.text)}</p></div></li>`).join('');
-  const nStories = (s.callouts || []).length + TRIPS.filter(tr => tr.role === id && !tr.told).length;
+    TRIPS.filter(tr => tr.role === id && !tr.told).map((tr, k) => `<li class="story trip"><span class="badge flagb"><img src="${flagURL(tr.c)}" alt=""></span><div><b><small>${LET((s.callouts || []).length + (MORE_STORIES[id] || []).length + k)}</small>${esc(tr.t)} · ${esc(tr.sub)}</b><p>${esc(tr.text)}</p></div></li>`).join('');
+  const nStories = (s.callouts || []).length + (MORE_STORIES[id] || []).length + TRIPS.filter(tr => tr.role === id && !tr.told).length;
   const work = (WORK[id] || []).map(x => `<a class="lnk" href="${esc(x.href.replace(/^work\//, ''))}" title="${esc(x.text)} (synthetic data)">${esc(x.pill === 'Kit' ? 'Everyday kit' : 'Live demo: ' + x.title)}${ico('ext')}</a>`).join('');
   const m = s.more, more = m && m.blocks ? `<details class="m-more"><summary>${esc(m.title || 'More')}</summary>${m.blocks.map(b => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join('')}${m.sources && m.sources.length ? '<div class="src">' + m.sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join('') + '</div>' : ''}</details>` : '';
   const i = ORDER.indexOf(id), pv = ORDER[i - 1], nx = ORDER[i + 1];
