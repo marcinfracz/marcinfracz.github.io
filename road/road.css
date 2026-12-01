@@ -1195,3 +1195,10 @@ html.touring .card.start .st-dm { display: none; }
 }
 /* v86: the current OnStar mark is a solid blue badge; keep its colours in every theme */
 html[data-theme="dusk"] img[src*="logos/onstar.png"] { filter: none !important; opacity: 1 !important; }
+/* v87: phone Day/Dusk button. Smaller, flat with a hairline ring, no drop shadow; the
+   link strip no longer clips or masks it (on phones the links live in the Menu sheet) */
+@media (max-width: 767px) {
+  html.pm-on .bar-links { overflow: visible; -webkit-mask-image: none; mask-image: none; background: none; box-shadow: none; }
+  .bar-links .theme-btn { position: relative; width: 38px; height: 38px; margin: 3px; box-shadow: none; border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent); background: color-mix(in srgb, var(--glass) 92%, transparent); color: var(--ink); }
+  .bar-links .theme-btn::after { content: ""; position: absolute; inset: -4px; border-radius: 50%; }
+}
