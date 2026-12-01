@@ -777,6 +777,95 @@ html[data-theme="dark"] .tile.keep img,html[data-theme="dark"] .lg.keep img,html
   .dock .order-btn{height:26px;font-size:11px;padding:0 9px 0 8px;gap:5px}
   .dock .order-btn svg{width:12px;height:12px}
 }
+/* v89: role header. A bigger logo, a smaller title that fits one line where it can, the links in a row under the facts */
+.m-hgrid,.sheet.sm .m-hgrid{grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center}
+.m-hgrid>.m-acts,.sheet.sm .m-hgrid>.m-acts{grid-column:2;flex-direction:row;flex-wrap:wrap;align-items:center;justify-self:start;max-width:none;margin:14px 0 0}
+.m-hgrid>.m-acts .lnk{text-align:left}
+.m-hgrid>.tile:not(.flag){grid-row:1/span 2;align-self:center}
+.m-role{font-size:clamp(20px,1.9vw,25px);line-height:1.2;letter-spacing:-.01em;text-wrap:balance}
+.m-top .tile:not(.flag):not(.mono){height:104px;min-width:104px;max-width:220px}
+.m-top .tile:not(.flag):not(.mono) img{max-height:84px;max-width:200px}
+.m-top .tile:not(.flag):not(.mono).wide img{max-height:52px;max-width:210px}
+.m-sbar .tile:not(.flag):not(.mono){height:52px;min-width:52px;max-width:130px}
+.m-sbar .tile:not(.flag):not(.mono) img{max-height:40px;max-width:110px}
+.m-sbar .tile:not(.flag):not(.mono).wide img{max-height:28px}
+@media (max-width:600px){
+  .m-hgrid,.sheet.sm .m-hgrid{grid-template-columns:1fr;gap:12px}
+  .m-hgrid>.tile:not(.flag){grid-row:auto}
+  .m-hgrid>.m-acts,.sheet.sm .m-hgrid>.m-acts{grid-column:1;margin-top:4px}
+  .m-role{font-size:20px}
+  .m-top .tile:not(.flag):not(.mono){height:76px;min-width:76px;max-width:190px}
+  .m-top .tile:not(.flag):not(.mono) img{max-height:60px;max-width:170px}
+  .m-top .tile:not(.flag):not(.mono).wide img{max-height:38px;max-width:180px}
+  .m-sbar .tile:not(.flag):not(.mono){height:40px;min-width:40px;max-width:96px}.m-sbar .tile:not(.flag):not(.mono) img{max-height:30px;max-width:84px}.m-sbar .tile:not(.flag):not(.mono).wide img{max-height:22px}
+}
+/* v89: stories as cards in the home page format; each opens a bigger story view */
+.stories.pdrs{grid-template-columns:repeat(var(--c,2),minmax(0,1fr));gap:14px}
+.stories.pdrs[data-n="1"]{--c:1}.stories.pdrs[data-n="3"]{--c:3}.stories.pdrs[data-n="5"],.stories.pdrs[data-n="6"],.stories.pdrs[data-n="7"]{--c:3}
+.story.pdr{display:flex;flex-direction:column;gap:9px;padding:16px 18px 14px;border:1px solid var(--line);border-radius:14px;background:var(--surface);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s}
+.story.pdr:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--acc) 45%,var(--line));box-shadow:0 10px 26px -14px rgba(15,23,42,.35)}
+.story.pdr:focus-visible{outline:2px solid var(--acc-ink);outline-offset:2px}
+.story.pdr .st-t{display:block;font-size:16px;line-height:1.25;font-weight:800;letter-spacing:-.01em;color:var(--ink);text-wrap:pretty}
+.story.pdr .st-t small{display:inline-block;margin-right:8px;font-size:11px;font-weight:800;color:var(--acc-ink);letter-spacing:.06em}
+.story.pdr .row{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:8px;font-size:13.5px;line-height:1.42;color:var(--ink)}
+.story.pdr .row i{font-style:normal;font-size:12px;color:var(--muted);padding-top:1px}
+.story.pdr .row span{text-wrap:pretty}
+.story.pdr .row.res{background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:8px;padding:8px 10px;margin-top:auto}
+.story.pdr .row b{display:inline;font-size:inherit;line-height:inherit}
+.story.pdr .row.res b{color:var(--acc-ink);font-weight:800}
+.story.pdr .st-marks{margin-top:2px}
+.story.pdr .lg{height:26px}.story.pdr .lg img{height:16px}.story.pdr .lg.tall img{height:22px}.story.pdr .lg.xl{height:40px}.story.pdr .lg.xl img{height:32px}
+.story.pdr .st-more{font-size:13px;font-weight:700;color:var(--acc-ink)}
+.story.pdr.story-hl{border-color:var(--acc)}
+.trips{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px 28px;margin:0;padding:0;list-style:none}
+.trips li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;border-top:1px solid var(--line);padding:12px 0 4px}
+.trips img{width:28px;height:28px;border-radius:50%;object-fit:cover;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.trips b{display:block;font-size:14px}
+.trips p{margin:3px 0 0;font-size:13.5px;line-height:1.48;color:var(--ink2)}
+@media (max-width:1000px){.stories.pdrs{--c:2!important}}
+@media (max-width:767px){.stories.pdrs{--c:1!important;grid-template-columns:1fr}.story.pdr .row{grid-template-columns:5.6em minmax(0,1fr)}}
+/* the story view */
+.modal>.sheet,.modal>.sv{grid-area:1/1}
+.sv{--acc-ink:color-mix(in srgb,var(--acc) 72%,var(--ink));position:relative;z-index:6;width:min(820px,100%);max-height:100%;overflow:auto;overscroll-behavior:contain;background:var(--surface);color:var(--ink);border-radius:22px;box-shadow:0 40px 100px -24px rgba(0,0,0,.75),0 0 0 1px var(--line);animation:pop .24s cubic-bezier(.2,.8,.2,1) both;outline:none}
+html[data-theme="dark"] .sv{--acc-ink:color-mix(in srgb,var(--acc) 45%,#fff)}
+.sv[hidden]{display:none}
+.modal.sv-on .sheet{filter:brightness(.55) saturate(.85);pointer-events:none;transition:filter .2s}
+.modal.sv-on .m-side{display:none}
+.sv-top{position:relative;padding:20px 30px 22px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 11%,var(--surface)),var(--surface) 92%);border-bottom:1px solid var(--line)}
+.sv-top::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:var(--acc);border-radius:22px 22px 0 0}
+.sv-back{border:0;background:none;padding:4px 0;margin:0 0 12px;font:700 13.5px var(--font);color:var(--acc-ink);cursor:pointer}
+.sv-back:hover{text-decoration:underline;text-underline-offset:4px}
+.sv-h{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;padding-right:40px}
+.sv .tile:not(.flag):not(.mono){height:72px;min-width:72px;max-width:170px}.sv .tile:not(.flag):not(.mono) img{max-height:56px;max-width:150px}.sv .tile:not(.flag):not(.mono).wide img{max-height:36px}
+.sv-t{margin:6px 0 0;font-size:clamp(24px,3vw,32px);line-height:1.12;font-weight:800;letter-spacing:-.02em;text-wrap:balance}
+.sv-role{margin:6px 0 0;font-size:14px;color:var(--ink2)}
+.sv-body{padding:22px 30px 6px}
+.sv-pdr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.sv-pdr section{border-top:3px solid var(--line);padding:12px 0 0}
+.sv-pdr section.res{border-top-color:var(--acc);background:color-mix(in srgb,var(--acc) 9%,transparent);border-radius:0 0 12px 12px;padding:12px 14px 14px}
+.sv-pdr i{display:block;font-style:normal;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.sv-pdr section.res i{color:var(--acc-ink)}
+.sv-pdr p{margin:8px 0 0;font-size:17px;line-height:1.45;font-weight:600;text-wrap:pretty}
+.sv-pdr p b{color:var(--acc-ink);font-weight:800}
+.sv-full{margin:0;font-size:16px;line-height:1.62;max-width:70ch;color:var(--ink)}
+.sv-body .st-marks{margin-top:16px}
+.sv-nav{display:flex;justify-content:space-between;gap:12px;margin:22px 30px 0;padding:14px 0 24px;border-top:1px solid var(--line)}
+.sv-nav button{border:0;background:none;padding:0;cursor:pointer;text-align:left;font:600 12.5px var(--font);color:var(--muted);max-width:48%}
+.sv-nav button.nx{text-align:right;margin-left:auto}
+.sv-nav button b{display:block;margin-top:3px;font-size:15px;font-weight:800;color:var(--ink)}
+.sv-nav button:hover b{color:var(--acc-ink)}
+@media (max-width:767px){.sv-pdr{grid-template-columns:1fr;gap:12px}.sv-pdr p{font-size:16px}}
+@media (max-width:600px){
+  .sv{width:100%;height:100%;max-height:none;border-radius:0}
+  .sv-top{padding:16px 18px 18px}.sv-top::before{border-radius:0}
+  .sv-h{grid-template-columns:1fr;gap:10px;padding-right:0}
+  .sv .tile:not(.flag):not(.mono){height:52px;min-width:52px;justify-self:start}.sv .tile:not(.flag):not(.mono) img{max-height:42px}
+  .sv-t{font-size:24px}
+  .sv-body{padding:18px 18px 4px}
+  .sv-nav{margin:18px 18px 0;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 22px)}
+  .sv .m-x{top:12px;right:12px}
+}
+@media (prefers-reduced-motion:reduce){.sv{animation:none}.story.pdr{transition:none}.story.pdr:hover{transform:none}}
 </style>
 <!-- Owner switch: ?me=1 keeps this browser out of analytics, ?me=0 turns it back on -->
 <script>
@@ -909,13 +998,14 @@ html[data-theme="dark"] .tile.keep img,html[data-theme="dark"] .lg.keep img,html
 <div class="modal" id="modal" hidden>
   <div class="shade" id="shade"></div>
   <article class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title" tabindex="-1"></article>
+  <article class="sv" id="sv" role="dialog" aria-modal="true" aria-labelledby="sv-title" tabindex="-1" hidden></article>
   <button class="m-side" id="m-prev" type="button" data-step="-1" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></i><em></em><span></span></button>
   <button class="m-side" id="m-next" type="button" data-step="1" hidden><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></i><em></em><span></span></button>
 </div>
 
 <noscript><p style="position:fixed;top:120px;left:20px">The timeline needs JavaScript. <a href="../road.html">Drive the Road instead</a>.</p></noscript>
 
-<script src="../content/road-content.js?v=63"></script>
+<script src="../content/road-content.js?v=89"></script>
 <script type="module">
 import { COUNTRY } from '../road/marks.js';
 /* v39: sharp SVG flags (flag-icons, MIT) instead of small canvas drawings */
@@ -974,10 +1064,99 @@ const TRIPS = [
     text: 'Korea, where both the Buick Encore GX and the Chevrolet Trailblazer are built.' }
 ];
 const TRIP = Object.fromEntries(TRIPS.map(p => [p.id, p]));
-/* v88: stories told on the Career timeline only (The Road keeps its own list) */
-const MORE_STORIES = {
-  shanghai: [{ t: 'Software that pays', text: 'Built the digital over-the-air product and software monetization strategy for SAIC-GM, giving features a path to revenue after the sale, and won JV board and senior-executive approval for it.' }]
+/* v89: every story in the landing page format (problem, what I did, result). Callout stories keep their order,
+   so #role/sN links still land; extra stories (x:1) are told on the Career timeline only. full = the longer story */
+const PDR = {
+  'fm-coop': [
+    { t: '5.7L HEMI gaskets', p: 'The 5.7L HEMI cast riser and valve cover gaskets had to be finished for production.', d: 'Took the designs from cross-sections to finite element analysis as a co-op.', r: 'Built and installed at the plants in <b>Skokie and Mexico</b>' },
+    { t: 'Seals that hold', p: 'Global automakers needed engine seals that hold up to heat and pressure.', d: 'Designed and tested PTFE and elastomeric seals, and ran DFMEAs and validation plans.', r: 'Parts tested for <b>GM, VW, Ford, Cummins</b> and International' }
+  ],
+  kettering: [
+    { t: 'The degree', p: 'Most engineers graduate with theory and little time in a plant.', d: 'Paired every academic term with a paid co-op term at Federal-Mogul.', r: 'BSME <b>cum laude</b>, 2007, with four years of industry work' },
+    { t: 'The co-op', p: 'Automakers needed engine seals ready for production.', d: 'Designed and tested PTFE and elastomeric seals and helped finish the 5.7L HEMI gaskets.', r: 'Sealing for <b>GM, VW, Ford, Cummins</b> and others' }
+  ],
+  'federal-mogul': [
+    { t: 'Pentastar head gasket', p: 'An earlier Pentastar head gasket design was cracking from fatigue.', d: 'Designed a new multi-layer steel gasket and proved it on the thermal pulsator.', r: 'Taken from mid-development <b>to production</b>' },
+    { t: 'Value engineering', p: 'The sealing business needed lower costs across its programs.', d: 'Led teams across engineering, sales, operations, purchasing and suppliers.', r: '<b>$3M a year</b> in savings',
+      full: 'Started as the value engineering lead under the sealing business\'s technology vice president, leading teams across engineering, sales, operations, purchasing and suppliers to $3M a year in savings.' },
+    { x: 1, t: 'GM 1.4L head gasket', p: 'GM\'s 1.4L engine needed a lower-cost head gasket.', d: 'Designed a new head gasket for it, and wrote up the ideas behind the work.', r: '<b>$500k</b> saved and <b>4</b> US patent disclosures',
+      full: 'Designed a new head gasket for GM\'s 1.4L engine that saved $500k. The sealing work at Federal-Mogul produced 4 US patent disclosures.', marks: ['generalmotors'] }
+  ],
+  chrysler: [
+    { t: 'Pentastar release', p: 'The new 3.6L Pentastar V6 needed every sealing part released for launch.', d: 'Owned release for every Pentastar sealing part from inside Chrysler Group.', r: '<b>1 million</b> built in 18 months, 10 million by 2019' },
+    { t: 'Quality call', p: 'A supplier quality spill hit the Pentastar rear main seal.', d: 'Stopped production at the plant, then re-sourced the seal.', r: '<b>No suspect parts</b> shipped to customers' },
+    { t: 'Global sourcing', p: 'Chrysler and Fiat bought head gaskets on separate strategies.', d: 'Set one global supply strategy and built a sealing and fastening team.', r: '<b>$700k a year</b> saved' }
+  ],
+  'johnson-controls': [
+    { t: 'Titan and Armada seats', p: 'Nissan needed complete front and rear seats for the 2013–2015 Titan and Armada.', d: 'Owned both seat systems end to end, from design to launch.', r: 'Launched <b>ahead of schedule</b>, 2.2% saved per seat' },
+    { t: 'Trim simplification', p: 'Too many trim-level combinations added cost and complexity.', d: 'Worked with Nissan to simplify the trim combinations.', r: '<b>$240k</b> saved' }
+  ],
+  ross: [
+    { t: 'Michigan Ross MBA', p: 'Moving from engineering into business leadership needed a business foundation.', d: 'Earned the MBA in the evening program while leading Nissan seat programs full time.', r: '<b>MBA</b>, Marketing & Strategy, 2014' },
+    { t: 'IdeaConnection', p: 'IdeaConnection, an open innovation firm, needed new revenue models.', d: 'On a three-person team, spent a week on site in Victoria and built a market entry strategy.', r: 'Presented <b>board-style</b> to the CEO and VP' },
+    { t: 'The pivot', p: 'The next step was moving from engineering into business leadership.', d: 'Joined GM\'s 3-year, up-or-out leadership development program.', r: 'Started at <b>General Motors</b> in product marketing, 2014' }
+  ],
+  traverse: [
+    { t: 'Traverse lineup', p: 'The Traverse had more build combinations than buyers picked.', d: 'Trimmed the lineup, added a "starting at" price trim and created the Graphite Edition.', r: '<b>10%</b> fewer combinations, <b>6%</b> higher consideration' },
+    { t: 'Complexity tool', p: 'No one could see which combinations buyers skipped.', d: 'Built a build-complexity tool that modeled what buyers actually pick.', r: 'The analysis behind a <b>leaner lineup</b>' }
+  ],
+  'customer-experience': [
+    { t: 'Ecuador study', p: 'GM Ecuador led every GM region in service satisfaction. GM wanted to know why.', d: 'Ran the 2015 field study with dealers in Quito and Guayaquil.', r: 'Customers inside the service process build <b>trust</b>' },
+    { t: 'Disney Institute', p: 'The Ecuador lessons had to reach Chevrolet dealers worldwide.', d: 'Partnered with the Disney Institute, including on-site work in Orlando.', r: '<b>One culture program</b> for Chevrolet dealers worldwide' },
+    { t: 'Detroit Opera House', p: 'The program had to land at GM headquarters, on budget.', d: 'Ran the HQ workshops at the Detroit Opera House and managed the Disney budget.', r: 'Workshops delivered, <b>budget managed</b>' }
+  ],
+  mexico: [
+    { t: 'National rollout', p: 'GM de Mexico\'s dealers needed a new lead process, nationwide.', d: 'Led a six-month rollout across Mexico City, Guadalajara and Monterrey: 350+ visits, 20 trainings.', r: '<b>70%</b> of the network trained in six months' },
+    { t: 'Business Development Centers', p: 'Sales leads were going without a follow-up.', d: 'Rolled out Business Development Centers at the dealers, with performance tracking.', r: '<b>Every lead</b> followed up; results presented to the Managing Director' },
+    { t: 'Dealer enablement', p: 'Visits alone could not reach every dealer, every time.', d: 'Built a dealer training website and video series.', r: 'Training that <b>scaled past the visits</b>' }
+  ],
+  equinox: [
+    { t: 'Holding the price', p: 'U.S., Canada and Korea disagreed on a crossover refresh.', d: 'Led the mid-cycle content strategy and won the trade-offs.', r: '<b>5% less</b> price decay after the refresh' },
+    { t: 'Next-gen Equinox', p: 'The next-gen Chevrolet Equinox needed content that fits buyers worldwide.', d: 'Led global customer-centric content workshops.', r: 'Content informed by <b>2018 research in China</b>' }
+  ],
+  'trailblazer-encore': [
+    { t: 'Two COVID launches', p: 'Shutdowns sent supplier crews home before two launches.', d: 'Set up small supplier crews and cut harness parts with a tool I built.', r: 'Encore GX and Trailblazer <b>on time, under budget</b>' },
+    { t: 'Black roof package', p: 'The Encore GX launched without a black roof option.', d: 'Added the Encore GX ST Black Roof Package.', r: 'Delivered within <b>6 months</b> of production start',
+      full: 'Added the Encore GX ST Black Roof Package within 6 months of production start.' },
+    { x: 1, t: 'Trailblazer ACTIV FWD', p: 'Leadership was weighing a front-wheel-drive Trailblazer ACTIV.', d: 'Built the greenhouse gas model and combined profit, emissions and marketing into one business case.', r: '<b>Trailblazer ACTIV FWD</b> added to the lineup',
+      full: 'Built the greenhouse gas model, then combined profitability, emissions and marketing inputs into one business case that persuaded leadership to add a Trailblazer ACTIV FWD to the lineup.', marks: ['chevrolet'] }
+  ],
+  connected: [
+    { t: 'Team and roadmaps', p: 'Five connected-services roadmaps and a team of two.', d: 'Owned the vision and roadmaps for remote services, cameras, ADAS, performance and personalization.', r: 'Team grown from <b>2 to 7</b>',
+      full: 'Owned the vision and long-term roadmaps for Remote Connected Services, Connected Cameras, ADAS, Vehicle Performance and Personalization, and grew the strategy team from 2 to 7.' },
+    { t: 'Paid Super Cruise', p: 'L2+ driver assist needed a way to earn after the sale.', d: 'Built the subscription strategy across GM\'s North American brands.', r: 'Approved trial, a <b>high-margin ~$30M</b> revenue opportunity',
+      full: 'Built the monetization strategy for Super Cruise across every GM brand in North America, then for next-gen Ultra Cruise, and pioneered the L2++ strategy. Won executive approval for an in-market trial of paid ADAS digital enhancements, a high-margin ~$30M revenue opportunity.' },
+    { t: 'Over-the-air', p: 'GM set a goal of $20–25B a year in software and services revenue by 2030.', d: 'Helped shape the over-the-air services behind post-sale features.', r: 'Features that <b>earn after the sale</b>' }
+  ],
+  shanghai: [
+    { t: 'A new software org', p: 'The JV needed China\'s speed, capability and cost.', d: 'Co-led the stand-up. GM, SAIC and SAIC-GM boards approved it.', r: '<b>~2,500</b> software and digital business team',
+      full: 'Pivotal to the formation of SAIC-GM\'s ~2,500-person software and digital business team, from benchmarking and negotiations to dual-path approval by the GM, SAIC and SAIC-GM boards and realistic alignment across both parent organizations. Led the strategic communication that won JV board buy-in and co-designed its team structures, processes and hiring.' },
+    { t: 'Premium in China', p: 'Chinese buyers redefined luxury around technology and autonomy.', d: 'Ran multi-city ADAS customer research and wrote the board pre-read.', r: 'Supported <b>nine-figure</b> L2++ funding',
+      full: 'Ran consumer research across Chinese cities on what drivers will pay for in driver assist, from the vendor selection to the study design, and wrote the board pre-read. The research and pitch supported a nine-figure driver-assist investment.' },
+    { t: 'Intelligent cockpit', p: 'The intelligent cockpit needed an AI strategy for voice and vision.', d: 'Shaped an AI "Model Integrator" strategy and led AI strategy for cockpit features.', r: 'One <b>AI plan</b> for voice and vision' },
+    { t: 'Modern luxury', p: 'Young Chinese buyers moved premium spending toward technology and experience.', d: 'Turned GM China and SAIC-GM studies into product and feature recommendations.', r: 'Recommendations for current and <b>next-gen Cadillac</b>' },
+    { x: 1, t: 'Software that pays', p: 'Over-the-air products had no clear path to revenue.', d: 'Built the digital OTA product and software monetization strategy.', r: '<b>JV board</b> and senior executive approval',
+      full: 'Built the digital over-the-air product and software monetization strategy for SAIC-GM, giving features a path to revenue after the sale, and won JV board and senior-executive approval for it.', marks: ['sgm'] },
+    { x: 1, t: 'Insights team', p: 'Software and driving choices needed customer, competitor and market evidence.', d: 'Co-led a 49-person strategy, data insights and software research team.', r: 'Data that set strategy for <b>cockpit, voice, navigation and ADAS</b>',
+      full: 'Co-led a 49-person strategy, data insights and software research team whose customer, competitor and market data set software and automated-driving strategy across intelligent cockpit, voice, navigation, ADAS and data.' }
+  ],
+  onstar: [
+    { t: 'Eight export regions', p: 'China-built exports headed to 8 regions, each with its own connectivity and timing.', d: 'Led OnStar offering strategy for connectivity, subscriptions and ADAS across them.', r: 'Connected services planned for <b>8 export regions</b>' },
+    { t: 'Export portfolio', p: 'China-built Chevrolet and Cadillac exports needed connected-services plans.', d: 'Built plans for the Chevrolet Aveo, Spark EUV and Captiva and the Cadillac XT5.', r: '<b>4 export models</b> planned' },
+    { t: 'Driver assist workshop', p: 'Regions used different L2 to L2++ definitions and paths.', d: 'Designed and led the ADAS strategy workshop for product, planning and policy leaders.', r: 'Driver assist <b>kept in scope</b>, Aug 2026' },
+    { t: 'AI planning tools', p: 'A costly legacy planning tool was retired.', d: 'Rebuilt it solo with AI coding agents.', r: '<b>Fraction of the cost</b>, 40+ monthly users' },
+    { x: 1, t: 'Two JVs, one offer', p: 'Two Chinese JVs and SAIC each had their own plan for exports.', d: 'Brought them, OnStar teams and the brands to one minimum viable offer and launch timing.', r: 'Supported transfer prices on <b>3 vehicles in 4 markets</b>',
+      full: 'Brought OnStar U.S., Middle East and Mexico teams, the vehicle brands, two Chinese JVs and SAIC (Maxus brand) to agreement on a minimum viable international OnStar offer and its launch timing, and supported connected-services transfer prices on three launch vehicles in four global markets.', marks: ['onstar', 'sgm', 'sgmw'] },
+    { x: 1, t: 'One source of truth', p: 'No single view showed which connected and ADAS features ship where.', d: 'Built one source of truth by vehicle and market.', r: 'Decisions framed for <b>director and VP</b> forums',
+      full: 'Created a single source of truth for which connected and ADAS features ship on which vehicle in which market, and framed the decisions it surfaced for director and VP forums.' },
+    { x: 1, t: 'Brand-safe by design', p: 'AI-built tools could ship off-brand or unverified content.', d: 'Built brand checks into the tools, with the official template on every PowerPoint export.', r: 'Off-brand content <b>blocked before it ships</b>',
+      full: 'Built brand compliance into the AI-built tools: every PowerPoint export inherits the official brand template, and automated checks block off-brand or unverified content before it ships.' }
+  ]
 };
+/* v89: Title Case for role names on this page (Global Product Manager, Compact and Mid Crossovers) */
+const SMALLW = new Set(['and', 'of', 'the', 'in', 'for', 'at', 'to', 'on', 'or']);
+const titleCase = t => String(t).replace(/[A-Za-z][\w'-]*/g, (w, off) => off > 0 && SMALLW.has(w.toLowerCase()) ? w.toLowerCase() : w.charAt(0).toUpperCase() + w.slice(1));
+Object.values(STOP).forEach(s => { if (s.role) s.role = titleCase(s.role); });
 const PINS = [
   { id: 'kettering', kind: 'deg', at: 2007, t: 'BSME, Kettering', sub: '2007' },
   { id: 'ross', kind: 'deg', at: 2014.25, t: 'MBA, Michigan Ross', sub: '2014' }
@@ -1537,7 +1716,14 @@ $('#zin').addEventListener('click', () => zoomStep(1));
 $('#zout').addEventListener('click', () => zoomStep(-1));
 $('#zseg').addEventListener('click', e => { const b = e.target.closest('[data-z]'); if (b) zoomTo(+b.dataset.z); });
 addEventListener('keydown', e => {
+  if (!$('#modal').hidden && !$('#sv').hidden) { /* v89: the story view sits on top: Esc closes it first, arrows step stories */
+    if (e.key === 'Escape') { e.preventDefault(); closeStory(); }
+    else if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { e.preventDefault(); openStory(svIdx + (e.key === 'ArrowRight' ? 1 : -1)); }
+    else if (e.key === 'Tab') trapSv(e);
+    return;
+  }
   if (!$('#modal').hidden) {
+    if ((e.key === 'Enter' || e.key === ' ') && e.target.closest && e.target.closest('[data-sv]')) { e.preventDefault(); openStory(+e.target.closest('[data-sv]').dataset.sv, e.target); return; }
     if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
     else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && ORDER.includes(curId)) { e.preventDefault(); stepModal(e.key === 'ArrowRight' ? 1 : -1); }
     else if (e.key === 'Tab') trapTab(e);
@@ -1753,12 +1939,9 @@ function roleHTML(id) {
   const flags = (s.flags || []).filter(([c]) => c !== home).map(([c, when, what, cities]) => `<li class="chip" title="${esc(what || '')}"><img src="${flagURL(c)}" alt="">${esc(COUNTRY[c] || c)} · ${esc(when)}</li>`).join('');
   const chips = [s.place && `<li class="chip">${home ? `<img src="${flagURL(home)}" alt="${esc(COUNTRY[home] || home)}">` : ico('pin')}${esc(s.place)}</li>`, s.span && `<li class="chip">${ico('cal')}${esc(s.span)}</li>`,
     ...(TAGS[id] || [`<i></i>${esc(focusName(id))}`]).map(t => TAGS[id] ? `<li class="chip tag">${esc(t)}</li>` : `<li class="chip tag">${t}</li>`), e && `<li class="chip tag">Chapter ${e.n} · ${esc(e.short || e.label)}</li>`].filter(Boolean).join('') + flags;
-  const stories = (s.callouts || []).map((c, k) => { const [t, lede] = splitCallout(c.text); const body = (p.stories && p.stories[k]) || lede;
-    return `<li class="story"><span class="badge">${ico(pick(t) !== 'check' ? pick(t) : pick(body))}</span><div><b><small>${LET(k)}</small>${esc(t)}</b><p>${esc(body)}</p>${marksHTML(p, k)}</div></li>`; }).join('') +
-    (MORE_STORIES[id] || []).map((x, k) => `<li class="story"><span class="badge">${ico(pick(x.t) !== 'check' ? pick(x.t) : pick(x.text))}</span><div><b><small>${LET((s.callouts || []).length + k)}</small>${esc(x.t)}</b><p>${esc(x.text)}</p></div></li>`).join('') +
-    /* v84: trips abroad for this role, told as stories with their flag */
-    TRIPS.filter(tr => tr.role === id && !tr.told).map((tr, k) => `<li class="story trip"><span class="badge flagb"><img src="${flagURL(tr.c)}" alt=""></span><div><b><small>${LET((s.callouts || []).length + (MORE_STORIES[id] || []).length + k)}</small>${esc(tr.t)} · ${esc(tr.sub)}</b><p>${esc(tr.text)}</p></div></li>`).join('');
-  const nStories = (s.callouts || []).length + (MORE_STORIES[id] || []).length + TRIPS.filter(tr => tr.role === id && !tr.told).length;
+  /* v89: stories as problem, what I did, result cards; a click opens the story view. Trips abroad get their own short list */
+  const all = storiesOf(id), stories = all.map(storyCard).join(''), nStories = all.length;
+  const trips = TRIPS.filter(tr => tr.role === id && !tr.told).map(tr => `<li><img src="${flagURL(tr.c)}" alt=""><div><b>${esc(tr.t)} · ${esc(tr.sub)}</b><p>${esc(tr.text)}</p></div></li>`).join('');
   const work = (WORK[id] || []).map(x => `<a class="lnk" href="${esc(x.href.replace(/^work\//, ''))}" title="${esc(x.text)} (synthetic data)">${esc(x.pill === 'Kit' ? 'Everyday kit' : 'Live demo: ' + x.title)}${ico('ext')}</a>`).join('');
   const m = s.more, more = m && m.blocks ? `<details class="m-more"><summary>${esc(m.title || 'More')}</summary>${m.blocks.map(b => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join('')}${m.sources && m.sources.length ? '<div class="src">' + m.sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join('') + '</div>' : ''}</details>` : '';
   const i = ORDER.indexOf(id), pv = ORDER[i - 1], nx = ORDER[i + 1];
@@ -1773,7 +1956,8 @@ function roleHTML(id) {
       ${p.summary ? `<p class="m-sum">${esc(p.summary)}</p>` : ''}
       ${p.hl && p.hl.length ? `<p class="m-h">Highlights</p><div class="kpis">${kpisHTML(p)}</div>` : ''}
       <p class="m-h">At a glance</p><div class="viz">${chart}${map}${arc}</div>
-      ${stories ? `<p class="m-h">Stories</p><ol class="stories${nStories > 2 ? ' many' : ''}" style="--n:${nStories}">${stories}</ol>` : ''}${more}
+      ${stories ? `<p class="m-h">Stories</p><ol class="stories pdrs" style="--n:${nStories}" data-n="${nStories}">${stories}</ol>` : ''}
+      ${trips ? `<p class="m-h">Trips abroad</p><ul class="trips">${trips}</ul>` : ''}${more}
     </div>
     <nav class="m-nav" aria-label="Roles">${pv ? `<button type="button" data-step="-1">‹ Previous<b>${esc(navName(pv))}</b></button>` : '<span></span>'}${nx ? `<button type="button" class="nx" data-step="1">Next ›<b>${esc(navName(nx))}</b></button>` : ''}</nav>`;
 }
@@ -1807,10 +1991,67 @@ function syncStick() { const sh = $('#sheet'), top = sh.querySelector('.m-top');
 $('#sheet').addEventListener('pointerover', e => { const el = e.target.closest('[data-pt]'); const card = e.target.closest('.card'); if (!card) return;
   card.querySelectorAll('.hot').forEach(n => n.classList.remove('hot')); if (el) card.querySelectorAll(`[data-pt="${el.dataset.pt}"]`).forEach(n => n.classList.add('hot')); });
 function animateCharts() { requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('#sheet .gauge-arc').forEach(a => a.style.strokeDashoffset = a.dataset.to))); }
+/* v89: a role's stories, in order: the Road's callouts first (rewritten as problem, what I did, result), then extras */
+function storiesOf(id) {
+  const s = STOP[id] || {}, p = PROF[id] || {}, list = PDR[id] || [], base = list.filter(x => !x.x), extra = list.filter(x => x.x);
+  const out = (s.callouts || []).map((c, k) => {
+    const [t, lede] = splitCallout(c.text), b = base[k] || {}, full = b.full || (p.stories && p.stories[k]) || lede;
+    return { t: b.t || t, p: b.p || '', d: b.d || '', r: b.r || '', full, marks: b.marks || (p.storyMarks && p.storyMarks[k]) || [] };
+  });
+  return out.concat(extra.map(x => ({ t: x.t, p: x.p, d: x.d, r: x.r, full: x.full || '', marks: x.marks || [] })));
+}
+const glue = t => String(t).replace(/ (?=\S+$)/, ' ');
+function marksOf(ms) {
+  if (!ms || !ms.length) return '';
+  return '<div class="st-marks">' + ms.map(m => m === 'disney' ? `<span class="lg">${DISNEY_EARS}Disney Institute</span>`
+    : `<span class="lg${XL.has(m) ? ' xl' : TALL.has(m) ? ' tall' : ''}${lgCls(m)}" title="${esc(MARK[m] || m)}"><img src="${LOGO(m)}" alt="${esc(MARK[m] || m)}" loading="lazy"></span>`).join('') + '</div>';
+}
+const pdrRows = x => (x.p ? `<div class="row"><i>Problem</i><span>${glue(esc(x.p))}</span></div>` : '') + (x.d ? `<div class="row"><i>What I did</i><span>${glue(esc(x.d))}</span></div>` : '') + (x.r ? `<div class="row res"><i>Result</i><span>${glue(x.r)}</span></div>` : '');
+function storyCard(x, k) {
+  return `<li class="story pdr" data-sv="${k}" tabindex="0" role="button" aria-label="${esc('Read story ' + (k + 1) + ': ' + x.t)}"><b class="st-t"><small>${LET(k)}</small>${esc(x.t)}</b>${pdrRows(x)}${marksOf(x.marks)}<span class="st-more">Read the story<span aria-hidden="true"> →</span></span></li>`;
+}
+let svIdx = -1, svFrom = null;
+function storyHTML(id, k) {
+  const all = storiesOf(id), x = all[k], s = STOP[id] || {}, p = PROF[id] || {}, n = all.length;
+  const pv = all[k - 1], nx = all[k + 1];
+  return `<button class="m-x" type="button" data-svclose aria-label="Close story">×</button>
+    <header class="sv-top"><button class="sv-back" type="button" data-svclose>‹ All stories</button>
+      <div class="sv-h">${tileHTML(id)}<div><p class="eyebrow">${esc(p.company || s.title)} · ${esc(yrs(s))} · Story ${k + 1} of ${n}</p><h3 class="sv-t" id="sv-title">${esc(x.t)}</h3><p class="sv-role">${esc(s.role || s.title)}</p></div></div></header>
+    <div class="sv-body">
+      <div class="sv-pdr">${x.p ? `<section><i>Problem</i><p>${glue(esc(x.p))}</p></section>` : ''}${x.d ? `<section><i>What I did</i><p>${glue(esc(x.d))}</p></section>` : ''}${x.r ? `<section class="res"><i>Result</i><p>${glue(x.r)}</p></section>` : ''}</div>
+      ${x.full ? `<p class="m-h">The story</p><p class="sv-full">${esc(x.full)}</p>` : ''}
+      ${marksOf(x.marks)}
+    </div>
+    <nav class="sv-nav" aria-label="Stories">${pv ? `<button type="button" data-svstep="-1">‹ Previous story<b>${esc(pv.t)}</b></button>` : '<span></span>'}${nx ? `<button type="button" class="nx" data-svstep="1">Next story ›<b>${esc(nx.t)}</b></button>` : ''}</nav>`;
+}
+function openStory(k, from) {
+  const all = storiesOf(curId); if (!all[k]) return;
+  const sv = $('#sv'), modal = $('#modal');
+  if (from) svFrom = from;
+  svIdx = k; sv.style.setProperty('--acc', $('#sheet').style.getPropertyValue('--acc'));
+  sv.innerHTML = storyHTML(curId, k); sv.scrollTop = 0;
+  const was = !sv.hidden; sv.hidden = false; modal.classList.add('sv-on');
+  if (!was) { sv.style.animation = 'none'; void sv.offsetWidth; sv.style.animation = ''; }
+  tip.classList.remove('on'); sv.focus({ preventScroll: true });
+}
+function closeStory(quiet) {
+  const sv = $('#sv'); if (!sv || sv.hidden) return;
+  sv.hidden = true; sv.innerHTML = ''; $('#modal').classList.remove('sv-on');
+  const li = !quiet && [...$('#sheet').querySelectorAll('li.story.pdr')][svIdx];
+  svIdx = -1; svFrom = null;
+  if (li) li.focus({ preventScroll: false });
+}
+function trapSv(e) {
+  const f = [...$('#sv').querySelectorAll('button,a[href]')].filter(x => x.offsetParent !== null);
+  if (!f.length) return; const a = f[0], z = f[f.length - 1];
+  if (e.shiftKey && (document.activeElement === a || document.activeElement === $('#sv'))) { e.preventDefault(); z.focus(); }
+  else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
+}
 let curId = null, lastFocus = null;
 function openModal(id, how) {
   const sheet = $('#sheet'), modal = $('#modal');
   let html, accent, small = false;
+  closeStory(true);
   if (TRIP[id]) id = TRIP[id].role; /* v84: trips now live inside their role */
   if (CH[id]) { html = chapterHTML(CH[id]); accent = CH[id].acc; small = true; }
   else if (PIN[id] && PIN[id].kind === 'flag') { html = flagHTML(PIN[id]); accent = accOf(PIN[id].role); small = true; }
@@ -1832,6 +2073,7 @@ function openModal(id, how) {
 }
 function closeModal(fromPop) {
   const modal = $('#modal'); if (modal.hidden) return;
+  closeStory(true);
   modal.hidden = true; curId = null; tip.classList.remove('on'); document.title = 'Work · Marcin Fracz';
   if (!fromPop && location.hash) { if (history.state && history.state.m) history.back(); else history.replaceState(null, '', location.pathname + location.search); }
   const back = lastFocus && document.contains(lastFocus) && lastFocus !== document.body ? lastFocus : stage; back.focus({ preventScroll: true });
@@ -1859,6 +2101,13 @@ function trapTab(e) {
   else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
 }
 document.addEventListener('click', e => {
+  if (!$('#sv').hidden) { /* v89: clicks while a story is open */
+    if (e.target.closest('[data-svclose]') || e.target.id === 'shade') { e.preventDefault(); closeStory(); return; }
+    const ss = e.target.closest('[data-svstep]'); if (ss) { openStory(svIdx + +ss.dataset.svstep); return; }
+    if (e.target.closest('#sv')) return;
+  }
+  const sc = e.target.closest('[data-sv]');
+  if (sc && !e.target.closest('a')) { e.preventDefault(); openStory(+sc.dataset.sv, sc); return; }
   const o = e.target.closest('[data-open]');
   if (o) { e.preventDefault(); openModal(o.dataset.open, $('#modal').hidden ? 'push' : 'replace'); return; }
   if (e.target.closest('[data-close]') || e.target.id === 'shade') { e.preventDefault(); closeModal(); return; }
