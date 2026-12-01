@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Connor's Bridge Lab</title>
+<meta name="robots" content="noindex,nofollow">
+<!-- Owner switch: ?me=1 keeps this browser out of analytics, ?me=0 turns it back on -->
+<script>
+(function () {
+  var me = false, q = null;
+  try { q = new URLSearchParams(location.search).get("me"); } catch (e) {}
+  try {
+    if (q === "1") localStorage.setItem("mf_me", "1");
+    else if (q === "0") localStorage.removeItem("mf_me");
+    me = localStorage.getItem("mf_me") === "1";
+  } catch (e) {}
+  if (q === "1") me = true; else if (q === "0") me = false;
+  window.__mfMe = me;
+  if (q !== null) {
+    try { var u = new URL(location.href); u.searchParams.delete("me"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+  }
+})();
+</script>
+<!-- Microsoft Clarity with a Europe-only consent banner. Paste inside <head> on every page. -->
+<script>
+(function () {
+  if (window.__mfMe) return;
+  var ID = "zg4o4r3obc";
+  var KEY = "mf-analytics-consent";
+
+  function load(granted) {
+    if (!window.clarity) {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", ID);
+    }
+    if (granted) window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+    /* tagged links: ?ref=linkedin etc. go to Clarity as a tag, only once Clarity is allowed to load */
+    try { var ref = (new URLSearchParams(location.search).get("ref") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40); if (ref) window.clarity("set", "ref", ref); } catch (e) {}
+  }
+
+  var tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var europe = /^Europe\//.test(tz) ||
+    /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)$/.test(tz) ||
+    tz === "Arctic/Longyearbyen";
+
+  if (!europe) { load(false); return; }
+
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved === "yes") { load(true); return; }
+  if (saved === "no") return;
+
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  function banner() {
+    var css = document.createElement("style");
+    css.textContent =
+      "#mf-consent{--bg:#e9eef3;--fg:#24303c;--mut:#5b6b7b;--line:#cdd6df;--btn:#3d5266;--btnfg:#fff;" +
+      "position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:640px;margin:0 auto;" +
+      "display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border:1px solid var(--line);" +
+      "border-radius:12px;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;" +
+      "box-shadow:0 6px 24px rgba(20,30,40,.18)}" +
+      "@media (prefers-color-scheme:dark){#mf-consent{--bg:#1d252e;--fg:#e3e9ef;--mut:#9aabbb;--line:#33404d;--btn:#9fb6cc;--btnfg:#111820}}" +
+      "#mf-consent p{margin:0;flex:1 1 220px}" +
+      "#mf-consent a{color:var(--mut);text-decoration:underline}" +
+      "#mf-consent .b{display:flex;gap:8px}" +
+      "#mf-consent button{font:inherit;cursor:pointer;border-radius:8px;padding:6px 14px;border:1px solid var(--btn)}" +
+      "#mf-consent .y{background:var(--btn);color:var(--btnfg)}" +
+      "#mf-consent .n{background:transparent;color:var(--fg)}";
+    document.head.appendChild(css);
+
+    var el = document.createElement("div");
+    el.id = "mf-consent";
+    el.setAttribute("role", "region");
+    el.setAttribute("aria-label", "Cookie choice");
+    el.innerHTML =
+      '<p>This site uses cookies to see how it’s used. <a href="/privacy.html">Privacy</a></p>' +
+      '<div class="b"><button type="button" class="n">Decline</button><button type="button" class="y">Accept</button></div>';
+    el.querySelector(".y").onclick = function () { save("yes"); el.remove(); load(true); };
+    el.querySelector(".n").onclick = function () { save("no"); el.remove(); };
+    document.body.appendChild(el);
+  }
+
+  if (document.body) banner();
+  else document.addEventListener("DOMContentLoaded", banner);
+})();
+</script>
+<style>img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<style>
+/* VOICE everyday, for a 10-year-old: a guided game, one screen at a time, few words, read aloud
+   IDEA a Cub Scout workshop: Scout blue band, gold "do this now", real birch sticks in 3D
+   PICTURE one live 3D stage of the bridge that changes with every screen; glowing sticks = glue these now
+   COLOUR sky-white stage, Scout blue band, gold actions, birch sticks, red only for the test bar and limits
+   TYPE Fredoka display + Nunito text
+   LAYOUT one-screen app: header, stage + card side by side on a laptop, stacked on a phone; bottom bar = chapter track (one pip per screen) over Back, Play/Pause, Voice, Next */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1424);--panel:light-dark(#f2f5fb,#14223d);--ink:light-dark(#0b1a33,#eef3fb);--ink2:light-dark(#4d5b76,#a9b6cc);--line:light-dark(#dbe2ee,#27395c);--blue:light-dark(#0b3c86,#6b9ff2);--band:light-dark(#0b3c86,#0a2a5e);--gold:#f5c116;--goldink:#3a2a00;--red:light-dark(#d6342a,#ff6b5e);--green:light-dark(#1c8a4b,#4cc27e);--sky1:light-dark(#dfeaff,#13284c);--sky2:light-dark(#ffffff,#0b1424);--lab:light-dark(#ffffff,#0f1e38)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.4 Nunito,ui-sans-serif,system-ui,sans-serif;display:flex;flex-direction:column;overflow:hidden}
+h1,h2{font-family:Fredoka,Nunito,sans-serif;margin:0;line-height:1.05;letter-spacing:-.01em}
+button{font:inherit;color:inherit;cursor:pointer}
+.pad{padding-left:max(3vw,16px,env(safe-area-inset-left,0px));padding-right:max(3vw,16px,env(safe-area-inset-right,0px))}
+header{flex:none;background:var(--band);color:#fff;padding-top:calc(env(safe-area-inset-top,0px) + 10px);padding-bottom:10px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:space-between}
+h1{font-size:clamp(22px,3vw,30px);font-weight:700}
+h1 span{color:var(--gold)}
+.hbtns{display:flex;gap:8px;align-items:center}
+.meter{font:700 18px Fredoka,sans-serif;color:var(--gold);white-space:nowrap;margin-right:4px}
+.hb{min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #ffffff55;background:none;color:#fff;font:600 16px Fredoka,sans-serif;white-space:nowrap}
+.hb:hover{background:#ffffff1a}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)}
+.stage{position:relative;min-height:0;background:linear-gradient(var(--sky1),var(--sky2));overflow:hidden}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:grab}
+.stage canvas:active{cursor:grabbing}
+.labs{position:absolute;inset:0;pointer-events:none}
+.lab{position:absolute;left:0;top:0;transform:translate(-50%,-100%);background:var(--lab);color:var(--ink);font:700 14px Nunito,sans-serif;padding:3px 10px;border-radius:999px;box-shadow:0 2px 8px #0002;white-space:nowrap}
+.lab.hot{background:var(--gold);color:var(--goldink)}
+.lab.red{background:var(--red);color:#fff}
+.hint{position:absolute;left:12px;bottom:12px;background:var(--lab);color:var(--ink2);font:600 14px Fredoka,sans-serif;padding:6px 12px;border-radius:999px;box-shadow:0 2px 8px #0002;transition:opacity .4s}
+.hint.gone{opacity:0}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:var(--ink2)}
+.flash{animation:fl .5s}
+@keyframes fl{0%{box-shadow:inset 0 0 0 999px #ff3b3055}100%{box-shadow:inset 0 0 0 999px #ff3b3000}}
+.card{overflow:auto;padding-block:22px 18px;display:flex;flex-direction:column;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.who{font:600 15px Fredoka,sans-serif;padding:4px 12px;border-radius:999px;background:var(--gold);color:var(--goldink)}
+.who.team{background:var(--blue);color:#fff}
+.who.dad{background:var(--ink2);color:var(--bg)}
+.pill{font:600 15px Fredoka,sans-serif;padding:4px 12px;border-radius:999px;background:var(--panel);color:var(--ink2);white-space:nowrap}
+.card h2{font-size:clamp(28px,3.6vw,44px);font-weight:700}
+.line{font-size:clamp(18px,1.9vw,22px);font-weight:700;color:var(--ink2);margin:0;max-width:30ch}
+.read{list-style:none;margin:0;padding:0;display:grid;gap:4px;max-width:34ch}
+.read li{font-size:clamp(17px,1.7vw,20px);font-weight:700;line-height:1.35;color:var(--ink2);padding:5px 10px 5px 12px;border-left:5px solid transparent;border-radius:4px 12px 12px 4px;cursor:pointer;transition:background .2s,color .2s}
+.read li:first-child{color:var(--ink)}
+.read li.now{background:var(--panel);color:var(--ink);border-left-color:var(--gold)}
+.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.tile{background:var(--panel);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column}
+.tile b{font:700 28px Fredoka,sans-serif;color:var(--blue);white-space:nowrap}
+.tile b.w{font-size:22px}
+.tile span{font-weight:700;color:var(--ink2);font-size:15px}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.act{min-height:56px;padding:0 22px;border-radius:16px;border:3px solid var(--blue);background:var(--bg);color:var(--blue);font:700 20px Fredoka,sans-serif}
+.act:disabled{opacity:.5;cursor:default}
+.act.hot{background:var(--blue);color:#fff}
+.lb{font:700 clamp(56px,7vw,80px)/1 Fredoka,sans-serif;color:var(--blue);font-variant-numeric:tabular-nums}
+.msg{font:600 20px Fredoka,sans-serif;min-height:28px}
+.msg.ok{color:var(--green)}.msg.bad{color:var(--red)}
+.small{font-size:14px;color:var(--ink2)}
+.cl{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.cl button{width:100%;display:flex;gap:12px;align-items:center;text-align:left;min-height:50px;padding:6px 10px;border-radius:14px;border:0;background:var(--panel);font:700 17px Nunito,sans-serif}
+.cl .box{flex:0 0 30px;height:30px;border-radius:9px;border:3px solid var(--line);display:grid;place-items:center;font-size:18px;color:#fff;background:var(--bg)}
+.cl [aria-checked=true] .box{background:var(--green);border-color:var(--green)}
+.cl [aria-checked=true] span{color:var(--ink2);text-decoration:line-through}
+.cl input{font:700 17px Nunito,sans-serif;width:6em;padding:8px 10px;border-radius:10px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.cl label{display:flex;gap:12px;align-items:center;min-height:50px;padding:6px 10px;border-radius:14px;background:var(--panel);font-weight:700}
+.nav{flex:none;display:flex;flex-direction:column;gap:8px;padding-top:8px;padding-bottom:calc(10px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg)}
+.navrow{display:flex;gap:10px;align-items:center}
+.track{display:flex;gap:10px;align-items:flex-end}
+.seg{display:flex;flex-direction:column;gap:4px;min-width:0}
+.seg>button{border:0;background:none;padding:0;text-align:left;font:600 14px Fredoka,sans-serif;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.2}
+.seg.cur>button{color:var(--ink);font-weight:700}
+.seg.done>button{color:var(--green)}
+.seg .nm{margin-left:3px}
+.seg .cnt{margin-left:5px;color:var(--ink2);font-weight:600}
+.pips{display:flex;gap:2px;height:16px;align-items:center;cursor:pointer}
+.pips i{flex:1;height:8px;border-radius:4px;background:var(--line);transition:background .2s,height .2s}
+.pips i.done{background:var(--green)}
+.pips i.cur{background:var(--gold);height:14px;box-shadow:0 0 0 2px var(--bg),0 0 0 3px #c99a00}
+.nb{min-height:60px;border-radius:18px;border:0;font:700 22px Fredoka,sans-serif}
+.back{width:64px;background:var(--panel);color:var(--ink)}
+.back:disabled{opacity:.35;cursor:default}
+.say{width:64px;background:var(--panel);color:var(--ink);font-size:24px}
+.pp{width:64px;background:var(--blue);color:#fff;font-size:24px}
+.say[aria-pressed=false]{color:var(--ink2)}
+.next{flex:1;background:var(--gold);color:var(--goldink);box-shadow:0 4px 0 #c99a00;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 12px}
+.next:active{transform:translateY(2px);box-shadow:0 2px 0 #c99a00}
+.next.nudge{animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:none}50%{transform:translateX(6px)}}
+.next:disabled{opacity:.5;animation:none;cursor:default}
+.timer{position:fixed;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(140px + env(safe-area-inset-bottom,0px));z-index:8;background:var(--band);color:#fff;border-radius:999px;padding:8px 10px 8px 18px;display:flex;gap:10px;align-items:center;box-shadow:0 6px 18px #0004;font:600 17px Fredoka,sans-serif}
+.timer b{color:var(--gold);font-size:22px;font-variant-numeric:tabular-nums}
+.timer button{border:0;border-radius:999px;background:#ffffff22;color:#fff;min-height:38px;padding:0 14px;font:600 15px Fredoka,sans-serif}
+.timer.ding{background:var(--green)}
+.sheet{position:fixed;inset:0;z-index:20;background:#0008;display:flex;justify-content:flex-end}
+.sheet>div{background:var(--bg);width:min(560px,100%);height:100%;overflow:auto;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:calc(24px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:14px}
+.sheet h2{font-size:32px}
+.shead{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.x{min-height:48px;min-width:48px;border-radius:999px;border:0;background:var(--panel);font-size:22px}
+.rows{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.rows li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.rows .n{width:36px;height:36px;border-radius:50%;background:var(--gold);color:var(--goldink);display:grid;place-items:center;font:700 18px Fredoka,sans-serif}
+.rows .ic{font-size:28px;line-height:1}
+.rows b{display:block;font:600 19px Fredoka,sans-serif}
+.rows span{color:var(--ink2);font-weight:600}
+.tmpl{position:relative;aspect-ratio:20/7;background:#d9b47c;border-radius:10px;color:#3a2a10;font:800 14px Nunito,sans-serif}
+.tmpl svg{position:absolute;inset:0;width:100%;height:100%}
+.tmpl em{position:absolute;font-style:normal;transform:translate(-50%,0);white-space:nowrap}
+.wax{position:absolute;inset:0;border-radius:10px;background:repeating-linear-gradient(135deg,#ffffff38 0 10px,#ffffff20 10px 20px)}
+.vids{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.vids a{display:flex;gap:14px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);color:var(--ink);text-decoration:none}
+.vids a:hover b{color:var(--blue);text-decoration:underline}
+.play{flex:0 0 46px;height:46px;border-radius:14px;background:var(--red);display:grid;place-items:center;color:#fff;font-size:18px}
+.play.doc{background:var(--blue)}
+.vids b{display:block;font:600 17px Fredoka,sans-serif;line-height:1.2}
+.vids small{color:var(--ink2);font-weight:600}
+h3{font:600 22px Fredoka,sans-serif;margin:8px 0 0}
+a{color:var(--blue)}
+@media(max-width:820px){
+ main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(210px,1fr) auto}
+ .card{max-height:50vh;padding-block:14px 12px;gap:10px}
+ .seg .nm,.seg .cnt{display:none}.seg.cur .nm,.seg.cur .cnt{display:inline}
+ .nb.back,.nb.say,.nb.pp{width:54px}
+ .meter{display:none}
+ .tile b{font-size:24px}
+ .lab{font-size:13px;padding:2px 8px}
+}
+@media(max-width:420px){.hb{padding:0 10px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){.next.nudge{animation:none}}
+</style>
+</head>
+<body>
+<header class="pad">
+  <h1>Connor's <span>Bridge Lab</span></h1>
+  <div class="hbtns">
+    <span class="meter" id="meter" title="Sticks glued">🪵 0/50</span>
+    <button class="hb" id="openDad">👨 Dad</button>
+    <button class="hb" id="openTips">💡 Tips</button>
+    <button class="hb" id="theme" aria-label="Switch light or dark">◐</button>
+  </div>
+</header>
+<main>
+  <div class="stage" id="stage"><div class="labs" id="labs"></div><div class="hint" id="hint">👆 Drag to spin · pinch to zoom</div></div>
+  <section class="card pad" id="card" aria-live="polite"></section>
+</main>
+<div class="nav pad">
+  <nav class="track" id="track" aria-label="Progress"></nav>
+  <div class="navrow">
+    <button class="nb back" id="back" aria-label="Back">◀</button>
+    <button class="nb pp" id="play" aria-label="Read this step">▶</button>
+    <button class="nb say" id="say" aria-label="Read each step aloud" aria-pressed="true">🔊</button>
+    <button class="nb next nudge" id="next">Next ▶</button>
+  </div>
+</div>
+<div class="timer" id="timer" hidden><span id="tLabel">Glue timer</span><b id="tLeft">0:00</b><button id="tStop">Stop</button></div>
+
+<div class="sheet" id="dadSheet" hidden><div class="pad">
+  <div class="shead"><h2>Dad's setup</h2><button class="x" data-close aria-label="Close">✕</button></div>
+  <ol class="rows">
+    <li><span class="n">1</span><div><b>Print 2 supports</b><span>3" tall · 6½" wide · 2" deep (76 × 165 × 50 mm). Flat tops.</span></div></li>
+    <li><span class="n">2</span><div><b>Glue them to cardboard</b><span>About 24" × 10". Inside faces exactly 17" apart (432 mm).</span></div></li>
+    <li><span class="n">3</span><div><b>Draw the wall template</b><span>On a second piece of cardboard, with these marks:</span></div></li>
+  </ol>
+  <div class="tmpl" id="tmpl"></div>
+  <ol class="rows" start="4">
+    <li><span class="n">4</span><div><b>Tape wax paper over the template</b><span>Why: glue won't stick to it, so the walls peel right off. Parchment or plastic wrap work too.</span></div></li>
+    <li><span class="n">5</span><div><b>Cut 2 cardboard gauges</b><span>A 3½" square (car) and a 1½" square (loading bar).</span></div></li>
+    <li><span class="n">6</span><div><b>Lay out the kit</b><span>Wood glue, toothpicks, 8–12 binder clips, paper towel, ruler, pencil, kitchen scale.</span></div></li>
+  </ol>
+  <h3>Your jobs tonight</h3>
+  <ul class="rows">
+    <li><span class="ic">✂️</span><div><b>Build step 3: the cuts</b><span>Connor cuts. You stay close and keep it slow and careful.</span></div></li>
+    <li><span class="ic">🤲</span><div><b>Build step 16: hold the walls</b><span>Keep them straight while the floor sticks dry.</span></div></li>
+    <li><span class="ic">🙌</span><div><b>Everything else is Connor's</b><span>Hands in pockets. Ask questions instead.</span></div></li>
+    <li><span class="ic">⏳</span><div><b>Glue time</b><span>The packet says 3 days; tonight gives about 22 hours. Thin glue lines help. Don't load-test at home.</span></div></li>
+  </ul>
+</div></div>
+
+<div class="sheet" id="tipsSheet" hidden><div class="pad">
+  <div class="shead"><h2>Builder tips</h2><button class="x" data-close aria-label="Close">✕</button></div>
+  <ul class="rows">
+    <li><span class="ic">💧</span><div><b>Thin glue</b><span>A thin line, not a blob.</span></div></li>
+    <li><span class="ic">📎</span><div><b>Clip it</b><span>Press for 30, then clip.</span></div></li>
+    <li><span class="ic">🔺</span><div><b>Triangles win</b><span>Squares squish. Triangles don't.</span></div></li>
+    <li><span class="ic">🧱</span><div><b>Overlap joints</b><span>Glue sticks on top of each other, never just end to end.</span></div></li>
+    <li><span class="ic">📏</span><div><b>Straight sticks</b><span>Look down each one. Best ones go in the beams.</span></div></li>
+    <li><span class="ic">🚫</span><div><b>No hair dryer</b><span>Heat warps sticks. A fan is fine.</span></div></li>
+  </ul>
+  <h3>Watch and read</h3>
+  <ul class="vids" id="vids"></ul>
+</div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const $=q=>document.querySelector(q);
+const store={get(k,d){try{const v=localStorage.getItem('cbl2.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('cbl2.'+k,JSON.stringify(v))}catch(e){}}};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------------- bridge geometry (inches) ---------------- */
+const TH=3.75,T=0.09,SW=0.375;
+const WARREN={bot:[[0,0,4.5,0],[4.5,0,9,0],[9,0,13.5,0],[13.5,0,18,0]],top1:[[2.25,TH,6.75,TH],[6.75,TH,11.25,TH],[11.25,TH,15.75,TH]],diag:[[0,0,2.25,TH],[2.25,TH,4.5,0],[4.5,0,6.75,TH],[6.75,TH,7.95,0],[10.05,0,11.25,TH],[11.25,TH,13.5,0],[13.5,0,15.75,TH],[15.75,TH,18,0]],botS:[[2.25,0,6.75,0],[6.75,0,11.25,0],[11.25,0,15.75,0]],top2:[[2.25,TH,4.5,TH],[4.5,TH,9,TH],[9,TH,13.5,TH],[13.5,TH,15.75,TH]]};
+const GROUPS=['bot','top1','diag','botS','top2'],LAYER={bot:0,top1:0,diag:1,botS:2,top2:2};
+const FLOOR=[0,4.5,13.5,18],ROOF=[6.75,11.25];
+
+/* ---------------- screens ---------------- */
+const CH=[['mission','🎯','Mission'],['learn','🏛️','Learn'],['build','🔨','Build'],['test','🪣','Test'],['wed','📅','Wednesday']];
+const wallSteps=n=>{const o=n===2;return[
+ {ch:'build',who:'connor',n:4,t:`Wall ${n}: bottom beam`,l:'4 sticks, end to end, on the bottom line.',say:`Wall ${n}. Lay 4 sticks end to end on the bottom line. Put a tiny dot of glue where they touch.`,sc:'flat',w:n,show:['bot'],hl:['bot']},
+ {ch:'build',who:'connor',n:3,t:`Wall ${n}: top beam`,l:'3 sticks on the top line.',say:'Now 3 sticks end to end on the top line. Line them up with the marks.',sc:'flat',w:n,show:['bot','top1'],hl:['top1']},
+ {ch:'build',who:'connor',n:8,t:`Wall ${n}: triangles`,l:'8 zig-zag sticks. The short ones go in the middle. Leave the gap!',say:'Zig-zag 8 sticks between the beams to make triangles. The two short 4 inch sticks go in the middle. Leave the gap open for the loading bar!',sc:'flat',w:n,show:['bot','top1','diag'],hl:['diag']},
+ {ch:'build',who:'connor',n:3,t:`Wall ${n}: double the bottom`,l:'3 more sticks on top. Press and count to 30.',say:'Glue 3 more sticks right on top of the bottom beam. Press each one and count to 30.',sc:'flat',w:n,show:['bot','top1','diag','botS'],hl:['botS']},
+ {ch:'build',who:'connor',n:3,t:`Wall ${n}: double the top`,l:'Half, full, full, half. Then clip it.',say:'Double the top beam: half stick, full, full, half. Then put binder clips on to hold it tight.',sc:'flat',w:n,show:GROUPS,hl:['top2'],clips:1,tm:o?0:20}]};
+const S=[
+ {ch:'mission',t:'Your mission',l:'Build a bridge from 50 sticks and glue. Make it hold a bucket of sand!',say:'Your mission: build a bridge out of 50 popsicle sticks and glue. On Wednesday, it has to hold a whole bucket of sand!',sc:'hero'},
+ {ch:'mission',t:'The rules',l:'Your bridge has to fit these.',say:'Here are the rules. Cross a 17 inch gap. No taller than 10 inches and no wider than 6. A pinewood car must fit through, three and a half inches. Leave a one and a half inch slot in the middle for the loading bar. And beams can be only 2 sticks thick.',sc:'rules',tiles:[['17"','gap to cross'],['10"','max tall'],['6"','max wide'],['3½"','car fits through'],['1½"','bar slot in the middle'],['2','sticks thick, max']]},
+ {ch:'mission',t:'How to win',l:'Bonus prizes: best looking and most realistic.',say:'How to win. First, your bridge must hold a full bucket of sand, about 70 pounds. Then the lightest bridge wins!',sc:'win',tiles:[['1','hold the 70 lb bucket'],['2','lightest bridge wins']]},
+ {ch:'learn',t:'What a bridge does',l:'Carry weight across a gap.',say:'A bridge carries weight across a gap. Tap press down and watch the plank. The top gets squeezed. The bottom gets stretched. A flat plank bends a lot!',sc:'load',act:'press'},
+ {ch:'learn',t:'4 kinds of bridges',l:'For sticks, the truss wins.',say:'There are 4 main kinds of bridges. A beam bridge is a flat plank. An arch pushes the weight out to the sides. A suspension bridge hangs from cables. A truss bridge is made of triangles. For popsicle sticks, the truss wins: light and strong.',sc:'kinds',tiles:[['Beam','a flat plank. Bends.'],['Arch','a curve. Hard with sticks.'],['Suspension','hangs on cables.'],['Truss ✅','triangles. Light + strong.']]},
+ {ch:'learn',t:'Why triangles?',l:'Push them and watch.',say:'Look at the two bridges. One is made of squares. One is made of triangles. Tap push and put the same weight on both. Watch which one squishes!',sc:'tri',act:'push'},
+ {ch:'learn',t:'Which truss?',l:'Warren: fewer sticks, open middle.',say:'Trusses come in different patterns. The Pratt and the Howe have extra up and down posts. The Warren is just zig-zags, so it needs fewer sticks. It also leaves the middle open for the loading bar. The lightest bridge wins, so we pick the Warren!',sc:'trusses'},
+ {ch:'learn',t:'Your bridge',l:'A Warren truss. 48 sticks. Spin it!',say:'So here is your bridge: a Warren truss. Zig-zag triangles, 48 sticks. Drag it to spin it around. Tap drive through to test the car.',sc:'meet',act:'drive'},
+ {ch:'build',who:'dad',n:0,t:'Dad: board ready?',l:'Supports 17" apart. Wax paper over the template so glue won\'t stick.',say:'Before we start, Dad sets up the board. Two supports, 17 inches apart. And the wall pattern, covered in wax paper, so the glue won\'t stick to it.',sc:'board'},
+ {ch:'build',who:'connor',n:0,t:'Sort your sticks',l:'5 piles. Straightest sticks go in the beams.',say:'Sort your 50 sticks into 5 piles: bottom beams, top beams, diagonals, floor and roof, and spares. Put the straightest sticks in the beams.',sc:'piles'},
+ {ch:'build',who:'connor',n:0,t:'Cut the short pieces',l:'Go slow and careful, with Dad watching.',say:'Cut the short pieces. Mark the line first. Go slow and be very careful, with Dad watching. Cut 2 sticks in half. Trim 4 sticks down to 4 inches.',sc:'cuts'},
+ ...wallSteps(1),...wallSteps(2),
+ {ch:'build',who:'connor',n:0,t:'Let the walls dry',l:'Clips on, hands off. 45 minutes. Snack time!',say:'Both walls are done! Leave the clips on and let them dry for 45 minutes. Snack time!',sc:'dry',tm:45},
+ {ch:'build',who:'team',n:0,t:'Peel and match',l:'Peel off the wax paper. Both walls should match.',say:'Peel the walls off the wax paper. Hold them back to back. They should match. Scrape off any glue blobs.',sc:'match'},
+ {ch:'build',who:'team',n:4,t:'Stand them up',l:'4 floor sticks underneath. Nothing in the middle!',say:'Stand the walls up, doubled sides facing in. Glue 4 floor sticks underneath, at the ends and at the 4 and a half inch marks. Nothing in the middle! Dad holds the walls straight.',sc:'stand',tm:20},
+ {ch:'build',who:'connor',n:2,t:'Roof braces',l:'2 sticks across the top.',say:'Glue 2 sticks across the top to hold the walls together. Check it is straight, not twisted.',sc:'roof',tm:30},
+ {ch:'build',who:'connor',n:0,t:'Rule check',l:'Car gauge slides through. Bar gauge sits flat.',say:'Rule check! The car gauge should slide through. The bar gauge should sit flat in the middle gap.',sc:'check'},
+ {ch:'build',who:'connor',n:0,t:'Dry overnight',l:'You built a bridge! Let it dry.',say:'You built a bridge! Leave it on the table overnight to dry. Awesome job, builder!',sc:'done'},
+ {ch:'test',t:'The big test',l:'Wednesday they hang a bucket and pour in sand.',say:'Here is what happens on Wednesday. The leaders hang a bucket from the middle of your bridge and pour in sand. Tap pour sand to try it!',sc:'test',act:'test'},
+ {ch:'wed',t:'Wednesday checklist',l:'Tap each one when it\'s done.',say:'Before the meeting on Wednesday: check the glue is hard, test both gauges, decorate with pencil, marker or crayon, write your name, weigh it, and carry it flat in a box.',sc:'wed',act:'check'}];
+const BUILD=S.map((s,i)=>s.ch==='build'?i:-1).filter(i=>i>=0);
+
+/* ---------------- 3D ---------------- */
+const stage=$('#stage'),labsEl=$('#labs');
+let R=null,scene,camera,content,ground,sticks=[],labels=[],anims=[],phys=[],woods,hlMat,ghostMat;
+const cam={t:new THREE_V(0,0,0),r:30,th:.6,ph:1.15},goal={t:[0,0,0],r:30,th:.6,ph:1.15};
+let flying=true,auto=false,lastUser=0,sag=0,sagDirty=false;
+function THREE_V(x,y,z){return{x,y,z}}
+try{
+ if(!window.THREE)throw 0;
+ R=new THREE.WebGLRenderer({antialias:true,alpha:true});
+ R.setPixelRatio(Math.min(devicePixelRatio||1,2));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ stage.prepend(R.domElement);
+ scene=new THREE.Scene();camera=new THREE.PerspectiveCamera(35,1,0.5,400);
+ scene.add(new THREE.HemisphereLight(0xffffff,0x8b97ab,.75));
+ const sun=new THREE.DirectionalLight(0xffffff,.8);sun.position.set(12,30,18);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+ Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:90});sun.shadow.bias=-0.0005;scene.add(sun);
+ ground=new THREE.Mesh(new THREE.PlaneGeometry(300,300),new THREE.ShadowMaterial({opacity:.16}));ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;scene.add(ground);
+ content=new THREE.Group();scene.add(content);
+ woods=['#e9c78e','#e2bb7e','#eed09c','#dcb575'].map(c=>new THREE.MeshStandardMaterial({color:c,roughness:.85}));
+ hlMat=new THREE.MeshStandardMaterial({color:'#ffcf3a',emissive:'#ff8a00',emissiveIntensity:.35,roughness:.6});
+ ghostMat=new THREE.MeshBasicMaterial({color:'#4f86e8',transparent:true,opacity:.2,depthWrite:false});
+}catch(e){R=null;stage.insertAdjacentHTML('afterbegin','<div class="nogl">The 3D view can\'t start on this device.<br>Every step still works below.</div>');$('#hint').hidden=true}
+
+const V3=()=>new THREE.Vector3();
+const geoC=new Map();
+function stickGeo(L){L=Math.round(L*100)/100;if(geoC.has(L))return geoC.get(L);const r=SW/2,h=Math.max(0.001,L/2-r),s=new THREE.Shape();
+ s.moveTo(-h,-r);s.lineTo(h,-r);s.absarc(h,0,r,-Math.PI/2,Math.PI/2,false);s.lineTo(-h,r);s.absarc(-h,0,r,Math.PI/2,Math.PI*1.5,false);
+ const g=new THREE.ExtrudeGeometry(s,{depth:T,bevelEnabled:false,curveSegments:10});g.translate(0,0,-T/2);geoC.set(L,g);return g}
+let _d,_n,_w,_m;
+function place(o,a,b,n){_d=_d||V3();_n=_n||V3();_w=_w||V3();_m=_m||new THREE.Matrix4();
+ _d.set(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize();_n.set(n[0],n[1],n[2]);_w.crossVectors(_n,_d).normalize();_n.crossVectors(_d,_w);
+ _m.makeBasis(_d,_w,_n);o.quaternion.setFromRotationMatrix(_m);o.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2)}
+let wi=0;
+function stick(a,b,n,st='n',ext=false){let L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]);if(ext)L=Math.min(L+0.35,4.5);
+ const m=new THREE.Mesh(stickGeo(L),st==='hl'?hlMat:st==='ghost'?ghostMat:woods[(wi++)%4]);m.castShadow=st!=='ghost';m.receiveShadow=st!=='ghost';
+ place(m,a,b,n);m.userData={a,b,n,st};content.add(m);sticks.push(m);return m}
+function box(w,h,d,col,x,y,z,o={}){const mat=o.mat||new THREE.MeshStandardMaterial({color:col,roughness:o.rough??.8,transparent:!!o.op,opacity:o.op??1,depthWrite:!o.op});
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),mat);m.position.set(x,y,z);m.castShadow=!o.op&&!o.noShadow;m.receiveShadow=true;content.add(m);return m}
+function lab(text,p,cls=''){const el=document.createElement('div');el.className='lab '+cls;el.textContent=text;labsEl.appendChild(el);const l={el,p:new THREE.Vector3(...p)};labels.push(l);return l}
+function setGround(y){ground.position.y=y}
+
+/* wall transforms */
+const flatT=(dz=0,py=0)=>(x,y,l)=>[x-9,py+T*(l+.5),TH/2-y+dz];
+const standT=(zf,dir)=>(x,y,l)=>[x-9,y,zf-dir*T*(l+.5)];
+function wall(tf,n,stFn){GROUPS.forEach(g=>{const st=stFn(g);if(st==='hide')return;WARREN[g].forEach(p=>{const l=LAYER[g];stick(tf(p[0],p[1],l),tf(p[2],p[3],l),n,st,g==='diag')})})}
+function bridge(o={}){const st=o.st||(()=>'n');
+ wall(standT(2.25,1),[0,0,1],st);wall(standT(-2.25,-1),[0,0,1],st);
+ const fs=o.floor||'n',rs=o.roof||'n';
+ if(fs!=='hide')FLOOR.forEach(x=>stick([x-9,-0.19-T/2,-2.25],[x-9,-0.19-T/2,2.25],[0,1,0],fs));
+ if(rs!=='hide')ROOF.forEach(x=>stick([x-9,TH+0.19+T/2,-2.25],[x-9,TH+0.19+T/2,2.25],[0,1,0],rs))}
+const SUPC='#5d7090';
+function supports(h=3,z=0){box(2,h,6.5,SUPC,-9.5,-0.28-h/2,z);box(2,h,6.5,SUPC,9.5,-0.28-h/2,z)}
+function board(){box(24,0.15,10,'#c9a067',0,-3.28-0.075,0)}
+function bar(y=0.19){return box(1.5,1.5,6.4,'#d6342a',0,y+0.75,0)}
+function car(x=-6){const g=new THREE.Group();const blue=new THREE.MeshStandardMaterial({color:'#2b6be0',roughness:.5}),blk=new THREE.MeshStandardMaterial({color:'#1b1f27',roughness:.7});
+ const body=new THREE.Mesh(new THREE.BoxGeometry(7,0.8,1.75),blue);body.position.y=1.0;body.castShadow=true;g.add(body);
+ const cab=new THREE.Mesh(new THREE.BoxGeometry(2.2,0.6,1.2),new THREE.MeshStandardMaterial({color:'#f5c116',roughness:.5}));cab.position.set(-0.6,1.7,0);cab.castShadow=true;g.add(cab);
+ [[-2.4,.95],[-2.4,-.95],[2.4,.95],[2.4,-.95]].forEach(([x,z])=>{const w=new THREE.Mesh(new THREE.CylinderGeometry(.55,.55,.3,18),blk);w.rotation.x=Math.PI/2;w.position.set(x,.55,z);w.castShadow=true;g.add(w)});
+ g.position.set(x,-0.19,0);content.add(g);return g}
+function clip(x,y,z){const g=new THREE.Group();const k=new THREE.MeshStandardMaterial({color:'#15181e',roughness:.5}),s=new THREE.MeshStandardMaterial({color:'#c9ced6',metalness:.6,roughness:.3});
+ const b=new THREE.Mesh(new THREE.BoxGeometry(.5,.42,.6),k);b.castShadow=true;g.add(b);
+ [-.18,.18].forEach(dx=>{const h=new THREE.Mesh(new THREE.BoxGeometry(.04,.5,.04),s);h.position.set(dx,.42,-.1);h.rotation.x=-.5;g.add(h)});
+ g.position.set(x,y,z);content.add(g)}
+function template(dz=0,wax=true){box(20,0.12,7,'#d9b47c',0,-0.06,dz,{noShadow:1});
+ const blue='#2f63c9';box(18,0.01,0.06,blue,0,0.006,TH/2+dz,{noShadow:1});box(13.5,0.01,0.06,blue,0,0.006,-TH/2+dz,{noShadow:1});
+ [0,4.5,8,10,13.5,18].forEach(x=>box(0.06,0.01,0.5,blue,x-9,0.006,TH/2+dz,{noShadow:1}));[2.25,6.75,11.25,15.75].forEach(x=>box(0.06,0.01,0.5,blue,x-9,0.006,-TH/2+dz,{noShadow:1}));
+ if(wax)box(20.2,0.004,7.2,'#ffffff',0,0.012,dz,{op:.38,rough:.25})}
+
+/* scenes */
+function clear(){sticks=[];anims=[];phys=[];sag=0;labels.forEach(l=>l.el.remove());labels=[];
+ while(content.children.length){const c=content.children.pop();c.traverse(o=>{if(o.geometry&&!geoUsed(o.geometry))o.geometry.dispose()})}wi=0}
+function geoUsed(g){for(const v of geoC.values())if(v===g)return true;return false}
+const P={load:{t:[0,-0.5,0],r:30,th:.35,ph:1.25},kinds:{t:[0,1.2,0],r:58,th:.18,ph:1.3},trusses:{t:[0,7.5,0],r:40,th:.08,ph:1.45},hero:{t:[0,0.5,0],r:34,th:.6,ph:1.2},rules:{t:[0,3.2,0],r:42,th:.7,ph:1.15},win:{t:[0,-7,0],r:62,th:.45,ph:1.32},meet:{t:[0,1.6,0],r:29,th:.55,ph:1.12},tri:{t:[0,4.6,0],r:33,th:.12,ph:1.42},board:{t:[0,-3,2.5],r:44,th:.25,ph:.85},piles:{t:[0,0,0],r:30,th:.15,ph:.78},cuts:{t:[0,0,0],r:13,th:.1,ph:.72},flat:{t:[0,0,0],r:27,th:.05,ph:.62},flat2:{t:[0,0,-3],r:33,th:.05,ph:.62},match:{t:[0,1.8,0],r:25,th:.7,ph:1.15},stand:{t:[0,1.6,0],r:26,th:.6,ph:1.05},test:{t:[0,-7,0],r:62,th:.45,ph:1.32}};
+const test={load:0,phase:'idle',bucket:null,sand:null,cone:null,bar:null,rope:null};
+const tri={t:1,run:false,sq:[],tr:[],arrows:[],labs:[],br:null,blabs:null};
+const ld={t:0,run:false,segs:[],w:null,labs:[]};
+let carObj=null,carRun=0;
+function build(s){if(!R)return;clear();let p=P[s.sc]||P.hero;auto=false;
+ switch(s.sc){
+ case'hero':case'done':case'wed':setGround(-3.43);board();supports();bridge();auto=true;
+  if(s.sc==='wed'){lab('Connor\'s bridge',[0,TH+1.4,0],'hot')}
+  if(s.sc==='done'){lab('You did it! 🎉',[0,TH+1.4,0],'hot');lab('Dry overnight 🌙',[0,-2.2,3.4])}
+  break;
+ case'rules':{setGround(-3.43);board();supports();bridge();car(-5.5);bar();
+  const g=new THREE.BoxGeometry(20,10,6),mesh=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({color:'#2f63c9'}));mesh.position.set(0,-0.28+5,0);content.add(mesh);
+  box(20,10,6,'#4f86e8',0,-0.28+5,0,{op:.07});
+  lab('17" gap',[0,-1.9,3.4],'hot');lab('10" tall max',[10,9.8,3]);lab('6" wide max',[10,-0.2,3.1]);lab('Car fits 3½"',[-5.5,3.0,0]);lab('Bar slot 1½"',[0,2.55,0],'red');break}
+ case'win':case'test':testScene();p=P.test;if(s.sc==='win')lab('Full bucket = 70 lb',[0,-3.2,5.6],'hot');break;
+ case'meet':setGround(-3.43);board();supports();bridge();carObj=car(-30);carObj.visible=false;
+  lab('Top beam',[-4.5,TH+0.7,2.4]);lab('Bottom beam',[-6.75,-0.9,2.4]);lab('Triangles',[-2.5,1.6,2.6],'hot');lab('Roof brace',[2.25,TH+0.8,-1.5]);lab('Floor stick',[-4.5,-0.9,-1.6]);lab('Gap for the bar',[0,1.1,2.4],'red');break;
+ case'tri':triScene();p=P.tri;break;
+ case'load':loadScene();p=P.load;break;
+ case'kinds':kindsScene();p=P.kinds;break;
+ case'trusses':trussScene();p=P.trusses;break;
+ case'board':{setGround(-3.43);box(24,0.15,10,'#c9a067',0,-3.355,-3);supports(3,-3);
+  const n0=content.children.length;template(0,true);for(let i=n0;i<content.children.length;i++){const c=content.children[i];c.position.z+=8.5;c.position.y-=3.31}
+  lab('Supports 17" apart',[0,-1.6,-3],'hot');lab('Wall template',[-6,-3.0,11.6]);lab('Wax paper: glue won\'t stick',[3,-2.9,8.5],'hot');p=P.board;break}
+ case'piles':{setGround(0);const PL=[['Bottom',14],['Top',12],['Diagonal',16],['Floor + roof',6],['Spare',2]];
+  PL.forEach(([nm,n],i)=>{const px=(i-2)*4.2;for(let j=0;j<n;j++){const ly=Math.floor(j/3),c=j%3,x=px+(c-1)*0.42+(ly%2)*0.12,y=T*(ly+.5);stick([x,y,-2.25],[x,y,2.25],[0,1,0])}
+   lab(`${n} · ${nm}`,[px,T*Math.ceil(n/3)+0.5,0],i===4?'':'hot')});p=P.piles;break}
+ case'cuts':{setGround(0);const y=T/2;stick([-2.45,y,-1.3],[-0.2,y,-1.3],[0,1,0]);stick([0.2,y,-1.3],[2.45,y,-1.3],[0,1,0]);box(0.05,0.02,0.8,'#d6342a',0,0.1,-1.3,{noShadow:1});
+  stick([-2.25,y,1.3],[1.75,y,1.3],[0,1,0]);stick([2.1,y,1.3],[2.6,y,1.3],[0,1,0]);box(0.05,0.02,0.8,'#d6342a',1.92,0.1,1.3,{noShadow:1});
+  lab('2 sticks: cut in half',[0,0.6,-1.9],'hot');lab('4 sticks: trim to 4"',[0,0.6,0.7],'hot');p=P.cuts;break}
+ case'flat':{setGround(-0.12);template(0,true);const shown=new Set(s.show),hl=new Set(s.hl);
+  wall(flatT(0),[0,1,0],g=>hl.has(g)?'hl':shown.has(g)?'n':'ghost');
+  if(s.clips)[[2.25,TH],[6.75,TH],[11.25,TH],[15.75,TH],[4.5,0],[9,0],[13.5,0]].forEach(([x,y])=>clip(x-9,3*T+0.21,TH/2-y));
+  if(s.w===2){wall(flatT(-8,-0.12),[0,1,0],()=>'n');lab('Wall 1 drying',[0,0.5,-8+TH/2]);p=P.flat2}else p=P.flat;
+  lab(`Wall ${s.w}`,[-10.6,0.3,0],'');break}
+ case'dry':{setGround(-0.12);template(0,true);wall(flatT(0),[0,1,0],()=>'n');wall(flatT(-8,-0.12),[0,1,0],()=>'n');
+  [[2.25,TH],[6.75,TH],[11.25,TH],[15.75,TH],[4.5,0],[9,0],[13.5,0]].forEach(([x,y])=>{clip(x-9,3*T+0.21,TH/2-y);clip(x-9,3*T+0.09,TH/2-y-8)});lab('45 minutes ⏱',[0,1.2,-2],'hot');p=P.flat2;break}
+ case'match':setGround(-0.19);wall(standT(0,-1),[0,0,1],()=>'n');wall(standT(0,1),[0,0,1],()=>'n');lab('Should match!',[0,TH+0.9,0],'hot');p=P.match;break;
+ case'stand':setGround(-0.28);bridge({floor:'hl',roof:'hide'});lab('Dad holds the walls',[-9,TH+0.8,2.3]);lab('Nothing in the middle!',[0,-0.9,2.8],'red');p=P.stand;break;
+ case'roof':setGround(-0.28);bridge({roof:'hl'});p=P.stand;break;
+ case'check':setGround(-0.28);bridge();box(3.5,3.5,3.5,'#f5c116',-5.5,-0.19+1.75,0,{op:.55});box(1.5,1.5,6.2,'#d6342a',0,0.19+0.75,0,{op:.7});
+  lab('3½" car gauge fits',[-5.5,4.6,0],'hot');lab('1½" bar gauge sits flat',[0,2.4,3.4],'red');p=P.stand;break;
+ }
+ const hl=sticks.filter(m=>m.userData.st==='hl');
+ if(hl.length&&s.sc!=='stand'&&s.sc!=='trusses'){const c=V3();hl.forEach(m=>c.add(m.position));c.divideScalar(hl.length||1);lab('Glue these ✨',[c.x,c.y+(s.sc==='flat'?0.8:1.2),c.z],'hot')}
+ if(s.sc==='stand'){lab('Glue these ✨',[-4.5,-0.6,3.2],'hot')}
+ Object.assign(goal,{t:p.t,r:p.r,th:p.th,ph:p.ph});flying=true}
+
+function testScene(){setGround(-18.28);supports(18);bridge();test.bar=bar();
+ const rope=new THREE.Mesh(new THREE.CylinderGeometry(.07,.07,3.2,8),new THREE.MeshStandardMaterial({color:'#7a6a55'}));rope.position.set(0,0.19-1.6,0);content.add(rope);test.rope=rope;
+ const g=new THREE.Group();content.add(g);test.bucket=g;
+ const orange=new THREE.MeshStandardMaterial({color:'#f08a24',roughness:.6,side:THREE.DoubleSide});
+ const b=new THREE.Mesh(new THREE.CylinderGeometry(5,4.2,11,40,1,true),orange);b.position.y=-9.9;b.castShadow=true;g.add(b);
+ const bt=new THREE.Mesh(new THREE.CircleGeometry(4.2,40),orange);bt.rotation.x=-Math.PI/2;bt.position.y=-15.38;g.add(bt);
+ const rim=new THREE.Mesh(new THREE.TorusGeometry(5,.12,8,48),orange);rim.rotation.x=Math.PI/2;rim.position.y=-4.4;g.add(rim);
+ [-1,1].forEach(sx=>{const r=new THREE.Mesh(new THREE.CylinderGeometry(.05,.05,5.0,6),new THREE.MeshStandardMaterial({color:'#7a6a55'}));r.position.set(sx*2.4,-3.7,0);r.rotation.z=sx*1.29;g.add(r)});
+ const sandM=new THREE.MeshStandardMaterial({color:'#e2b55c',roughness:1});
+ test.sand=new THREE.Mesh(new THREE.CylinderGeometry(4.85,4.25,1,40),sandM);test.sand.visible=false;g.add(test.sand);
+ test.cone=new THREE.Mesh(new THREE.ConeGeometry(4.6,1,40),sandM);test.cone.visible=false;g.add(test.cone);
+ g.userData.y0=0;setTest(test.load)}
+function setTest(lb){if(!test.sand)return;const f=Math.min(1,lb/70),h=0.01+10.4*f;test.sand.visible=lb>0;test.sand.scale.y=h;test.sand.position.y=-15.36+h/2;
+ const extra=Math.max(0,lb-70)/50;test.cone.visible=extra>0;test.cone.scale.y=Math.max(0.01,extra*3.2);test.cone.position.y=-4.96+test.cone.scale.y/2;
+ sag=0.7*Math.min(lb,120)/120;sagDirty=true}
+function applySag(){const sg=xb=>(xb<=0.5||xb>=17.5)?0:-sag*Math.sin(Math.PI*(xb-0.5)/17);
+ sticks.forEach(m=>{if(m.userData.fall)return;const {a,b,n}=m.userData;place(m,[a[0],a[1]+sg(a[0]+9),a[2]],[b[0],b[1]+sg(b[0]+9),b[2]],n)});
+ const dy=sg(9);if(test.bar&&!test.bar.userData.fall){test.bar.position.y=0.94+dy;test.rope.position.y=0.19-1.6+dy;test.bucket.position.y=dy}}
+function breakIt(){stage.classList.remove('flash');void stage.offsetWidth;stage.classList.add('flash');
+ sticks.forEach(m=>{const mx=m.position.x+9;if(mx>5.2&&mx<12.8&&Math.abs(m.position.x)<4){m.userData.fall=1;phys.push({o:m,vy:-2-Math.random()*3,vx:(Math.random()-.5)*6,vz:(Math.random()-.5)*4,av:[(Math.random()-.5)*8,(Math.random()-.5)*8,(Math.random()-.5)*8],gy:-18.2})}});
+ test.bar.userData.fall=1;phys.push({o:test.bar,vy:-1,vx:1.5,vz:0,av:[0,0,2],gy:-18.28+0.75});
+ test.rope.visible=false;phys.push({o:test.bucket,vy:-1,vx:0,vz:0,av:[0,0,0],gy:-2.9})}
+
+/* learn: a plank that bends */
+function loadScene(){setGround(-3.43);board();supports();ld.t=0;ld.run=false;
+ const N=10,L=19.4/N,wood=new THREE.MeshStandardMaterial({color:'#d9ae6c',roughness:.85});
+ ld.segs=[...Array(N)].map((_,i)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(L+0.02,0.5,4),wood);m.castShadow=m.receiveShadow=true;m.userData.x=-9.7+L*(i+.5);content.add(m);return m});
+ ld.w=box(2.2,2.2,2.2,'#56647a',0,9,0,{rough:.5});ld.w.visible=false;
+ ld.labs=[lab('Top: squeezed 🤜🤛',[0,1.6,2.4],'hot'),lab('Bottom: stretched ↔',[0,-2.6,2.4],'red')];ld.labs.forEach(l=>l.el.hidden=true);
+ lab('Flat plank',[-6,1.2,2.2]);loadPose(0,0)}
+function loadPose(drop,bend){const sag=1.9*bend,y=x=>-sag*Math.cos(Math.PI*x/19.4),dy=x=>sag*Math.PI/19.4*Math.sin(Math.PI*x/19.4);
+ ld.segs.forEach(m=>{const x=m.userData.x;m.position.set(x,y(x),0);m.rotation.z=Math.atan(dy(x))});
+ if(ld.w){ld.w.visible=drop>0;ld.w.position.y=0.25+1.1+y(0)+(1-drop)*9}}
+function loadReset(){ld.t=0;ld.run=true;ld.labs.forEach(l=>l.el.hidden=true)}
+/* learn: 4 kinds of bridges */
+function rod(a,b,r,col){const L=Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2]),m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,L,8),new THREE.MeshStandardMaterial({color:col,roughness:.6}));
+ m.position.set((a[0]+b[0])/2,(a[1]+b[1])/2,(a[2]+b[2])/2);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),new THREE.Vector3(b[0]-a[0],b[1]-a[1],b[2]-a[2]).normalize());m.castShadow=true;content.add(m);return m}
+function kindsScene(){setGround(-2.5);const W='#dcb575',ST='#7d8aa0',CB='#3a4658';
+ const blocks=ox=>{box(1.4,2.5,3.4,SUPC,ox-4.3,-1.25,0);box(1.4,2.5,3.4,SUPC,ox+4.3,-1.25,0)};
+ const deck=(ox,y=0.18)=>box(9.2,0.36,3,W,ox,y,0);
+ // beam
+ let ox=-16.5;blocks(ox);deck(ox);lab('Beam',[ox,1.6,0]);
+ // arch
+ ox=-5.5;blocks(ox);{const pts=[...Array(13)].map((_,i)=>{const a=Math.PI*i/12;return[ox-3.6*Math.cos(a),2.3*Math.sin(a)]});
+  [-1.2,1.2].forEach(z=>pts.slice(1).forEach((q,i)=>rod([pts[i][0],pts[i][1],z],[q[0],q[1],z],.17,W)));
+  deck(ox,2.75);[-2.4,-1.2,0,1.2,2.4].forEach(dx=>{const ay=2.3*Math.sqrt(Math.max(0,1-(dx/3.6)**2));[-1.2,1.2].forEach(z=>rod([ox+dx,ay,z],[ox+dx,2.57,z],.08,W))})}
+ lab('Arch',[ox,4.4,0]);
+ // suspension
+ ox=5.5;blocks(ox);deck(ox);{const tx=3.1,top=4.6;[-1.3,1.3].forEach(z=>{[-tx,tx].forEach(dx=>box(0.42,top+0.1,0.42,ST,ox+dx,top/2-0.05,z));
+  const cy=x=>1.0+(top-1.0)*(x/tx)**2,cp=[...Array(11)].map((_,i)=>{const x=-tx+2*tx*i/10;return[ox+x,cy(x),z]});
+  cp.slice(1).forEach((q,i)=>rod(cp[i],q,.05,CB));rod([ox-tx,top,z],[ox-4.6,0.36,z],.05,CB);rod([ox+tx,top,z],[ox+4.6,0.36,z],.05,CB);
+  cp.slice(1,-1).forEach(q=>rod(q,[q[0],0.36,z],.025,CB))})}
+ lab('Suspension',[ox,5.9,0]);
+ // truss
+ ox=16.5;blocks(ox);deck(ox);{const k=9/18,h=3.2;[-1.35,1.35].forEach(z=>['bot','top1','diag'].forEach(g=>WARREN[g].forEach(q=>rod([ox+(q[0]-9)*k,0.36+q[1]/TH*h,z],[ox+(q[2]-9)*k,0.36+q[3]/TH*h,z],.13,W))));
+  [-1.125,1.125].forEach(dx=>rod([ox+dx,0.36+h,-1.35],[ox+dx,0.36+h,1.35],.1,W))}
+ lab('Truss ✅',[ox,4.6,0],'hot')}
+/* learn: 3 truss patterns */
+function trussScene(){setGround(-1.2);const PX=[0,4.5,9,13.5,18];
+ const walls=[[11,'w'],[5.5,'p'],[0,'h']];
+ walls.forEach(([oy,k])=>{const tf=(x,y)=>[x-9,y+oy,0],sk=(a,b,st)=>stick(tf(a[0],a[1]),tf(b[0],b[1]),[0,0,1],st);
+  if(k==='w'){['bot','top1','diag'].forEach(g=>WARREN[g].forEach(q=>sk([q[0],q[1]],[q[2],q[3]],'hl')));lab('Warren: our pick ✅',[0,oy+TH+0.9,0],'hot');return}
+  PX.slice(1).forEach((x,i)=>{sk([PX[i],0],[x,0]);sk([PX[i],TH],[x,TH])});PX.forEach(x=>sk([x,0],[x,TH]));
+  PX.slice(1).forEach((x,i)=>{const x0=PX[i],left=x<=9;if(k==='p')left?sk([x0,TH],[x,0]):sk([x,TH],[x0,0]);else left?sk([x0,0],[x,TH]):sk([x,0],[x0,TH])});
+  lab(k==='p'?'Pratt: extra posts':'Howe: extra posts',[0,oy+TH+0.9,0])})}
+function triScene(){setGround(-0.25);tri.t=1;tri.run=false;
+ tri.sq=[0,1,2,3].map(()=>stick([0,0,0],[4,0,0],[0,0,1]));tri.tr=[0,1,2].map(()=>stick([0,0,0],[4,0,0],[0,0,1]));
+ tri.pins=[...Array(7)].map(()=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.16,12,10),new THREE.MeshStandardMaterial({color:'#38414f'}));content.add(m);return m});
+ tri.arrows=[-7.4,0.6].map(x=>{const g=new THREE.Group(),red=new THREE.MeshStandardMaterial({color:'#d6342a'});const c=new THREE.Mesh(new THREE.CylinderGeometry(.12,.12,1.4,10),red);c.rotation.z=Math.PI/2;g.add(c);
+  const h=new THREE.Mesh(new THREE.ConeGeometry(.32,.6,14),red);h.rotation.z=-Math.PI/2;h.position.x=.95;g.add(h);g.userData.x0=x;content.add(g);g.visible=false;return g});
+ tri.labs=[lab('Square',[-4,5,0]),lab('Triangle',[4,4.6,0])];
+ // the same idea as whole bridges: squares vs triangles, same load
+ const BY=6.6,H=2.4,pil=new THREE.MeshStandardMaterial({color:SUPC,roughness:.8});
+ tri.br=[-5,5].map((cx,bi)=>{const nodes=[],mem=[],add=(x,y)=>nodes.push([x,y])-1;
+  const b=[-3.5,-1.75,0,1.75,3.5].map(x=>add(cx+x,0));
+  if(bi===0){const t=[-3.5,-1.75,0,1.75,3.5].map(x=>add(cx+x,H));for(let i=0;i<4;i++){mem.push([b[i],b[i+1]],[t[i],t[i+1]])}for(let i=0;i<5;i++)mem.push([b[i],t[i]])}
+  else{const t=[-2.625,-0.875,0.875,2.625].map(x=>add(cx+x,H));for(let i=0;i<4;i++)mem.push([b[i],b[i+1]],[b[i],t[i]],[t[i],b[i+1]]);for(let i=0;i<3;i++)mem.push([t[i],t[i+1]])}
+  const sk=mem.map(()=>stick([0,0,0],[1,0,0],[0,0,1]));
+  [-1,1].forEach(sd=>{const m=new THREE.Mesh(new THREE.BoxGeometry(.7,BY+0.05,2.2),pil);m.position.set(cx+sd*3.85,BY/2-0.25,0);m.castShadow=m.receiveShadow=true;content.add(m)});
+  const w=box(1.3,1.3,1.3,'#56647a',cx,BY+H+0.75,0,{rough:.5});
+  return{cx,nodes,mem,sk,w,y0:BY,sq:bi===0}});
+ tri.blabs=[lab('Square bridge',[-5,BY+H+2.4,0]),lab('Triangle bridge',[5,BY+H+2.4,0])];
+ triPose(0)}
+function bridgePose(k){if(!tri.br)return;const drop=Math.min(1,k*3),bend=Math.max(0,(k-0.33)/0.67);
+ tri.br.forEach(B=>{const amp=B.sq?1.5:0.07,shear=B.sq?0.55:0,P=B.nodes.map(([x,y])=>{const u=(x-B.cx+3.5)/7,dy=-amp*bend*Math.sin(Math.PI*Math.min(1,Math.max(0,u)));
+   return[x+(y>0?shear*bend*Math.cos(Math.PI*u):0),y+B.y0+dy]});
+  B.mem.forEach(([i,j],n)=>place(B.sk[n],[P[i][0],P[i][1],0],[P[j][0],P[j][1],0],[0,0,1]));
+  const top=B.sq?P[7][1]:(P[6][1]+P[7][1])/2;B.w.position.set(B.cx,top+0.75+(1-drop)*4.5,0)})}
+function triReset(){tri.t=0;tri.run=true;if(tri.blabs){tri.blabs[0].el.textContent='Square bridge';tri.blabs[0].el.className='lab';tri.blabs[1].el.textContent='Triangle bridge';tri.blabs[1].el.className='lab'}tri.labs[0].el.textContent='Square';tri.labs[0].el.className='lab';tri.labs[1].el.textContent='Triangle';tri.labs[1].el.className='lab';tri.arrows.forEach(a=>a.visible=true)}
+function triPose(k){bridgePose(k);const s=2.6*k,top=Math.sqrt(16-s*s),wob=0.05*Math.sin(k*30)*(k>0&&k<1?1:0);
+ const A=[-6,0],B=[-2,0],C=[-2+s,top],D=[-6+s,top];[[A,B],[B,C],[C,D],[D,A]].forEach(([p,q],i)=>{const m=tri.sq[i];place(m,[p[0],p[1],0],[q[0],q[1],0],[0,0,1])});
+ const E=[2,0],F=[6,0],G=[4+wob,3.46];[[E,F],[F,G],[G,E]].forEach(([p,q],i)=>place(tri.tr[i],[p[0],p[1],0],[q[0],q[1],0],[0,0,1]));
+ [A,B,C,D,E,F,G].forEach((p,i)=>tri.pins[i].position.set(p[0],p[1],0.12));
+ tri.arrows[0].position.set(tri.arrows[0].userData.x0+s*.9,top,0);tri.arrows[1].position.set(2.6+wob,3.46,0)}
+
+/* camera + input */
+function fitR(r){const a=camera.aspect||1.5;return r*Math.min(2.3,Math.max(1,1.35/a))}
+let ptrs=new Map(),pinch0=0,dragged=false;
+if(R){const cv=R.domElement;
+ cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);flying=false;auto=false;lastUser=performance.now();if(ptrs.size===2){const [p,q]=[...ptrs.values()];pinch0=Math.hypot(p[0]-q[0],p[1]-q[1])}});
+ cv.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;const o=ptrs.get(e.pointerId);ptrs.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptrs.size===1){cam.th-=(e.clientX-o[0])*.009;cam.ph=Math.min(1.52,Math.max(.12,cam.ph-(e.clientY-o[1])*.009))}
+  else if(ptrs.size===2){const [p,q]=[...ptrs.values()],d=Math.hypot(p[0]-q[0],p[1]-q[1]);if(pinch0){cam.r=Math.min(150,Math.max(6,cam.r*pinch0/d))}pinch0=d}
+  if(!dragged){dragged=true;$('#hint').classList.add('gone')}});
+ const up=e=>{ptrs.delete(e.pointerId);pinch0=0};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
+ cv.addEventListener('wheel',e=>{e.preventDefault();flying=false;cam.r=Math.min(150,Math.max(6,cam.r*(1+e.deltaY*.0012)))},{passive:false});
+ cv.addEventListener('dblclick',()=>{flying=true});
+ new ResizeObserver(()=>{const w=stage.clientWidth,h=stage.clientHeight;if(!w||!h)return;R.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}).observe(stage)}
+
+let lt=performance.now();
+function frame(now){const dt=Math.min(.05,(now-lt)/1000);lt=now;
+ if(R&&stage.clientWidth){
+  if(flying){const k=1-Math.pow(.02,dt);cam.t.x+=(goal.t[0]-cam.t.x)*k;cam.t.y+=(goal.t[1]-cam.t.y)*k;cam.t.z+=(goal.t[2]-cam.t.z)*k;
+   const gr=fitR(goal.r);cam.r+=(gr-cam.r)*k;let dth=goal.th-cam.th;dth=Math.atan2(Math.sin(dth),Math.cos(dth));cam.th+=dth*k;cam.ph+=(goal.ph-cam.ph)*k}
+  if(auto&&now-lastUser>4000){cam.th+=.18*dt;goal.th=cam.th}
+  camera.position.set(cam.t.x+cam.r*Math.sin(cam.ph)*Math.sin(cam.th),cam.t.y+cam.r*Math.cos(cam.ph),cam.t.z+cam.r*Math.sin(cam.ph)*Math.cos(cam.th));camera.lookAt(cam.t.x,cam.t.y,cam.t.z);
+  hlMat.emissiveIntensity=.25+.25*(1+Math.sin(now/260));
+  if(sagDirty){applySag();sagDirty=false}
+  for(const f of phys){if(f.done)continue;f.vy-=32*dt;f.o.position.x+=f.vx*dt;f.o.position.y+=f.vy*dt;f.o.position.z+=f.vz*dt;f.o.rotation.x+=f.av[0]*dt;f.o.rotation.y+=f.av[1]*dt;f.o.rotation.z+=f.av[2]*dt;if(f.o.position.y<f.gy){f.o.position.y=f.gy;f.done=1}}
+  if(carObj&&carRun){carObj.position.x+=dt*9;if(carObj.position.x>22){carRun=0;carObj.visible=false;cardMsg('The car fits! 🚗','ok')}}
+  if(ld.run){ld.t=Math.min(1,ld.t+dt*0.8);const d=Math.min(1,ld.t/0.35),b=Math.max(0,(ld.t-0.35)/0.65);loadPose(easeOut(d),easeOut(b));
+   if(ld.t>=1){ld.run=false;ld.labs.forEach(l=>l.el.hidden=false);cardMsg('It bends! Triangles fix that.','ok');speakOne('See how it bends? Triangles fix that.')}}
+  if(tri.run){tri.t=Math.min(1,tri.t+dt*1.1);triPose(easeOut(tri.t));if(tri.t>=1){tri.run=false;tri.labs[0].el.textContent='Squished! 😵';tri.labs[0].el.className='lab red';tri.labs[1].el.textContent='Still strong! 💪';tri.labs[1].el.className='lab hot';tri.blabs[0].el.textContent='Square bridge sags 😵';tri.blabs[0].el.className='lab red';tri.blabs[1].el.textContent='Triangle bridge holds 💪';tri.blabs[1].el.className='lab hot';tri.arrows.forEach(a=>a.visible=false);cardMsg('Triangles can\'t squish. That\'s why your bridge uses them.','ok');speakOne('The square bridge sagged! The triangle bridge stayed strong.')}}
+  R.render(scene,camera);
+  const w=stage.clientWidth,h=stage.clientHeight,v=V3();
+  labels.forEach(l=>{v.copy(l.p).project(camera);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;l.el.style.display=vis?'':'none';if(vis)l.el.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px) translate(-50%,-100%)`})}
+ requestAnimationFrame(frame)}
+const easeOut=t=>1-Math.pow(1-t,3);
+requestAnimationFrame(frame);
+
+/* ---------------- voice: one sentence at a time, so it can pause and highlight ---------------- */
+const canSpeak='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
+let voiceOn=store.get('voice',true),voice=null;
+const Q={sents:[],k:0,state:'idle',gen:0,one:false,mode:'tts'};
+const splitS=t=>t.split(/(?<=[.!?])\s+/).filter(Boolean);
+function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)?/i.test(v.lang));voice=vs.find(v=>/natural|aria|jenny|guy|google us english|samantha/i.test(v.name))||vs.find(v=>/en-us/i.test(v.lang))||vs[0]||null}catch(e){}}
+if(canSpeak){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
+function hlS(k){document.querySelectorAll('#read li').forEach(li=>li.classList.toggle('now',!Q.one&&+li.dataset.k===k))}
+function playBtn(){const b=$('#play'),on=Q.state==='play';b.textContent=on?'⏸':'▶';b.setAttribute('aria-label',on?'Pause':(Q.state==='paused'?'Keep reading':'Read this step'))}
+function sayNext(){const g=Q.gen;if(Q.k>=Q.sents.length){Q.state='idle';hlS(-1);playBtn();return}
+ try{const u=new SpeechSynthesisUtterance(Q.sents[Q.k].replace(/\p{Extended_Pictographic}/gu,''));if(voice)u.voice=voice;u.rate=.98;u.pitch=1.05;
+  u.onend=()=>{if(g!==Q.gen||Q.state!=='play')return;Q.k++;sayNext()};u.onerror=u.onend;
+  hlS(Q.k);speechSynthesis.speak(u)}catch(e){Q.state='idle'}playBtn()}
+/* recorded clips: audio/<id>.mp3 beside the page; any clip not listed here uses the browser voice */
+const CLIPS=new Set([]);
+const clipId=i=>'s'+String(i+1).padStart(2,'0');
+const XCLIP={'See how it bends? Triangles fix that.':'x1','The square bridge sagged! The triangle bridge stayed strong.':'x2','Full bucket! Your bridge held! Want to see how much more it takes?':'x3','Crack! That is what happens to every bridge on Wednesday. The lightest bridge that held the bucket wins.':'x4','Glue timer is done!':'x5'};
+let AUD=null;
+function hush(){Q.gen++;try{speechSynthesis.cancel()}catch(e){}if(AUD){try{AUD.pause()}catch(e){}AUD=null}}
+function ttsFrom(k){if(!canSpeak){Q.state='idle';hlS(-1);playBtn();return}Q.mode='tts';Q.k=k;Q.state='play';sayNext()}
+function playClip(id,k){const g=Q.gen,a=new Audio('audio/'+id+'.mp3'),L=Q.sents.map(t=>t.length),tot=L.reduce((x,y)=>x+y,0)||1,st=[];L.reduce((acc,l)=>(st.push(acc/tot),acc+l),0);
+ AUD=a;Q.mode='clip';Q.state='play';Q.k=k;
+ const fail=()=>{if(g!==Q.gen)return;AUD=null;ttsFrom(Q.k)};
+ a.onloadedmetadata=()=>{if(k>0&&isFinite(a.duration))a.currentTime=st[k]*a.duration};
+ a.ontimeupdate=()=>{if(g!==Q.gen||!a.duration)return;const f=a.currentTime/a.duration;let i=0;while(i+1<st.length&&st[i+1]<=f)i++;Q.k=i;hlS(i)};
+ a.onended=()=>{if(g!==Q.gen)return;AUD=null;Q.state='idle';hlS(-1);playBtn()};a.onerror=fail;
+ hlS(k);const pr=a.play();if(pr&&pr.catch)pr.catch(fail);playBtn()}
+function readFrom(k=0){hush();Q.one=false;Q.sents=splitS(S[cur].say);const id=clipId(cur);if(CLIPS.has(id))playClip(id,k);else ttsFrom(k)}
+function speakOne(t){if(!voiceOn)return;hush();Q.one=true;Q.sents=[t];const id=XCLIP[t];if(id&&CLIPS.has(id))playClip(id,0);else ttsFrom(0)}
+function stopV(){hush();Q.state='idle';hlS(-1);playBtn()}
+$('#play').onclick=()=>{if(Q.state==='play'){if(Q.mode==='clip'&&AUD){AUD.pause();Q.state='paused'}else{hush();Q.state='paused'}playBtn()}
+ else if(Q.state==='paused'&&Q.mode==='clip'&&AUD){Q.state='play';AUD.play().catch(()=>{});playBtn()}
+ else if(Q.state==='paused'&&!Q.one){hush();ttsFrom(Q.k)}else readFrom(0)};
+function sayBtn(){const b=$('#say');b.setAttribute('aria-pressed',voiceOn);b.textContent=voiceOn?'🔊':'🔇';b.setAttribute('aria-label',voiceOn?'Reading each step aloud: tap to stop':'Not reading aloud: tap to read each step')}
+if(!canSpeak&&!CLIPS.size){$('#say').hidden=true;$('#play').hidden=true}
+$('#say').onclick=()=>{voiceOn=!voiceOn;store.set('voice',voiceOn);sayBtn();if(voiceOn)readFrom(0);else stopV()};sayBtn();playBtn();
+
+/* ---------------- card + nav ---------------- */
+let cur=Math.min(Math.max(0,store.get('i3',0)|0),S.length-1);
+const WHO={connor:'Connor does it',team:'Connor + Dad',dad:'Dad'};
+let checks=store.get('cl',[]);if(!Array.isArray(checks))checks=[];
+const CL=['Glue is hard everywhere','Car gauge slides through','Bar gauge sits flat in the middle','Decorate: pencil, marker or crayon','Write your name on it','Carry it flat in a box'];
+function cardMsg(t,cls){const m=$('#cmsg');if(m){m.textContent=t;m.className='msg '+(cls||'')}}
+function render(){const s=S[cur];
+ const bi=BUILD.indexOf(cur);let meta='';
+ if(s.who)meta+=`<span class="who ${s.who}">${WHO[s.who]}</span>`;
+ if(s.n)meta+=`<span class="pill">🪵 ${s.n} stick${s.n>1?'s':''}</span>`;
+ let x='';
+ if(s.tiles)x+=`<div class="tiles">${s.tiles.map(([b,t])=>`<div class="tile"><b class="${b.length>4?'w':''}">${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>`;
+ if(s.tm)x+=`<div class="acts"><button class="act" id="tmBtn">⏱ Start ${s.tm}-min timer</button></div>`;
+ if(s.act==='drive')x+=`<div class="acts"><button class="act hot" id="drive">🚗 Drive through</button></div><div class="msg" id="cmsg"></div>`;
+ if(s.act==='press')x+=`<div class="acts"><button class="act hot" id="press">⬇️ Press down</button></div><div class="msg" id="cmsg"></div>`;
+ if(s.act==='push')x+=`<div class="acts"><button class="act hot" id="push">👉 Push!</button></div><div class="msg" id="cmsg"></div>`;
+ if(s.act==='test')x+=`<div class="lb" id="lb">0 lb</div><div class="msg" id="cmsg">70 lb fills the bucket.</div><div class="acts"><button class="act hot" id="pour">🪣 Pour sand</button></div><p class="small">Pretend test. Real strength depends on your glue.</p>`;
+ if(s.act==='check')x+=`<ul class="cl" id="cl">${CL.map((t,i)=>`<li><button role="checkbox" aria-checked="${!!checks[i]}" data-i="${i}"><span class="box">✓</span><span>${esc(t)}</span></button></li>`).join('')}<li><label for="grams">⚖️ It weighs <input id="grams" type="number" inputmode="numeric" placeholder="grams" value="${esc(store.get('g',''))}"> g</label></li></ul>`;
+ const sents=splitS(s.say),words=s.tiles?`<p class="line">${esc(s.l)}</p>`:`<ol class="read" id="read">${sents.map((t,k)=>/^Wall \d\.$/.test(t)?'':`<li data-k="${k}">${esc(t)}</li>`).join('')}</ol>`;
+ $('#card').innerHTML=`${meta?`<div class="meta">${meta}</div>`:''}<h2>${esc(s.t)}</h2>${words}${x}`;
+ $('#card').scrollTop=0;
+ // bottom track: one pip per screen, grouped by chapter
+ const ci=CH.findIndex(c=>c[0]===s.ch);
+ $('#track').innerHTML=CH.map((c,i)=>{const ids=S.map((x,j)=>x.ch===c[0]?j:-1).filter(j=>j>=0),pos=ids.indexOf(cur);
+  return `<div class="seg ${i<ci?'done':i===ci?'cur':''}" style="flex:${ids.length} 1 0"><button data-c="${c[0]}" aria-label="${esc(c[2])}">${i<ci?'✅':c[1]}<span class="nm">${esc(c[2])}</span>${pos>=0&&ids.length>1?`<span class="cnt">${pos+1}/${ids.length}</span>`:''}</button><span class="pips">${ids.map(j=>`<i data-i="${j}" class="${j<cur?'done':j===cur?'cur':''}"></i>`).join('')}</span></div>`}).join('');
+ const used=BUILD.filter(i=>i<cur).reduce((a,i)=>a+(S[i].n||0),0);$('#meter').textContent=`🪵 ${used}/50`;
+ $('#back').disabled=cur===0;
+ const nx=$('#next'),ns=S[cur+1],nc=ns&&ns.ch!==s.ch?CH.find(c=>c[0]===ns.ch):null;nx.disabled=cur===S.length-1;
+ nx.textContent=cur===S.length-1?'All set! 🎉':nc?`Next: ${nc[1]} ${nc[2]} ▶`:bi>=0?'Done! Next ▶':'Next ▶';
+ store.set('i3',cur);
+ test.id=(test.id||0)+1;if(s.act==='test'){test.load=0;test.phase='idle'}
+ if(s.sc==='win'){test.load=70}
+ build(s);
+ if(s.sc==='win')setTest(70);
+ wireCard(s)}
+function wireCard(s){
+ const tb=$('#tmBtn');if(tb)tb.onclick=()=>startT(s.tm,s.t.replace(/^Wall \d: /,''));
+ const dr=$('#drive');if(dr)dr.onclick=()=>{if(!carObj)return;carObj.position.x=-24;carObj.visible=true;carRun=1;cardMsg('');flying=true;Object.assign(goal,P.meet,{th:.35})};
+ const pr=$('#press');if(pr)pr.onclick=()=>{if(ld.run||!R)return;loadReset();cardMsg('');pr.textContent='↺ Again'};
+ const rd=$('#read');if(rd)rd.onclick=e=>{const li=e.target.closest('li[data-k]');if(li)readFrom(+li.dataset.k)};
+ const pu=$('#push');if(pu)pu.onclick=()=>{if(tri.run||!R)return;triReset();cardMsg('');pu.textContent='↺ Again'};
+ const po=$('#pour');if(po)po.onclick=pour;
+ const cl=$('#cl');if(cl){cl.onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;checks[i]=!checks[i];b.setAttribute('aria-checked',checks[i]);store.set('cl',checks)};
+  cl.oninput=e=>{if(e.target.id==='grams')store.set('g',e.target.value)}}}
+function pour(){const po=$('#pour');
+ if(test.phase==='broken'){render();return}
+ if(test.phase==='pour'||test.phase==='more')return;
+ const target=test.phase==='held'?120:70;test.phase=test.phase==='held'?'more':'pour';po.disabled=true;po.textContent='Pouring…';cardMsg(target===70?'Pouring sand…':'Adding more…');
+ const rate=target===70?22:16,id=test.id;let last=performance.now();
+ const step=now=>{if(test.id!==id||!$('#lb'))return;const dt=(now-last)/1000;last=now;test.load=Math.min(target,test.load+rate*dt);$('#lb').textContent=Math.round(test.load)+' lb';setTest(test.load);
+  if(test.load<target){requestAnimationFrame(step);return}
+  po.disabled=false;
+  if(target===70){test.phase='held';cardMsg('Full bucket! Your bridge held ✅','ok');po.textContent='💥 Keep going?';speakOne('Full bucket! Your bridge held! Want to see how much more it takes?')}
+  else{test.phase='broken';breakIt();cardMsg('CRACK! Then the lightest bridge that held wins.','bad');po.textContent='↺ Try again';speakOne('Crack! That is what happens to every bridge on Wednesday. The lightest bridge that held the bucket wins.')}};
+ requestAnimationFrame(step)}
+function go(i,talk=true){if(i<0||i>=S.length)return;stopV();cur=i;render();if(talk&&voiceOn)readFrom(0)}
+$('#next').onclick=()=>{$('#next').classList.remove('nudge');go(cur+1)};
+$('#back').onclick=()=>go(cur-1);
+$('#track').onclick=e=>{const p=e.target.closest('[data-i]');if(p){go(+p.dataset.i);return}const b=e.target.closest('button[data-c]');if(b)go(S.findIndex(s=>s.ch===b.dataset.c))};
+addEventListener('keydown',e=>{if(e.target.closest('input')||!$('#dadSheet').hidden||!$('#tipsSheet').hidden)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+if(cur>0)$('#next').classList.remove('nudge');
+
+/* ---------------- timer ---------------- */
+let tmr=store.get('timer',null),ac=null,iv=null;
+function beep(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();[0,.35,.7].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.25,ac.currentTime+t);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+t+.3);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.3)})}catch(e){}}
+function tickT(){const el=$('#timer');if(!tmr){el.hidden=true;clearInterval(iv);iv=null;return}el.hidden=false;const left=Math.max(0,tmr.end-Date.now());
+ $('#tLabel').textContent=left?tmr.label:'Glue timer done!';$('#tLeft').textContent=left?Math.floor(left/60000)+':'+String(Math.floor(left/1000)%60).padStart(2,'0'):'';el.classList.toggle('ding',!left);
+ if(!left&&!tmr.rang){tmr.rang=1;store.set('timer',tmr);beep();speakOne('Glue timer is done!')}$('#tStop').textContent=left?'Stop':'OK'}
+function startT(min,label){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}tmr={end:Date.now()+min*60000,label};store.set('timer',tmr);if(!iv)iv=setInterval(tickT,1000);tickT()}
+$('#tStop').onclick=()=>{tmr=null;store.set('timer',null);tickT()};
+if(tmr){iv=setInterval(tickT,1000);tickT()}
+
+/* ---------------- sheets ---------------- */
+function openSheet(id){$(id).hidden=false;$(id).querySelector('.x').focus()}
+$('#openDad').onclick=()=>openSheet('#dadSheet');$('#openTips').onclick=()=>openSheet('#tipsSheet');
+document.querySelectorAll('.sheet').forEach(sh=>{sh.onclick=e=>{if(e.target===sh||e.target.closest('[data-close]'))sh.hidden=true}});
+addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet').forEach(s=>s.hidden=true)});
+{const X=x=>((x+1)/20*100).toFixed(2)+'%',Y=y=>(y/7*100).toFixed(1)+'%',BY=5.4,TY=BY-TH,VE='vector-effect="non-scaling-stroke"';
+ const zz=WARREN.diag.map(p=>`<line x1="${p[0]}" y1="${BY-p[1]}" x2="${p[2]}" y2="${BY-p[3]}" ${VE}/>`).join('');
+ let h=`<svg viewBox="-1 0 20 7" preserveAspectRatio="none" aria-hidden="true"><g stroke="#2f63c9" stroke-width="1.5" stroke-dasharray="4 4" opacity=".6">${zz}</g><g stroke="#2f63c9" stroke-width="3"><line x1="0" y1="${BY}" x2="18" y2="${BY}" ${VE}/><line x1="2.25" y1="${TY}" x2="15.75" y2="${TY}" ${VE}/></g></svg><div class="wax"></div>`;
+ [[0,'0'],[4.5,'4½'],[8,'8'],[10,'10'],[13.5,'13½'],[18,'18"']].forEach(([x,t])=>h+=`<em style="left:${X(x)};top:calc(${Y(BY)} + 4px)">${t}</em>`);
+ [[2.25,'2¼'],[6.75,'6¾'],[11.25,'11¼'],[15.75,'15¾"']].forEach(([x,t])=>h+=`<em style="left:${X(x)};top:calc(${Y(TY)} - 22px)">${t}</em>`);
+ h+=`<em style="left:${X(17.4)};top:${Y(3.2)}">3¾" ↕</em>`;$('#tmpl').innerHTML=h}
+const VIDS=[['v','https://www.youtube.com/watch?v=QheSSHUbPeE','Strong truss bridge with triangles','YouTube video'],['v','https://www.garrettsbridges.com/photos/videos/video-tips-on-building-popsicle-bridges/','Tips on building popsicle bridges','Garrett\'s Bridges · videos'],['d','https://www.instructables.com/How-to-Make-a-Popsicle-Stick-Warren-Truss-Bridge','How to make a Warren truss bridge','Instructables · photo guide'],['d','https://www.sciencebuddies.org/science-fair-projects/project_ideas/CE_p011.shtml','Bridge design vs. weight held','Science Buddies']];
+$('#vids').innerHTML=VIDS.map(([t,u,b,s])=>`<li><a href="${u}" target="_blank" rel="noopener"><span class="play ${t==='d'?'doc':''}">${t==='v'?'▶':'📄'}</span><span><b>${esc(b)}</b><small>${esc(s)}</small></span></a></li>`).join('');
+
+/* ---------------- theme ---------------- */
+const th=store.get('theme',null);if(th)document.documentElement.dataset.theme=th;
+$('#theme').onclick=()=>{const r=document.documentElement,dark=r.dataset.theme?r.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;r.dataset.theme=dark?'light':'dark';store.set('theme',r.dataset.theme)};
+
+render();
+}
+</script>
+<!-- Cloudflare Web Analytics --><script>if (!window.__mfMe) { (function () { var s = document.createElement("script"); s.type = "module"; s.src = "https://static.cloudflareinsights.com/beacon.min.js"; s.setAttribute("data-cf-beacon", '{"token": "18aafd4fcbc5429e9148c50c5ca2d470"}'); document.body.appendChild(s); })(); }</script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
