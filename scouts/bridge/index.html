@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Connor's Bridge Lab</title>
+<title>Pack 1034 Bridge Lab</title>
 <meta name="robots" content="noindex,nofollow">
 <!-- Owner switch: ?me=1 keeps this browser out of analytics, ?me=0 turns it back on -->
 <script>
@@ -215,6 +215,15 @@ h3{font:600 22px Fredoka,sans-serif;margin:8px 0 0}
 a{color:var(--blue)}
 .dz{position:absolute;inset:0;z-index:3;background:linear-gradient(var(--sky1),var(--sky2));display:flex;flex-direction:column;gap:6px;padding:10px 12px}
 .dz svg{flex:1;min-height:0;width:100%;display:block;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+.dz.half{inset:0 0 auto 0;height:58%;border-bottom:2px dashed var(--line)}
+.by{position:absolute;right:12px;bottom:10px;z-index:4;font:600 12px Nunito,sans-serif;color:var(--ink2);opacity:.85;pointer-events:none}
+.nb.spd{width:64px;font-size:19px;background:var(--panel);color:var(--ink)}
+.invh{font:700 15px Fredoka,sans-serif;margin:14px 0 4px;color:var(--ink2)}
+.inv{list-style:none;margin:0;padding:0}
+.inv li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:15px}
+.inv li b{font-weight:700}.inv .n{font:700 17px Fredoka,sans-serif;font-variant-numeric:tabular-nums}
+.inv .sw{width:26px;height:10px;border-radius:5px}
+.inv li.tot{border-bottom:0}.inv li.tot b{font-size:14px;color:var(--ink2)}
 .dzleg{display:flex;flex-wrap:wrap;gap:4px 14px;font:600 14px Fredoka,sans-serif;color:var(--ink2)}
 .dzleg i{display:inline-block;width:22px;height:6px;border-radius:3px;background:#d9a85c;vertical-align:middle;margin-right:5px}
 .dzleg i.two{height:11px;box-shadow:inset 0 0 0 2px #8a5a1c}
@@ -243,7 +252,8 @@ a{color:var(--blue)}
  main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(210px,1fr) auto}
  .card{max-height:50vh;padding-block:14px 12px;gap:10px}
  .seg .nm,.seg .cnt{display:none}.seg.cur .nm,.seg.cur .cnt{display:inline}
- .nb.back,.nb.say,.nb.pp{width:54px}
+ .nb.back,.nb.say,.nb.pp,.nb.spd{width:54px}.nb.spd{font-size:16px}
+ .dz.half{height:64%}
  .meter{display:none}
  .tile b{font-size:24px}
  .lab{font-size:13px;padding:2px 8px}
@@ -254,7 +264,7 @@ a{color:var(--blue)}
 </head>
 <body>
 <header class="pad">
-  <h1>Connor's <span>Bridge Lab</span></h1>
+  <h1>Pack 1034 <span>Bridge Lab</span></h1>
   <div class="hbtns">
     <span class="meter" id="meter" title="Sticks glued">🪵 0/50</span>
     <button class="hb" id="openDad">👨 Dad</button>
@@ -263,7 +273,7 @@ a{color:var(--blue)}
   </div>
 </header>
 <main>
-  <div class="stage" id="stage"><div class="labs" id="labs"></div><div class="hint" id="hint">👆 Drag to spin · pinch to zoom</div><div class="dz" id="dz" hidden></div></div>
+  <div class="stage" id="stage"><div class="labs" id="labs"></div><div class="hint" id="hint">👆 Drag to spin · pinch to zoom</div><div class="dz" id="dz" hidden></div><div class="by">by Connor and his dad</div></div>
   <section class="card pad" id="card" aria-live="polite"></section>
 </main>
 <div class="nav pad">
@@ -272,6 +282,7 @@ a{color:var(--blue)}
     <button class="nb back" id="back" aria-label="Back">◀</button>
     <button class="nb pp" id="play" aria-label="Read this step">▶</button>
     <button class="nb say" id="say" aria-label="Read each step aloud" aria-pressed="true">🔊</button>
+    <button class="nb spd" id="spd" aria-label="Talking speed">1×</button>
     <button class="nb next nudge" id="next">Next ▶</button>
   </div>
 </div>
@@ -290,7 +301,7 @@ a{color:var(--blue)}
     <li><span class="n">5</span><div><b>Cut 2 cardboard gauges</b><span>A 3½" square (car) and a 1½" square (loading bar).</span></div></li>
     <li><span class="n">6</span><div><b>Lay out the kit</b><span>Wood glue, toothpicks, 8–12 binder clips, paper towel, ruler, pencil, kitchen scale.</span></div></li>
   </ol>
-  <h3>Your jobs tonight</h3>
+  <h3>Your jobs</h3>
   <ul class="rows" id="jobs"></ul>
 </div></div>
 
@@ -317,12 +328,15 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 
 /* ---------------- the design: dots every 2¼", a bottom row and a top row ---------------- */
 const TH=3.75,T=0.09,SW=0.375,GX=[0,2.25,4.5,6.75,9,11.25,13.5,15.75,18];
-const nodeXY=id=>[GX[id%9],id<9?0:TH];
-const isChord=(a,b)=>(a<9)===(b<9);
+const UH=2.25,rowOf=id=>id<9?0:id<18?1:2,RY=[0,TH,-UH];
+const nodeXY=id=>[GX[id%9],RY[rowOf(id)]];
+const isChord=(a,b)=>rowOf(a)===rowOf(b);
+const okNode=id=>id>=0&&id<27&&(id<18||(id%9>=1&&id%9<=7));
+const hasUnder=(d=D)=>d.some(m=>m[0]>=18||m[1]>=18);
 const chord=(r,c0,c1,ly)=>{const o=[];for(let c=c0;c<c1;c++)o.push([r*9+c,r*9+c+1,ly]);return o};
 const WARREN_D=[...chord(0,0,8,2),...chord(1,1,7,2),[0,10,1],[2,10,1],[2,12,1],[3,12,1],[8,16,1],[6,16,1],[6,14,1],[5,14,1]];
 const BLANK_D=chord(0,0,8,1);
-const okD=d=>Array.isArray(d)&&d.length<80&&d.every(m=>Array.isArray(m)&&m.length===3&&m.every(Number.isInteger)&&m[0]>=0&&m[0]<18&&m[1]>=0&&m[1]<18&&m[0]!==m[1]&&(m[2]===1||m[2]===2));
+const okD=d=>Array.isArray(d)&&d.length<80&&d.every(m=>Array.isArray(m)&&m.length===3&&m.every(Number.isInteger)&&okNode(m[0])&&okNode(m[1])&&m[0]!==m[1]&&(m[2]===1||m[2]===2));
 let D=(()=>{const d=store.get('design',null);return okD(d)?d:WARREN_D.map(m=>[...m])})();
 const FLOOR=[0,4.5,13.5,18];
 const fr=x=>{const w=Math.floor(x+1e-6),q=Math.round((x-w)*4);return (w||!q?String(w):'')+['','¼','½','¾'][q]};
@@ -343,7 +357,7 @@ function analyze(d){
   const T=[[cs,sn,0,0,0,0],[-sn,cs,0,0,0,0],[0,0,1,0,0,0],[0,0,0,cs,sn,0],[0,0,0,-sn,cs,0],[0,0,0,0,0,1]];
   const dofs=[0,1,2].map(i=>3*used.get(a)+i).concat([0,1,2].map(i=>3*used.get(c)+i));
   for(let i=0;i<6;i++)for(let j=0;j<6;j++){let s=0;for(let p=0;p<6;p++){if(!T[p][i])continue;for(let q=0;q<6;q++)s+=T[p][i]*k[p][q]*T[q][j]}K[dofs[i]][dofs[j]]+=s}
-  return{ly,L,A,I,k,T,dofs,pin,top:a>=9&&c>=9}});
+  return{ly,L,A,I,k,T,dofs,pin,top:rowOf(a)===1&&rowOf(c)===1}});
  for(let i=0;i<n;i++)K[3*i+2][3*i+2]+=1e-3;
  F[3*used.get(4)+1]=-0.5;
  const fix=new Set([3*used.get(0),3*used.get(0)+1,3*used.get(8)+1]);
@@ -367,14 +381,14 @@ let ANk='',ANr=null;
 function an(){const k=JSON.stringify(D);if(k!==ANk){ANk=k;ANr=analyze(D)}return ANr}
 
 /* sticks from the design: beams are runs of whole sticks; a 2nd layer starts with a half stick so joints never line up */
-function runs(d,row,k){const segs=new Set();d.forEach(([a,b,ly])=>{if(ly>=k&&isChord(a,b)&&(a<9)===(row===0))segs.add(Math.min(a,b)%9)});
+function runs(d,row,k){const segs=new Set();d.forEach(([a,b,ly])=>{if(ly>=k&&isChord(a,b)&&rowOf(a)===row)segs.add(Math.min(a,b)%9)});
  const r=[];let c=0;while(c<8){if(segs.has(c)){let e=c;while(segs.has(e))e++;r.push([GX[c],GX[e]]);c=e}else c++}return r}
-function pieces(d,row,k){const y=row?TH:0,out=[],r1=runs(d,row,1);runs(d,row,k).forEach(([a,b])=>{
+function pieces(d,row,k){const y=RY[row],out=[],r1=runs(d,row,1);runs(d,row,k).forEach(([a,b])=>{
   const s=k===1?a:(r1.find(([p,q])=>p<=a+1e-6&&q>=b-1e-6)||[a])[0],cuts=[];
   for(let x=s+(k===1?4.5:2.25);x<b-1e-6;x+=4.5)if(x>a+1e-6)cuts.push(x);
   const pts=[a,...cuts,b];for(let i=0;i<pts.length-1;i++)out.push([pts[i],y,pts[i+1],y])});return out}
 function groups(d){const web=d.filter(([a,b])=>!isChord(a,b)).map(([a,b,ly])=>{const [x1,y1]=nodeXY(Math.min(a,b)),[x2,y2]=nodeXY(Math.max(a,b));return{p:[x1,y1,x2,y2],ly}});
- return{bot:pieces(d,0,1),top1:pieces(d,1,1),web:web.map(w=>w.p),botS:pieces(d,0,2),top2:pieces(d,1,2),web2:web.filter(w=>w.ly>1).map(w=>w.p)}}
+ return{bot:[...pieces(d,0,1),...pieces(d,2,1)],top1:pieces(d,1,1),web:web.map(w=>w.p),botS:[...pieces(d,0,2),...pieces(d,2,2)],top2:pieces(d,1,2),web2:web.filter(w=>w.ly>1).map(w=>w.p)}}
 const GROUPS=['bot','top1','web','botS','top2','web2'],LAYER={bot:0,top1:0,web:1,botS:2,top2:2,web2:3};
 const EXG=groups(WARREN_D);
 let G=groups(D);
@@ -387,12 +401,12 @@ function roofX(){const xs=[...new Set(G.top1.flatMap(p=>[p[0],p[2]]))];if(!xs.le
  if(b===a){const o=xs.filter(x=>x!==a);b=o.length?o.reduce((p,x)=>Math.abs(x-11.25)<Math.abs(p-11.25)?x:p,o[0]):a}return[a,b]}
 
 /* ---------------- screens ---------------- */
-const CH=[['mission','🎯','Mission'],['learn','🏛️','Learn'],['design','🧩','Design'],['build','🔨','Build'],['test','🪣','Test'],['wed','📅','Wednesday']];
+const CH=[['mission','🎯','Mission'],['learn','🏛️','Learn'],['design','🧩','Design'],['build','🔨','Build'],['test','🪣','Test'],['wed','📅','Big day']];
 const sticksTxt=(n,h=0)=>h?`${pl(n,'stick')} + ${h} ${h===1?'half':'halves'}`:pl(n,'stick');
 function wallSteps(n){const f=a=>a.filter(p=>!isHalf(p)).length,h=a=>a.filter(isHalf).length,o=[];
  const nb=G.bot.length,nt=G.top1.length,nw=G.web.length,two=[...G.botS,...G.top2,...G.web2],nh=h(two);
  if(nb+nt)o.push({id:`w${n}a`,ch:'build',who:'connor',n:f(G.bot)+f(G.top1)+(h(G.bot)+h(G.top1))/2,pc:sticksTxt(f(G.bot)+f(G.top1),h(G.bot)+h(G.top1)),t:`Wall ${n}: beams`,l:'End to end on the bottom line and the top line.',
-  say:`Wall ${n}. Lay ${pl(nb,'piece')} end to end on the bottom line${nt?`, and ${nt} on the top line`:''}. Put a tiny dot of glue where they touch.`,sc:'flat',w:n,show:['bot','top1'],hl:['bot','top1']});
+  say:`Wall ${n}. Lay ${pl(nb,'piece')} end to end on the bottom line${hasUnder()?' and the under line':''}${nt?`, and ${nt} on the top line`:''}. Put a tiny dot of glue where they touch.`,sc:'flat',w:n,show:['bot','top1'],hl:['bot','top1']});
  if(nw)o.push({id:`w${n}b`,ch:'build',who:'connor',n:nw,t:`Wall ${n}: in-between sticks`,l:'Follow your plan. Keep the bar slot open!',
   say:`Now glue the ${pl(nw,'in-between stick')} from your plan. Each end sits on top of a beam. Keep the bar slot in the middle open!`,sc:'flat',w:n,show:['bot','top1','web'],hl:['web']});
  if(two.length)o.push({id:`w${n}c`,ch:'build',who:'connor',n:f(two)+nh/2,pc:sticksTxt(f(two),nh),t:`Wall ${n}: 2nd layer`,l:'Start with a half stick, like bricks. Then clip it.',
@@ -401,7 +415,7 @@ function wallSteps(n){const f=a=>a.filter(p=>!isHalf(p)).length,h=a=>a.filter(is
 let S=[],BUILD=[];
 function makeS(){const t=tally();
  S=[
- {id:'hero',ch:'mission',t:'Your mission',l:'Build a bridge from 50 sticks and glue. Make it hold a bucket of sand!',say:'Your mission: build a bridge out of 50 popsicle sticks and glue. On Wednesday, it has to hold a whole bucket of sand!',sc:'hero'},
+ {id:'hero',ch:'mission',t:'Your mission',l:'Build a bridge from 50 sticks and glue. Make it hold a bucket of sand!',say:'Your mission: build a bridge out of 50 popsicle sticks and glue. On competition day, it has to hold a whole bucket of sand!',sc:'hero'},
  {id:'rules',ch:'mission',t:'The rules',l:'Your bridge has to fit these.',say:'Here are the rules. Cross a 17 inch gap. No taller than 10 inches and no wider than 6. A pinewood car must fit through, three and a half inches. Leave a one and a half inch slot in the middle for the loading bar. And beams can be only 2 sticks thick.',sc:'rules',tiles:[['17"','gap to cross'],['10"','max tall'],['6"','max wide'],['3½"','car fits through'],['1½"','bar slot in the middle'],['2','sticks thick, max']]},
  {id:'win',ch:'mission',t:'How to win',l:'Bonus prizes: best looking and most realistic.',say:'How to win. First, your bridge must hold a full bucket of sand, about 70 pounds. Then the lightest bridge wins!',sc:'win',tiles:[['1','hold the 70 lb bucket'],['2','lightest bridge wins']]},
  {id:'load',ch:'learn',t:'What a bridge does',l:'Carry weight across a gap.',say:'A bridge carries weight across a gap. Tap press down and watch the plank. The top gets squeezed. The bottom gets stretched. A flat plank bends a lot!',sc:'load',act:'press'},
@@ -409,11 +423,11 @@ function makeS(){const t=tally();
  {id:'tri',ch:'learn',t:'Why triangles?',l:'Push them and watch.',say:'Look at the two bridges. One is made of squares. One is made of triangles. Tap push and put the same weight on both. Watch which one squishes!',sc:'tri',act:'push'},
  {id:'layers',ch:'learn',t:'Make sticks stronger',l:'2 layers, joints staggered.',say:'One stick is only 4 and a half inches long, so a beam is made of sticks in a row. But every joint is a weak spot. Tap bend it and watch. One layer folds right at the joint. The fix: glue a second layer on top, starting with a half stick, like bricks in a wall. Now every joint is covered. The rules allow 2 layers, max.',sc:'layers',act:'bend'},
  {id:'trusses',ch:'learn',t:'Truss ideas',l:'There is no one right answer.',say:'Engineers use lots of truss patterns. The Warren is zig-zags. The Pratt and the Howe add up and down posts. There is no one right answer. Next, you design your own!',sc:'trusses'},
- {id:'design',ch:'design',t:'Design your bridge',short:1,l:'Tap 2 dots = new stick. Tap a stick = 2 layers. Tap again = remove.',say:'You are the engineer now! Tap a dot, then another dot, to add a stick. Tap a stick to make it 2 layers. Tap it again to take it away. Then tap test it, and see how much it holds!',sc:'design',act:'design'},
+ {id:'design',ch:'design',t:'Design your bridge',short:1,l:'Tap 2 dots = new stick. Tap a stick = 2 layers. Tap again = remove. Each stick goes on both walls.',say:'You are the engineer now! Tap a dot, then another dot, to add a stick. Tap a stick to make it 2 layers. Tap it again to take it away. Every stick you add goes on both walls, so it uses 2 sticks. Watch your bridge grow in 3D below. Then tap test it, and see how much it holds!',sc:'design',act:'design'},
  {id:'meet',ch:'design',t:'Your bridge in 3D',l:'Spin it!',say:'Here is your design as a real bridge. Two walls, floor sticks underneath, and roof braces on top. Drag it to spin it around. Tap drive through to check the car fits.',sc:'meet',act:'drive'},
  {id:'board',ch:'build',who:'dad',n:0,t:'Dad: board ready?',l:'Supports 17" apart. Glue, clips and wax paper ready.',say:'Before we start, Dad sets up the board. Two supports, 17 inches apart. Wood glue, binder clips, and wax paper ready.',sc:'board'},
  {id:'parts',ch:'build',who:'connor',n:0,t:'Your parts',l:'Sort your sticks into these piles.',short:1,say:`Here are the parts of your bridge, in colors. The bottom beams get stretched. The top beams get squeezed. The in-between sticks make triangles, so nothing squishes. The floor and roof sticks hold the two walls together. Sort your sticks into these piles, and put the straightest ones in the beams.${t.cutN?` Then cut ${pl(t.cutN,'stick')} in half. Go slow and be very careful, with Dad watching.`:''}`,sc:'parts'},
- {id:'plan',ch:'build',who:'team',n:0,t:'Draw your wall plan',l:'Full size on cardboard. Wax paper on top.',say:'Draw your design full size on cardboard. The bottom line is 18 inches long. The top line is 3 and 3 quarter inches above it. Mark a dot every 2 and a quarter inches, then draw every stick. Tape wax paper on top, so the glue won\'t stick.',sc:'plan',tiles:[['18"','bottom line'],['3¾"','up to the top line'],['2¼"','between dots'],['🧻','wax paper on top']]},
+ {id:'plan',ch:'build',who:'team',n:0,t:'Draw your wall plan',l:'Full size on cardboard. Wax paper on top.',say:`Draw your design full size on cardboard. The bottom line is 18 inches long. The top line is 3 and 3 quarter inches above it.${hasUnder()?' The under line is 2 and a quarter inches below it.':''} Mark a dot every 2 and a quarter inches, then draw every stick. Tape wax paper on top, so the glue won't stick.`,sc:'plan',tiles:[['18"','bottom line'],['3¾"','up to the top line'],...(hasUnder()?[['2¼"','down to the under line']]:[]),['2¼"','between dots'],['🧻','wax paper on top']]},
  ...wallSteps(1),...wallSteps(2),
  {id:'dry',ch:'build',who:'connor',n:0,t:'Let the walls dry',l:'Clips on, hands off. 45 minutes. Snack time!',say:'Both walls are done! Leave the clips on and let them dry for 45 minutes. Snack time!',sc:'dry',tm:45},
  {id:'match',ch:'build',who:'team',n:0,t:'Peel and match',l:'Peel off the wax paper. Both walls should match.',say:'Peel the walls off the wax paper. Hold them back to back. They should match. Scrape off any glue blobs.',sc:'match'},
@@ -421,8 +435,8 @@ function makeS(){const t=tally();
  {id:'roof',ch:'build',who:'connor',n:2,t:'Roof braces',l:'2 sticks across the top.',say:'Glue 2 sticks across the top to hold the walls together. Check it is straight, not twisted.',sc:'roof',tm:30},
  {id:'check',ch:'build',who:'connor',n:0,t:'Rule check',l:'Car gauge slides through. Bar gauge sits flat.',say:'Rule check! The car gauge should slide through. The bar gauge should sit flat in the middle gap.',sc:'check'},
  {id:'done',ch:'build',who:'connor',n:0,t:'Dry overnight',l:'You built a bridge! Let it dry.',say:'You built a bridge! Leave it on the table overnight to dry. Awesome job, builder!',sc:'done'},
- {id:'test',ch:'test',t:'The big test',l:'Wednesday they hang a bucket and pour in sand.',say:'Here is what happens on Wednesday. The leaders hang a bucket from the middle of your bridge and pour in sand. Tap pour sand to try it with your design!',sc:'test',act:'test'},
- {id:'wed',ch:'wed',t:'Wednesday checklist',l:'Tap each one when it\'s done.',say:'Before the meeting on Wednesday: check the glue is hard, test both gauges, decorate with pencil, marker or crayon, write your name, weigh it, and carry it flat in a box.',sc:'wed',act:'check'}];
+ {id:'test',ch:'test',t:'The big test',l:'On competition day, a bucket hangs and fills with sand.',say:'Here is what happens on competition day, when you meet your pack. The leaders hang a bucket from the middle of your bridge and pour in sand. Tap pour sand to try it with your design!',sc:'test',act:'test'},
+ {id:'wed',ch:'wed',t:'Competition day checklist',l:'Tap each one when it\'s done.',say:'Before the competition: check the glue is hard, test both gauges, decorate with pencil, marker or crayon, write your name, weigh it, and carry it flat in a box.',sc:'wed',act:'check'}];
  BUILD=S.map((s,i)=>s.ch==='build'?i:-1).filter(i=>i>=0)}
 makeS();
 
@@ -477,6 +491,8 @@ function bridge(o={}){const st=o.st||(()=>'n');
  if(fs!=='hide')FLOOR.forEach(x=>stick([x-9,-0.19-T/2,-2.25],[x-9,-0.19-T/2,2.25],[0,1,0],fs));
  if(rs!=='hide')roofX().forEach(x=>stick([x-9,TH+0.19+T/2,-2.25],[x-9,TH+0.19+T/2,2.25],[0,1,0],rs))}
 const SUPC='#5d7090';
+function design3D(){setGround(-3.43);board();supports();const C={bot:'cb',botS:'cb',top1:'ct',top2:'ct',web:'cw',web2:'cw'};bridge({st:g=>C[g],floor:'cf',roof:'cf'});
+ lab('Wall 1',[-9.6,TH+0.6,2.25]);lab('Wall 2: the same',[-9.6,TH+0.6,-2.25]);lab('Sticks across 🟩',[-4.5,-0.7,0],'hot')}
 function supports(h=3,z=0){box(2,h,6.5,SUPC,-9.5,-0.28-h/2,z);box(2,h,6.5,SUPC,9.5,-0.28-h/2,z)}
 function board(){box(24,0.15,10,'#c9a067',0,-3.28-0.075,0)}
 function bar(y=0.19){return box(1.5,1.5,6.4,'#d6342a',0,y+0.75,0)}
@@ -491,17 +507,18 @@ function clip(x,y,z){const g=new THREE.Group();const k=new THREE.MeshStandardMat
  g.position.set(x,y,z);content.add(g)}
 function tline(p,dz,col){const ax=p[0]-9,az=TH/2-p[1]+dz,bx=p[2]-9,bz=TH/2-p[3]+dz,L=Math.hypot(bx-ax,bz-az);
  const m=box(L,0.01,0.06,col,(ax+bx)/2,0.006,(az+bz)/2,{noShadow:1});m.rotation.y=-Math.atan2(bz-az,bx-ax)}
-function template(dz=0,wax=true){box(20,0.12,7,'#d9b47c',0,-0.06,dz,{noShadow:1});
+const UZ=()=>hasUnder()?UH:0,W2=()=>hasUnder()?-10.5:-8;
+function template(dz=0,wax=true){const u=UZ(),zc=dz+u/2,dep=7+u;box(20,0.12,dep,'#d9b47c',0,-0.06,zc,{noShadow:1});
  const blue='#2f63c9';[...G.bot,...G.top1,...G.web].forEach(p=>tline(p,dz,blue));
  new Set(D.flat().filter((v,i)=>i%3<2)).forEach(id=>{const [x,y]=nodeXY(id);box(0.2,0.012,0.2,blue,x-9,0.008,TH/2-y+dz,{noShadow:1})});
- if(wax)box(20.2,0.004,7.2,'#ffffff',0,0.012,dz,{op:.38,rough:.25})}
+ if(wax)box(20.2,0.004,dep+.2,'#ffffff',0,0.012,zc,{op:.38,rough:.25})}
 
 /* scenes */
 function clipPts(){const two=[...G.botS,...G.top2],src=two.length?two:[...G.bot,...G.top1];return src.filter(p=>!isHalf(p)).map(p=>[(p[0]+p[2])/2,p[1]])}
 function clear(){sticks=[];anims=[];phys=[];sag=0;labels.forEach(l=>l.el.remove());labels=[];
  while(content.children.length){const c=content.children.pop();c.traverse(o=>{if(o.geometry&&!geoUsed(o.geometry))o.geometry.dispose()})}wi=0}
 function geoUsed(g){for(const v of geoC.values())if(v===g)return true;return false}
-const P={load:{t:[0,-0.5,0],r:30,th:.35,ph:1.25},kinds:{t:[0,1.2,0],r:58,th:.18,ph:1.3},trusses:{t:[0,7.5,0],r:40,th:.08,ph:1.45},hero:{t:[0,0.5,0],r:34,th:.6,ph:1.2},rules:{t:[0,3.2,0],r:42,th:.7,ph:1.15},win:{t:[0,-7,0],r:62,th:.45,ph:1.32},meet:{t:[0,1.6,0],r:29,th:.55,ph:1.12},tri:{t:[0,6.3,0],r:37,th:.12,ph:1.42},board:{t:[0,-3,2.5],r:44,th:.25,ph:.85},parts:{t:[0,1.4,0],r:30,th:.5,ph:1.1},layers:{t:[0,-0.3,0],r:19,th:.32,ph:1.22},flat:{t:[0,0,0],r:27,th:.05,ph:.62},flat2:{t:[0,0,-3],r:33,th:.05,ph:.62},match:{t:[0,1.8,0],r:25,th:.7,ph:1.15},stand:{t:[0,1.6,0],r:26,th:.6,ph:1.05},test:{t:[0,-7,0],r:62,th:.45,ph:1.32}};
+const P={load:{t:[0,-0.5,0],r:30,th:.35,ph:1.25},kinds:{t:[0,1.2,0],r:58,th:.18,ph:1.3},trusses:{t:[0,7.5,0],r:40,th:.08,ph:1.45},hero:{t:[0,0.5,0],r:34,th:.6,ph:1.2},rules:{t:[0,3.2,0],r:42,th:.7,ph:1.15},win:{t:[0,-7,0],r:62,th:.45,ph:1.32},meet:{t:[0,1.6,0],r:29,th:.55,ph:1.12},design:{t:[0,0.6,0],r:30,th:.62,ph:1.12},tri:{t:[0,6.3,0],r:37,th:.12,ph:1.42},board:{t:[0,-3,2.5],r:44,th:.25,ph:.85},parts:{t:[0,1.4,0],r:30,th:.5,ph:1.1},layers:{t:[0,-0.3,0],r:19,th:.32,ph:1.22},flat:{t:[0,0,0],r:27,th:.05,ph:.62},flat2:{t:[0,0,-3],r:33,th:.05,ph:.62},match:{t:[0,1.8,0],r:25,th:.7,ph:1.15},stand:{t:[0,1.6,0],r:26,th:.6,ph:1.05},test:{t:[0,-7,0],r:62,th:.45,ph:1.32}};
 const test={load:0,phase:'idle',bucket:null,sand:null,cone:null,bar:null,rope:null};
 const tri={t:1,run:false,sq:[],tr:[],arrows:[],labs:[],br:null,blabs:null};
 const ld={t:0,run:false,segs:[],w:null,labs:[]};
@@ -509,7 +526,7 @@ let carObj=null,carRun=0;
 function build(s){if(!R)return;clear();let p=P[s.sc]||P.hero;auto=false;
  switch(s.sc){
  case'hero':case'done':case'wed':setGround(-3.43);board();supports();bridge();auto=true;
-  if(s.sc==='wed'){lab('Connor\'s bridge',[0,TH+1.4,0],'hot')}
+  if(s.sc==='wed'){lab('Your bridge',[0,TH+1.4,0],'hot')}
   if(s.sc==='done'){lab('You did it! 🎉',[0,TH+1.4,0],'hot');lab('Dry overnight 🌙',[0,-2.2,3.4])}
   break;
  case'rules':{setGround(-3.43);board();supports();bridge();car(-5.5);bar();
@@ -526,7 +543,8 @@ function build(s){if(!R)return;clear();let p=P[s.sc]||P.hero;auto=false;
   if(G.web.length){const m=mid(G.web[Math.min(1,G.web.length-1)]);lab(`In-between · ${t.webT}`,[m[0],m[1],2.6],'hot')}
   lab('Floor + roof · 6',[roofX()[1]-9,TH+0.8,-1.5]);p=P.parts;break}
  case'layers':layersScene();p=P.layers;break;
- case'design':case'plan':break;
+ case'design':design3D();p=P.design;break;
+ case'plan':break;
  case'tri':triScene();p=P.tri;break;
  case'load':loadScene();p=P.load;break;
  case'kinds':kindsScene();p=P.kinds;break;
@@ -537,10 +555,10 @@ function build(s){if(!R)return;clear();let p=P[s.sc]||P.hero;auto=false;
  case'flat':{setGround(-0.12);template(0,true);const shown=new Set(s.show),hl=new Set(s.hl);
   wall(flatT(0),[0,1,0],g=>hl.has(g)?'hl':shown.has(g)?'n':'ghost');
   if(s.clips)clipPts().forEach(([x,y])=>clip(x-9,3*T+0.21,TH/2-y));
-  if(s.w===2){wall(flatT(-8,-0.12),[0,1,0],()=>'n');lab('Wall 1 drying',[0,0.5,-8+TH/2]);p=P.flat2}else p=P.flat;
+  if(s.w===2){wall(flatT(W2(),-0.12),[0,1,0],()=>'n');lab('Wall 1 drying',[0,0.5,W2()+TH/2]);p=P.flat2}else p=P.flat;
   lab(`Wall ${s.w}`,[-10.6,0.3,0],'');break}
- case'dry':{setGround(-0.12);template(0,true);wall(flatT(0),[0,1,0],()=>'n');wall(flatT(-8,-0.12),[0,1,0],()=>'n');
-  clipPts().forEach(([x,y])=>{clip(x-9,3*T+0.21,TH/2-y);clip(x-9,3*T+0.09,TH/2-y-8)});lab('45 minutes ⏱',[0,1.2,-2],'hot');p=P.flat2;break}
+ case'dry':{setGround(-0.12);template(0,true);wall(flatT(0),[0,1,0],()=>'n');wall(flatT(W2(),-0.12),[0,1,0],()=>'n');
+  clipPts().forEach(([x,y])=>{clip(x-9,3*T+0.21,TH/2-y);clip(x-9,3*T+0.09,TH/2-y+W2())});lab('45 minutes ⏱',[0,1.2,-2],'hot');p=P.flat2;break}
  case'match':setGround(-0.19);wall(standT(0,-1),[0,0,1],()=>'n');wall(standT(0,1),[0,0,1],()=>'n');lab('Should match!',[0,TH+0.9,0],'hot');p=P.match;break;
  case'stand':setGround(-0.28);bridge({floor:'hl',roof:'hide'});lab('Dad holds the walls',[-9,TH+0.8,2.3]);lab('Nothing in the middle!',[0,-0.9,2.8],'red');p=P.stand;break;
  case'roof':setGround(-0.28);bridge({roof:'hl'});p=P.stand;break;
@@ -690,6 +708,7 @@ function frame(now){const dt=Math.min(.05,(now-lt)/1000);lt=now;
    if(ld.t>=1){ld.run=false;ld.labs.forEach(l=>l.el.hidden=false);cardMsg('It bends! Triangles fix that.','ok');speakOne('See how it bends? Triangles fix that.')}}
   if(lay.run){lay.t=Math.min(1,lay.t+dt*0.8);layPose(easeOut(lay.t));if(lay.t>=1){lay.run=false;lay.labs[0].el.textContent='Folds at the joint! 😵';lay.labs[0].el.className='lab red';lay.labs[1].el.textContent='Still strong! 💪';lay.labs[1].el.className='lab hot';cardMsg('2 layers, joints staggered = strong beam.','ok');speakOne('One layer folded at the joint. Two staggered layers held!')}}
   if(tri.run){tri.t=Math.min(1,tri.t+dt*1.1);triPose(easeOut(tri.t));if(tri.t>=1){tri.run=false;tri.labs[0].el.textContent='Squished! 😵';tri.labs[0].el.className='lab red';tri.labs[1].el.textContent='Still strong! 💪';tri.labs[1].el.className='lab hot';tri.blabs[0].el.textContent='Square bridge sags 😵';tri.blabs[0].el.className='lab red';tri.blabs[1].el.textContent='Triangle bridge holds 💪';tri.blabs[1].el.className='lab hot';tri.arrows.forEach(a=>a.visible=false);cardMsg('Triangles can\'t squish. Use them in your design!','ok');speakOne('The square bridge sagged! The triangle bridge stayed strong.')}}
+  {const dsg=S[cur]&&S[cur].sc==='design',w=stage.clientWidth,h=stage.clientHeight;if(dsg){camera.setViewOffset(w,h,0,-($('#dz').offsetHeight||h*.58)/2,w,h)}else if(camera.view&&camera.view.enabled)camera.clearViewOffset()}
   R.render(scene,camera);
   const w=stage.clientWidth,h=stage.clientHeight,v=V3();
   labels.forEach(l=>{v.copy(l.p).project(camera);const vis=v.z<1&&Math.abs(v.x)<1.1&&Math.abs(v.y)<1.1;l.el.style.display=vis?'':'none';if(vis)l.el.style.transform=`translate(${(v.x+1)/2*w}px,${(1-v.y)/2*h}px) translate(-50%,-100%)`})}
@@ -699,7 +718,7 @@ requestAnimationFrame(frame);
 
 /* ---------------- voice: one sentence at a time, so it can pause and highlight ---------------- */
 const canSpeak='speechSynthesis' in window&&'SpeechSynthesisUtterance' in window;
-let voiceOn=store.get('voice',true),voice=null;
+let voiceOn=store.get('voice',true),voice=null,SPD=[1,1.25,1.5,1.75,2].includes(store.get('spd',1))?store.get('spd',1):1;
 const Q={sents:[],k:0,state:'idle',gen:0,one:false,mode:'tts'};
 const splitS=t=>t.split(/(?<=[.!?])\s+/).filter(Boolean);
 function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)?/i.test(v.lang));voice=vs.find(v=>/natural|aria|jenny|guy|google us english|samantha/i.test(v.name))||vs.find(v=>/en-us/i.test(v.lang))||vs[0]||null}catch(e){}}
@@ -707,18 +726,18 @@ if(canSpeak){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){
 function hlS(k){document.querySelectorAll('#read li').forEach(li=>li.classList.toggle('now',!Q.one&&+li.dataset.k===k))}
 function playBtn(){const b=$('#play'),on=Q.state==='play';b.textContent=on?'⏸':'▶';b.setAttribute('aria-label',on?'Pause':(Q.state==='paused'?'Keep reading':'Read this step'))}
 function sayNext(){const g=Q.gen;if(Q.k>=Q.sents.length){Q.state='idle';hlS(-1);playBtn();return}
- try{const u=new SpeechSynthesisUtterance(Q.sents[Q.k].replace(/\p{Extended_Pictographic}/gu,''));if(voice)u.voice=voice;u.rate=.98;u.pitch=1.05;
+ try{const u=new SpeechSynthesisUtterance(Q.sents[Q.k].replace(/\p{Extended_Pictographic}/gu,''));if(voice)u.voice=voice;u.rate=.98*SPD;u.pitch=1.05;
   u.onend=()=>{if(g!==Q.gen||Q.state!=='play')return;Q.k++;sayNext()};u.onerror=u.onend;
   hlS(Q.k);speechSynthesis.speak(u)}catch(e){Q.state='idle'}playBtn()}
 /* recorded clips: audio/<id>.mp3 beside the page; any clip not listed here uses the browser voice */
 const CLIPS=new Set([]);
 const clipId=i=>'s'+String(i+1).padStart(2,'0');
-const XCLIP={'See how it bends? Triangles fix that.':'x1','The square bridge sagged! The triangle bridge stayed strong.':'x2','Full bucket! Your bridge held! Want to see how much more it takes?':'x3','Crack! That is what happens to every bridge on Wednesday. The lightest bridge that held the bucket wins.':'x4','Glue timer is done!':'x5'};
+const XCLIP={'See how it bends? Triangles fix that.':'x1','The square bridge sagged! The triangle bridge stayed strong.':'x2','Full bucket! Your bridge held! Want to see how much more it takes?':'x3','Crack! That is what happens to every bridge on competition day. The lightest bridge that held the bucket wins.':'x4','Glue timer is done!':'x5'};
 let AUD=null;
 function hush(){Q.gen++;try{speechSynthesis.cancel()}catch(e){}if(AUD){try{AUD.pause()}catch(e){}AUD=null}}
 function ttsFrom(k){if(!canSpeak){Q.state='idle';hlS(-1);playBtn();return}Q.mode='tts';Q.k=k;Q.state='play';sayNext()}
 function playClip(id,k){const g=Q.gen,a=new Audio('audio/'+id+'.mp3'),L=Q.sents.map(t=>t.length),tot=L.reduce((x,y)=>x+y,0)||1,st=[];L.reduce((acc,l)=>(st.push(acc/tot),acc+l),0);
- AUD=a;Q.mode='clip';Q.state='play';Q.k=k;
+ AUD=a;try{a.playbackRate=SPD}catch(e){}Q.mode='clip';Q.state='play';Q.k=k;
  const fail=()=>{if(g!==Q.gen)return;AUD=null;ttsFrom(Q.k)};
  a.onloadedmetadata=()=>{if(k>0&&isFinite(a.duration))a.currentTime=st[k]*a.duration};
  a.ontimeupdate=()=>{if(g!==Q.gen||!a.duration)return;const f=a.currentTime/a.duration;let i=0;while(i+1<st.length&&st[i+1]<=f)i++;Q.k=i;hlS(i)};
@@ -730,55 +749,66 @@ function stopV(){hush();Q.state='idle';hlS(-1);playBtn()}
 $('#play').onclick=()=>{if(Q.state==='play'){if(Q.mode==='clip'&&AUD){AUD.pause();Q.state='paused'}else{hush();Q.state='paused'}playBtn()}
  else if(Q.state==='paused'&&Q.mode==='clip'&&AUD){Q.state='play';AUD.play().catch(()=>{});playBtn()}
  else if(Q.state==='paused'&&!Q.one){hush();ttsFrom(Q.k)}else readFrom(0)};
+function spdBtn(){const b=$('#spd');b.textContent=(SPD%1?SPD:SPD+'')+'×';b.setAttribute('aria-label',`Talking speed ${SPD}×. Tap for faster.`)}
+$('#spd').onclick=()=>{const L=[1,1.25,1.5,1.75,2];SPD=L[(L.indexOf(SPD)+1)%L.length];store.set('spd',SPD);spdBtn();
+ if(AUD){try{AUD.playbackRate=SPD}catch(e){}}else if(Q.state==='play'){const k=Q.k,one=Q.one;hush();Q.one=one;ttsFrom(k)}};
 function sayBtn(){const b=$('#say');b.setAttribute('aria-pressed',voiceOn);b.textContent=voiceOn?'🔊':'🔇';b.setAttribute('aria-label',voiceOn?'Reading each step aloud: tap to stop':'Not reading aloud: tap to read each step')}
-if(!canSpeak&&!CLIPS.size){$('#say').hidden=true;$('#play').hidden=true}
-$('#say').onclick=()=>{voiceOn=!voiceOn;store.set('voice',voiceOn);sayBtn();if(voiceOn)readFrom(0);else stopV()};sayBtn();playBtn();
+if(!canSpeak&&!CLIPS.size){$('#say').hidden=true;$('#play').hidden=true;$('#spd').hidden=true}
+$('#say').onclick=()=>{voiceOn=!voiceOn;store.set('voice',voiceOn);sayBtn();if(voiceOn)readFrom(0);else stopV()};sayBtn();playBtn();spdBtn();
 
 /* ---------------- designer: tap dots to add sticks, tap a stick for 2 layers, test it ---------------- */
-function planSVG(o={}){const Y=y=>TH-y,ids=new Set(D.flatMap(m=>[m[0],m[1]]));
+function planSVG(o={}){const Y=y=>TH-y,ids=new Set(D.flatMap(m=>[m[0],m[1]])),adv=hasUnder()||(o.edit&&dz.adv),VH=adv?TH+UH+2.1:TH+2.75;
  const pos=id=>{const [x,y]=nodeXY(id),q=o.disp?o.disp(id):[0,0];return[x+q[0],Y(y)-q[1]]};
  const f=v=>v.toFixed(3);
- let h=`<svg class="pl" viewBox="-1.5 -1.25 21 ${TH+2.75}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bridge wall plan">`;
- h+=`<rect class="sup" x="-1.5" y="${TH+.12}" width="2" height="1.1" rx=".12"/><rect class="sup" x="17.5" y="${TH+.12}" width="2" height="1.1" rx=".12"/>`;
+ let h=`<svg class="pl" viewBox="-1.5 -1.25 21 ${VH}" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Bridge wall plan">`;
+ {const sh=adv?UH+1.3:1.1;h+=`<rect class="sup" x="-1.5" y="${TH+.12}" width="2" height="${sh}" rx=".12"/><rect class="sup" x="17.5" y="${TH+.12}" width="2" height="${sh}" rx=".12"/>`}
+ if(o.edit&&adv)h+=`<line x1="-1.5" y1="${TH}" x2="19.5" y2="${TH}" style="stroke:var(--ink2);stroke-width:.04;stroke-dasharray:.25 .2;opacity:.6"/><text x="18.6" y="${TH-.25}" text-anchor="middle">road</text>`;
  h+=`<rect class="slot" x="8.25" y="${TH-1.6}" width="1.5" height="1.6"/>`;
- if(!o.plan)h+=`<text class="red" x="9" y="${TH+.75}" text-anchor="middle">bar slot</text>`;
+ if(!o.plan)h+=`<text class="red" x="9" y="${adv?TH-1.8:TH+.75}" text-anchor="middle">bar slot</text>`;
  D.forEach(([a,b,ly],i)=>{const [x1,y1]=pos(a),[x2,y2]=pos(b),c=o.color&&o.color(i),br=o.broke===i,L=`x1="${f(x1)}" y1="${f(y1)}" x2="${f(x2)}" y2="${f(y2)}"`;
   h+=`<line class="mem${br?' brk':''}" ${L} style="stroke-width:${ly>1?.5:.28}${c&&!br?';stroke:'+c:''}"/>`;
   if(ly>1&&!br)h+=`<line class="mem2" ${L}/>`;
   if(o.edit)h+=`<line class="mhit" data-m="${i}" ${L}/>`;
   if(br)h+=`<text class="big" x="${f((x1+x2)/2)}" y="${f((y1+y2)/2+.22)}" text-anchor="middle">💥</text>`});
- for(let id=0;id<18;id++){if(!o.edit&&!ids.has(id))continue;const [x,y]=pos(id);
+ for(let id=0;id<(adv?27:18);id++){if(!okNode(id)||(!o.edit&&!ids.has(id)))continue;const [x,y]=pos(id);
   h+=`<circle class="dot${ids.has(id)?' on':''}${o.sel===id?' sel':''}" cx="${f(x)}" cy="${f(y)}" r="${o.sel===id?.32:.2}"/>`;
   if(o.edit)h+=`<circle class="nhit" data-n="${id}" cx="${f(x)}" cy="${f(y)}" r=".62"/>`}
- if(o.plan){const xs=r=>[...new Set([...ids].filter(id=>(id<9)===(r===0)).map(id=>GX[id%9]))].sort((a,b)=>a-b);
-  xs(0).forEach(x=>h+=`<text x="${x}" y="${TH+.78}" text-anchor="middle">${fr(x)}"</text>`);
+ if(o.plan){const xs=r=>[...new Set([...ids].filter(id=>rowOf(id)===r).map(id=>GX[id%9]))].sort((a,b)=>a-b),xu=xs(2);
+  xs(0).filter(x=>!xu.includes(x)).forEach(x=>h+=`<text x="${x}" y="${TH+.78}" text-anchor="middle">${fr(x)}"</text>`);
+  xu.forEach(x=>h+=`<text x="${x}" y="${TH+UH+.78}" text-anchor="middle">${fr(x)}"</text>`);
+  if(xu.length)h+=`<text x="19.1" y="${TH+UH/2+.18}" text-anchor="middle">2¼"</text>`;
   xs(1).forEach(x=>h+=`<text x="${x}" y="-.42" text-anchor="middle">${fr(x)}"</text>`);
   h+=`<text x="19.1" y="${TH/2+.18}" text-anchor="middle">3¾"</text><line x1="19.1" y1="0" x2="19.1" y2="${TH/2-.4}" style="stroke:currentColor;stroke-width:.04;opacity:.5"/><line x1="19.1" y1="${TH/2+.4}" x2="19.1" y2="${TH}" style="stroke:currentColor;stroke-width:.04;opacity:.5"/>`}
  return h+'</svg>'}
-const dz={sel:null,anim:0,view:null,hist:[]};
+const dz={sel:null,anim:0,view:null,hist:[],adv:!!store.get('adv',false)};
 const LEG='<div class="dzleg"><span><i></i>1 layer</span><span><i class="two"></i>2 layers</span><span><i class="sq"></i>squeezed</span><span><i class="st"></i>stretched</span><span><i style="background:#5d7090;height:10px"></i>support</span></div>';
 function dzDraw(){const el=$('#dz');if(el.hidden)return;const s=S[cur];
- if(s.sc==='plan'){el.innerHTML=`<div class="dzleg"><span>📏 Full size: bottom line 18", dots every 2¼"</span></div>`+planSVG({plan:1});return}
+ if(s.sc==='plan'){el.innerHTML=`<div class="dzleg"><span>📏 Full size: bottom line 18", dots every 2¼"${hasUnder()?', under line 2¼" below':''}</span></div>`+planSVG({plan:1});return}
  el.innerHTML=LEG+planSVG(Object.assign({edit:1,sel:dz.sel},dz.view||{}))}
 function dzMsg(t,c){cardMsg(t,c)}
 function lerpC(a,b,k){const p=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)),A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('')}
 function updDesignCard(){const t=tally(),c=$('#dcount');if(c){c.textContent=`🪵 ${t.total}/50 sticks`;c.className='pill '+(t.total>50?'bad':'')}
+ const iv=$('#dinv');if(iv){const rows=[['#ec8a6f','Bottom beams',t.bot],['#76a2ec','Top beams',t.top],['#f2c94c','In-between',t.webT],['#7cc49a','Across: floor + roof',6]].filter(r=>r[2]>0);
+  iv.innerHTML=rows.map(([cl,b,n])=>`<li><span class="sw" style="background:${cl}"></span><b>${esc(b)}</b><span class="n">${n}</span></li>`).join('')+
+  `<li class="tot"><span></span><b>Whole sticks ${t.total-t.cutN}${t.cutN?` · ✂️ cut ${t.cutN} in half`:''}</b><span class="n">${t.total}</span></li>`}
+ const ad=$('#dadv');if(ad){const u=hasUnder();ad.textContent=dz.adv||u?'⬆️ Fewer dots':'⬇️ Dots under the road'}
  const u=$('#dundo');if(u)u.disabled=!dz.hist.length}
-function commit(){store.set('design',D);G=groups(D);dz.view=null;dz.sel=null;makeS();updDesignCard();const lb=$('#dlb');if(lb)lb.textContent='? lb';dzDraw()}
+function commit(){store.set('design',D);G=groups(D);dz.view=null;dz.sel=null;makeS();updDesignCard();if(R&&S[cur].sc==='design'){clear();design3D()}const lb=$('#dlb');if(lb)lb.textContent='? lb';dzDraw()}
 function edit(fn){dz.hist.push(JSON.stringify(D));if(dz.hist.length>60)dz.hist.shift();fn();commit()}
 const hasM=(a,b)=>D.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 function tapNode(id){if(dz.sel==null){dz.sel=id;dz.view=null;dzDraw();dzMsg('Now tap another dot.');return}
  const a=dz.sel;dz.sel=null;if(a===id){dzDraw();dzMsg('');return}
- if(isChord(a,id)){const r=a<9?0:1,c0=Math.min(a,id)%9,c1=Math.max(a,id)%9,add=[];for(let c=c0;c<c1;c++)if(!hasM(r*9+c,r*9+c+1))add.push([r*9+c,r*9+c+1,1]);
+ if(isChord(a,id)){const r=rowOf(a),c0=Math.min(a,id)%9,c1=Math.max(a,id)%9,add=[];for(let c=c0;c<c1;c++)if(!hasM(r*9+c,r*9+c+1))add.push([r*9+c,r*9+c+1,1]);
   if(!add.length){dzDraw();dzMsg('That beam is already there. Tap it to change it.');return}
   edit(()=>D.push(...add));dzMsg(r?'Top beam added.':'Bottom beam added.','ok');return}
  const lo=Math.min(a,id),hi=Math.max(a,id);
- if(Math.abs(lo%9-hi%9)>1){dzDraw();dzMsg('Too long! One stick is only 4½ inches. Pick a closer dot.','bad');return}
- if(lo===4){dzDraw();dzMsg('Keep the bar slot open! The loading bar goes there.','bad');return}
+ if(Math.abs(lo%9-hi%9)>1||rowOf(lo)+rowOf(hi)===3){dzDraw();dzMsg('Too long! One stick is only 4½ inches. Pick a closer dot.','bad');return}
+ if(rowOf(hi)===2&&(lo%9===0||lo%9===8)){dzDraw();dzMsg('That would hit the support! Start under-road sticks one dot in.','bad');return}
+ if(lo===4&&rowOf(hi)===1){dzDraw();dzMsg('Keep the bar slot open! The loading bar goes there.','bad');return}
  if(hasM(lo,hi)){dzDraw();dzMsg('Already there. Tap the stick to change it.');return}
  edit(()=>D.push([lo,hi,1]));dzMsg('Stick added.','ok')}
 function tapMem(i){const was=D[i][2];edit(()=>{if(was===1)D[i][2]=2;else D.splice(i,1)});dzMsg(was===1?'2 layers: stronger, but more sticks.':'Stick removed. Undo brings it back.')}
-const PART=i=>{const [a,b]=D[i];return isChord(a,b)?(a<9?'bottom beam':'top beam'):'in-between stick'};
+const PART=i=>{const [a,b]=D[i];return isChord(a,b)?['bottom beam','top beam','under beam'][rowOf(a)]:'in-between stick'};
 const HOW={snap:'snapped',buckle:'bent sideways (buckled)',pull:'pulled its glue apart'};
 const WHY={wobbly:'It squishes, like the square bridge! Add sticks that make triangles.',loose:'One stick is loose at one end. Connect it, or tap it to take it off.',ends:'The bottom beam has to reach both supports.',bar:'Build the bottom beam across the middle. The bar sits there.'};
 function strength(){const r=an(),t=tally();if(!r.ok)return{ok:false,txt:'⚠️ '+WHY[r.why]};const lb=Math.round(r.pf);
@@ -803,12 +833,12 @@ $('#dz').onclick=e=>{if(S[cur].sc!=='design'||dz.anim)return;const n=e.target.cl
  if(n)tapNode(+n.dataset.n);else if(m)tapMem(+m.dataset.m);else if(dz.sel!=null){dz.sel=null;dzDraw()}};
 function dadSheet(){$('#tmpl').innerHTML=planSVG({plan:1})+'<div class="wax"></div>';
  const k=id=>BUILD.indexOf(S.findIndex(s=>s.id===id))+1;
- $('#jobs').innerHTML=[['✂️',`Build step ${k('parts')}: the cuts`,'Connor cuts. You stay close and keep it slow and careful.'],['📏',`Build step ${k('plan')}: draw the plan`,'Help measure. The app shows every mark.'],['🤲',`Build step ${k('stand')}: hold the walls`,'Keep them straight while the floor sticks dry.'],['🙌','Everything else is Connor\'s','Hands in pockets. Ask questions instead.'],['⏳','Glue time','The packet says 3 days; tonight gives about 22 hours. Thin glue lines help. Don\'t load-test at home.']]
+ $('#jobs').innerHTML=[['✂️',`Build step ${k('parts')}: the cuts`,'Your scout cuts. You stay close and keep it slow and careful.'],['📏',`Build step ${k('plan')}: draw the plan`,'Help measure. The app shows every mark.'],['🤲',`Build step ${k('stand')}: hold the walls`,'Keep them straight while the floor sticks dry.'],['🙌','Everything else is your scout\'s','Hands in pockets. Ask questions instead.'],['⏳','Glue time','The packet says 3 days. Give it as long as you can, at least overnight. Thin glue lines help. Don\'t load-test at home.']]
   .map(([i,b,t])=>`<li><span class="ic">${i}</span><div><b>${esc(b)}</b><span>${esc(t)}</span></div></li>`).join('')}
 
 /* ---------------- card + nav ---------------- */
 let cur=Math.min(Math.max(0,store.get('i4',0)|0),S.length-1);
-const WHO={connor:'Connor does it',team:'Connor + Dad',dad:'Dad'};
+const WHO={connor:'Scout does it',team:'Scout + Dad',dad:'Dad'};
 let checks=store.get('cl',[]);if(!Array.isArray(checks))checks=[];
 const CL=['Glue is hard everywhere','Car gauge slides through','Bar gauge sits flat in the middle','Decorate: pencil, marker or crayon','Write your name on it','Carry it flat in a box'];
 function cardMsg(t,cls){const m=$('#cmsg');if(m){m.textContent=t;m.className='msg '+(cls||'')}}
@@ -823,7 +853,8 @@ function render(){const s=S[cur];
  if(s.act==='bend')x+=`<div class="acts"><button class="act hot" id="bend">👇 Bend it</button></div><div class="msg" id="cmsg"></div>`;
  if(s.act==='design')x+=`<div class="meta"><span class="pill" id="dcount"></span><span class="lb" id="dlb" style="font-size:clamp(40px,5vw,56px)">? lb</span></div><div class="msg" id="cmsg"></div>
   <div class="acts"><button class="act hot" id="dtest">🪣 Test it!</button><button class="act" id="dundo">↶ Undo</button></div>
-  <div class="acts"><button class="act" id="dwar">Warren example</button><button class="act" id="dclr">🧹 Start blank</button></div><p class="small">Pretend test. Real strength depends on your glue.</p>`;
+  <div class="acts"><button class="act" id="dwar">Warren example</button><button class="act" id="dclr">🧹 Start blank</button><button class="act" id="dadv"></button></div>
+  <h3 class="invh">Sticks you need · both walls</h3><ul class="inv" id="dinv"></ul><p class="small">Every stick is a whole 4½" stick, except halves that start a 2nd layer. Pretend test: real strength depends on your glue.</p>`;
  if(s.sc==='parts'){const t=tally();let rows=[['#ec8a6f','Bottom beams',t.bot,'Get stretched. Use the straightest sticks.'],['#76a2ec','Top beams',t.top,'Get squeezed.'],['#f2c94c','In-between sticks',t.webT,'Make triangles, so nothing squishes.'],['#7cc49a','Floor + roof',6,'Hold the 2 walls together.']];
   if(t.total<50)rows.push(['var(--line)','Spares',50-t.total,'Keep them in case one breaks.']);
   rows=rows.filter(r=>r[2]>0);
@@ -850,7 +881,7 @@ function render(){const s=S[cur];
  if(s.sc==='win'){test.load=70}
  build(s);
  if(s.sc==='win')setTest(70);
- const ov=s.sc==='design'||s.sc==='plan';$('#dz').hidden=!ov;$('#hint').style.visibility=ov?'hidden':'';dz.anim=0;dz.sel=null;dz.view=null;if(ov)dzDraw();
+ const ov=s.sc==='design'||s.sc==='plan';$('#dz').hidden=!ov;$('#dz').classList.toggle('half',s.sc==='design');$('#hint').style.visibility=ov?'hidden':'';dz.anim=0;dz.sel=null;dz.view=null;if(ov)dzDraw();
  wireCard(s);if(s.act==='design')updDesignCard()}
 function wireCard(s){
  const tb=$('#tmBtn');if(tb)tb.onclick=()=>startT(s.tm,s.t.replace(/^Wall \d: /,''));
@@ -862,6 +893,7 @@ function wireCard(s){
  const du=$('#dundo');if(du)du.onclick=()=>{if(!dz.hist.length||dz.anim)return;D=JSON.parse(dz.hist.pop());commit();dzMsg('Undone.')};
  const dw=$('#dwar');if(dw)dw.onclick=()=>{if(dz.anim)return;edit(()=>{D=WARREN_D.map(m=>[...m])});dzMsg('Warren example: 50 sticks. Change it any way you like!')};
  const dc=$('#dclr');if(dc)dc.onclick=()=>{if(dz.anim)return;edit(()=>{D=BLANK_D.map(m=>[...m])});dzMsg('Just a bottom beam. Add sticks to make triangles!')};
+ const da=$('#dadv');if(da)da.onclick=()=>{if(dz.anim)return;if(hasUnder()){dzMsg('Take the under-road sticks off first.','bad');return}dz.adv=!dz.adv;store.set('adv',dz.adv);dz.sel=null;dzDraw();updDesignCard();dzMsg(dz.adv?'New dots under the road! Sticks there hang between the supports.':'')};
  const pu=$('#push');if(pu)pu.onclick=()=>{if(tri.run||!R)return;triReset();cardMsg('');pu.textContent='↺ Again'};
  const po=$('#pour');if(po)po.onclick=pour;
  const cl=$('#cl');if(cl){cl.onclick=e=>{const b=e.target.closest('button[data-i]');if(!b)return;const i=+b.dataset.i;checks[i]=!checks[i];b.setAttribute('aria-checked',checks[i]);store.set('cl',checks)};
@@ -879,7 +911,7 @@ function pour(){const po=$('#pour'),r=an(),pf=r.ok?r.pf:5;
   if(!first&&pf>150){cardMsg('Still holding at 150 lb! 💪 The lightest bridge that held 70 wins.','ok');speakOne('Still holding! Super strong.');return}
   breakIt();
   if(first){cardMsg(`CRACK at ${lb} lb. It needs 70. Go back to 🧩 Design and make it stronger.`,'bad');speakOne(`Crack! It broke at ${lb} pounds. Go back to design and make it stronger.`)}
-  else{cardMsg(`CRACK at ${lb} lb! Then the lightest bridge that held 70 wins.`,'bad');speakOne('Crack! That is what happens to every bridge on Wednesday. The lightest bridge that held the bucket wins.')}};
+  else{cardMsg(`CRACK at ${lb} lb! Then the lightest bridge that held 70 wins.`,'bad');speakOne('Crack! That is what happens to every bridge on competition day. The lightest bridge that held the bucket wins.')}};
  requestAnimationFrame(step)}
 function go(i,talk=true){if(i<0||i>=S.length)return;stopV();cur=i;render();if(talk&&voiceOn)readFrom(0)}
 $('#next').onclick=()=>{$('#next').classList.remove('nudge');go(cur+1)};
