@@ -150,6 +150,7 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minm
 .act{min-height:56px;padding:0 22px;border-radius:16px;border:3px solid var(--blue);background:var(--bg);color:var(--blue);font:700 20px Fredoka,sans-serif}
 .act:disabled{opacity:.5;cursor:default}
 .act.hot{background:var(--blue);color:#fff}
+.act.on{background:#7cc49a;border-color:#2f8a55;color:#06240f}
 .lb{font:700 clamp(56px,7vw,80px)/1 Fredoka,sans-serif;color:var(--blue);font-variant-numeric:tabular-nums}
 .msg{font:600 20px Fredoka,sans-serif;min-height:28px}
 .msg.ok{color:var(--green)}.msg.bad{color:var(--red)}
@@ -238,6 +239,8 @@ a{color:var(--blue)}
 .pl .dot.on{fill:var(--ink2)}
 .pl .dot.sel{fill:var(--gold);stroke:#c99a00;stroke-width:.12}
 .pl .nhit{fill:transparent;cursor:pointer}
+.pl .xa{fill:#7cc49a;stroke:#2f8a55;stroke-width:.06}
+.dz.xm .pl .dot.on{stroke:#2f8a55;stroke-width:.12}
 .pl text{font:700 .5px Nunito,sans-serif;fill:var(--ink2);paint-order:stroke;stroke:var(--sky2);stroke-width:.12px}
 .pl text.big{font:700 .62px Fredoka,sans-serif;fill:var(--ink)}
 .pl text.red{fill:var(--red)}
@@ -395,10 +398,17 @@ let G=groups(D);
 const isHalf=p=>Math.abs(p[2]-p[0])<3;
 function tally(){const f=a=>a.filter(p=>!isHalf(p)).length,h=a=>a.filter(isHalf).length;
  const bf=f(G.bot)+f(G.botS),bh=h(G.bot)+h(G.botS),tf=f(G.top1)+f(G.top2),th=h(G.top1)+h(G.top2),w=G.web.length+G.web2.length;
- const bot=2*bf+bh,top=2*tf+th,webT=2*w,total=bot+top+webT+6;return{bot,top,webT,total,halves:2*(bh+th),cutN:bh+th}}
+ const bot=2*bf+bh,top=2*tf+th,webT=2*w,xa=XA.length,xf=XA.filter(i=>rowOf(i)!==1).length,total=bot+top+webT+xa;return{bot,top,webT,xa,xf,xr:xa-xf,total,halves:2*(bh+th),cutN:bh+th}}
 function roofX(){const xs=[...new Set(G.top1.flatMap(p=>[p[0],p[2]]))];if(!xs.length)return[6.75,11.25];
  const near=t=>xs.reduce((a,x)=>Math.abs(x-t)<Math.abs(a-t)?x:a,xs[0]),a=near(6.75);let b=near(11.25);
  if(b===a){const o=xs.filter(x=>x!==a);b=o.length?o.reduce((p,x)=>Math.abs(x-11.25)<Math.abs(p-11.25)?x:p,o[0]):a}return[a,b]}
+
+/* sticks across: one stick at a dot, from wall 1 to wall 2. Kids place them in the designer. */
+const okXA=(a,d)=>Array.isArray(a)&&a.length<=27&&a.every(i=>Number.isInteger(i)&&okNode(i));
+function autoXA(d){const g=groups(d),used=new Set(d.flatMap(m=>[m[0],m[1]])),o=[0,2,6,8].filter(i=>used.has(i));
+ const xs=[...new Set(g.top1.flatMap(p=>[p[0],p[2]]))];if(xs.length){const near=t=>xs.reduce((a,x)=>Math.abs(x-t)<Math.abs(a-t)?x:a,xs[0]),a=near(6.75),b=near(11.25);[a,b].forEach(x=>{const i=9+GX.indexOf(x);if(!o.includes(i))o.push(i)})}return o}
+let XA=(()=>{const a=store.get('across',null);return okXA(a)?a.filter(i=>D.some(m=>m[0]===i||m[1]===i)):autoXA(D)})();
+const xaXY=i=>{const [x,y]=nodeXY(i),r=rowOf(i);return[x-9,r===1?y+0.19+T/2:y-0.19-T/2]};
 
 /* ---------------- screens ---------------- */
 const CH=[['mission','🎯','Mission'],['learn','🏛️','Learn'],['design','🧩','Design'],['build','🔨','Build'],['test','🪣','Test'],['wed','📅','Big day']];
@@ -424,15 +434,15 @@ function makeS(){const t=tally();
  {id:'layers',ch:'learn',t:'Make sticks stronger',l:'2 layers, joints staggered.',say:'One stick is only 4 and a half inches long, so a beam is made of sticks in a row. But every joint is a weak spot. Tap bend it and watch. One layer folds right at the joint. The fix: glue a second layer on top, starting with a half stick, like bricks in a wall. Now every joint is covered. The rules allow 2 layers, max.',sc:'layers',act:'bend'},
  {id:'trusses',ch:'learn',t:'Truss ideas',l:'There is no one right answer.',say:'Engineers use lots of truss patterns. The Warren is zig-zags. The Pratt and the Howe add up and down posts. There is no one right answer. Next, you design your own!',sc:'trusses'},
  {id:'design',ch:'design',t:'Design your bridge',short:1,l:'Tap 2 dots = new stick. Tap a stick = 2 layers. Tap again = remove. Each stick goes on both walls.',say:'You are the engineer now! Tap a dot, then another dot, to add a stick. Tap a stick to make it 2 layers. Tap it again to take it away. Every stick you add goes on both walls, so it uses 2 sticks. Watch your bridge grow in 3D below. Then tap test it, and see how much it holds!',sc:'design',act:'design'},
- {id:'meet',ch:'design',t:'Your bridge in 3D',l:'Spin it!',say:'Here is your design as a real bridge. Two walls, floor sticks underneath, and roof braces on top. Drag it to spin it around. Tap drive through to check the car fits.',sc:'meet',act:'drive'},
+ {id:'meet',ch:'design',t:'Your bridge in 3D',l:'Spin it!',say:'Here is your design as a real bridge. Two walls, held together by your sticks across. Drag it to spin it around. Tap drive through to check the car fits.',sc:'meet',act:'drive'},
  {id:'board',ch:'build',who:'dad',n:0,t:'Dad: board ready?',l:'Supports 17" apart. Glue, clips and wax paper ready.',say:'Before we start, Dad sets up the board. Two supports, 17 inches apart. Wood glue, binder clips, and wax paper ready.',sc:'board'},
- {id:'parts',ch:'build',who:'connor',n:0,t:'Your parts',l:'Sort your sticks into these piles.',short:1,say:`Here are the parts of your bridge, in colors. The bottom beams get stretched. The top beams get squeezed. The in-between sticks make triangles, so nothing squishes. The floor and roof sticks hold the two walls together. Sort your sticks into these piles, and put the straightest ones in the beams.${t.cutN?` Then cut ${pl(t.cutN,'stick')} in half. Go slow and be very careful, with Dad watching.`:''}`,sc:'parts'},
+ {id:'parts',ch:'build',who:'connor',n:0,t:'Your parts',l:'Sort your sticks into these piles.',short:1,say:`Here are the parts of your bridge, in colors. The bottom beams get stretched. The top beams get squeezed. The in-between sticks make triangles, so nothing squishes. The sticks across hold the two walls together. Sort your sticks into these piles, and put the straightest ones in the beams.${t.cutN?` Then cut ${pl(t.cutN,'stick')} in half. Go slow and be very careful, with Dad watching.`:''}`,sc:'parts'},
  {id:'plan',ch:'build',who:'team',n:0,t:'Draw your wall plan',l:'Full size on cardboard. Wax paper on top.',say:`Draw your design full size on cardboard. The bottom line is 18 inches long. The top line is 3 and 3 quarter inches above it.${hasUnder()?' The under line is 2 and a quarter inches below it.':''} Mark a dot every 2 and a quarter inches, then draw every stick. Tape wax paper on top, so the glue won't stick.`,sc:'plan',tiles:[['18"','bottom line'],['3¾"','up to the top line'],...(hasUnder()?[['2¼"','down to the under line']]:[]),['2¼"','between dots'],['🧻','wax paper on top']]},
  ...wallSteps(1),...wallSteps(2),
  {id:'dry',ch:'build',who:'connor',n:0,t:'Let the walls dry',l:'Clips on, hands off. 45 minutes. Snack time!',say:'Both walls are done! Leave the clips on and let them dry for 45 minutes. Snack time!',sc:'dry',tm:45},
  {id:'match',ch:'build',who:'team',n:0,t:'Peel and match',l:'Peel off the wax paper. Both walls should match.',say:'Peel the walls off the wax paper. Hold them back to back. They should match. Scrape off any glue blobs.',sc:'match'},
- {id:'stand',ch:'build',who:'team',n:4,t:'Stand them up',l:'4 floor sticks underneath. Nothing in the middle!',say:'Stand the walls up, doubled sides facing in. Glue 4 floor sticks underneath, at the ends and at the 4 and a half inch marks. Nothing in the middle! Dad holds the walls straight.',sc:'stand',tm:20},
- {id:'roof',ch:'build',who:'connor',n:2,t:'Roof braces',l:'2 sticks across the top.',say:'Glue 2 sticks across the top to hold the walls together. Check it is straight, not twisted.',sc:'roof',tm:30},
+ {id:'stand',ch:'build',who:'team',n:t.xf,t:'Stand them up',l:t.xf?`${pl(t.xf,'floor stick')} across, where your design shows green. Nothing in the middle!`:'Stand the walls up. Your design has no floor sticks.',say:t.xf?`Stand the walls up, doubled sides facing in. Glue ${pl(t.xf,'floor stick')} across underneath, at the green spots in your design. Nothing in the middle! Dad holds the walls straight.`:'Stand the walls up, doubled sides facing in. Your design has no floor sticks, so Dad holds the walls straight while the next sticks dry.',sc:'stand',tm:20},
+ ...(t.xr?[{id:'roof',ch:'build',who:'connor',n:t.xr,t:'Roof sticks',l:`${pl(t.xr,'stick')} across the top.`,say:`Glue ${pl(t.xr,'stick')} across the top, at the green spots in your design. Check it is straight, not twisted.`,sc:'roof',tm:30}]:[]),
  {id:'check',ch:'build',who:'connor',n:0,t:'Rule check',l:'Car gauge slides through. Bar gauge sits flat.',say:'Rule check! The car gauge should slide through. The bar gauge should sit flat in the middle gap.',sc:'check'},
  {id:'done',ch:'build',who:'connor',n:0,t:'Dry overnight',l:'You built a bridge! Let it dry.',say:'You built a bridge! Leave it on the table overnight to dry. Awesome job, builder!',sc:'done'},
  {id:'test',ch:'test',t:'The big test',l:'On competition day, a bucket hangs and fills with sand.',say:'Here is what happens on competition day, when you meet your pack. The leaders hang a bucket from the middle of your bridge and pour in sand. Tap pour sand to try it with your design!',sc:'test',act:'test'},
@@ -488,11 +498,12 @@ function wall(tf,n,stFn){GROUPS.forEach(g=>{const st=stFn(g);if(st==='hide')retu
 function bridge(o={}){const st=o.st||(()=>'n');
  wall(standT(2.25,1),[0,0,1],st);wall(standT(-2.25,-1),[0,0,1],st);
  const fs=o.floor||'n',rs=o.roof||'n';
- if(fs!=='hide')FLOOR.forEach(x=>stick([x-9,-0.19-T/2,-2.25],[x-9,-0.19-T/2,2.25],[0,1,0],fs));
- if(rs!=='hide')roofX().forEach(x=>stick([x-9,TH+0.19+T/2,-2.25],[x-9,TH+0.19+T/2,2.25],[0,1,0],rs))}
+ XA.forEach(i=>{const st=rowOf(i)===1?rs:fs;if(st==='hide')return;const [x,y]=xaXY(i);stick([x,y,-2.25],[x,y,2.25],[0,1,0],st)})}
 const SUPC='#5d7090';
 function design3D(){setGround(-3.43);board();supports();const C={bot:'cb',botS:'cb',top1:'ct',top2:'ct',web:'cw',web2:'cw'};bridge({st:g=>C[g],floor:'cf',roof:'cf'});
- lab('Wall 1',[-9.6,TH+0.6,2.25]);lab('Wall 2: the same',[-9.6,TH+0.6,-2.25]);lab('Sticks across 🟩',[-4.5,-0.7,0],'hot')}
+ const wy=x=>Math.max(0,...D.flatMap(([a,b])=>[a,b]).filter(i=>Math.abs(GX[i%9]-x)<0.01).map(i=>RY[rowOf(i)]))+0.35;
+ lab('Wall 1',[15.75-9,wy(15.75),2.25]);lab('Wall 2: the same',[4.5-9,wy(4.5),-2.25]);
+ if(XA.length){const s=XA.slice().sort((a,b)=>GX[a%9]-GX[b%9])[0],[x,y]=xaXY(s);lab('Sticks across 🟩',[x,y+0.2,0],'hot')}}
 function supports(h=3,z=0){box(2,h,6.5,SUPC,-9.5,-0.28-h/2,z);box(2,h,6.5,SUPC,9.5,-0.28-h/2,z)}
 function board(){box(24,0.15,10,'#c9a067',0,-3.28-0.075,0)}
 function bar(y=0.19){return box(1.5,1.5,6.4,'#d6342a',0,y+0.75,0)}
@@ -536,12 +547,12 @@ function build(s){if(!R)return;clear();let p=P[s.sc]||P.hero;auto=false;
  case'win':case'test':testScene();p=P.test;if(s.sc==='win')lab('Full bucket = 70 lb',[0,-3.2,5.6],'hot');break;
  case'meet':setGround(-3.43);board();supports();bridge();carObj=car(-30);carObj.visible=false;
   {const mid=p=>[(p[0]+p[2])/2-9,(p[1]+p[3])/2];if(G.top1.length){const m=mid(G.top1[0]);lab('Top beam',[m[0],TH+0.7,2.4])}lab('Bottom beam',[-6.75,-0.9,2.4]);
-  if(G.web.length){const m=mid(G.web[Math.min(1,G.web.length-1)]);lab('In-between sticks',[m[0],m[1],2.6],'hot')}lab('Roof brace',[roofX()[1]-9,TH+0.8,-1.5]);lab('Floor stick',[-4.5,-0.9,-1.6]);lab('Gap for the bar',[0,1.1,2.4],'red')}break;
+  if(G.web.length){const m=mid(G.web[Math.min(1,G.web.length-1)]);lab('In-between sticks',[m[0],m[1],2.6],'hot')}{const r=XA.find(i=>rowOf(i)===1),f=XA.find(i=>rowOf(i)!==1);if(r!=null){const [x,y]=xaXY(r);lab('Roof stick',[x,y+0.6,-1.5])}if(f!=null){const [x,y]=xaXY(f);lab('Floor stick',[x,y-0.6,-1.6])}}lab('Gap for the bar',[0,1.1,2.4],'red')}break;
  case'parts':{setGround(-0.28);const C={bot:'cb',botS:'cb',top1:'ct',top2:'ct',web:'cw',web2:'cw'},t=tally();bridge({st:g=>C[g],floor:'cf',roof:'cf'});
   const mid=p=>[(p[0]+p[2])/2-9,(p[1]+p[3])/2];
   if(G.top1.length)lab(`Top beams · ${t.top}`,[mid(G.top1[0])[0],TH+0.75,2.4]);lab(`Bottom beams · ${t.bot}`,[-6.75,-0.95,2.4]);
   if(G.web.length){const m=mid(G.web[Math.min(1,G.web.length-1)]);lab(`In-between · ${t.webT}`,[m[0],m[1],2.6],'hot')}
-  lab('Floor + roof · 6',[roofX()[1]-9,TH+0.8,-1.5]);p=P.parts;break}
+  if(XA.length){const [x,y]=xaXY(XA[0]);lab(`Across · ${t.xa}`,[x,y+(rowOf(XA[0])===1?0.6:-0.6),-1.5])}p=P.parts;break}
  case'layers':layersScene();p=P.layers;break;
  case'design':design3D();p=P.design;break;
  case'plan':break;
@@ -770,6 +781,7 @@ function planSVG(o={}){const Y=y=>TH-y,ids=new Set(D.flatMap(m=>[m[0],m[1]])),ad
   if(ly>1&&!br)h+=`<line class="mem2" ${L}/>`;
   if(o.edit)h+=`<line class="mhit" data-m="${i}" ${L}/>`;
   if(br)h+=`<text class="big" x="${f((x1+x2)/2)}" y="${f((y1+y2)/2+.22)}" text-anchor="middle">💥</text>`});
+ if(o.edit)XA.forEach(id=>{const [x,y]=pos(id);h+=`<rect class="xa" x="${f(x-.36)}" y="${f(y-.36)}" width=".72" height=".72" rx=".12"/>`});
  for(let id=0;id<(adv?27:18);id++){if(!okNode(id)||(!o.edit&&!ids.has(id)))continue;const [x,y]=pos(id);
   h+=`<circle class="dot${ids.has(id)?' on':''}${o.sel===id?' sel':''}" cx="${f(x)}" cy="${f(y)}" r="${o.sel===id?.32:.2}"/>`;
   if(o.edit)h+=`<circle class="nhit" data-n="${id}" cx="${f(x)}" cy="${f(y)}" r=".62"/>`}
@@ -780,40 +792,45 @@ function planSVG(o={}){const Y=y=>TH-y,ids=new Set(D.flatMap(m=>[m[0],m[1]])),ad
   xs(1).forEach(x=>h+=`<text x="${x}" y="-.42" text-anchor="middle">${fr(x)}"</text>`);
   h+=`<text x="19.1" y="${TH/2+.18}" text-anchor="middle">3¾"</text><line x1="19.1" y1="0" x2="19.1" y2="${TH/2-.4}" style="stroke:currentColor;stroke-width:.04;opacity:.5"/><line x1="19.1" y1="${TH/2+.4}" x2="19.1" y2="${TH}" style="stroke:currentColor;stroke-width:.04;opacity:.5"/>`}
  return h+'</svg>'}
-const dz={sel:null,anim:0,view:null,hist:[],adv:!!store.get('adv',false)};
-const LEG='<div class="dzleg"><span><i></i>1 layer</span><span><i class="two"></i>2 layers</span><span><i class="sq"></i>squeezed</span><span><i class="st"></i>stretched</span><span><i style="background:#5d7090;height:10px"></i>support</span></div>';
+const dz={sel:null,anim:0,view:null,hist:[],xm:false,adv:!!store.get('adv',false)};
+const LEG='<div class="dzleg"><span><i></i>1 layer</span><span><i class="two"></i>2 layers</span><span><i class="sq"></i>squeezed</span><span><i class="st"></i>stretched</span><span><i style="background:#5d7090;height:10px"></i>support</span><span><i style="background:#7cc49a;width:11px;height:11px"></i>stick across</span></div>';
 function dzDraw(){const el=$('#dz');if(el.hidden)return;const s=S[cur];
  if(s.sc==='plan'){el.innerHTML=`<div class="dzleg"><span>📏 Full size: bottom line 18", dots every 2¼"${hasUnder()?', under line 2¼" below':''}</span></div>`+planSVG({plan:1});return}
  el.innerHTML=LEG+planSVG(Object.assign({edit:1,sel:dz.sel},dz.view||{}))}
 function dzMsg(t,c){cardMsg(t,c)}
 function lerpC(a,b,k){const p=x=>[1,3,5].map(i=>parseInt(x.substr(i,2),16)),A=p(a),B=p(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('')}
 function updDesignCard(){const t=tally(),c=$('#dcount');if(c){c.textContent=`🪵 ${t.total}/50 sticks`;c.className='pill '+(t.total>50?'bad':'')}
- const iv=$('#dinv');if(iv){const rows=[['#ec8a6f','Bottom beams',t.bot],['#76a2ec','Top beams',t.top],['#f2c94c','In-between',t.webT],['#7cc49a','Across: floor + roof',6]].filter(r=>r[2]>0);
+ const iv=$('#dinv');if(iv){const rows=[['#ec8a6f','Bottom beams',t.bot],['#76a2ec','Top beams',t.top],['#f2c94c','In-between',t.webT],['#7cc49a','Across: wall to wall',t.xa]].filter(r=>r[2]>0||r[1].startsWith('Across'));
   iv.innerHTML=rows.map(([cl,b,n])=>`<li><span class="sw" style="background:${cl}"></span><b>${esc(b)}</b><span class="n">${n}</span></li>`).join('')+
   `<li class="tot"><span></span><b>Whole sticks ${t.total-t.cutN}${t.cutN?` · ✂️ cut ${t.cutN} in half`:''}</b><span class="n">${t.total}</span></li>`}
  const ad=$('#dadv');if(ad){const u=hasUnder();ad.textContent=dz.adv||u?'⬆️ Fewer dots':'⬇️ Dots under the road'}
+ const xb=$('#dxa');if(xb){xb.textContent=dz.xm?'✅ Done with sticks across':'🟩 Sticks across';xb.classList.toggle('on',dz.xm);xb.setAttribute('aria-pressed',dz.xm)}
+ $('#dz').classList.toggle('xm',dz.xm&&S[cur].sc==='design');
  const u=$('#dundo');if(u)u.disabled=!dz.hist.length}
-function commit(){store.set('design',D);G=groups(D);dz.view=null;dz.sel=null;makeS();updDesignCard();if(R&&S[cur].sc==='design'){clear();design3D()}const lb=$('#dlb');if(lb)lb.textContent='? lb';dzDraw()}
-function edit(fn){dz.hist.push(JSON.stringify(D));if(dz.hist.length>60)dz.hist.shift();fn();commit()}
+function commit(){XA=XA.filter(i=>D.some(m=>m[0]===i||m[1]===i));store.set('design',D);store.set('across',XA);G=groups(D);dz.view=null;dz.sel=null;makeS();updDesignCard();if(R&&S[cur].sc==='design'){clear();design3D()}const lb=$('#dlb');if(lb)lb.textContent='? lb';dzDraw()}
+function edit(fn){dz.hist.push(JSON.stringify({D,XA}));if(dz.hist.length>60)dz.hist.shift();fn();commit()}
 const hasM=(a,b)=>D.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
-function tapNode(id){if(dz.sel==null){dz.sel=id;dz.view=null;dzDraw();dzMsg('Now tap another dot.');return}
+function tapAcross(id){const used=D.some(m=>m[0]===id||m[1]===id);
+ if(!used){dzDraw();dzMsg('Put a wall stick on that dot first.','bad');return}
+ if(id%9===4&&rowOf(id)!==1){dzDraw();dzMsg('Keep the middle open! The loading bar and bucket go there.','bad');return}
+ const on=XA.includes(id);edit(()=>{XA=on?XA.filter(i=>i!==id):[...XA,id]});dzMsg(on?'Stick across removed.':'Stick across added. It joins wall 1 to wall 2.','ok')}
+function tapNode(id){if(dz.xm){tapAcross(id);return}if(dz.sel==null){dz.sel=id;dz.view=null;dzDraw();dzMsg('Now tap another dot.');return}
  const a=dz.sel;dz.sel=null;if(a===id){dzDraw();dzMsg('');return}
  if(isChord(a,id)){const r=rowOf(a),c0=Math.min(a,id)%9,c1=Math.max(a,id)%9,add=[];for(let c=c0;c<c1;c++)if(!hasM(r*9+c,r*9+c+1))add.push([r*9+c,r*9+c+1,1]);
   if(!add.length){dzDraw();dzMsg('That beam is already there. Tap it to change it.');return}
   edit(()=>D.push(...add));dzMsg(r?'Top beam added.':'Bottom beam added.','ok');return}
  const lo=Math.min(a,id),hi=Math.max(a,id);
  if(Math.abs(lo%9-hi%9)>1||rowOf(lo)+rowOf(hi)===3){dzDraw();dzMsg('Too long! One stick is only 4½ inches. Pick a closer dot.','bad');return}
- if(rowOf(hi)===2&&(lo%9===0||lo%9===8)){dzDraw();dzMsg('That would hit the support! Start under-road sticks one dot in.','bad');return}
  if(lo===4&&rowOf(hi)===1){dzDraw();dzMsg('Keep the bar slot open! The loading bar goes there.','bad');return}
  if(hasM(lo,hi)){dzDraw();dzMsg('Already there. Tap the stick to change it.');return}
  edit(()=>D.push([lo,hi,1]));dzMsg('Stick added.','ok')}
 function tapMem(i){const was=D[i][2];edit(()=>{if(was===1)D[i][2]=2;else D.splice(i,1)});dzMsg(was===1?'2 layers: stronger, but more sticks.':'Stick removed. Undo brings it back.')}
 const PART=i=>{const [a,b]=D[i];return isChord(a,b)?['bottom beam','top beam','under beam'][rowOf(a)]:'in-between stick'};
 const HOW={snap:'snapped',buckle:'bent sideways (buckled)',pull:'pulled its glue apart'};
-const WHY={wobbly:'It squishes, like the square bridge! Add sticks that make triangles.',loose:'One stick is loose at one end. Connect it, or tap it to take it off.',ends:'The bottom beam has to reach both supports.',bar:'Build the bottom beam across the middle. The bar sits there.'};
-function strength(){const r=an(),t=tally();if(!r.ok)return{ok:false,txt:'⚠️ '+WHY[r.why]};const lb=Math.round(r.pf);
+const WHY={apart:'The 2 walls will tip over! Tap 🟩 Sticks across and add at least 2, to hold them together.',wobbly:'It squishes, like the square bridge! Add sticks that make triangles.',loose:'One stick is loose at one end. Connect it, or tap it to take it off.',ends:'The bottom beam has to reach both supports.',bar:'Build the bottom beam across the middle. The bar sits there.'};
+function strength(){const r=XA.length<2?{ok:false,why:'apart'}:an(),t=tally();if(!r.ok)return{ok:false,txt:'⚠️ '+WHY[r.why]};const lb=Math.round(r.pf);
  return{ok:lb>=70&&t.total<=50,lb,txt:`${lb>150?'Holds 150+ lb':`Holds about ${lb} lb`} · ${t.total} sticks ${lb>=70?'✅':'⚠️ needs 70 lb'}${t.total>50?' · over 50!':''}`}}
-function dzTest(){if(dz.anim)return;dz.sel=null;const r=an(),t=tally(),lbEl=$('#dlb'),over=t.total>50?` Too many sticks: ${t.total}. Max is 50.`:'';
+function dzTest(){if(dz.anim)return;dz.sel=null;const r=an().ok&&XA.length<2?{ok:false,why:'apart'}:an(),t=tally(),lbEl=$('#dlb'),over=t.total>50?` Too many sticks: ${t.total}. Max is 50.`:'';
  if(!r.ok){dz.view=null;dzDraw();if(lbEl)lbEl.textContent='0 lb';dzMsg(WHY[r.why]+over,'bad');speakOne(WHY[r.why]);const sv=$('#dz svg');if(sv){sv.classList.remove('shake');void sv.offsetWidth;sv.classList.add('shake')}return}
  const target=Math.min(r.pf,150),k=0.75/(r.umax*target),t0=performance.now(),dur=2600,id=++dz.anim;
  const blue='#2f6fe0',red='#e0453a',wood='#d9a85c';
@@ -852,10 +869,10 @@ function render(){const s=S[cur];
  if(s.act==='drive'){const st=strength();x+=`<div class="msg ${st.ok?'ok':'bad'}">${esc(st.txt)}</div><div class="acts"><button class="act hot" id="drive">🚗 Drive through</button></div><div class="msg" id="cmsg"></div>`}
  if(s.act==='bend')x+=`<div class="acts"><button class="act hot" id="bend">👇 Bend it</button></div><div class="msg" id="cmsg"></div>`;
  if(s.act==='design')x+=`<div class="meta"><span class="pill" id="dcount"></span><span class="lb" id="dlb" style="font-size:clamp(40px,5vw,56px)">? lb</span></div><div class="msg" id="cmsg"></div>
-  <div class="acts"><button class="act hot" id="dtest">🪣 Test it!</button><button class="act" id="dundo">↶ Undo</button></div>
+  <div class="acts"><button class="act hot" id="dtest">🪣 Test it!</button><button class="act" id="dundo">↶ Undo</button><button class="act" id="dxa"></button></div>
   <div class="acts"><button class="act" id="dwar">Warren example</button><button class="act" id="dclr">🧹 Start blank</button><button class="act" id="dadv"></button></div>
   <h3 class="invh">Sticks you need · both walls</h3><ul class="inv" id="dinv"></ul><p class="small">Every stick is a whole 4½" stick, except halves that start a 2nd layer. Pretend test: real strength depends on your glue.</p>`;
- if(s.sc==='parts'){const t=tally();let rows=[['#ec8a6f','Bottom beams',t.bot,'Get stretched. Use the straightest sticks.'],['#76a2ec','Top beams',t.top,'Get squeezed.'],['#f2c94c','In-between sticks',t.webT,'Make triangles, so nothing squishes.'],['#7cc49a','Floor + roof',6,'Hold the 2 walls together.']];
+ if(s.sc==='parts'){const t=tally();let rows=[['#ec8a6f','Bottom beams',t.bot,'Get stretched. Use the straightest sticks.'],['#76a2ec','Top beams',t.top,'Get squeezed.'],['#f2c94c','In-between sticks',t.webT,'Make triangles, so nothing squishes.'],['#7cc49a','Sticks across',t.xa,'Hold the 2 walls together.']];
   if(t.total<50)rows.push(['var(--line)','Spares',50-t.total,'Keep them in case one breaks.']);
   rows=rows.filter(r=>r[2]>0);
   x+=`<ul class="rows">${rows.map(([c,b,n,w])=>`<li><span class="sw" style="background:${c}"></span><div><b>${esc(b)} · ${n}</b><span>${esc(w)}</span></div></li>`).join('')}</ul>`;
@@ -881,7 +898,7 @@ function render(){const s=S[cur];
  if(s.sc==='win'){test.load=70}
  build(s);
  if(s.sc==='win')setTest(70);
- const ov=s.sc==='design'||s.sc==='plan';$('#dz').hidden=!ov;$('#dz').classList.toggle('half',s.sc==='design');$('#hint').style.visibility=ov?'hidden':'';dz.anim=0;dz.sel=null;dz.view=null;if(ov)dzDraw();
+ const ov=s.sc==='design'||s.sc==='plan';$('#dz').hidden=!ov;$('#dz').classList.toggle('half',s.sc==='design');if(s.sc!=='design')dz.xm=false;$('#dz').classList.toggle('xm',dz.xm);$('#hint').style.visibility=ov?'hidden':'';dz.anim=0;dz.sel=null;dz.view=null;if(ov)dzDraw();
  wireCard(s);if(s.act==='design')updDesignCard()}
 function wireCard(s){
  const tb=$('#tmBtn');if(tb)tb.onclick=()=>startT(s.tm,s.t.replace(/^Wall \d: /,''));
@@ -890,9 +907,10 @@ function wireCard(s){
  const rd=$('#read');if(rd)rd.onclick=e=>{const li=e.target.closest('li[data-k]');if(li)readFrom(+li.dataset.k)};
  const bd=$('#bend');if(bd)bd.onclick=()=>{if(lay.run||!R)return;layReset();cardMsg('');bd.textContent='↺ Again'};
  const dt=$('#dtest');if(dt)dt.onclick=dzTest;
- const du=$('#dundo');if(du)du.onclick=()=>{if(!dz.hist.length||dz.anim)return;D=JSON.parse(dz.hist.pop());commit();dzMsg('Undone.')};
- const dw=$('#dwar');if(dw)dw.onclick=()=>{if(dz.anim)return;edit(()=>{D=WARREN_D.map(m=>[...m])});dzMsg('Warren example: 50 sticks. Change it any way you like!')};
- const dc=$('#dclr');if(dc)dc.onclick=()=>{if(dz.anim)return;edit(()=>{D=BLANK_D.map(m=>[...m])});dzMsg('Just a bottom beam. Add sticks to make triangles!')};
+ const du=$('#dundo');if(du)du.onclick=()=>{if(!dz.hist.length||dz.anim)return;{const h=JSON.parse(dz.hist.pop());D=h.D;XA=h.XA}commit();dzMsg('Undone.')};
+ const dw=$('#dwar');if(dw)dw.onclick=()=>{if(dz.anim)return;edit(()=>{D=WARREN_D.map(m=>[...m]);XA=autoXA(D)});dzMsg('Warren example: 50 sticks. Change it any way you like!')};
+ const dc=$('#dclr');if(dc)dc.onclick=()=>{if(dz.anim)return;edit(()=>{D=BLANK_D.map(m=>[...m]);XA=[]});dzMsg('Just a bottom beam. Add sticks to make triangles, then sticks across!')};
+ const dx=$('#dxa');if(dx)dx.onclick=()=>{if(dz.anim)return;dz.xm=!dz.xm;dz.sel=null;dzDraw();updDesignCard();dzMsg(dz.xm?'Tap a dot to put a stick across, from wall 1 to wall 2. Tap it again to take it off.':'')};
  const da=$('#dadv');if(da)da.onclick=()=>{if(dz.anim)return;if(hasUnder()){dzMsg('Take the under-road sticks off first.','bad');return}dz.adv=!dz.adv;store.set('adv',dz.adv);dz.sel=null;dzDraw();updDesignCard();dzMsg(dz.adv?'New dots under the road! Sticks there hang between the supports.':'')};
  const pu=$('#push');if(pu)pu.onclick=()=>{if(tri.run||!R)return;triReset();cardMsg('');pu.textContent='↺ Again'};
  const po=$('#pour');if(po)po.onclick=pour;
