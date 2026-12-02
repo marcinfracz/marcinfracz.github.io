@@ -294,17 +294,23 @@ body{margin:0;background:var(--wall);color:var(--ink);font:15px/1.45 Inter,syste
 @media(max-width:700px){.fly{bottom:calc(100% + 8px);right:2px}.fly::before{top:100%;left:0;right:0;height:12px}}
 /* move windows by their title bar on laptop and tablet; phones stay fixed */
 @media(min-width:701px){.winbar{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.winbar button{cursor:pointer}.win.dragging .winbar{cursor:grabbing}}
-/* headshot easter egg: a quick glitch into a styled version and back */
+/* headshot easter egg: the round frame stays put; only a soft-edged styled layer glitches in the middle */
 .photo{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
-.photo.glitch{animation:ph-glitch .16s steps(2,end) 1}
+.ph{position:relative;display:block;overflow:hidden;isolation:isolate;cursor:default}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.ph-base{transition:filter .12s ease}
+.ph-egg{opacity:0;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse 62% 72% at 50% 46%,#000 58%,transparent 80%);mask-image:radial-gradient(ellipse 62% 72% at 50% 46%,#000 58%,transparent 80%)}
+.ph.on .ph-base{filter:blur(2.5px) saturate(.85) brightness(1.04)}
+.ph.on .ph-egg{opacity:1}
+.ph-egg.glitch{animation:ph-glitch .18s steps(2,end) 1}
 @keyframes ph-glitch{
- 0%{transform:translate(0,0);filter:none;clip-path:inset(0 0 0 0 round 50%)}
- 20%{transform:translate(-4px,1px) skewX(-6deg);filter:brightness(1.9) contrast(1.6) hue-rotate(40deg);clip-path:inset(12% 0 48% 0)}
- 40%{transform:translate(5px,-2px);filter:saturate(3) hue-rotate(-60deg);clip-path:inset(52% 0 8% 0)}
- 60%{transform:translate(-2px,0) skewX(8deg);filter:invert(.85) brightness(1.4);clip-path:inset(30% 0 30% 0)}
- 80%{transform:translate(3px,1px);filter:brightness(2.2);clip-path:inset(0 0 0 0 round 50%)}
- 100%{transform:none;filter:none;clip-path:inset(0 0 0 0 round 50%)}}
-@media(prefers-reduced-motion:reduce){.photo.glitch{animation:none}}
+ 0%{transform:translateX(0);filter:none;clip-path:inset(0 0 0 0)}
+ 20%{transform:translateX(-5px);filter:brightness(1.6) contrast(1.4) hue-rotate(40deg);clip-path:inset(14% 0 50% 0)}
+ 40%{transform:translateX(6px);filter:saturate(2.4) hue-rotate(-60deg);clip-path:inset(54% 0 10% 0)}
+ 60%{transform:translateX(-3px);filter:contrast(1.8) brightness(1.3);clip-path:inset(30% 0 32% 0)}
+ 80%{transform:translateX(3px);filter:brightness(1.8);clip-path:inset(4% 0 70% 0)}
+ 100%{transform:none;filter:none;clip-path:inset(0 0 0 0)}}
+@media(prefers-reduced-motion:reduce){.ph-egg.glitch{animation:none}.ph-base{transition:none}}
 @media(prefers-reduced-motion:reduce){.thumb,.cards,.line,.card{transition:none}}
 </style>
 
@@ -362,7 +368,7 @@ body{margin:0;background:var(--wall);color:var(--ink);font:15px/1.45 Inter,syste
     <div class="winbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>Welcome</span></div>
     <div class="body">
       <div class="hero">
-        <img class="photo" id="photo" src="assets/headshots/pro-blue-gray-avatar.jpg" alt="Marcin Fracz" draggable="false">
+        <span class="photo ph" id="photo"><img class="ph-base" src="assets/headshots/pro-blue-gray-avatar.jpg" alt="Marcin Fracz" draggable="false"><img class="ph-egg" alt="" aria-hidden="true" draggable="false"></span>
         <div>
           <p class="name">Marcin Fracz <small class="tag"><span class="sep">· </span>Automotive product, strategy and transformation executive<span class="sep"> ·</span> <span class="yrs">20+ years in the U.S., Mexico and China</span></small></p>
           <h1 class="line" id="line"></h1>
@@ -702,37 +708,38 @@ document.querySelectorAll("#menus [data-act]").forEach(b => b.addEventListener("
 }
 </script>
 <script>
-/* headshot easter egg: hover glitches into a styled version and back; 10 quick taps open the Kids page */
+/* headshot easter egg: hover glitches a styled layer in and out inside the still frame; 10 quick taps open the Kids page */
 (function(){
-  var img = document.getElementById("photo"); if (!img) return;
-  var ORIG = img.getAttribute("src"), N = 20, last = 0, timer = 0, busy = false, hovering = false;
+  var box = document.getElementById("photo"); if (!box) return;
+  var egg = box.querySelector(".ph-egg"); if (!egg) return;
+  var N = 20, last = 0, timer = 0, busy = false, hovering = false;
   var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
   var cache = {};
   function url(n){ return "assets/headshots/egg/e" + (n < 10 ? "0" : "") + n + ".webp"; }
-  function pick(){ var n; do { n = 1 + Math.floor(Math.random() * N); } while (n === last && N > 1); last = n; return n; }
+  function pick(){ var n; do { n = 1 + Math.floor(Math.random() * N); } while (n === last && N > 1); return n; }
   function load(n){
     if (!cache[n]) cache[n] = new Promise(function(res, rej){ var i = new Image(); i.onload = function(){ res(i.src); }; i.onerror = rej; i.src = url(n); });
     return cache[n];
   }
-  function jolt(){ if (reduce) return; img.classList.remove("glitch"); void img.offsetWidth; img.classList.add("glitch"); }
+  function jolt(){ if (reduce) return; egg.classList.remove("glitch"); void egg.offsetWidth; egg.classList.add("glitch"); }
   function glitch(){
     if (busy) return; busy = true;
-    var n = pick();
+    var n = pick(); last = n;
     load(n).then(function(src){
-      jolt();
-      setTimeout(function(){ img.src = src; }, reduce ? 0 : 60);
+      egg.src = src;
+      box.classList.add("on"); jolt();
       setTimeout(function(){ jolt(); }, reduce ? 420 : 300);
-      setTimeout(function(){ img.src = ORIG; busy = false; load(pick()); last = n; }, reduce ? 500 : 360);
+      setTimeout(function(){ box.classList.remove("on"); busy = false; load(pick()); }, reduce ? 500 : 380);
     }).catch(function(){ busy = false; });
   }
   function loop(){ if (!hovering) return; glitch(); timer = setTimeout(loop, 900 + Math.random() * 900); }
-  img.addEventListener("pointerenter", function(e){
+  box.addEventListener("pointerenter", function(e){
     if (e.pointerType !== "mouse" || reduce) return;
     hovering = true; clearTimeout(timer); load(pick()); timer = setTimeout(loop, 250);
   });
-  img.addEventListener("pointerleave", function(e){ if (e.pointerType !== "mouse") return; hovering = false; clearTimeout(timer); });
+  box.addEventListener("pointerleave", function(e){ if (e.pointerType !== "mouse") return; hovering = false; clearTimeout(timer); });
   var taps = 0, lastTap = 0;
-  img.addEventListener("click", function(e){
+  box.addEventListener("click", function(e){
     var now = Date.now(); taps = (now - lastTap < 1500) ? taps + 1 : 1; lastTap = now;
     if (taps >= 10) { taps = 0; location.href = "kids/"; return; }
     if (e.pointerType === "touch" || e.pointerType === "pen" || reduce || !hovering) glitch();
