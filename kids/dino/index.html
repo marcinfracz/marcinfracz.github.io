@@ -18,7 +18,7 @@ html,body{height:100%}
 body{background:var(--earth);color:var(--bone);font-family:var(--mono);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none}
 #app{position:relative;height:100%;width:100%;overflow:hidden}
 #view{display:block;width:100%;height:100%;touch-action:none}
-.hud{position:absolute;top:0;left:0;right:0;display:flex;gap:14px;align-items:center;justify-content:space-between;
+.hud{position:absolute;top:0;left:0;right:0;display:flex;gap:14px;align-items:flex-start;justify-content:space-between;
   padding-block:10px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));
   pointer-events:none;font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-shadow:0 1px 3px rgba(0,0,0,.7)}
 .stat{display:flex;flex-direction:column;gap:3px;min-width:0}
@@ -112,9 +112,39 @@ body{background:var(--earth);color:var(--bone);font-family:var(--mono);overflow:
 .credit{font-size:11px;color:var(--dust);opacity:.8}
 .back{color:var(--bone);text-decoration:underline;text-underline-offset:3px}
 #keys{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom, 0px));font-size:11px;letter-spacing:.06em;color:var(--bone);opacity:.8;background:rgba(27,23,20,.55);padding:4px 10px;border-radius:999px;pointer-events:none;white-space:nowrap}
-/* laptops and desktops: keyboard first, smaller touch buttons tucked in the corner */
-@media (hover:hover) and (pointer:fine){ .pad,#dash{transform:scale(.82);transform-origin:bottom right} }
+/* laptops and desktops: keyboard first, so touch buttons hide until the screen is actually touched (body.touch) */
+@media (hover:hover) and (pointer:fine){ body:not(.touch) .pad,body:not(.touch) #dash,body:not(.touch) #joyHint{display:none!important} }
 @media (hover:none),(pointer:coarse){ #keys{display:none} }
+body.touch #keys{display:none}
+#keys{max-width:calc(100% - 32px);white-space:normal;text-align:center}
+/* pause button (top right, HUD makes room for it), resting MOVE ring for the left thumb, pause menu */
+.hud{padding-right:calc(max(16px, env(safe-area-inset-right, 0px)) + 56px)}
+#pauseBtn{position:absolute;top:8px;right:max(16px, env(safe-area-inset-right, 0px));width:44px;height:44px;border-radius:50%;border:2px solid var(--bone);
+  background:rgba(27,23,20,.55);color:var(--bone);cursor:pointer;padding:0;place-items:center;touch-action:manipulation;display:none}
+#pauseBtn svg{width:16px;height:16px;display:block}
+#pauseBtn:focus-visible{outline:3px solid var(--lava);outline-offset:3px}
+#joyHint{position:absolute;left:calc(max(16px, env(safe-area-inset-left, 0px)) + 6px);bottom:calc(24px + env(safe-area-inset-bottom, 0px));width:100px;height:100px;border-radius:50%;
+  border:2px dashed rgba(241,231,208,.45);background:rgba(27,23,20,.25);color:rgba(241,231,208,.75);pointer-events:none;place-items:center;text-align:center;
+  font-family:var(--display);font-size:14px;letter-spacing:.04em;line-height:1.1;display:none;transition:opacity .2s}
+#joyHint small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;opacity:.85}
+#app.playing #pauseBtn,#app.playing #joyHint{display:grid}
+#app.paused #pauseBtn{visibility:hidden}
+#joy:not([hidden]) ~ #joyHint{opacity:0}
+@media (pointer:coarse) and (min-width:700px){ #joyHint{width:116px;height:116px} }
+/* your-dino card and boss card stack in one column, so they never overlap each other or the minimap */
+#sidecol{position:absolute;top:104px;left:max(16px, env(safe-area-inset-left, 0px));max-width:calc(100% - 150px);display:flex;flex-direction:column;align-items:flex-start;gap:8px;pointer-events:none}
+#sidecol>#me,#sidecol>#boss{position:static;max-width:100%;box-sizing:border-box}
+/* short landscape phones: smaller MOVE ring tucked lower, nest button drops below the dino */
+@media (max-height:500px){ #joyHint{width:84px;height:84px;bottom:calc(12px + env(safe-area-inset-bottom, 0px))} #build{bottom:calc(16px + env(safe-area-inset-bottom, 0px))} }
+a.alt{text-decoration:none;display:inline-block}
+#pausev{z-index:100;background:rgba(10,14,12,.92);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);overflow-y:auto;overscroll-behavior:contain;
+  padding-top:max(20px, env(safe-area-inset-top, 0px));padding-bottom:max(20px, env(safe-area-inset-bottom, 0px))}
+#pausev .card{gap:12px}
+#pausev h1{font-size:clamp(34px,8vw,52px)}
+#pausev .ctl{display:flex;flex-direction:column;gap:6px}
+#pausev .rules{grid-template-columns:7.4em 1fr}
+#pausev .ctl-keys{order:2} #pausev .ctl-touch{order:3}
+@media (pointer:coarse){ #pausev .ctl-touch{order:1} }
 /* big tablets: slightly larger touch buttons */
 @media (pointer:coarse) and (min-width:700px){ .pad,#dash{transform:scale(1.12);transform-origin:bottom right} }
 </style>
@@ -127,8 +157,10 @@ body{background:var(--earth);color:var(--bone);font-family:var(--mono);overflow:
   </div>
   <canvas id="mini" width="192" height="192" role="button" tabindex="0" aria-label="Open the valley map"></canvas>
   <div class="minicap">Tap for map</div>
+  <div id="sidecol">
   <div id="me"><b id="tierName">Velociraptor</b><div class="bar"><i id="growBar"></i></div><span id="meGrow"></span><span id="meNest"></span><span id="meKeys"></span></div>
   <div id="boss" hidden><b id="bossName"></b><span id="bossState"></span><div class="bar"><i id="bossHp" class="hp"></i></div></div>
+  </div>
   <div id="toast" hidden></div>
   <div id="status" hidden></div>
   <div id="joy" hidden><i id="knob"></i></div>
@@ -138,7 +170,9 @@ body{background:var(--earth);color:var(--bone);font-family:var(--mono);overflow:
   <button id="ptera" class="pad" type="button" aria-label="Call the Pteranodon"><svg viewBox="0 0 64 34" aria-hidden="true" fill="currentColor"><path d="M23 17 L13 2 L39 15 Z"/><ellipse cx="29" cy="18" rx="9" ry="3.4"/><path d="M36 16 L43 12 L45.5 13 L39.5 19 Z"/><path d="M44.5 12 L63 15.5 L44.5 14.8 Z"/><path d="M43.5 12.2 L34 5.5 L45.8 11.6 Z"/><path d="M25 19.5 L6 30 L33 20.5 Z"/><path d="M21 18.5 L13 20.5 L21 19.8 Z"/></svg><b id="pteraN">3</b></button>
   <button id="bite" class="pad" type="button" aria-label="Bite">BITE</button>
   <div id="hurt"></div>
-  <div id="keys">WASD move · Shift sprint · Space leap · J bite · F Pteranodon · M map</div>
+  <div id="joyHint" aria-hidden="true"><span>MOVE<small>drag here</small></span></div>
+  <div id="keys">WASD/arrows move · Q/E turn · Shift sprint · Space leap · J bite · F Pteranodon · B nest · M map · Esc pause</div>
+  <button id="pauseBtn" type="button" aria-label="Pause" title="Pause (Esc or P)"><svg viewBox="0 0 16 16" aria-hidden="true" fill="currentColor"><rect x="3" y="2" width="3.6" height="12" rx="1"/><rect x="9.4" y="2" width="3.6" height="12" rx="1"/></svg></button>
 
   <div class="overlay" id="start">
     <div class="card">
@@ -189,6 +223,38 @@ body{background:var(--earth);color:var(--bone);font-family:var(--mono);overflow:
       <div class="score" id="final">0</div>
       <p id="detail"></p>
       <div class="row"><button class="go" id="again" type="button">Try again</button><span class="small" id="bestOver"></span></div>
+      <a class="small back" href="../">&larr; Back to Kids games</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="pausev" hidden role="dialog" aria-modal="true" aria-labelledby="pauseTitle">
+    <div class="card">
+      <div class="eyebrow">The valley is frozen</div>
+      <h1 id="pauseTitle">Paused</h1>
+      <div class="row"><button class="go" id="resume" type="button">Resume</button><button class="alt" id="restart" type="button">Start over</button><a class="alt" id="backKids" href="../">&larr; Back to Kids games</a></div>
+      <div class="ctl ctl-keys"><div class="eyebrow">Keyboard</div>
+        <dl class="rules">
+          <dt>Move</dt><dd>W A S D or the arrow keys</dd>
+          <dt>Look</dt><dd>Drag with the mouse. Q and E turn the camera</dd>
+          <dt>Sprint</dt><dd>Hold Shift</dd>
+          <dt>Leap</dt><dd>Space</dd>
+          <dt>Bite</dt><dd>J</dd>
+          <dt>Pteranodon</dt><dd>F, three times per game</dd>
+          <dt>Nest</dt><dd>B builds or upgrades it when you have the sticks</dd>
+          <dt>Map</dt><dd>M opens and closes it, Esc closes it</dd>
+          <dt>Pause</dt><dd>Esc or P. Press again to resume</dd>
+          <dt>Start</dt><dd>Enter on the title and game-over screens</dd>
+          <dt>Numbers</dt><dd>Number keys do nothing in this game. On a number pad with Num Lock off, 8 4 6 2 act as the arrow keys and move you</dd>
+        </dl></div>
+      <div class="ctl ctl-touch"><div class="eyebrow">Touch</div>
+        <dl class="rules">
+          <dt>Move</dt><dd>Left thumb: drag anywhere on the left half (the MOVE ring)</dd>
+          <dt>Look</dt><dd>Right thumb: drag on the right half</dd>
+          <dt>Buttons</dt><dd>Bottom right: LEAP, BITE, SPRINT (hold) and the Pteranodon</dd>
+          <dt>Nest</dt><dd>Its button pops up in the middle when you can build</dd>
+          <dt>Map</dt><dd>Tap the minimap, top right</dd>
+          <dt>Pause</dt><dd>The pause button, top right corner</dd>
+        </dl></div>
     </div>
   </div>
 </div>
@@ -1191,7 +1257,7 @@ function spawnMeteor(x,z){ const gy=Math.max(heightAt(x,z),0)+.2;
   scene.add(ring,disc,rock,trail); G.meteors.push({x,z,t:0,dur:2.3,ring,disc,rock,trail,parts:[ring,disc,rock,trail]}); }
 
 function die(cause,killer){
-  const g=G; g.p.dead=true; g.dead=cause; running=false; setStatus(''); $('boss').hidden=true;
+  const g=G; g.p.dead=true; g.dead=cause; running=false; app.classList.remove('playing'); setStatus(''); $('boss').hidden=true;
   $('build').hidden=true; const pd=g.p.d, h=Math.max(heightAt(g.p.x,g.p.z),0); burst(g.p.x,h+.6,g.p.z,'#b8321f',40,4,4); pd.spd=0;
   if(killer || cause.includes('lava')) pd.gone=true; else if(pd.model) playOnce(pd,'death',1); else pd.root.rotation.z=1.4;
   if(killer){ killer.spd=0; playOnce(killer,'attack',1.1); }
@@ -1319,6 +1385,7 @@ renderer.shadowMap.autoUpdate=false;
 function trackFps(dt){ if(!running || qLevel>=3) return; fpsT+=dt; fpsAcc+=dt; fpsN++;
   if(fpsT>3){ const fps=fpsN/fpsAcc; fpsT=fpsAcc=fpsN=0; if(fps<38) setQuality(qLevel+1); } }
 function frame(ts){
+  if(menuPaused){ last=ts; if(pauseDirty){ pauseDirty=false; renderer.render(scene,camera); } requestAnimationFrame(frame); return; }
   const raw=(ts-last)/1000||0, dt=Math.min(.1,raw); last=ts; clock+=dt; frameN++;   // up to 0.1 s per step, so slow phones don't play in slow motion
   if(G){
     if(running && !paused){ update(dt); trackFps(raw); }
@@ -1330,8 +1397,24 @@ function frame(ts){
   renderer.render(scene,camera); requestAnimationFrame(frame);
 }
 function resize(){ const w=app.clientWidth, h=app.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/Math.max(1,h); camera.updateProjectionMatrix(); }
-function begin(){ closeMap(); reset(false); $('start').hidden=true; $('over').hidden=true; running=true; joy=null; look=null; joyV={x:0,y:0}; $('joy').hidden=true; lookIdle=9; fpsT=fpsAcc=fpsN=0; }
+function begin(){ closeMap(); reset(false); app.classList.add('playing'); $('start').hidden=true; $('over').hidden=true; running=true; joy=null; look=null; joyV={x:0,y:0}; $('joy').hidden=true; lookIdle=9; fpsT=fpsAcc=fpsN=0; }
 $('play').addEventListener('click',begin); $('again').addEventListener('click',begin);
+// ---- pause menu: pause button, Esc or P; also pauses when the tab is hidden ----
+let menuPaused=false, pauseDirty=false;
+const canPause=()=>running && G && !G.p.dead;
+function pauseGame(){ if(menuPaused||!canPause()) return; if(mapOpen) closeMap(); menuPaused=paused=true;
+  joy=null; look=null; joyV={x:0,y:0}; $('joy').hidden=true; sprintOn(false); for(const k in keys) keys[k]=false;
+  app.classList.add('paused'); $('pausev').hidden=false; $('resume').focus(); }
+function resumeGame(){ if(!menuPaused) return; menuPaused=paused=false; app.classList.remove('paused'); $('pausev').hidden=true; last=performance.now(); }
+function startOver(){ menuPaused=paused=false; app.classList.remove('paused'); $('pausev').hidden=true; last=performance.now(); begin(); }
+$('pauseBtn').addEventListener('click',pauseGame);
+$('resume').addEventListener('click',resumeGame); $('restart').addEventListener('click',startOver);
+addEventListener('keydown',e=>{ const k=e.key.toLowerCase();   // capture phase: runs before the game's own key handler
+  if(menuPaused){ if((k==='escape'||k==='p') && !e.repeat){ e.preventDefault(); resumeGame(); } e.stopPropagation(); return; }
+  if(((k==='escape' && !mapOpen) || k==='p') && !e.repeat && canPause()){ e.preventDefault(); e.stopPropagation(); pauseGame(); } },true);
+document.addEventListener('visibilitychange',()=>{ if(document.hidden) pauseGame(); });
+addEventListener('resize',()=>{ pauseDirty=true; });
+addEventListener('pointerdown',e=>{ if(e.pointerType==='touch'||e.pointerType==='pen') document.body.classList.add('touch'); },true);
 addEventListener('resize',resize); resize();
 if(matchMedia('(pointer: coarse)').matches) setQuality(1);   // phones and tablets start one step lighter
 async function loadModels(){
