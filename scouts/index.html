@@ -61,7 +61,7 @@ a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .more a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .more a span{color:var(--accent)}
 .more svg{width:28px;height:28px;flex:none}
-/* Card clips: real gameplay, muted loop, only plays while the card is on screen; reduced motion keeps the still frame */
+/* Card clips: real gameplay, muted loop, plays only while the card is hovered, focused or tapped; reduced motion keeps the still frame */
 .thumb{position:relative;overflow:hidden}
 .thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s ease}
 .thumb video.on{opacity:1}
@@ -172,13 +172,6 @@ a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
             <span class="play">Open &rarr;</span>
           </div>
         </a>
-        <div class="card soon" aria-hidden="true">
-          <div class="thumb">More projects coming</div>
-          <div class="info">
-            <span class="meta">Project 2</span>
-            <h2>Coming soon</h2>
-          </div>
-        </div>
       </div>
       <nav class="more" aria-label="More pages"><a href="../kids/"><svg viewBox="0 0 28 28" aria-hidden="true"><rect width="28" height="28" rx="7" fill="#e3ebf8"/><rect x="5" y="9.5" width="18" height="10" rx="5" fill="#2563eb"/><path d="M10 12.2v4.6M7.7 14.5h4.6" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/><circle cx="17.6" cy="13.2" r="1.1" fill="#fff"/><circle cx="19.6" cy="15.8" r="1.1" fill="#fff"/></svg>Kids Game Lab <span>&rarr;</span></a></nav>
     </div>
@@ -188,16 +181,38 @@ a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 (function(){ var el=document.getElementById('clock'); function t(){ try{ el.textContent=new Date().toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}); }catch(e){} } t(); setInterval(t,30000); })();
 </script>
 <script>
-/* gameplay clips: load when near the screen, play while visible, pause when not; reduced motion keeps the still */
+/* gameplay clips: a card shows its still and plays its clip only while hovered with a mouse or focused from the keyboard; on touch, the first tap plays it and the second opens it; one clip at a time; reduced motion keeps the still */
 (function(){
-  var vids=[].slice.call(document.querySelectorAll('.thumb video[data-src]'));
+  var cards=[].slice.call(document.querySelectorAll('a.card')).filter(function(c){ return c.querySelector('.thumb video[data-src]'); });
   var still=matchMedia('(prefers-reduced-motion: reduce)');
-  function load(v){ if(v.src) return; v.src=v.getAttribute('data-src'); v.addEventListener('playing',function(){ v.classList.add('on'); }); }
-  function go(v,vis){ if(still.matches){ v.pause(); v.classList.remove('on'); return; } if(vis){ load(v); var p=v.play(); if(p&&p.catch) p.catch(function(){}); } else if(v.src){ v.pause(); } }
-  if(!('IntersectionObserver' in window)){ vids.forEach(function(v){ go(v,true); }); return; }
-  var io=new IntersectionObserver(function(es){ es.forEach(function(e){ go(e.target,e.isIntersecting); }); },{rootMargin:'120px'});
-  vids.forEach(function(v){ io.observe(v); });
-  if(still.addEventListener) still.addEventListener('change',function(){ vids.forEach(function(v){ go(v,true); }); });
+  var active=null, downType='', wasActive=false;
+  function vid(c){ return c.querySelector('.thumb video'); }
+  function stop(c){ var v=vid(c); v.classList.remove('on'); if(v.src){ v.pause(); try{ v.currentTime=0; }catch(e){} } if(active===c) active=null; }
+  function start(c){
+    if(still.matches) return;
+    if(active&&active!==c) stop(active);
+    var v=vid(c); active=c;
+    if(!v.src){ v.src=v.getAttribute('data-src'); v.addEventListener('playing',function(){ if(active===c) v.classList.add('on'); }); }
+    else if(!v.paused) { v.classList.add('on'); }
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    if(v.readyState>2) v.classList.add('on');
+  }
+  cards.forEach(function(c){
+    c.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') start(c); });
+    c.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse'&&active===c) stop(c); });
+    c.addEventListener('pointerdown',function(e){ downType=e.pointerType; wasActive=(active===c); });
+    c.addEventListener('focusin',function(){ var k=false; try{ k=c.matches(':focus-visible'); }catch(e){} if(k) start(c); });
+    c.addEventListener('focusout',function(){ if(active===c&&downType!=='touch'&&downType!=='pen') stop(c); });
+    c.addEventListener('click',function(e){
+      var t=downType; downType='';
+      if((t==='touch'||t==='pen')&&!still.matches&&!wasActive){ e.preventDefault(); start(c); }
+    });
+  });
+  /* a tap outside the playing card stops it */
+  document.addEventListener('pointerdown',function(e){ if(active&&!active.contains(e.target)&&e.pointerType!=='mouse') stop(active); },true);
+  /* a clip that scrolls off the screen stops */
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(!x.isIntersecting&&active===x.target) stop(x.target); }); }); cards.forEach(function(c){ io.observe(c); }); }
+  if(still.addEventListener) still.addEventListener('change',function(){ if(still.matches&&active) stop(active); });
 })();
 </script>
 <script>
