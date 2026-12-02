@@ -292,6 +292,8 @@ body{margin:0;background:var(--wall);color:var(--ink);font:15px/1.45 Inter,syste
 @media(max-width:700px){.wpgrid{grid-template-columns:repeat(3,minmax(0,1fr))}.drop{min-width:210px}.menu:last-child .drop{left:auto;right:-60px}.dock .fly a{width:72px}}
 @media(min-width:701px){.fly{left:calc(100% + 8px)}.fly::before{right:100%;top:0;bottom:0;width:14px}}
 @media(max-width:700px){.fly{bottom:calc(100% + 8px);right:2px}.fly::before{top:100%;left:0;right:0;height:12px}}
+/* move windows by their title bar on laptop and tablet; phones stay fixed */
+@media(min-width:701px){.winbar{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.winbar button{cursor:pointer}.win.dragging .winbar{cursor:grabbing}}
 /* headshot easter egg: a quick glitch into a styled version and back */
 .photo{-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .photo.glitch{animation:ph-glitch .16s steps(2,end) 1}
@@ -735,6 +737,47 @@ document.querySelectorAll("#menus [data-act]").forEach(b => b.addEventListener("
     if (taps >= 10) { taps = 0; location.href = "kids/"; return; }
     if (e.pointerType === "touch" || e.pointerType === "pen" || reduce || !hovering) glitch();
   });
+})();
+</script>
+<script>
+/* move windows by their title bar (laptop and tablet only), kept inside the screen */
+(function(){
+  const wide = matchMedia("(min-width:701px)");
+  const top0 = () => { const m = document.querySelector(".menubar"); return m ? m.getBoundingClientRect().bottom : 0; };
+  function off(w){ return [+(w.dataset.dx || 0), +(w.dataset.dy || 0)]; }
+  function put(w, x, y){ w.dataset.dx = x; w.dataset.dy = y; w.style.translate = (x || y) ? x + "px " + y + "px" : ""; }
+  function fit(w, x, y){
+    const [ox, oy] = off(w), r = w.getBoundingClientRect();
+    const L = r.left - ox, T = r.top - oy, W = innerWidth, H = innerHeight, t = top0();
+    const x1 = -L, x2 = W - r.width - L, y1 = t - T, y2 = H - r.height - T;
+    x = Math.min(Math.max(x1, x2), Math.max(Math.min(x1, x2), x));
+    y = Math.min(Math.max(y1, y2), Math.max(Math.min(y1, y2), y));
+    return [Math.round(x), Math.round(y)];
+  }
+  document.querySelectorAll(".win").forEach(w => {
+    const bar = w.querySelector(".winbar"); if (!bar) return;
+    let s = null;
+    bar.addEventListener("pointerdown", e => {
+      if (!wide.matches || e.button !== 0 || e.target.closest("button,a,input")) return;
+      e.preventDefault();
+      const [ox, oy] = off(w);
+      s = {id: e.pointerId, x: e.clientX - ox, y: e.clientY - oy};
+      try { bar.setPointerCapture(e.pointerId); } catch (_) {}
+      w.classList.add("dragging");
+    });
+    bar.addEventListener("pointermove", e => {
+      if (!s || e.pointerId !== s.id) return;
+      put(w, ...fit(w, e.clientX - s.x, e.clientY - s.y));
+    });
+    const end = e => { if (!s || e.pointerId !== s.id) return; s = null; w.classList.remove("dragging"); };
+    bar.addEventListener("pointerup", end); bar.addEventListener("pointercancel", end);
+  });
+  const refit = () => document.querySelectorAll(".win").forEach(w => {
+    if (!wide.matches) { put(w, 0, 0); return; }
+    if (w.offsetParent !== null && (+w.dataset.dx || +w.dataset.dy)) put(w, ...fit(w, ...off(w)));
+  });
+  addEventListener("resize", refit);
+  if (wide.addEventListener) wide.addEventListener("change", refit);
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script>if (!window.__mfMe) { (function () { var s = document.createElement("script"); s.type = "module"; s.src = "https://static.cloudflareinsights.com/beacon.min.js"; s.setAttribute("data-cf-beacon", '{"token": "18aafd4fcbc5429e9148c50c5ca2d470"}'); document.body.appendChild(s); })(); }</script><!-- End Cloudflare Web Analytics -->
