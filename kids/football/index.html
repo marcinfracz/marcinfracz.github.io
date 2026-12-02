@@ -293,6 +293,31 @@ h1,h2,h3{font-family:var(--head);font-weight:800;font-style:italic;text-transfor
 .joy.aim{border-color:var(--amber);box-shadow:0 0 0 4px rgba(255,182,39,.55),0 0 26px rgba(255,182,39,.55);animation:aimPulse 1.2s ease-in-out infinite}
 .joy.aim .joy-knob::after{content:"AIM";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--head);font-weight:800;font-style:italic;font-size:1.05rem;color:#1b1404}
 @keyframes aimPulse{50%{box-shadow:0 0 0 7px rgba(255,182,39,.25),0 0 34px rgba(255,182,39,.7)}}
+/* Pause button + menu, device-aware controls */
+.board{grid-template-columns:1fr auto 1fr auto;position:sticky;top:env(safe-area-inset-top,0px);z-index:4}
+.pz{display:grid;place-items:center;min-width:52px;min-height:44px;border-left:1px solid #1d2742;background:#0b1120;touch-action:manipulation}
+.pz i{display:flex;gap:5px}.pz i::before,.pz i::after{content:"";width:5px;height:18px;border-radius:2px;background:var(--amber)}
+.pz:hover{background:#141c30}
+a.btn{display:block;text-align:center;text-decoration:none;font-family:var(--head)}
+.pzm{display:grid;gap:8px}
+.pzk{display:grid;gap:7px;border-top:1px solid var(--line);padding-top:12px}
+.pzk .lbl{margin-top:4px}
+.pzk div{display:grid;grid-template-columns:104px 1fr;gap:10px;align-items:center;font-size:.9rem;line-height:1.25}
+.pzk .k{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:5px 6px;text-align:center;font-family:var(--head);font-weight:800;font-size:.85rem;color:var(--chalk)}
+.khint{display:none}
+.kbui .khint{display:flex;flex-wrap:wrap;gap:6px 12px;max-width:260px;font-size:.82rem;color:var(--muted);font-weight:600}
+.khint kbd{font-family:var(--head);font-weight:800;font-size:.85rem;color:var(--chalk);background:var(--panel2);border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:0 6px;margin-right:5px}
+.kbui .joy,.kbui .ab-btn,.kbui .rcvs{display:none}
+@media (orientation:portrait){.tui .pad{margin-inline:calc(50% - 50vw);padding-inline:max(12px,env(safe-area-inset-left,0px)) max(12px,env(safe-area-inset-right,0px))}}
+@media (orientation:landscape) and (min-width:600px){
+ .tui .gwrap{max-width:none;display:grid;grid-template-columns:150px minmax(0,1fr) 196px;column-gap:14px;align-items:start}
+ .tui .board{grid-column:1/-1;grid-row:1}
+ .tui .dd{grid-column:2;grid-row:2}.tui .cvbox{grid-column:2;grid-row:3}.tui .tip{grid-column:2;grid-row:4}.tui .gfoot{grid-column:2;grid-row:5}
+ .tui .pad{display:contents}
+ .tui .joy{grid-column:1;grid-row:3;align-self:end;justify-self:center}
+ .tui .acts{grid-column:3;grid-row:3;align-self:end;justify-content:center}
+ .tui .rcvs{justify-content:center}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 
@@ -585,8 +610,11 @@ function learnView(){
  </div>`}
 
 // ---------- modal / toast ----------
-function showModal(h){modal.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;modal.hidden=false}
-function closeModal(){modal.hidden=true;modal.innerHTML=''}
+function showModal(h,k){modal.innerHTML=`<div class="sheet" role="dialog" aria-modal="true">${h}</div>`;modal.hidden=false;modal.dataset.k=k||'';syncFreeze()}
+function closeModal(){modal.hidden=true;modal.innerHTML='';modal.dataset.k='';syncFreeze()}
+// Pause: the game loop is frozen while the pause menu (or How to play) is open during a game
+function isFrozen(){return !!G&&!modal.hidden&&(modal.dataset.k==='pause'||modal.dataset.k==='help')}
+function syncFreeze(){const f=isFrozen();if(!AC)return;try{if(f&&AC.state==='running'){AC.suspend();AC._pz=1}else if(!f&&AC._pz){AC._pz=0;if(S&&!S.mute)AC.resume()}}catch(e){}}
 let tt;function toast(m){const t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,2200)}
 function showHelp(){showModal(`<span class="lbl">How to play</span><h2>Play every down</h2>
  <p>Your team runs toward the <b>top</b> of the field. Get the ball into the end zone at the top to score a touchdown.</p>
@@ -597,8 +625,21 @@ function showHelp(){showModal(`<span class="lbl">How to play</span><h2>Play ever
  <div><span class="k" style="background:var(--red)">TACKLE</span><span>On defense, dive at the ball carrier when you're close.</span></div>
  <div><span class="k" style="color:var(--blue)">Blue line</span><span>Where the play starts (line of scrimmage).</span></div>
  <div><span class="k" style="color:#ffd400">Yellow line</span><span>Reach it for a first down and 4 new tries.</span></div></div>
- <p style="color:var(--muted)">Keyboard: arrow keys or WASD to move, Space to jump, P to pass, X to tackle, Enter to snap.</p>
- <button class="btn wide" data-act="close">Let's play</button>`)}
+ <p style="color:var(--muted)">Keyboard: arrow keys or WASD to move, Space to jump, P to pass, X to tackle, Enter to snap, Esc or M to pause.</p>
+ <button class="btn wide" data-act="close">Let's play</button>`,'help')}
+function pauseHTML(){const k=(a,b)=>`<div><span class="k">${a}</span><span>${b}</span></div>`;
+ return `<span class="lbl">Timeout</span><h2>Game paused</h2>
+ <div class="pzm"><button class="btn wide" data-act="resume">Resume</button><button class="btn ghost wide" data-act="restart">Start over</button>
+ <button class="btn ghost wide" data-act="mute" id="muteP">${S.mute?'Sound off':'Sound on'}</button><a class="btn ghost wide" href="../">Back to Kids games</a></div>
+ <div class="pzk"><span class="lbl">Keyboard</span>
+ ${k('Arrows / WASD','Run with your player. When punting, move the aim marker.')}${k('Shift','Hold to sprint (uses stamina).')}${k('Space','Jump: hurdle a tackler, or knock down a pass on defense.')}
+ ${k('1 2 3 4 5','Throw to that receiver: 1 to receiver 1, 2 to receiver 2, 3 to receiver 3, 4 to receiver 4, 5 to receiver 5 (the number over his head). Top-row keys and the number pad both work. 0 and 6 to 9 do nothing.')}
+ ${k('P or F','Throw to the most open receiver.')}${k('J','Juke (side-step) while carrying the ball.')}${k('X or T','Tackle (defense).')}${k('Q','Switch to the defender closest to the ball.')}
+ ${k('Enter','Snap or Ready, Next play, Kick the punt, Skip intro.')}${k('Esc or M','Pause and resume. P is already used for passing.')}
+ <span class="lbl">Touch</span>
+ ${k('Stick (left)','Drag the gold knob to run or to aim a punt.')}${k('Buttons (right)','1 to 5 throw to that receiver. Sprint (hold), Juke, Jump, Tackle, Switch. Big buttons snap, punt, kick, pick a play and go to the next play.')}
+ ${k('Field','Tap a receiver to throw to him. Drag on the field to aim a punt.')}${k('II','Pause button, top right of the scoreboard.')}</div>`}
+function pauseGame(){if(!G||!modal.hidden)return;for(const k in keys)setKey(k,0);joyEnd();showModal(pauseHTML(),'pause');const r=modal.querySelector('[data-act="resume"]');if(r)r.focus()}
 
 // ---------- roster/store actions ----------
 const trainCost=c=>Math.round(30+Math.pow(Math.max(1,c.ovr-50),1.55)*3);
@@ -699,13 +740,13 @@ function finish(){if(!G||G.phase==='celebrate'||G.phase==='final')return;const w
  G.hype=1;G.banner=`${W.abbr} WINS ${Math.max(G.us,G.them)}–${Math.min(G.us,G.them)}`;G.bannerC=win?'#ffb627':'#e8566c';
  const homeWon=W===hm;cheer(4.5,homeWon?.2:.08);tune(hashS(W.id)+5,4.8,'maj');const cols=[W.c1,W.c2,'#ffb627','#ffffff'];for(let i=0;i<90;i++)FX.push({x:CW/2+(rnd()-.5)*CW*.8,y:CH*.3,vx:(rnd()-.5)*300,vy:-80-rnd()*220,life:2+rnd(),c:pick(cols),s:3,g:260,sq:1});
  setTip(homeWon?`<b>Final!</b> The ${hm.name} crowd goes wild as the ${W.mascot} celebrate the win.`:`<b>Final!</b> The ${W.name} fans who made the trip are celebrating. The home crowd goes quiet.`);
- setActs();updateHUD();setTimeout(()=>{if(G&&G.phase==='celebrate')finishResults()},5200)}
+ setActs();updateHUD();setTimeout(function fr(){if(G&&G.phase==='celebrate'){if(isFrozen())return setTimeout(fr,250);finishResults()}},5200)}
 
 function startGame(){const g=S.schedule[S.week],s=school(S.school),o=school(g.opp),lvl=S.stadiumLvl;
  let oo=g.off,od=g.def;const hb=(g.home&&!g.bowl)?lvl:0;if(!g.home&&!g.bowl){oo+=2;od+=2}
  G={oppId:g.opp,home:g.home,bowl:!!g.bowl,venue:g.bowl?'Cascade Dome':g.home?s.stadium:o.stadium,hb,oo,od,us:0,them:0,clock:TOTAL,
   ot:false,otRound:0,otCount:0,conv:false,poss:'us',los:25,down:1,togo:10,phase:'pre',yds:0,c:{fd:0,td:0,fg:0,def:0,quiz:0},clockEv:null,next:null,deadT:0,banner:'',bannerC:'#fff'};
- buildCrowd();buildSide();buildGameDOM();prePlay();G.phase='pregame';G.pg={t:0,i:-1};pgPrep();setActs();setTimeout(()=>{const i=document.getElementById('intro');if(i){i.classList.add('out');setTimeout(()=>{i.hidden=true},600)}},1500);
+ buildCrowd();buildSide();buildGameDOM();prePlay();G.phase='pregame';G.pg={t:0,i:-1};pgPrep();setActs();const g0=G;setTimeout(()=>{if(G!==g0)return;const i=document.getElementById('intro');if(i){i.classList.add('out');setTimeout(()=>{i.hidden=true},600)}},1500);
  setTip('<b>Pregame.</b> Both teams run out of their tunnels, then your starters are introduced with their walk-up songs. Tap <b>Skip intro</b> to go straight to kickoff.');
  if(!S.seenHelp){S.seenHelp=true;save();showHelp()}}
 
@@ -713,16 +754,17 @@ function buildGameDOM(){const s=school(S.school),o=school(G.oppId),[c1,c2]=skinC
  app.innerHTML=`<div class="gwrap">
  <div class="board"><div class="side">${crest(s,30)}<span class="ab">${s.abbr}</span><span class="pts num" id="sUs">0</span><i class="poss" id="pUs"></i></div>
  <div class="mid"><span class="lbl" id="sQ">Q1</span><span class="clk num" id="sClk">4:00</span></div>
- <div class="side"><i class="poss" id="pThem"></i><span class="pts num" id="sThem">0</span><span class="ab">${o.abbr}</span>${crest(o,30)}</div></div>
+ <div class="side"><i class="poss" id="pThem"></i><span class="pts num" id="sThem">0</span><span class="ab">${o.abbr}</span>${crest(o,30)}</div><button class="pz" data-act="pause" aria-label="Pause game" title="Pause (Esc)"><i></i></button></div>
  <div class="dd"><span id="dd"></span><span class="venue">${G.bowl?'Evergreen Bowl · ':''}${G.venue}</span></div>
  <div class="cvbox"><canvas id="cv"></canvas><div class="walk" id="walk" hidden></div><div class="intro" id="intro"><div>${crest(s,84)}<b>${s.name}</b></div><span>VS</span><div>${crest(o,84)}<b>${o.name}</b></div><p>${G.bowl?'Evergreen Bowl · ':''}${G.venue}</p></div></div>
  <div class="tip" id="tip"></div>
- <div class="pad"><div class="joy" id="joy" aria-label="Movement stick"><div class="joy-knob" id="knob"></div></div>
+ <div class="pad"><div class="khint" id="khint" aria-hidden="true"></div><div class="joy" id="joy" aria-label="Movement stick"><div class="joy-knob" id="knob"></div></div>
   <div class="acts" id="acts"></div></div>
  <div class="gfoot"><button data-act="help">How to play</button><button data-act="mute" id="muteB">${S.mute?'Sound off':'Sound on'}</button><button data-act="forfeitAsk">Leave game</button></div></div>`;
  cv=document.getElementById('cv');ctx=cv.getContext('2d');sizeCanvas();window.scrollTo(0,0);
  if(!raf)raf=requestAnimationFrame(loop)}
-function sizeCanvas(){if(!cv)return;const w=cv.parentElement.clientWidth||360;const h=Math.round(clamp((window.innerHeight||800)-440,260,w*1.3));DPR=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);cv.style.height=h+'px';CW=w;CH=h;FOC=BACK*CW/24;HZ=CH*.66-CAMH*CW/24;SC=FOC/BACK}
+function sizeCanvas(){if(!cv)return;const w=cv.parentElement.clientWidth||360;let h=Math.round(clamp((window.innerHeight||800)-440,260,w*1.3));
+ if(sideUI()){const av=(window.innerHeight||800)-(cv.getBoundingClientRect().top+window.scrollY)-8;h=Math.round(Math.min(w*1.3,av-120>=240?av-120:Math.max(200,av)))}DPR=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(w*DPR);cv.height=Math.round(h*DPR);cv.style.height=h+'px';CW=w;CH=h;FOC=BACK*CW/24;HZ=CH*.66-CAMH*CW/24;SC=FOC/BACK}
 function buildCrowd(){const s=school(S.school),o=school(G.oppId),hm=(G.home||G.bowl)?s:o;const cols=[hm.c1,hm.c1,hm.c2,hm.c1,o.c1,'#d9d4c7','#8a93a6','#2a2f3a','#c94f4f'];crowd=[];
  for(const side of[-1,1])for(let y=-22;y<=128;y+=1.02)for(let r=0;r<11;r++)crowd.push({x:side<0?-7.4-r*1.95:FW+7.4+r*1.95,y:y+(r%2)*.55,z:.8+r*1.55,c:pick(cols),sk:pick(SKT),p:rnd()*6});
  for(let x=-26;x<=FW+26;x+=1.02)for(let r=0;r<11;r++)crowd.push({x:x+(r%2)*.55,y:124.5+r*1.95,z:.8+r*1.55,c:pick(cols),sk:pick(SKT),p:rnd()*6});
@@ -749,7 +791,12 @@ function setActs(){const el=document.getElementById('acts');if(!el||!G)return;co
  else if(ph==='aim')h=big('kickAim','Kick it','Punt to the marker')+big('cancelAim','Back','',1);
  else if(ph==='half')h=big('skipShow','Skip to quiz','',1);
  else if(ph==='kick')h='<span class="lbl">The kick is up…</span>';
- el.innerHTML=h;updateHUD()}
+ el.innerHTML=h;updateHUD();keyHint()}
+// Small keys hint shown instead of the touch controls on mouse + keyboard computers
+function keyHint(){const el=document.getElementById('khint');if(!el||!G)return;const ph=G.phase,K=(k,t)=>`<span><kbd>${k}</kbd>${t}</span>`,h=[];
+ if(ph==='live'){h.push(K('Arrows','Run'));if(P&&P.off==='us'){if(P.rcvOn)h.push(K('1–5','Throw'),K('P','Most open'));else h.push(K('J','Juke'),K('Space','Jump'))}else h.push(K('X','Tackle'),K('Q','Switch'),K('Space','Jump'));h.push(K('Shift','Sprint'))}
+ else if(ph==='aim')h.push(K('Arrows','Aim'),K('Enter','Kick'));else if(ph==='pre')h.push(K('Enter',G.poss==='us'?'Snap':'Ready'));else if(ph==='dead')h.push(K('Enter','Next'));else if(ph==='pregame')h.push(K('Enter','Skip intro'));
+ h.push(K('Esc','Pause and all keys'));el.innerHTML=h.join('')}
 const halfLeft=()=>G.clock>HALF?G.clock-HALF:G.clock;
 function tick(t){const b=G.clock;G.clock=Math.max(0,G.clock-t);if(b>HALF&&G.clock<=HALF){G.clock=HALF;return'half'}return G.clock<=0?'end':null}
 function changePoss(side,y){G.poss=side;G.los=clamp(Math.round(y),1,99);G.down=1;G.togo=Math.min(10,side==='us'?100-G.los:G.los)}
@@ -992,13 +1039,13 @@ function finishResults(){if(G.phase==='final')return;const win=G.us>G.them,g=S.s
  <div class="lines">${line(`Yards gained (${G.yds})`,yd)}${line('First downs',G.c.fd)}${line('Touchdowns',G.c.td)}${line('Field goals',G.c.fg)}${line('Punt targets',G.c.punt||0)}${line('Defensive stops',G.c.def)}${line(win?'Win bonus':'Effort bonus',res)}${line('Bowl victory',bowl)}
  ${mult>1?`<div><span>Stadium + uniform bonus</span><span class="num">×${mult.toFixed(2)}</span></div>`:''}${line('Halftime quiz',G.c.quiz)}<div class="tot"><span>Coins earned</span><span class="num">+${total}</span></div></div>
  ${S.week===9&&S.schedule[9]&&!S.schedule[9].res?'<p style="margin:0;color:var(--amber);font-weight:700">Bowl eligible! A bowl game has been added to your schedule.</p>':''}
- <button class="btn wide" data-act="endGame">Continue</button>`)}
+ <button class="btn wide" data-act="endGame">Continue</button><a class="btn ghost wide" href="../">Back to Kids games</a>`)}
 
 // ---------- drawing ----------
 function confetti(){const cols=[...skinColors(S.skin),'#ffb627','#ffffff'];for(let i=0;i<70;i++)FX.push({x:CW/2+(rnd()-.5)*CW*.6,y:CH*.35,vx:(rnd()-.5)*260,vy:-80-rnd()*200,life:1.6+rnd(),c:pick(cols),s:3,g:260,sq:1})}
 function pj(x,y,z=0){const d=Math.max(.6,y-(cam.y-BACK)),k=FOC/d;return[CW/2+(x-cam.x)*k,HZ+(CAMH-z)*k,k,d]}
 const fzOf=d=>clamp(CAMH/d,.08,1);
-function loop(ts){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(ts-(lastT||ts))/1000);lastT=ts;if(!G||!ctx)return;
+function loop(ts){raf=requestAnimationFrame(loop);const dt=Math.min(.05,(ts-(lastT||ts))/1000);lastT=ts;if(!G||!ctx)return;if(isFrozen()){lastT=0;return}
  if(G.phase==='live'&&P&&!P.over){stepPlay(dt/2);if(P&&!P.over&&G.phase==='live')stepPlay(dt/2)}
  else if(G.phase==='kick'&&P&&!P.over)stepKick(dt);
  else if(G.phase==='dead'){G.deadT-=dt;if(G.deadT<=0&&G.next){const n=G.next;G.next=null;n()}}
@@ -1193,11 +1240,19 @@ for(const ev of['pointerup','pointercancel','lostpointercapture'])document.addEv
 document.addEventListener('contextmenu',e=>{if(G&&e.target.closest('.pad,.cvbox'))e.preventDefault()});
 const KM={ArrowUp:'up',KeyW:'up',ArrowDown:'down',KeyS:'down',ArrowLeft:'left',KeyA:'left',ArrowRight:'right',KeyD:'right'};
 document.addEventListener('keydown',e=>{if(!G||!modal.hidden)return;if(KM[e.code]){e.preventDefault();setKey(KM[e.code],1);return}
- if(e.code==='Space'){e.preventDefault();GA.jump()}else if(e.code==='KeyP'||e.code==='KeyF')GA.pass();else if(/^Digit[1-5]$/.test(e.code))GA.throw(+e.code.slice(5)-1);else if(e.code==='ShiftLeft'||e.code==='ShiftRight')setKey('sprint',1);else if(e.code==='KeyJ')GA.juke();else if(e.code==='KeyQ')GA.switch();else if(e.code==='KeyX'||e.code==='KeyT')GA.tackle();
+ if(e.code==='Space'){e.preventDefault();GA.jump()}else if(e.code==='KeyP'||e.code==='KeyF')GA.pass();else if(/^(Digit|Numpad)[1-5]$/.test(e.code))GA.throw(+e.code.slice(-1)-1);else if(e.code==='ShiftLeft'||e.code==='ShiftRight')setKey('sprint',1);else if(e.code==='KeyJ')GA.juke();else if(e.code==='KeyQ')GA.switch();else if(e.code==='KeyX'||e.code==='KeyT')GA.tackle();
  else if(e.code==='Enter'){if(G.phase==='pre')GA.snap();else if(G.phase==='dead')GA.next();else if(G.phase==='aim')GA.kickAim();else if(G.phase==='pregame')GA.skipPre()}});
+document.addEventListener('keydown',e=>{if(!G||e.repeat||(e.code!=='Escape'&&e.code!=='KeyM'))return;const k=modal.dataset.k;if(modal.hidden){e.preventDefault();pauseGame()}else if(k==='pause'||(k==='help'&&e.code==='Escape')){e.preventDefault();closeModal()}});
 document.addEventListener('keyup',e=>{if(KM[e.code])setKey(KM[e.code],0);if(e.code==='ShiftLeft'||e.code==='ShiftRight')setKey('sprint',0)});
 window.addEventListener('blur',()=>{for(const k in keys)setKey(k,0)});
 window.addEventListener('resize',()=>{if(G)sizeCanvas()});
+// Device-aware controls: touch screens get the stick + buttons, mouse+keyboard computers get a keys hint
+const UIR=document.documentElement,mq=q=>!!(window.matchMedia&&matchMedia(q).matches);
+function uiMode(){// keyboard mode: a fine pointer (or none at all) and no touch screen; an iPad with a keyboard still has touch, so it keeps the touch controls
+ const kb=!UIR.classList.contains('touched')&&(mq('(hover:hover) and (pointer:fine)')||mq('(pointer:none)'))&&!mq('(any-pointer:coarse)')&&!(navigator.maxTouchPoints>0);UIR.classList.toggle('kbui',kb);UIR.classList.toggle('tui',!kb);if(G)sizeCanvas()}
+function sideUI(){return UIR.classList.contains('tui')&&mq('(orientation:landscape) and (min-width:600px)')}
+uiMode();document.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&!UIR.classList.contains('touched')){UIR.classList.add('touched');uiMode()}},true);
+for(const q of['(pointer:fine)','(any-pointer:coarse)'])try{matchMedia(q).addEventListener('change',uiMode)}catch(e){}
 
 // ---------- actions ----------
 function leaveGame(){joyEnd();G=null;P=null;cv=null;ctx=null;FX=[];for(const k in keys)keys[k]=0}
@@ -1207,7 +1262,9 @@ const A={
  buyFac:v=>{const f=FAC.find(x=>x.id===v);if(!f)return;const l=facLvl(v),cost=facCost(f);if(l>=FMAX||S.coins<cost)return;S.coins-=cost;S.fac=S.fac||{};S.fac[v]=l+1;save();render();toast(`${f.name} upgraded to level ${l+1}`)},
  kickoff:()=>startGame(),
  help:()=>showHelp(),
- mute:()=>{S.mute=!S.mute;save();const b=document.getElementById('muteB');if(b)b.textContent=S.mute?'Sound off':'Sound on'},
+ mute:()=>{S.mute=!S.mute;save();for(const id of['muteB','muteP']){const b=document.getElementById(id);if(b)b.textContent=S.mute?'Sound off':'Sound on'}},
+ pause:()=>pauseGame(), resume:()=>closeModal(),
+ restart:()=>{if(!G)return;closeModal();leaveGame();startGame()},
  endGame:()=>{leaveGame();closeModal();tab='hub';render();window.scrollTo(0,0)},
  forfeitAsk:()=>showModal(`<h2>Leave this game?</h2><p style="color:var(--muted)">It counts as a loss and you earn no coins.</p><div class="row"><button class="btn" data-act="forfeit">Leave and take the loss</button><button class="btn ghost" data-act="close">Keep playing</button></div>`),
  forfeit:()=>{const g=S.schedule[S.week];g.res={us:G.us,them:Math.max(G.them,G.us+1),win:false};leagueWeek(g.res.us,g.res.them,g.opp);S.losses++;S.week++;addBowl();save();leaveGame();closeModal();tab='hub';render()},
