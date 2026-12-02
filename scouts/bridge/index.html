@@ -338,6 +338,29 @@ details.more[open] summary{margin-bottom:8px}
 @media(max-width:420px){.hb{padding:0 9px;font-size:15px}h1{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.next.nudge{animation:none}}
 #tipsSheet>div{width:min(900px,100%)}
+/* v18: one control group with a steady Next, step button while the steps are hidden, waits for the voice, Scouts link and First step */
+.hl{display:flex;align-items:center;gap:10px;min-width:0}
+.hl h1{white-space:nowrap}
+a.hb.home{display:inline-flex;align-items:center;text-decoration:none}
+.navrow{justify-content:center}
+.next{flex:none;width:250px;min-width:0;max-width:none;margin-left:0;padding:0 14px}
+.fab{position:absolute;left:10px;bottom:10px;z-index:5;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:calc(100% - 20px)}
+.fab[hidden]{display:none}
+.fab .act{box-shadow:0 2px 8px #0003;white-space:nowrap}
+.fabm{background:var(--lab);color:var(--ink);font:600 15px Fredoka,sans-serif;padding:6px 12px;border-radius:12px;box-shadow:0 2px 8px #0002;max-width:min(420px,100%)}
+.fabm:empty{display:none}
+.fabm.ok{color:var(--green)}.fabm.bad{color:var(--red)}
+body.vwait .card .acts .act.hot{display:none}
+body.vwait .card .acts:has(.act.hot)::before{content:"🔊 Listen first. Your button comes next.";font:600 16px Fredoka,sans-serif;color:var(--ink2);min-height:56px;display:flex;align-items:center}
+@media(max-width:820px){.next{width:220px;padding:0 12px}.navrow{gap:8px}}
+@media(max-width:620px){.fab{bottom:62px}main.hide .hint{top:62px}}
+@media(max-width:520px){.next{flex:1 1 0;width:auto;padding:0 8px;font-size:18px}.next .lg{display:none}}
+@media(max-width:1100px){#toStart .tx,.pk{display:none}}
+@media(max-width:900px){.pk{display:none}}
+@media(max-width:900px){.home .tx{display:none}}
+@media(max-width:700px){.hb .tx{display:none}.hb{padding:0 11px}}
+@media(max-width:480px){.hl{gap:8px}}
+
 .tiphelp{margin:-6px 0 0}
 .tipwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
 .tips li{cursor:pointer;border-radius:14px;padding-left:8px;padding-right:8px;transition:background .15s}
@@ -390,8 +413,9 @@ details.more[open] summary{margin-bottom:8px}
 </head>
 <body>
 <header class="pad">
-  <h1>Pack 1034 <span>Bridge Lab</span></h1>
+  <div class="hl"><a class="hb home" href="../" aria-label="Back to Scouts projects" title="Back to Scouts projects">🏠<span class="tx">Scouts</span></a><h1><span class="pk">Pack 1034 </span><span>Bridge Lab</span></h1></div>
   <div class="hbtns">
+    <button class="hb" id="toStart" aria-label="Go back to the first step" title="Go back to the first step">⏮<span class="tx">First step</span></button>
     <span class="meter" id="meter" title="Sticks glued">🪵 0/50</span>
     <button class="hb" id="openBoard" aria-label="Leaderboard">🏆<span class="tx">Leaderboard</span></button>
     <button class="hb" id="openDad" aria-label="Parent">🧑<span class="tx">Parent</span></button>
@@ -400,7 +424,7 @@ details.more[open] summary{margin-bottom:8px}
   </div>
 </header>
 <main>
-  <div class="stage" id="stage"><div class="labs" id="labs"></div><div class="hint" id="hint">👆 Drag to spin · ✋ to move · + − to zoom</div><div class="dz" id="dz" hidden></div><button class="paneBtn" id="showPane" aria-label="Show the steps">◀ Show steps</button>
+  <div class="stage" id="stage"><div class="labs" id="labs"></div><div class="hint" id="hint">👆 Drag to spin · ✋ to move · + − to zoom</div><div class="dz" id="dz" hidden></div><button class="paneBtn" id="showPane" aria-label="Show the steps">◀ Show steps</button><div class="fab" id="fab" hidden><div class="fabm" id="fabm"></div><button class="act hot" id="fabBtn"></button></div>
   <div class="vc" id="vc"><button id="vSplit" aria-label="Bigger 3D or bigger plan" title="Bigger 3D / bigger plan" hidden>⬍</button><button id="vMove" aria-pressed="false" aria-label="Move mode: drag to slide the bridge" title="Move: drag slides the bridge">✋</button><button id="vOut" aria-label="Zoom out" title="Zoom out">−</button><button id="vIn" aria-label="Zoom in" title="Zoom in">+</button><button id="vHome" aria-label="Reset the view" title="Reset the view">🎯</button></div></div>
   <section class="card pad" id="card" aria-live="polite"></section>
 </main>
@@ -900,7 +924,8 @@ const splitS=t=>t.split(/(?<=[.!?])\s+/).filter(Boolean);
 function pickVoice(){try{const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_)?/i.test(v.lang));voice=vs.find(v=>/natural|aria|jenny|guy|google us english|samantha/i.test(v.name))||vs.find(v=>/en-us/i.test(v.lang))||vs[0]||null}catch(e){}}
 if(canSpeak){pickVoice();try{speechSynthesis.onvoiceschanged=pickVoice}catch(e){}}
 function hlS(k){document.querySelectorAll('#read li').forEach(li=>li.classList.toggle('now',!Q.one&&+li.dataset.k===k))}
-function playBtn(){const b=$('#play'),on=Q.state==='play';b.textContent=on?'⏸':'▶';b.setAttribute('aria-label',on?'Pause':(Q.state==='paused'?'Keep reading':'Read this step'))}
+let vT=0;function gate(){const w=voiceOn&&!Q.one&&Q.state==='play';document.body.classList.toggle('vwait',w);clearTimeout(vT);if(w){const left=Q.sents.slice(Q.k).join(' ').length;vT=setTimeout(()=>{document.body.classList.remove('vwait');syncFab()},(left/(12*SPD)+4)*1000)}if(typeof syncFab==='function')syncFab()}
+function playBtn(){gate();const b=$('#play'),on=Q.state==='play';b.textContent=on?'⏸':'▶';b.setAttribute('aria-label',on?'Pause':(Q.state==='paused'?'Keep reading':'Read this step'))}
 function sayNext(){const g=Q.gen;if(Q.k>=Q.sents.length){Q.state='idle';hlS(-1);playBtn();return}
  try{const u=new SpeechSynthesisUtterance(Q.sents[Q.k].replace(/\p{Extended_Pictographic}/gu,''));if(voice)u.voice=voice;u.rate=.98*SPD;u.pitch=1.05;
   u.onend=()=>{if(g!==Q.gen||Q.state!=='play')return;Q.k++;sayNext()};u.onerror=u.onend;
@@ -1070,7 +1095,7 @@ function dadSheet(){$('#tmpl').innerHTML=layoutSVG();
   .map(([i,b,t])=>`<li><span class="ic">${i}</span><div><b>${esc(b)}</b><span>${esc(t)}</span></div></li>`).join('')}
 
 /* ---------------- card + nav ---------------- */
-function setPane(h){document.querySelector('main').classList.toggle('hide',h);store.set('paneHide',h);requestAnimationFrame(fitDz);if(!h){const f=$('#fold');if(f)f.focus()}else $('#showPane').focus()}
+function setPane(h){document.querySelector('main').classList.toggle('hide',h);store.set('paneHide',h);requestAnimationFrame(fitDz);syncFab();if(!h){const f=$('#fold');if(f)f.focus()}else $('#showPane').focus()}
 function resetAll(){dz.hist=[];D=WARREN_D.map(m=>[...m]);XA=autoXA(D);dz.adv=false;store.set('adv',false);commit()}
 let cur=Math.min(Math.max(0,store.get('i4',0)|0),S.length-1);
 const WHO={connor:'Scout does it',team:'Scout + Parent',dad:'Parent'};
@@ -1114,7 +1139,7 @@ function render(){const s=S[cur];
  const used=Math.ceil(BUILD.filter(i=>i<cur).reduce((a,i)=>a+(S[i].n||0),0));$('#meter').textContent=`🪵 ${used}/50`;
  $('#back').disabled=cur===0;
  const nx=$('#next'),ns=S[cur+1],nc=ns&&ns.ch!==s.ch?CH.find(c=>c[0]===ns.ch):null;nx.disabled=cur===S.length-1;
- nx.textContent=cur===S.length-1?'All set! 🎉':nc?`Next: ${nc[1]} ${nc[2]} ▶`:bi>=0?'Done! Next ▶':'Next ▶';
+ nx.innerHTML=cur===S.length-1?'All set! 🎉':nc?`<span class="lg">Next: </span>${nc[1]} ${esc(nc[2])} ▶`:bi>=0?'Done! <span class="lg">Next </span>▶':'Next ▶';nx.setAttribute('aria-label',nx.textContent.trim());
  store.set('i4',cur);
  test.id=(test.id||0)+1;if(s.act==='test'){test.load=0;test.phase='idle'}
  if(s.sc==='win'){test.load=70}
@@ -1156,7 +1181,13 @@ function pour(){const po=$('#pour'),r=an(),pf=r.ok?r.pf:5;
   if(first){cardMsg(`CRACK at ${lb} lb. It needs 70. Go back to 🧩 Design and make it stronger.`,'bad');speakOne(`Crack! It broke at ${lb} pounds. Go back to design and make it stronger.`)}
   else{cardMsg(`CRACK at ${lb} lb! Then the lightest bridge that held 70 wins.`,'bad');speakOne('Crack! That is what happens to every bridge on competition day. The lightest bridge that held the bucket wins.')}};
  requestAnimationFrame(step)}
-function go(i,talk=true){if(i<0||i>=S.length)return;stopV();cur=i;render();if(talk&&voiceOn)readFrom(0)}
+function go(i,talk=true){if(i<0||i>=S.length)return;stopV();cur=i;const w=talk&&voiceOn&&(canSpeak||CLIPS.size>0);document.body.classList.toggle('vwait',w);render();if(w)readFrom(0);syncFab()}
+function syncFab(){const f=$('#fab'),b=$('#fabBtn'),src=document.querySelector('#card .acts .act.hot'),hid=document.querySelector('main').classList.contains('hide');
+ const show=!!src&&hid&&!document.body.classList.contains('vwait');if(f.hidden!==!show)f.hidden=!show;if(!src)return;if(b.textContent!==src.textContent)b.textContent=src.textContent;b.disabled=src.disabled;
+ const m=$('#cmsg'),lb=$('#lb'),t=[lb?lb.textContent:'',m?m.textContent:''].filter(Boolean).join(' · '),fm=$('#fabm');if(fm.textContent!==t)fm.textContent=t;fm.className='fabm '+(m&&/\b(ok|bad)\b/.test(m.className)?m.className.match(/\b(ok|bad)\b/)[1]:'')}
+$('#fabBtn').onclick=()=>{const src=document.querySelector('#card .acts .act.hot');if(src&&!src.disabled)src.click();syncFab()};
+new MutationObserver(()=>syncFab()).observe($('#card'),{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:['disabled','class']});
+$('#toStart').onclick=()=>{$('#next').classList.remove('nudge');go(0)};
 $('#next').onclick=()=>{$('#next').classList.remove('nudge');go(cur+1)};
 $('#back').onclick=()=>go(cur-1);
 $('#track').onclick=e=>{const p=e.target.closest('[data-i]');if(p){go(+p.dataset.i);return}const b=e.target.closest('button[data-c]');if(b)go(S.findIndex(s=>s.ch===b.dataset.c))};
@@ -1300,7 +1331,7 @@ const isDark=()=>{if(rootEl.classList.contains('td'))return true;if(rootEl.class
 $('#theme').onclick=()=>{const t=isDark()?'light':'dark';applyTh(t);store.set('theme',t)};
 
 $('#showPane').onclick=()=>setPane(false);document.querySelector('main').classList.toggle('hide',!!store.get('paneHide',false));
-render();
+render();syncFab();
 }
 </script>
 <!-- Cloudflare Web Analytics --><script>if (!window.__mfMe) { (function () { var s = document.createElement("script"); s.type = "module"; s.src = "https://static.cloudflareinsights.com/beacon.min.js"; s.setAttribute("data-cf-beacon", '{"token": "18aafd4fcbc5429e9148c50c5ca2d470"}'); document.body.appendChild(s); })(); }</script><!-- End Cloudflare Web Analytics -->
