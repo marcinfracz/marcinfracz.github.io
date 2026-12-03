@@ -464,3 +464,63 @@ svg.viz{display:block;width:100%;height:auto;overflow:visible}
 .more-t b{display:block;font-size:15px;font-weight:800}
 .more-t small{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.35}
 @media (prefers-reduced-motion:reduce){.stk.grow .stk-r{animation:none}.more-a{transition:none}}
+
+/* ================= v5 (Dec 3 evening): calmer timeline, cards and labels ================= */
+/* the line itself carries the career phase colors; no second line, no ticks */
+.ct .band,.ct .tk,.ct .line,.mini-t .band,.mini-t .line,.mini-t .tk{display:none}
+.ct{margin-top:14px}
+.ct-in{height:96px}
+.ct .seg{position:absolute;top:56px;height:4px;margin-top:-2px;border-radius:4px;background:var(--c)}
+.ct .head{position:absolute;right:0;top:56px;margin-top:-6px;border-style:solid;border-width:6px 0 6px 12px;border-color:transparent transparent transparent var(--c)}
+.ct .yr{top:76px;font:600 11px/1 var(--font);color:var(--ink-3)}
+.tdot{top:56px;width:24px;height:24px}
+.tdot::before{inset:2px;background:var(--surface);box-shadow:0 0 0 2px var(--c)}
+.tdot b{font:800 10px/1 var(--font);color:var(--ink-2)}
+.tdot.on::before,.tdot:hover::before,.tdot:focus-visible::before{background:var(--c);box-shadow:0 0 0 2px var(--c),0 0 0 6px color-mix(in srgb,var(--c) 22%,transparent);transform:scale(1.12)}
+.tdot.on b,.tdot:hover b,.tdot:focus-visible b{color:#fff}
+/* the label lives in its own lane above the line, so it never sits on anything */
+.tdot .tip{bottom:auto;top:-42px;padding:6px 11px;border-radius:999px;background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 4px 14px rgba(0,0,0,.08);font:700 12.5px/1.2 var(--font);white-space:nowrap;max-width:none}
+.tdot .tip small{display:inline;font:600 11.5px/1 var(--font);color:var(--ink-3);opacity:1;margin-left:4px}
+.tdot .tip::after{content:"";position:absolute;left:50%;bottom:-4px;width:8px;height:8px;margin-left:-4px;background:var(--surface);box-shadow:1px 1px 0 0 var(--line);transform:rotate(45deg)}
+.tdot.l .tip{left:-4px;transform:translate(0,4px)}.tdot.l .tip::after{left:16px}
+.tdot.r .tip{left:auto;right:-4px;transform:translate(0,4px)}.tdot.r .tip::after{left:auto;right:12px}
+.tdot.on .tip,.tdot:hover .tip,.tdot:focus-visible .tip{transform:translate(-50%,0)}
+.tdot.l.on .tip,.tdot.l:hover .tip,.tdot.l:focus-visible .tip,.tdot.r.on .tip,.tdot.r:hover .tip,.tdot.r:focus-visible .tip{transform:none}
+.ct-in:hover .tdot.on:not(:hover) .tip{opacity:0}
+/* calmer cards */
+.tgrid{gap:14px;margin-top:18px}
+.tcard{border-radius:14px;box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,transform .2s}
+.tcard:hover,.tcard:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 1.5px var(--c),0 8px 22px rgba(0,0,0,.08)}
+.tcard.on{transform:none;box-shadow:0 0 0 1.5px var(--c)}
+.tc-th{border-bottom:0;background:var(--surface-2)}
+.tc-th::after{display:none}
+.tcard:hover .tc-s{transform:scale(var(--sc))}
+.tc-b{display:block;padding:12px 14px 0}
+.tc-m{display:block;font:600 11.5px/1 var(--font);color:var(--ink-3);letter-spacing:.01em}
+.tc-m i{font-style:normal;font-weight:800;color:var(--c);margin-right:7px}
+.tc-t{display:block;margin-top:6px;font:750 15px/1.22 var(--font);letter-spacing:-.01em;text-wrap:balance}
+.tc-f{margin-top:auto;padding:8px 14px 14px;font:500 12px/1.35 var(--font);color:var(--ink-3)}
+.tc-f b{font:800 13.5px/1 var(--font);color:var(--ink-2);margin-right:2px}
+@media (max-width:767px){
+  .ct-in{height:56px}.ct .seg,.ct .head,.tdot{top:18px}.ct .yr{top:36px;font-size:10px}
+  .tdot{width:16px;height:16px}.tdot::before{inset:2px;box-shadow:0 0 0 1.6px var(--c)}
+  .tc-b{padding:10px 10px 0}.tc-t{font-size:13.5px}.tc-f{padding:6px 10px 12px;font-size:11px}.tc-f b{font-size:12.5px}
+}
+/* the mini timeline on each tool page: same colored line, its label in a lane above */
+.mini{width:min(520px,100%);gap:6px;align-items:flex-end}
+.mini-t{height:74px}
+.mini-t .seg{position:absolute;top:46px;height:3px;margin-top:-1.5px;border-radius:3px;background:var(--c)}
+.mini-t .head{position:absolute;right:0;top:46px;margin-top:-5px;border-style:solid;border-width:5px 0 5px 10px;border-color:transparent transparent transparent var(--c)}
+.mini-t .yr{top:60px;font:600 10px/1 var(--font);color:var(--ink-3)}
+.mdot{top:46px;width:20px;height:20px;margin:-10px 0 0 -10px}
+.mdot::before{inset:5px;background:var(--surface);box-shadow:0 0 0 1.8px var(--c)}
+.mdot:hover::before,.mdot:focus-visible::before{background:var(--c);transform:scale(1.25)}
+.mdot.on::before{inset:3px;background:var(--c);box-shadow:0 0 0 2px var(--surface),0 0 0 3.5px var(--c)}
+.mdot .tip{bottom:auto;top:-36px;padding:5px 10px;border-radius:999px;background:var(--surface);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 3px 10px rgba(0,0,0,.07);font:700 12px/1.2 var(--font);white-space:nowrap;max-width:none}
+.mdot .tip small{display:inline;font-weight:600;color:var(--ink-3);opacity:1;margin-left:4px}
+.mdot.on .tip.keep{background:var(--surface);color:var(--ink);box-shadow:0 0 0 1.5px var(--c)}
+.mdot.l .tip{left:-6px;transform:translateY(4px)}.mdot.r .tip{left:auto;right:-6px;transform:translateY(4px)}
+.mdot.l:hover .tip,.mdot.l:focus-visible .tip,.mdot.l.on .tip.keep,.mdot.r:hover .tip,.mdot.r:focus-visible .tip,.mdot.r.on .tip.keep{transform:none}
+.mini .icon-btn{width:30px;height:30px;margin-bottom:17px;box-shadow:0 0 0 1px var(--line);background:var(--surface)}
+.mini .icon-btn svg{width:15px;height:15px}
+.tp-top{align-items:flex-end}
