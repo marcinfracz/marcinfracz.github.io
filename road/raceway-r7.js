@@ -584,6 +584,8 @@ function start() {
     if (e.code === 'Escape') { if (state === 'count' || state === 'race' || state === 'intro') togglePause(); }
     else if (e.code === 'KeyQ') { audio.init(); audio.toggle(); }
     else if (e.code === 'KeyG') toggleGhost();
+    else if (e.code === 'KeyC') cycleView();   // v7: C switches the camera, the same key as Drive mode
+    else if ((e.key === '?' || e.key === '/') && !e.ctrlKey && !e.metaKey) setKeysPref(!keysPref);
     else if (e.code === 'KeyR' && state === 'race' && !paused) respawn(player, true);
   });
   addEventListener('keyup', e => keys.delete(e.code));
@@ -614,7 +616,7 @@ function start() {
     let brake = keys.has('KeyK') || keys.has('ArrowDown') ? 1 : 0;
     let st = (keys.has('KeyJ') || keys.has('ArrowLeft') ? 1 : 0) - (keys.has('KeyL') || keys.has('ArrowRight') ? 1 : 0);
     let drift = keys.has('Space');
-    let look = keys.has('ShiftLeft') || keys.has('ShiftRight');
+    let look = keys.has('KeyX') || keys.has('ShiftLeft') || keys.has('ShiftRight');   // v7: X looks back in every mode; Shift still works here
     // keys are eased into an analog value: quick to turn in, quicker to center
     const toward = st !== 0 && Math.sign(st) !== Math.sign(steerVal) && steerVal !== 0 ? 9 : st === 0 ? 8 : 5.5;
     steerVal += clamp(st - steerVal, -toward * dt, toward * dt);
@@ -628,7 +630,7 @@ function start() {
       const b = i => gp.buttons[i] ? (gp.buttons[i].value || (gp.buttons[i].pressed ? 1 : 0)) : 0;
       gas = Math.max(gas, b(7), b(0) > 0.5 && false ? 1 : 0); brake = Math.max(brake, b(6));
       if (b(0) > 0.5 || b(2) > 0.5 || b(5) > 0.5) drift = true;
-      if (b(1) > 0.5) look = true;
+      if (b(1) > 0.5 || b(4) > 0.5) look = true;
       if (b(3) > 0.5) pr = true;
       if (b(9) > 0.5) pp = true;
       break;
@@ -638,6 +640,55 @@ function start() {
     padReset = pr; padPause = pp;
     if (touch.active) { if (touch.steer !== 0) steer = -touch.steer; gas = Math.max(gas, touch.gas ? 1 : 0); brake = Math.max(brake, touch.brake ? 1 : 0); drift = drift || touch.drift; }
     input.gas = gas; input.brake = brake; input.steer = clamp(steer, -1, 1); input.drift = drift; input.look = look;
+  }
+
+  /* ---------- v7: the key map at the bottom during a race, the same picture as Drive mode ---------- */
+  const KKEY = 'mf-drive-keys-v1';   // one setting for every game: ? hides or shows the keys everywhere
+  let keysPref = (() => { try { return localStorage.getItem(KKEY) !== 'off'; } catch (e) { return true; } })();
+  const finePointer = matchMedia('(pointer: fine)').matches && !coarse;
+  const kp = document.createElement('div'); kp.className = 'rw-kp'; kp.setAttribute('role', 'group'); kp.setAttribute('aria-label', 'On-screen keys'); kp.hidden = true;
+  const KCODES = { up: ['ArrowUp', 'KeyI'], left: ['ArrowLeft', 'KeyJ'], down: ['ArrowDown', 'KeyK'], right: ['ArrowRight', 'KeyL'], space: ['Space'], x: ['KeyX', 'ShiftLeft', 'ShiftRight'], c: ['KeyC'], r: ['KeyR'], g: ['KeyG'], q: ['KeyQ'], esc: ['Escape'] };
+  const acap = (k, arrow, letter, name) => `<button type="button" tabindex="-1" class="rw-cap rw-arrow" data-k="${k}" aria-label="${name}"><kbd><b>${arrow}</b><i>${letter}</i></kbd></button>`;
+  const kcap = (k, label, sub, cls = '') => `<button type="button" tabindex="-1" class="rw-cap ${cls}" data-k="${k}" aria-label="${label} ${sub}"><kbd>${label}</kbd><span>${sub}</span></button>`;
+  kp.innerHTML = `<div class="rw-kpad">
+      <div class="rw-kt">${acap('up', '↑', 'I', 'Gas: up arrow or I')}</div>
+      <div class="rw-kt">${acap('left', '←', 'J', 'Left: left arrow or J')}${acap('down', '↓', 'K', 'Brake: down arrow or K')}${acap('right', '→', 'L', 'Right: right arrow or L')}</div>
+      <p class="rw-klab">Arrows or I J K L</p>
+    </div>
+    <div class="rw-kmore">
+      ${kcap('space', 'Space', 'Drift', 'rw-kwide')}${kcap('x', 'X', 'Look back')}${kcap('c', 'C', 'Camera')}${kcap('r', 'R', 'Back on track')}
+      ${kcap('g', 'G', 'Ghost')}${kcap('q', 'Q', 'Sound')}${kcap('esc', 'Esc', 'Pause')}
+    </div>
+    <button type="button" tabindex="-1" class="rw-khide">Hide keys <kbd>?</kbd></button>`;
+  if (finePointer) document.body.appendChild(kp);
+  const kCaps = [...kp.querySelectorAll('.rw-cap')];
+  const kMouse = new Set();
+  const HOLDK = { up: 'ArrowUp', left: 'ArrowLeft', down: 'ArrowDown', right: 'ArrowRight', space: 'Space', x: 'KeyX' };
+  kCaps.forEach(b => {
+    const k = b.dataset.k;
+    b.addEventListener('mousedown', e => e.preventDefault());
+    b.addEventListener('pointerdown', e => {
+      e.preventDefault(); if (e.button != null && e.button !== 0) return;
+      if (HOLDK[k]) { kMouse.add(k); keys.add(HOLDK[k]); audio.init(); return; }
+      if (k === 'c') cycleView();
+      else if (k === 'g') toggleGhost();
+      else if (k === 'q') { audio.init(); audio.toggle(); }
+      else if (k === 'r' && state === 'race' && !paused) respawn(player, true);
+      else if (k === 'esc' && (state === 'count' || state === 'race')) togglePause();
+    });
+    const up = () => { if (!kMouse.has(k)) return; kMouse.delete(k); keys.delete(HOLDK[k]); };
+    b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
+  });
+  kp.querySelector('.rw-khide').addEventListener('mousedown', e => e.preventDefault());
+  kp.querySelector('.rw-khide').addEventListener('pointerdown', e => { e.preventDefault(); setKeysPref(false); });
+  function setKeysPref(on) { keysPref = !!on; try { localStorage.setItem(KKEY, keysPref ? 'on' : 'off'); } catch (e) {} if (state !== 'menu') toast(keysPref ? 'Keys shown' : 'Keys hidden: press ? to show them', 1600); }
+  let kpShown = false;
+  function syncKeys() {
+    if (!finePointer) return;
+    const on = keysPref && !paused && (state === 'count' || state === 'race');
+    if (on !== kpShown) { kpShown = on; kp.hidden = !on; root.classList.toggle('rw-kp-on', on); }
+    if (!on) return;
+    for (const b of kCaps) { const lit = KCODES[b.dataset.k].some(c => keys.has(c)) || kMouse.has(b.dataset.k); if (b.classList.contains('lit') !== lit) b.classList.toggle('lit', lit); }
   }
 
   /* ---------- HUD ---------- */
@@ -796,9 +847,33 @@ function start() {
   let camYaw = 0, camInit = false;
   const camPos = new THREE.Vector3(), camLook = new THREE.Vector3(), tmpV = new THREE.Vector3();
   const CAM = { kart: [4.6, 1.85, 0.9], euc: [4.4, 2.15, 1.3], bike: [4.6, 2.2, 1.3], car: [6.6, 2.5, 1.1] };
+  // v7: C switches between the chase view and the rider's own view (eye height, a touch ahead of the seat)
+  const SEAT = { kart: [0.35, 0.95], euc: [0.2, 1.72], bike: [0.3, 1.62], car: [0.7, 1.22] };
+  let view = store.get('mf-race-view-v1', 'chase') === 'seat' ? 'seat' : 'chase';
+  function cycleView() {
+    if (!player) return;
+    view = view === 'chase' ? 'seat' : 'chase'; store.set('mf-race-view-v1', view); camInit = false;
+    if (state !== 'menu') toast(view === 'seat' ? 'Rider view' : 'Chase view', 1100);
+  }
+  let lookWas = false;
   function chaseCam(dt, alpha, snap) {
     const R = player.R, k = CAM[R.cls];
     const x = lerp(R.px, R.x, alpha), z = lerp(R.pz, R.z, alpha), y = lerp(R.py, R.y, alpha), yaw = R.pyaw + wrapA(R.yaw - R.pyaw) * alpha;
+    const seat = view === 'seat' && state !== 'intro';
+    player.m.group.visible = !seat;   // from the seat you are the rider: nothing of your own ride in the way
+    if (seat) {
+      const q = SEAT[R.cls] || SEAT.kart, f = clamp(Math.abs(R.u) / R.C.vmax, 0, 1.3);
+      const tgt = yaw + (input.look ? Math.PI : 0);
+      camYaw = snap || !camInit || input.look !== lookWas ? tgt : camYaw + wrapA(tgt - camYaw) * (1 - Math.exp(-dt * 16));
+      camInit = true; lookWas = input.look;
+      camPos.set(x + Math.cos(yaw) * q[0], y + q[1], z - Math.sin(yaw) * q[0]);
+      camLook.set(camPos.x + Math.cos(camYaw) * 12, y + q[1] * 0.82, camPos.z - Math.sin(camYaw) * 12);
+      let fov = 74 + 10 * clamp((f - 0.25) / 0.85, 0, 1) + (R.boostT > 0 ? 4 : 0);
+      if (camera.aspect < 1) fov *= 1.22;
+      camera.fov += (fov - camera.fov) * (1 - Math.exp(-dt * 5));
+      return;
+    }
+    lookWas = input.look;
     // follow the direction of travel, a little behind the nose, so drifts read
     const sp = Math.hypot(R.vx, R.vz), vYaw = sp > 3 ? Math.atan2(-R.vz, R.vx) : yaw;
     const target = (R.u < -1 ? yaw : yaw + wrapA(vYaw - yaw) * 0.55) + (input.look ? Math.PI : 0);
@@ -1030,6 +1105,7 @@ function start() {
         if (state === 'done') { finishShownT += dt; if (!resultShown && finishShownT > 2.6) showResults(); if (resultShown) fillTable(); }
       }
     }
+    syncKeys();
     const alpha = clamp(simAcc / STEP, 0, 1);
     // the models
     for (const r of racers) { placeModel(r, (state === 'race' || state === 'done') ? alpha : 1, paused ? 0 : dt); }

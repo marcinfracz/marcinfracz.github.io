@@ -419,7 +419,7 @@ function start() {
 
   /* keyboard */
   const keys = {};
-  const DRIVE_KEYS = new Set(['i', 'j', 'k', 'l', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', ' ']);   // v4: arrows or I J K L, the right hand drives
+  const DRIVE_KEYS = new Set(['i', 'j', 'k', 'l', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', ' ', 'x']);   // v4: arrows or I J K L, the right hand drives; v5: X held looks back
   addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
     if (e.target && /input|textarea/i.test(e.target.tagName)) return;
@@ -454,8 +454,9 @@ function start() {
   addEventListener('blur', () => { for (const k in keys) keys[k] = false; for (const k in held) held[k] = false; syncCaps(); });
 
   /* gamepad */
-  let padCamWas = false;
+  let padCamWas = false, padLook = false;
   function readPad() {
+    padLook = false;
     const pads = navigator.getGamepads ? navigator.getGamepads() : [];
     for (const p of pads) {
       if (!p || !p.connected) continue;
@@ -464,6 +465,7 @@ function start() {
       const a = p.buttons[0] && p.buttons[0].pressed ? 1 : 0, b = p.buttons[1] && p.buttons[1].pressed ? 1 : 0;
       const y = p.buttons[3] && p.buttons[3].pressed;
       if (y && !padCamWas) toggleCam(); padCamWas = !!y;
+      padLook = !!(p.buttons[4] && p.buttons[4].pressed);   // v5: left bumper looks back
       if ((rt > 0.05 || a) && !started) choose(DEF_MODE, false);
       const boost = !!(p.buttons[5] && p.buttons[5].pressed), hand = !!(p.buttons[2] && p.buttons[2].pressed);   // right bumper boosts, X is the handbrake or the hop
       return { steer: -ax, gas: Math.max(rt, a), brake: Math.max(lt, b), boost, hand };
@@ -689,7 +691,7 @@ function start() {
     </div>
     <div class="r3-more">
       ${cap('shift', 'Shift', 'Boost', 'r3-wide')}${cap(' ', 'Space', 'Handbrake', 'r3-wide r3-space')}
-      ${cap('c', 'C', 'Camera')}${cap('tab', 'Tab', 'Map', 'r3-wide')}${cap('r', 'R', 'Respawn')}${cap('e', 'E', 'Switch ride', 'r3-games')}${cap('b', 'B', 'Glovebox', 'r3-notes')}${cap('escape', 'Esc', 'Modes')}
+      ${cap('c', 'C', 'Camera')}${cap('x', 'X', 'Look back')}${cap('tab', 'Tab', 'Map', 'r3-wide')}${cap('r', 'R', 'Respawn')}${cap('e', 'E', 'Switch ride', 'r3-games')}${cap('b', 'B', 'Glovebox', 'r3-notes')}${cap('escape', 'Esc', 'Modes')}
     </div>
     <button type="button" tabindex="-1" class="r3-hide" data-hide="1">Hide keys <kbd>?</kbd></button>`;
   document.body.appendChild(kp);
@@ -709,7 +711,7 @@ function start() {
     else if (k === 'r') openRespawn();
     else if (k === 'escape') openIntro(true);
   }
-  const HOLD = new Set(['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', ' ']);
+  const HOLD = new Set(['arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', ' ', 'x']);
   capEls.forEach(b => {
     const k = b.dataset.key;
     const down = e => {
@@ -1122,21 +1124,25 @@ function start() {
 
   /* ---------- camera ---------- */
   const camPos = new THREE.Vector3(), look = new THREE.Vector3(), want = new THREE.Vector3(), wantLook = new THREE.Vector3();
-  let snapCam = true;
+  let snapCam = true, lookBack = false;
   function placeCamera(dt) {
     fwd.set(Math.cos(car.yaw), 0, -Math.sin(car.yaw));
-    const gy = car.y - 0.02, lift = Math.tan(car.pitch);
+    // v5: X (or the left bumper) held looks back: the same camera, turned round
+    const lb = !!(keys.x || padLook) && started;
+    if (lb !== lookBack) { lookBack = lb; snapCam = true; }
+    const fx = lb ? -fwd.x : fwd.x, fz = lb ? -fwd.z : fwd.z;
+    const gy = car.y - 0.02, lift = Math.tan(car.pitch) * (lb ? -1 : 1);
     const onEuc = veh === 'euc', onBike = veh === 'bike';
     if (chase) {
       if (onEuc) {   // the unicycle: lower and closer behind the rider
-        want.set(car.x - fwd.x * 6.4, gy + 2.75, car.z - fwd.z * 6.4);
-        wantLook.set(car.x + fwd.x * 7, gy + 1.25, car.z + fwd.z * 7);
+        want.set(car.x - fx * 6.4, gy + 2.75, car.z - fz * 6.4);
+        wantLook.set(car.x + fx * 7, gy + 1.25, car.z + fz * 7);
       } else if (onBike) {   // the bike: a little higher and slightly further than the EUC
-        want.set(car.x - fwd.x * 7.2, gy + 3.1, car.z - fwd.z * 7.2);
-        wantLook.set(car.x + fwd.x * 7.5, gy + 1.45, car.z + fwd.z * 7.5);
+        want.set(car.x - fx * 7.2, gy + 3.1, car.z - fz * 7.2);
+        wantLook.set(car.x + fx * 7.5, gy + 1.45, car.z + fz * 7.5);
       } else {
-        want.set(car.x - fwd.x * 12.5, gy + 5.2, car.z - fwd.z * 12.5);
-        wantLook.set(car.x + fwd.x * 9, gy + 1.4, car.z + fwd.z * 9);
+        want.set(car.x - fx * 12.5, gy + 5.2, car.z - fz * 12.5);
+        wantLook.set(car.x + fx * 9, gy + 1.4, car.z + fz * 9);
       }
       // in a narrow street the camera comes in closer rather than sit inside a building
       const ox = car.x, oy = gy + 1.8, oz = car.z;
@@ -1151,14 +1157,14 @@ function start() {
     } else {
       // the driver's seat: just behind the windshield, eyes level, no bob. On the unicycle: the rider's eyes, inside the helmet
       if (onEuc) {
-        want.set(car.x + fwd.x * 0.2, gy + 1.74 + car.hop * 0.6, car.z + fwd.z * 0.2);
-        wantLook.set(car.x + fwd.x * 30, gy + 1.3 + lift * 30, car.z + fwd.z * 30);
+        want.set(car.x + fx * 0.2, gy + 1.74 + car.hop * 0.6, car.z + fz * 0.2);
+        wantLook.set(car.x + fx * 30, gy + 1.3 + lift * 30, car.z + fz * 30);
       } else if (onBike) {
-        want.set(car.x + fwd.x * 0.22, gy + 1.82 + car.hop * 0.55, car.z + fwd.z * 0.22);
-        wantLook.set(car.x + fwd.x * 30, gy + 1.38 + lift * 30, car.z + fwd.z * 30);
+        want.set(car.x + fx * 0.22, gy + 1.82 + car.hop * 0.55, car.z + fz * 0.22);
+        wantLook.set(car.x + fx * 30, gy + 1.38 + lift * 30, car.z + fz * 30);
       } else {
-        want.set(car.x + fwd.x * 0.25, gy + 1.52, car.z + fwd.z * 0.25);
-        wantLook.set(car.x + fwd.x * 30, gy + 1.15 + lift * 30, car.z + fwd.z * 30);
+        want.set(car.x + fx * 0.25, gy + 1.52, car.z + fz * 0.25);
+        wantLook.set(car.x + fx * 30, gy + 1.15 + lift * 30, car.z + fz * 30);
       }
     }
     const a = snapCam ? 1 : Math.min(1, dt * (chase ? 7 : 30));
@@ -1215,7 +1221,7 @@ function start() {
     hero.body.position.y = 0;
     hero.group.visible = chase && veh === 'car';
     if (ring) ring.visible = false;   // the Road's 'you are here' ring is not needed when you are the driver
-    hood.visible = !chase && veh === 'car';
+    hood.visible = !chase && veh === 'car' && !lookBack;   // v5: no hood in the rear view
     euc.group.visible = chase && onEuc;
     bike.group.visible = chase && veh === 'bike';   // from the seat you are the rider: eyes at helmet height, nothing in the way
     if (onEuc) euc.update(car, dt, { yawRate: car.air ? car.yawRate * 0.3 : car.yawRate, calm, hopY: car.hop });

@@ -119,3 +119,30 @@ html[data-snd="off"] #b-sound .snd-on, html:not([data-snd="off"]) #b-sound .snd-
 @media (max-width: 980px) { .rw-rides { grid-template-columns: repeat(2, 1fr); } .rw-keys { grid-template-columns: repeat(2, auto); } }
 @media (max-height: 820px) { .rw-in { padding-top: 22px; padding-bottom: 20px; } .rw-in h1 { font-size: 28px; } .rw-lead { margin-bottom: 12px; } .rw-keys { margin-top: 12px; } }
 @media (prefers-reduced-motion: reduce) { .rw-msg, .rw-toast, .rw-meter i { transition: none; } }
+
+/* ---------- v2: the key map at the bottom during a race, the same picture as Drive mode ---------- */
+.rw-kp { position: fixed; left: 50%; bottom: 16px; z-index: 4; transform: translateX(-50%); display: flex; align-items: flex-end; gap: 12px; padding: 10px 12px;
+  border-radius: 16px; background: var(--glass); box-shadow: var(--shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  font-family: Inter, system-ui, sans-serif; opacity: .94; user-select: none; -webkit-user-select: none; }
+.rw-kp[hidden] { display: none; }
+.rw-kpad { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.rw-kt { display: flex; gap: 4px; }
+.rw-klab { margin: 3px 0 0; font-size: 11px; font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+.rw-kmore { display: grid; grid-template-columns: repeat(4, auto); gap: 4px 6px; align-items: center; }
+.rw-cap { display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 6px 0 0; border: 0; border-radius: 8px; background: none; cursor: pointer;
+  font: 500 11.5px Inter, system-ui, sans-serif; color: var(--ink-2); white-space: nowrap; touch-action: none; }
+.rw-cap kbd { min-width: 28px; height: 28px; margin: 0; transition: background-color .12s, color .12s, box-shadow .12s; }
+.rw-cap.lit kbd { background: var(--accent); color: #1E2124; box-shadow: inset 0 -2px 0 color-mix(in srgb, #1E2124 22%, var(--accent)); }
+.rw-cap:hover kbd { box-shadow: inset 0 -2px 0 var(--line), 0 0 0 1.5px color-mix(in srgb, var(--accent) 55%, transparent); }
+.rw-arrow { padding: 0; }
+.rw-arrow kbd { position: relative; min-width: 36px; height: 32px; padding: 0; }
+.rw-arrow kbd b { font-size: 14px; font-weight: 700; line-height: 1; transform: translateY(-2px); }
+.rw-arrow kbd i { position: absolute; right: 3px; bottom: 2px; font: 700 10px/1 Inter, system-ui, sans-serif; font-style: normal; color: var(--accent-ink); }
+.rw-cap.lit.rw-arrow kbd i { color: #1E2124; }
+.rw-khide { align-self: flex-start; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 6px; border: 0; border-radius: 7px;
+  background: none; cursor: pointer; font: 600 11px Inter, system-ui, sans-serif; color: var(--ink-3); white-space: nowrap; }
+.rw-khide kbd { min-width: 18px; height: 18px; padding: 0 4px; font-size: 10px; }
+.rw-khide:hover { background: var(--surface-2); color: var(--ink); }
+@media (max-width: 1180px) { .rw-kmore { grid-template-columns: repeat(2, auto); } }
+@media (max-width: 900px) { .rw-kp { display: none; } }
+@media (prefers-reduced-motion: reduce) { .rw-cap kbd { transition: none; } }
