@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="road/chase.css?v=1">
 <link rel="stylesheet" href="road/chase-next.css?v=2">
 <link rel="stylesheet" href="road/fieldnotes-next.css?v=2">
-<link rel="stylesheet" href="road/drive-r3.css?v=1">
+<link rel="stylesheet" href="road/drive-r3.css?v=2">
 <link rel="stylesheet" href="road/radio-r4.css?v=1">
 <style>
   /* the open world, with the mode selector (v3 Phase B and C) */
@@ -116,6 +116,20 @@
   /* v3: the flyover is its own experience; here it is a small way back, not a tile */
   html[data-entry="career"] .dv-grp[aria-labelledby="g-road"] .dv-tiles { grid-template-columns: repeat(2, 1fr); }
   html[data-entry="play"] .dv-tofly { display: none !important; }
+  /* v4: the controls as an arrow pad. Right hand drives (arrows or I J K L), left hand does the rest */
+  .dv-ctrls { display: flex; align-items: flex-start; gap: 26px; margin-top: 18px; }
+  .dv-ctrls[hidden] { display: none; }
+  .dv-apad { flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .dv-arow { display: flex; gap: 5px; }
+  .dv-ak { position: relative; display: grid; place-items: center; width: 50px; height: 44px; border-radius: 10px; background: var(--surface-2);
+    box-shadow: inset 0 -2px 0 var(--line); color: var(--ink); }
+  .dv-ak b { font-size: 19px; font-weight: 700; line-height: 1; }
+  .dv-ak i { position: absolute; right: 5px; bottom: 4px; font: 700 11px/1 Inter, system-ui, sans-serif; font-style: normal; color: var(--accent-ink, #8A5A00); }
+  .dv-alab { font-size: 11px; font-weight: 600; color: var(--ink-3); }
+  .dv-alabs .dv-alab { width: 50px; text-align: center; }
+  .dv-anote { margin: 4px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+  html[data-entry] .dv-sel .dv-ctrls .dv-keys, .dv-sel .dv-ctrls .dv-keys { flex: 1; margin: 2px 0 0; grid-template-columns: repeat(2, auto); gap: 8px 16px; font-size: 12.5px; }
+  html[data-entry="career"] .dv-kplay { display: none; }
 </style>
 <script>
   (function () {
@@ -145,7 +159,7 @@
   <div class="dv-line" id="dv-line" aria-label="Career stops"><i class="dv-car" id="dv-car"></i></div>
   <button type="button" class="dv-game" id="b-game" title="Chase game: 90 seconds (G)">Chase game</button>
   <div class="dv-ctl" role="group" aria-label="Drive settings">
-    <button type="button" id="b-veh" aria-pressed="false" title="Driving the car. Switch ride (U)" aria-label="Switch ride">
+    <button type="button" id="b-veh" aria-pressed="false" title="Driving the car. Switch ride (E)" aria-label="Switch ride">
       <svg class="ic-car" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15.5V12l2-4.5h12l2 4.5v3.5H4z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg>
       <svg class="ic-euc" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.8 12.8V7.4a1.3 1.3 0 0 1 1.3-1.3h3.8a1.3 1.3 0 0 1 1.3 1.3V12.8z"/><path d="M8.8 9.53A5.1 5.1 0 1 0 15.2 9.53"/><path d="M10.8 6.1V5.1h2.4v1"/></svg>
       <svg class="ic-bike" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="15" r="3.4"/><circle cx="18" cy="15" r="3.4"/><path d="M6 15l3.6-6h5.2M11.6 15l-2-6M11.6 15l3.6-6 2.8 6M6 15h5.6M14.4 7.2l.8 1.8"/></svg>
@@ -204,25 +218,31 @@
           <button type="button" class="dv-veh" data-veh="car" aria-pressed="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15.5V12l2-4.5h12l2 4.5v3.5H4z"/><circle cx="7.5" cy="16.5" r="1.8"/><circle cx="16.5" cy="16.5" r="1.8"/></svg>Car</button>
           <button type="button" class="dv-veh" data-veh="euc" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.8 12.8V7.4a1.3 1.3 0 0 1 1.3-1.3h3.8a1.3 1.3 0 0 1 1.3 1.3V12.8z"/><path d="M8.8 9.53A5.1 5.1 0 1 0 15.2 9.53"/><path d="M10.8 6.1V5.1h2.4v1"/></svg>Electric unicycle (EUC)</button>
           <button type="button" class="dv-veh" data-veh="bike" aria-pressed="false"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="15" r="3.4"/><circle cx="18" cy="15" r="3.4"/><path d="M6 15l3.6-6h5.2M11.6 15l-2-6M11.6 15l3.6-6 2.8 6M6 15h5.6M14.4 7.2l.8 1.8"/></svg>Bike</button>
-          <p class="dv-vehnote">Games only. U switches.</p>
+          <p class="dv-vehnote">Games only. E switches.</p>
         </div>
       </div>
     </div>
-    <ul class="dv-keys" id="dv-keys">
-      <li><kbd>W</kbd><kbd>↑</kbd> Drive</li>
-      <li><kbd>S</kbd><kbd>↓</kbd> Brake</li>
-      <li><kbd>A</kbd><kbd>D</kbd> Steer</li>
-      <li><kbd>Shift</kbd> Boost</li>
-      <li><kbd>Space</kbd> Handbrake or hop</li>
-      <li><kbd>U</kbd> Switch ride</li>
-      <li><kbd>C</kbd> Camera</li>
-      <li><kbd>M</kbd> Map</li>
-      <li><kbd>B</kbd> Glovebox</li>
-      <li><kbd>R</kbd> Respawn</li>
-      <li><kbd>K</kbd> Show or hide keys</li>
-      <li class="r4-li"><kbd>Q</kbd> Radio</li>
-      <li><kbd>Esc</kbd> Modes</li>
-    </ul>
+    <div class="dv-ctrls" id="dv-keys">
+      <div class="dv-apad" role="img" aria-label="Drive with the arrow keys or I, J, K and L: up or I forward, down or K back, left or J and right or L to steer">
+        <span class="dv-alab">Forward</span>
+        <div class="dv-arow"><span class="dv-ak"><b>↑</b><i>I</i></span></div>
+        <div class="dv-arow"><span class="dv-ak"><b>←</b><i>J</i></span><span class="dv-ak"><b>↓</b><i>K</i></span><span class="dv-ak"><b>→</b><i>L</i></span></div>
+        <div class="dv-arow dv-alabs"><span class="dv-alab">Left</span><span class="dv-alab">Back</span><span class="dv-alab">Right</span></div>
+        <p class="dv-anote">Arrow keys or I J K L</p>
+      </div>
+      <ul class="dv-keys">
+        <li><kbd>Shift</kbd> Boost</li>
+        <li><kbd>Space</kbd> Handbrake or hop</li>
+        <li><kbd>C</kbd> Camera</li>
+        <li><kbd>Tab</kbd> Map</li>
+        <li><kbd>R</kbd> Respawn</li>
+        <li class="r4-li"><kbd>Q</kbd> Radio</li>
+        <li class="dv-kplay"><kbd>E</kbd> Switch ride</li>
+        <li class="dv-kplay"><kbd>B</kbd> Glovebox</li>
+        <li><kbd>?</kbd> Show or hide keys</li>
+        <li><kbd>Esc</kbd> Modes</li>
+      </ul>
+    </div>
     <p class="dv-pad">Gamepad works too.</p>
   </div>
 </section>
@@ -256,7 +276,7 @@
 <noscript><p class="dv-noscript">Drive mode needs JavaScript. <a href="road.html">Open The Road</a>.</p></noscript>
 
 <script src="content/road-content.js?v=75"></script>
-<script type="module" src="road/drive-r6.js?v=2"></script>
+<script type="module" src="road/drive-r6.js?v=3"></script>
 <script type="module" src="road/radio-r4.js?v=1"></script>
 </body>
 </html>

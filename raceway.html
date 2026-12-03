@@ -20,6 +20,22 @@
     document.documentElement.setAttribute("data-theme", dark ? "dusk" : "day");
   })();
 </script>
+<style>
+  /* v6: the arrow pad, the same picture as Drive mode */
+  .dv-ctrls { display: flex; align-items: flex-start; gap: 26px; margin-top: 16px; }
+  .dv-ctrls[hidden], .rw-coarse .dv-ctrls { display: none; }
+  .dv-apad { flex: none; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+  .dv-arow { display: flex; gap: 5px; }
+  .dv-ak { position: relative; display: grid; place-items: center; width: 50px; height: 44px; border-radius: 10px; background: var(--surface-2);
+    box-shadow: inset 0 -2px 0 var(--line); color: var(--ink); }
+  .dv-ak b { font-size: 19px; font-weight: 700; line-height: 1; }
+  .dv-ak i { position: absolute; right: 5px; bottom: 4px; font: 700 11px/1 Inter, system-ui, sans-serif; font-style: normal; color: var(--accent-ink); }
+  .dv-alab { font-size: 11px; font-weight: 600; color: var(--ink-3); }
+  .dv-alabs .dv-alab { width: 50px; text-align: center; }
+  .dv-anote { margin: 4px 0 0; font-size: 12px; font-weight: 600; color: var(--ink-2); white-space: nowrap; }
+  .dv-ctrls .dv-keys { flex: 1; margin: 2px 0 0; grid-template-columns: repeat(2, auto); gap: 8px 16px; font-size: 12.5px; }
+  @media (max-height: 820px) { .dv-ctrls { margin-top: 12px; } }
+</style>
 </head>
 <body>
 <canvas id="world" aria-hidden="true"></canvas>
@@ -43,7 +59,7 @@
     <button type="button" id="b-ghost" aria-pressed="false" title="Ghost of your best lap (G)" aria-label="Ghost of your best lap">
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 20V10a6 6 0 0 1 12 0v10l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5z"/><circle cx="10" cy="10.5" r=".8" fill="currentColor"/><circle cx="14" cy="10.5" r=".8" fill="currentColor"/></svg>
     </button>
-    <button type="button" id="b-sound" aria-pressed="true" title="Sound on (M)" aria-label="Sound">
+    <button type="button" id="b-sound" aria-pressed="true" title="Sound on (Q)" aria-label="Sound">
       <svg class="snd-on" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M15.5 9a4.5 4.5 0 0 1 0 6M18 6.5a8 8 0 0 1 0 11"/></svg>
       <svg class="snd-off" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="M16 9.5l5 5M21 9.5l-5 5"/></svg>
     </button>
@@ -102,16 +118,23 @@
       <p class="rw-rec" id="rw-rec"></p>
     </div>
     <div class="dv-go"><button type="button" class="primary" id="rw-go">Start race</button></div>
-    <ul class="dv-keys rw-keys" id="rw-keys">
-      <li><kbd>W</kbd><kbd>↑</kbd> Gas</li>
-      <li><kbd>S</kbd><kbd>↓</kbd> Brake</li>
-      <li><kbd>A</kbd><kbd>D</kbd> Steer</li>
-      <li><kbd>Space</kbd> Drift, release to boost</li>
-      <li><kbd>R</kbd> Back on track</li>
-      <li><kbd>G</kbd> Ghost</li>
-      <li><kbd>M</kbd> Sound</li>
-      <li><kbd>Esc</kbd> Pause</li>
-    </ul>
+    <div class="dv-ctrls rw-keys" id="rw-keys">
+      <div class="dv-apad" role="img" aria-label="Drive with the arrow keys or I, J, K and L: up or I for gas, down or K to brake, left or J and right or L to steer">
+        <span class="dv-alab">Gas</span>
+        <div class="dv-arow"><span class="dv-ak"><b>↑</b><i>I</i></span></div>
+        <div class="dv-arow"><span class="dv-ak"><b>←</b><i>J</i></span><span class="dv-ak"><b>↓</b><i>K</i></span><span class="dv-ak"><b>→</b><i>L</i></span></div>
+        <div class="dv-arow dv-alabs"><span class="dv-alab">Left</span><span class="dv-alab">Brake</span><span class="dv-alab">Right</span></div>
+        <p class="dv-anote">Arrow keys or I J K L</p>
+      </div>
+      <ul class="dv-keys">
+        <li><kbd>Space</kbd> Drift, release to boost</li>
+        <li><kbd>Shift</kbd> Look back</li>
+        <li><kbd>R</kbd> Back on track</li>
+        <li><kbd>G</kbd> Ghost</li>
+        <li><kbd>Q</kbd> Sound</li>
+        <li><kbd>Esc</kbd> Pause</li>
+      </ul>
+    </div>
     <p class="dv-pad">Gamepad works too: stick to steer, triggers for gas and brake, A to drift.</p>
   </div>
 </section>
@@ -144,6 +167,6 @@
 
 <noscript><p class="dv-noscript">The Raceway needs JavaScript. <a href="road.html">Open The Road</a>.</p></noscript>
 
-<script type="module" src="road/raceway-r7.js?v=5"></script>
+<script type="module" src="road/raceway-r7.js?v=6"></script>
 </body>
 </html>
