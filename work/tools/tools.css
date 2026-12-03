@@ -524,3 +524,20 @@ svg.viz{display:block;width:100%;height:auto;overflow:visible}
 .mini .icon-btn{width:30px;height:30px;margin-bottom:17px;box-shadow:0 0 0 1px var(--line);background:var(--surface)}
 .mini .icon-btn svg{width:15px;height:15px}
 .tp-top{align-items:flex-end}
+/* v6: Inside this site as one clean list */
+.more-g{display:block;grid-template-columns:none;background:var(--surface);border-radius:16px;box-shadow:0 0 0 1px var(--line);overflow:hidden}
+.more-a{display:flex;gap:14px;align-items:center;padding:13px 16px;border-radius:0;background:none;box-shadow:none;transform:none;transition:background .18s}
+.more-a+.more-a{border-top:1px solid var(--line)}
+.more-a:hover,.more-a:focus-visible{transform:none;box-shadow:none;background:var(--surface-2);outline:none}
+.more-a:focus-visible{box-shadow:inset 0 0 0 2px var(--accent)}
+.more-a.hot{grid-column:auto;box-shadow:none}
+.more-i{width:36px;height:36px;border-radius:10px}
+.more-t{flex:1 1 auto;min-width:0}
+.more-t b{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:700}
+.more-t b em{font-style:normal;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent-ink)}
+html[data-theme="dark"] .more-t b em{color:var(--accent)}
+.more-t small{margin-top:1px}
+.more-go{flex:0 0 auto;color:var(--ink-3);display:grid;place-items:center;transition:transform .18s,color .18s}
+.more-go svg{width:18px;height:18px}
+.more-a:hover .more-go{transform:translateX(3px);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.more-go{transition:none}}
