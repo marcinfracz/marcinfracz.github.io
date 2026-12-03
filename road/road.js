@@ -287,7 +287,7 @@ document.addEventListener('click', e => {
       + `<button class="fb-btn" type="button" data-fb="reload" aria-label="Reload" title="Reload">↻</button>`
       + `<span class="fb-tab"><span>Tools I Built</span><button class="fb-x" type="button" data-fb="close" aria-label="Close Tools I Built" title="Close">×</button></span>`
       + `<span class="fb-sp"></span>`
-      + `<a class="fb-btn fb-full" href="work/brag-book.html" target="_blank" rel="noopener" aria-label="Open as a full page" title="Open as a full page">↗</a></div>`
+      + `<a class="fb-btn fb-full" href="work/tools.html" target="_blank" rel="noopener" aria-label="Open as a full page" title="Open as a full page">↗</a></div>`
       + `<iframe class="fb-frame" title="Tools I Built" allow="fullscreen" allowfullscreen></iframe></div>`;
     document.body.appendChild(veil);
     frame = veil.querySelector('iframe'); full = veil.querySelector('.fb-full');
@@ -301,7 +301,7 @@ document.addEventListener('click', e => {
     });
   }
   function open(href) {
-    const u = new URL(href || 'work/brag-book.html', location.href).href;
+    const u = new URL(href || 'work/tools.html', location.href).href;
     if (phone()) { window.open(u, '_blank', 'noopener'); return; }
     if (!veil) build();
     lastFocus = document.activeElement;
@@ -326,7 +326,7 @@ document.addEventListener('click', e => {
   }
   addEventListener('popstate', () => { if (veil && !veil.hidden) { pushed = false; hide(); } });
   document.addEventListener('click', e => {
-    const a = e.target.closest && e.target.closest('a[href*="brag-book.html"]');
+    const a = e.target.closest && e.target.closest('a[href*="brag-book.html"], a[href*="work/tools.html"]');
     if (!a || a.classList.contains('fb-full') || e.metaKey || e.ctrlKey || e.shiftKey) return;
     e.preventDefault(); open(a.getAttribute('href'));
   }, true); /* v45b: capture, so the page's base target="_top" rule never sends a demo or kit full page */

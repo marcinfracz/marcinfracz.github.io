@@ -145,7 +145,7 @@
     return '<span class="app-ico" style="--app:' + (color || KIT_COLOR) + (size ? ";--s:" + size + "px" : "") + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (GLYPHS[glyph] || GLYPHS.grid) + "</svg></span>";
   }
   var TOOLS = C.tools || { systems: [], kit: [] };
-  function hubHref(view) { return "work/brag-book.html#" + view; }
+  function hubHref(view) { return "work/tools.html#" + view; }
   el("projects-body").innerHTML =
     '<div class="proj-head"><h2>' + esc(C.projects.title) + '</h2><p class="muted">Four systems I built, each rebuilt on synthetic data so you can use it.</p></div>' +
     '<div class="app-grid">' + TOOLS.systems.map(function (t) {
@@ -1332,7 +1332,7 @@
   var frame = el("browser-frame"), urlBar = el("browser-url");
   var RESUME_URL = new URL("assets/resume.pdf", window.location.href).href;
   var REEL_URL = new URL("reel.html", window.location.href).href;
-  var BRAG_URL = new URL("work/brag-book.html", window.location.href).href;
+  var BRAG_URL = new URL("work/tools.html", window.location.href).href;
   var TIMELINE_URL = new URL("work/timeline.html", window.location.href).href;
   /* work pages open in the browser window on a desktop, and as a page on a phone */
   function openToolPage(href, label) {
@@ -1567,7 +1567,7 @@
   document.addEventListener("click", function (e) {
     var a = e.target.closest('a[href$="resume.pdf"]');
     if (a && !isPhone()) { e.preventDefault(); browserOpenTab(RESUME_URL, "Resume"); return; }
-    var bb = e.target.closest('a[href*="brag-book.html"], [data-brag]');
+    var bb = e.target.closest('a[href*="brag-book.html"], a[href*="work/tools.html"], [data-brag]');
     if (bb) { e.preventDefault(); var nm = bb.querySelector && bb.querySelector(".app-txt b, .kit-chip span"); openToolPage(bb.href || BRAG_URL, nm ? nm.textContent.replace(/\s*Live$/, "") : "Tools I Built"); return; }
     var tl = e.target.closest('a[href*="work/timeline.html"]');
     if (tl) { e.preventDefault(); openToolPage(tl.href, "Timeline"); return; }
