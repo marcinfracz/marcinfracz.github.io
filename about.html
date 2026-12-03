@@ -89,6 +89,16 @@ ul.edu li b{display:block;color:var(--ink);font-size:14.5px}
 .area h2{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--c);margin:0 0 5px}
 html[data-theme="dark"] .area h2{filter:brightness(1.35)}
 .lead,.proof b,.area p.res{text-wrap:balance}
+/* v67: play icon on the video link; education entries open their school in the Career timeline */
+.reel-lnk .play{flex:none;margin-right:1px}
+ul.edu li{display:block}
+ul.edu a.edu-lnk{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:14px;align-items:center;text-decoration:none;color:inherit;border-radius:10px;margin:-4px -6px;padding:4px 6px;transition:background .15s}
+ul.edu a.edu-lnk:hover,ul.edu a.edu-lnk:focus-visible{background:var(--card);outline:none}
+ul.edu a.edu-lnk:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+ul.edu a.edu-lnk b i{font-style:normal;color:var(--gold);display:inline-block;transition:transform .15s}
+ul.edu a.edu-lnk:hover b i{transform:translateX(3px)}
+ul.edu a.edu-lnk:hover b{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:1.5px}
+ul.edu .mark.seal{width:44px;height:44px;justify-self:center}
 @media (min-width:1101px){.grid{grid-template-rows:auto 1fr;row-gap:0}.who{grid-column:1;grid-row:1}.right{grid-column:2;grid-row:1 / span 2}.grid>.two{grid-column:1;grid-row:2;align-self:start}}
 .grid>.two{margin-top:clamp(4px,1vh,10px)}
 @media (max-width:1100px){.grid>.two{margin-top:calc(6px - clamp(32px,4vw,72px))}}
@@ -237,7 +247,7 @@ html[data-theme="dark"] .sun,html:not([data-theme="dark"]) .moon{display:none}
           <p class="role-line">Automotive product, strategy and transformation leader · US, Mexico and China</p>
         </div>
       </div>
-      <p class="body">Engineer → product → software strategy. 12+ years at GM across the US, Mexico and China. Led OnStar offering strategy for China-built exports across 8 regions, and built practical AI tools for faster decisions. <a class="reel-lnk" href="reel.html">Watch the 1-minute video →</a></p>
+      <p class="body">Engineer → product → software strategy. 12+ years at GM across the US, Mexico and China. Led OnStar offering strategy for China-built exports across 8 regions, and built practical AI tools for faster decisions. <a class="reel-lnk" href="reel.html"><svg class="play" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="currentColor"/><path d="M9.7 7.6v8.8l7-4.4z" fill="#fff"/></svg>Watch the 1-minute video →</a></p>
       <ul class="links">
         <li><a href="work/timeline.html" data-tab="Timeline">Career timeline</a></li>
         <li><a href="road.html" data-tab="The Road">The Road</a></li>
@@ -284,8 +294,8 @@ html[data-theme="dark"] .sun,html:not([data-theme="dark"]) .moon{display:none}
         <div>
           <p class="sec">Education</p>
           <ul class="edu">
-            <li><img class="mark" src="assets/road/logos/ross-stack.png" alt="" aria-hidden="true"><span><b>MBA, Marketing &amp; Strategy, Michigan Ross (2014)</b></span></li>
-            <li><img class="mark" src="assets/road/logos/kettering.png" alt="" aria-hidden="true"><span><b>BSME, Kettering University (2007)</b>Cum laude; engineering co&#8209;op at Federal&#8209;Mogul</span></li>
+            <li><a class="edu-lnk" href="work/timeline.html#ross"><img class="mark" src="assets/road/logos/ross-stack.png" alt="" aria-hidden="true"><span><b>MBA, Marketing &amp; Strategy, Michigan Ross (2014) <i aria-hidden="true">→</i></b></span></a></li>
+            <li><a class="edu-lnk" href="work/timeline.html#kettering"><img class="mark seal" src="assets/road/logos/kettering-seal-bw.png" alt="" aria-hidden="true"><span><b>BSME, Kettering University (2007) <i aria-hidden="true">→</i></b>Cum laude; engineering co&#8209;op at Federal&#8209;Mogul</span></a></li>
           </ul>
         </div>
       </div>

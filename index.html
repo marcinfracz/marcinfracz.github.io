@@ -314,6 +314,8 @@ body{margin:0;background:var(--wall);color:var(--ink);font:15px/1.45 Inter,syste
 .awin{position:fixed;z-index:6;left:calc(50% + 48px);top:calc(50% + 17px);transform:translate(-50%,-50%);width:min(1120px,calc(100vw - 140px));height:min(860px,calc(100vh - 74px));height:min(860px,calc(100dvh - 74px));display:flex;flex-direction:column}
 .awin[hidden]{display:none}
 .awin .winbar{flex:none}
+.awin{transition:opacity .15s}
+.awin.fitting{opacity:0}
 .awin iframe{flex:1;width:100%;border:0;display:block;background:var(--wall);opacity:0;transition:opacity .2s}
 .awin iframe.ready{opacity:1}
 .awin.dragging iframe{pointer-events:none}
@@ -729,18 +731,33 @@ window.mfThemeFrame = () => { try { aFrame.contentDocument.documentElement.setAt
 aFrame.addEventListener("load", () => {
   try {
     const d = aFrame.contentDocument, st = d.createElement("style");
-    st.textContent = "header.bar,#foot{display:none!important}main.wrap{padding-top:28px!important}";
+    st.textContent = "header.bar,#foot{display:none!important}html,body{min-height:0!important}body{display:block!important}main.wrap{padding-top:28px!important;padding-bottom:28px!important}";
     d.head.appendChild(st);
     d.querySelectorAll("a[href]:not([target])").forEach(a => { a.target = "_top"; });
     window.mfThemeFrame();
+    /* the window hugs the About content (no empty band above or below), up to the screen height */
+    const main = d.querySelector("main");
+    if (main && window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(fitAbout)).observe(main);
   } catch(e) {}
+  fitAbout();
   aFrame.classList.add("ready");
+  aWin.classList.remove("fitting");
 });
+function fitAbout(){
+  if (aWin.hidden) return;
+  let h = 0;
+  try { const m = aFrame.contentDocument.querySelector("main"); if (m) h = Math.ceil(m.getBoundingClientRect().height); } catch(e) {}
+  if (!h) return;
+  const bar = aWin.querySelector(".winbar").offsetHeight;
+  const want = Math.min(h + bar + 2, innerHeight - 74);
+  const cur = parseFloat(aWin.style.height) || 0;
+  if (Math.abs(want - cur) >= 2) aWin.style.height = want + "px";
+}
 function openAbout(){
   if (innerWidth <= 700) { location.href = "about.html"; return; }
   closeMenu(); showFly(false);
-  if (!aFrame.getAttribute("src")) aFrame.src = "about.html";
-  if (aWin.hidden) { aLast = document.activeElement; aWin.style.translate = ""; aWin.dataset.dx = 0; aWin.dataset.dy = 0; aWin.hidden = false; }
+  if (!aFrame.getAttribute("src")) { aWin.classList.add("fitting"); aFrame.src = "about.html"; }
+  if (aWin.hidden) { aLast = document.activeElement; aWin.style.translate = ""; aWin.dataset.dx = 0; aWin.dataset.dy = 0; aWin.hidden = false; fitAbout(); }
   aWin.querySelector(".aclose").focus({preventScroll: true});
 }
 function closeAbout(){
@@ -760,6 +777,7 @@ addEventListener("resize", () => {
   if (aWin.hidden) return;
   if (innerWidth <= 700) { aWin.hidden = true; return; }
   aWin.style.translate = ""; aWin.dataset.dx = 0; aWin.dataset.dy = 0;
+  fitAbout();
 });
 /* links inside the About window: Contact opens the form here, Desktop closes the window, the CV opens in a new tab, other pages open full screen */
 addEventListener("message", e => {
