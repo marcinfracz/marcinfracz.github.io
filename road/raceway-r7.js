@@ -519,9 +519,9 @@ function start() {
       o.type = 'triangle'; o.frequency.setValueAtTime(220, t); o.frequency.exponentialRampToValueAtTime(880, t + 0.35); g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.45);
       o.connect(g); g.connect(master); o.start(t); o.stop(t + 0.5);
     }
-    function toggle() { on = !on; store.set('mf-race-sound-v1', on); root.setAttribute('data-snd', on ? 'on' : 'off'); if (master) master.gain.setTargetAtTime(on ? 0.55 : 0, ctx.currentTime, 0.05); $('#b-sound').setAttribute('aria-pressed', String(on)); $('#b-sound').title = on ? 'Sound on (M)' : 'Sound off (M)'; }
+    function toggle() { on = !on; store.set('mf-race-sound-v1', on); root.setAttribute('data-snd', on ? 'on' : 'off'); if (master) master.gain.setTargetAtTime(on ? 0.55 : 0, ctx.currentTime, 0.05); $('#b-sound').setAttribute('aria-pressed', String(on)); $('#b-sound').title = on ? 'Sound on (Q)' : 'Sound off (Q)'; }
     function silence() { if (ctx && engG) { const t = ctx.currentTime; [engG, windG, skidG, rumbleG].forEach(g => g.gain.setTargetAtTime(0, t, 0.05)); } }
-    $('#b-sound').setAttribute('aria-pressed', String(on)); $('#b-sound').title = on ? 'Sound on (M)' : 'Sound off (M)';
+    $('#b-sound').setAttribute('aria-pressed', String(on)); $('#b-sound').title = on ? 'Sound on (Q)' : 'Sound off (Q)';
     return { init, set, blip, whoosh, toggle, silence };
   })();
   $('#b-sound').addEventListener('click', () => { audio.init(); audio.toggle(); });
@@ -574,7 +574,7 @@ function start() {
   const touch = { steer: 0, gas: false, brake: false, drift: false, active: false };
   const input = { gas: 0, brake: 0, steer: 0, drift: false, look: false };
   let steerVal = 0, padReset = false, padPause = false;
-  const GAME_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyW', 'KeyA', 'KeyS', 'KeyD']);
+  const GAME_KEYS = new Set(['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space', 'KeyI', 'KeyJ', 'KeyK', 'KeyL']);
   addEventListener('keydown', e => {
     if (e.target && (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA')) return;
     const racing = state === 'count' || state === 'race' || state === 'intro';
@@ -582,7 +582,7 @@ function start() {
     keys.add(e.code);
     if (e.repeat) return;
     if (e.code === 'Escape') { if (state === 'count' || state === 'race' || state === 'intro') togglePause(); }
-    else if (e.code === 'KeyM') { audio.init(); audio.toggle(); }
+    else if (e.code === 'KeyQ') { audio.init(); audio.toggle(); }
     else if (e.code === 'KeyG') toggleGhost();
     else if (e.code === 'KeyR' && state === 'race' && !paused) respawn(player, true);
   });
@@ -610,9 +610,9 @@ function start() {
     });
   }
   function readInput(dt) {
-    let gas = keys.has('KeyW') || keys.has('ArrowUp') ? 1 : 0;
-    let brake = keys.has('KeyS') || keys.has('ArrowDown') ? 1 : 0;
-    let st = (keys.has('KeyA') || keys.has('ArrowLeft') ? 1 : 0) - (keys.has('KeyD') || keys.has('ArrowRight') ? 1 : 0);
+    let gas = keys.has('KeyI') || keys.has('ArrowUp') ? 1 : 0;
+    let brake = keys.has('KeyK') || keys.has('ArrowDown') ? 1 : 0;
+    let st = (keys.has('KeyJ') || keys.has('ArrowLeft') ? 1 : 0) - (keys.has('KeyL') || keys.has('ArrowRight') ? 1 : 0);
     let drift = keys.has('Space');
     let look = keys.has('ShiftLeft') || keys.has('ShiftRight');
     // keys are eased into an analog value: quick to turn in, quicker to center

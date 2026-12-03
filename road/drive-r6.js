@@ -419,7 +419,7 @@ function start() {
 
   /* keyboard */
   const keys = {};
-  const DRIVE_KEYS = new Set(['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', ' ']);
+  const DRIVE_KEYS = new Set(['i', 'j', 'k', 'l', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift', ' ']);   // v4: arrows or I J K L, the right hand drives
   addEventListener('keydown', e => {
     const k = e.key.toLowerCase();
     if (e.target && /input|textarea/i.test(e.target.tagName)) return;
@@ -434,16 +434,19 @@ function start() {
     }
     if (!intro.hidden) {
       if (k === 'escape') { e.preventDefault(); if (started) { intro.hidden = true; canvas.focus && canvas.focus(); } return; }
-      if (['w', 'arrowup'].includes(k) && !started) choose(DEF_MODE, false);
+      if (['i', 'arrowup'].includes(k) && !started) choose(DEF_MODE, false);
       return;
     }
     if (k === 'c' && !e.repeat) toggleCam();
     if (k === 'v' && !e.repeat && mode === 'road') { toggleVoice(); syncModeUI(); }   // narration belongs to The Road
-    if (k === 'm' && !e.repeat) map.toggle();
-    if (k === 'u' && !e.repeat) toggleVeh();
+    if (k === 'tab' && !e.altKey && !e.ctrlKey && !e.metaKey) {   // v4: Tab is the map (M sat under J and K); a focused control in an open panel keeps Tab
+      const ae = document.activeElement;
+      if (!(ae && ae.closest && ae.closest('[role="dialog"]:not([hidden])'))) { e.preventDefault(); if (!e.repeat) map.toggle(); return; }
+    }
+    if (k === 'e' && !e.repeat && !e.ctrlKey && !e.metaKey) toggleVeh();   // v4: E switches ride (U sat next to I)
     if (k === 'b' && !e.repeat && mode === 'notes') notes.toggleBox();
     if (k === 'r' && !e.repeat && !e.ctrlKey && !e.metaKey) { e.preventDefault(); openRespawn(); return; }   // round 3: respawn
-    if (k === 'k' && !e.repeat && !e.ctrlKey && !e.metaKey && finePointer && GAME_MODES.has(mode)) setKeysPref(!keysPref);   // round 3: show or hide the key panel
+    if ((k === '?' || k === '/') && !e.repeat && !e.ctrlKey && !e.metaKey && finePointer) { e.preventDefault(); setKeysPref(!keysPref); }   // v4: ? shows or hides the key panel (was K, now Back)
     if (k === 'escape') { openIntro(true); return; }
     if (DRIVE_KEYS.has(k)) { keys[k] = true; if (k.startsWith('arrow') || k === ' ') e.preventDefault(); }
   });
@@ -530,7 +533,7 @@ function start() {
     root.setAttribute('data-veh-pref', vehPref);
     const b = $('#b-veh');
     if (b) {
-      const titles = { car: 'Driving the car. Switch to the electric unicycle (U)', euc: 'Riding the electric unicycle. Switch to the bike (U)', bike: 'Riding the bike. Switch to the car (U)' };
+      const titles = { car: 'Driving the car. Switch to the electric unicycle (E)', euc: 'Riding the electric unicycle. Switch to the bike (E)', bike: 'Riding the bike. Switch to the car (E)' };
       b.setAttribute('aria-pressed', String(vehPref !== 'car')); b.classList.toggle('on', vehPref !== 'car'); b.title = titles[vehPref] || titles.car;
     }
     document.querySelectorAll('.dv-veh[data-veh]').forEach(x => { const on = x.dataset.veh === vehPref; x.classList.toggle('on', on); x.setAttribute('aria-pressed', String(on)); });
@@ -674,19 +677,21 @@ function start() {
   const finePointer = matchMedia('(pointer: fine)').matches && !coarse;
   const held = {};                      // every key held on the real keyboard, for the phantom keys
   const mouseHeld = {};
-  const ARROW = { arrowup: 'w', arrowdown: 's', arrowleft: 'a', arrowright: 'd' };
+  const ARROW = { arrowup: 'i', arrowdown: 'k', arrowleft: 'j', arrowright: 'l' };
   const kp = document.createElement('div'); kp.className = 'r3-keys'; kp.setAttribute('role', 'group'); kp.setAttribute('aria-label', 'On-screen keys'); kp.hidden = true;
   const cap = (k, label, sub, cls = '') => `<button type="button" tabindex="-1" class="r3-cap ${cls}" data-key="${k}" aria-label="${sub ? label + ' ' + sub : label}"><kbd>${label}</kbd>${sub ? `<span>${sub}</span>` : ''}</button>`;
+  /* v4: the arrow pad shows each arrow with its letter (I J K L); the other keys sit on the left hand */
+  const acap = (k, arrow, letter, name) => `<button type="button" tabindex="-1" class="r3-cap r3-arrow" data-key="${k}" aria-label="${name}: ${arrow === '↑' ? 'up arrow' : arrow === '↓' ? 'down arrow' : arrow === '←' ? 'left arrow' : 'right arrow'} or ${letter}"><kbd><b>${arrow}</b><i>${letter}</i></kbd></button>`;
   kp.innerHTML = `<div class="r3-pad">
-      <div class="r3-t">${cap('arrowup', '↑', '', 'r3-arrow')}</div>
-      <div class="r3-t">${cap('arrowleft', '←', '', 'r3-arrow')}${cap('arrowdown', '↓', '', 'r3-arrow')}${cap('arrowright', '→', '', 'r3-arrow')}</div>
-      <p class="r3-lab">Arrows or WASD</p>
+      <div class="r3-t">${acap('arrowup', '↑', 'I', 'Forward')}</div>
+      <div class="r3-t">${acap('arrowleft', '←', 'J', 'Left')}${acap('arrowdown', '↓', 'K', 'Back')}${acap('arrowright', '→', 'L', 'Right')}</div>
+      <p class="r3-lab">Arrows or I J K L</p>
     </div>
     <div class="r3-more">
       ${cap('shift', 'Shift', 'Boost', 'r3-wide')}${cap(' ', 'Space', 'Handbrake', 'r3-wide r3-space')}
-      ${cap('u', 'U', 'Switch ride')}${cap('r', 'R', 'Respawn')}${cap('c', 'C', 'Camera')}${cap('m', 'M', 'Map')}${cap('b', 'B', 'Glovebox', 'r3-notes')}${cap('escape', 'Esc', 'Modes')}
+      ${cap('c', 'C', 'Camera')}${cap('tab', 'Tab', 'Map', 'r3-wide')}${cap('r', 'R', 'Respawn')}${cap('e', 'E', 'Switch ride', 'r3-games')}${cap('b', 'B', 'Glovebox', 'r3-notes')}${cap('escape', 'Esc', 'Modes')}
     </div>
-    <button type="button" tabindex="-1" class="r3-hide" data-hide="1">Hide keys <kbd>K</kbd></button>`;
+    <button type="button" tabindex="-1" class="r3-hide" data-hide="1">Hide keys <kbd>?</kbd></button>`;
   document.body.appendChild(kp);
   const capEls = [...kp.querySelectorAll('.r3-cap')];
   const spaceSub = kp.querySelector('.r3-space span');
@@ -698,8 +703,8 @@ function start() {
   /* the action keys, the same as on the keyboard */
   function keyAction(k) {
     if (k === 'c') toggleCam();
-    else if (k === 'm') map.toggle();
-    else if (k === 'u') toggleVeh();
+    else if (k === 'tab') map.toggle();
+    else if (k === 'e') toggleVeh();
     else if (k === 'b' && mode === 'notes') notes.toggleBox();
     else if (k === 'r') openRespawn();
     else if (k === 'escape') openIntro(true);
@@ -720,19 +725,24 @@ function start() {
   kp.querySelector('.r3-hide').addEventListener('pointerdown', e => { e.preventDefault(); setKeysPref(false); });
   kp.querySelector('.r3-hide').addEventListener('mousedown', e => e.preventDefault());
   function setKeysPref(on) { keysPref = !!on; saveKeys(); syncKeysUI(); }
-  let kpOn = false, kpSpace = '';
+  let kpOn = false, kpSpace = '', kpW = 420;
   function keysWanted() {
-    return finePointer && !isPhone() && keysPref && GAME_MODES.has(mode) && started && intro.hidden && !resp.open && !notes.boxOpen && !document.querySelector('.chase-end');
+    return finePointer && !isPhone() && keysPref && (GAME_MODES.has(mode) || (mode === 'road' && innerWidth > 980)) && started && intro.hidden && !resp.open && !notes.boxOpen && !document.querySelector('.chase-end');   // v4: the career drive shows the keys too
   }
   function syncKeysUI() {
     const on = keysWanted();
     const sp = veh === 'car' ? 'Handbrake' : 'Hop';
     if (sp !== kpSpace) { kpSpace = sp; spaceSub.textContent = sp; kp.querySelector('.r3-space').setAttribute('aria-label', 'Space ' + sp); }
     kp.classList.toggle('r3-in-notes', mode === 'notes');
+    kp.classList.toggle('r3-in-road', mode === 'road');
     root.classList.toggle('r3-calm', !!calm);
+    const inRoad = on && mode === 'road';   // v4: the story card and caption make room for the keys
+    if (root.classList.contains('r3-kp-road') !== inRoad) root.classList.toggle('r3-kp-road', inRoad);
+    const tight = inRoad && innerWidth - 2 * (kpW + 40) < 560;   // narrower windows: the caption moves left of the keys
+    if (root.classList.contains('r3-kp-tight') !== tight) root.classList.toggle('r3-kp-tight', tight);
     if (on === kpOn) return;
     kpOn = on;
-    if (on) { kp.hidden = false; requestAnimationFrame(() => requestAnimationFrame(() => { if (kpOn) kp.classList.add('on'); })); }
+    if (on) { kp.hidden = false; kpW = kp.offsetWidth; root.style.setProperty('--r3-kph', kp.offsetHeight + 'px'); root.style.setProperty('--r3-kpw', kpW + 'px'); requestAnimationFrame(() => requestAnimationFrame(() => { if (kpOn) kp.classList.add('on'); })); }
     else { kp.classList.remove('on'); for (const k in mouseHeld) if (mouseHeld[k]) { mouseHeld[k] = false; if (HOLD.has(k) && !held[k]) keys[k] = false; } syncCaps(); setTimeout(() => { if (!kpOn) kp.hidden = true; }, calm ? 0 : 260); }
   }
 
@@ -934,11 +944,11 @@ function start() {
     const pad = readPad();
     const VS = VEH[veh];
     let gas = 0, brake = 0, steerIn = 0, hand = 0, boostIn = false;
-    if (keys.w || keys.arrowup || touch.gas) gas = 1;
-    if (keys.s || keys.arrowdown || touch.brake) brake = 1;
+    if (keys.i || keys.arrowup || touch.gas) gas = 1;
+    if (keys.k || keys.arrowdown || touch.brake) brake = 1;
     if (keys[' ']) hand = 1;                                          // Space: handbrake in the car, a hop on the unicycle
-    if (keys.a || keys.arrowleft || touch.left) steerIn += 1;
-    if (keys.d || keys.arrowright || touch.right) steerIn -= 1;
+    if (keys.j || keys.arrowleft || touch.left) steerIn += 1;
+    if (keys.l || keys.arrowright || touch.right) steerIn -= 1;
     if (keys.shift || touch.boost) boostIn = true;
     if (pad) { gas = Math.max(gas, pad.gas); brake = Math.max(brake, pad.brake); if (pad.steer) steerIn = pad.steer; if (pad.boost) boostIn = true; if (pad.hand) hand = 1; }
     if (!started || jumping || resp.open || resp.busy) { gas = 0; brake = car.v > 0 ? 0.6 : 0; steerIn = 0; hand = 0; boostIn = false; }   // round 3: and while the respawn panel is open: you coast to a stop
@@ -1213,7 +1223,7 @@ function start() {
     // round 3: the unicycle's arms, measured in the air and on the first pose after each landing (QA)
     if ((onEuc || veh === 'bike') && jumpNow && jumpNow.arms.length < 6 && (jumpNow.armT = (jumpNow.armT || 0) + dt) > 0.15) { jumpNow.armT = 0; jumpNow.arms.push(['air', (onEuc ? euc : bike).armReport()]); }
     if ((onEuc || veh === 'bike') && landPending) { landPending.arms.push(['landing', (onEuc ? euc : bike).armReport()]); landPending = null; }
-    hero.brake.material.opacity = (keys.s || keys.arrowdown || touch.brake || keys[' ']) && car.v > 0.3 ? 0.95 : 0.25;
+    hero.brake.material.opacity = (keys.k || keys.arrowdown || touch.brake || keys[' ']) && car.v > 0.3 ? 0.95 : 0.25;
 
     stages.forEach((st, i) => {
       const d = Math.abs(car.x - STOPS[i].x);
