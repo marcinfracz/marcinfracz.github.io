@@ -102,12 +102,15 @@ html[data-theme="dark"] .area h2{filter:brightness(1.35)}
 .brand span{color:var(--muted);font-weight:500}
 .links a,.links button{display:flex;align-items:center;height:32px;padding:0 10px;border-radius:999px;text-decoration:none;font-weight:600;font-size:13px;border:0;background:none;cursor:pointer;color:inherit}
 .links a:hover,.links button:hover{background:var(--bg1)}
+nav.pill.links>a[aria-current="page"]{box-shadow:inset 0 -2px 0 currentColor;border-radius:0}
 .sep{width:1px;height:16px;background:var(--line);margin:0 2px}
 .theme-btn{width:32px;justify-content:center;padding:0!important}
 html[data-theme="dark"] .sun,html:not([data-theme="dark"]) .moon{display:none}
 @media (max-width:700px){.links a,.links button{padding:0 7px;font-size:12px}.brand span{display:none}}
 /* v66: tablet header on one line (brand label hidden, tighter nav, no wrapping) */
 @media (min-width:701px) and (max-width:1100px){.brand{white-space:nowrap}.brand span{display:none}.links{flex-wrap:nowrap}.links a,.links button{padding:0 8px;font-size:12.5px;white-space:nowrap}}
+@media (min-width:701px) and (max-width:900px){nav.pill.links>a,nav.pill.links>button{padding:0 6px;font-size:12px}}
+@media (min-width:701px) and (max-width:860px){.brand{font-size:0;padding:4px}}
 
 @media (max-width:700px){
   .brand img{display:none}
@@ -207,11 +210,12 @@ html[data-theme="dark"] .sun,html:not([data-theme="dark"]) .moon{display:none}
   <a class="pill brand" id="brand" href="index.html" target="_top"><img src="assets/headshots/pro-blue-gray-avatar.jpg" alt="" width="30" height="30">Marcin Fracz <span>· About</span></a>
   <nav class="pill links" aria-label="Site">
     <a href="index.html" target="_top">Desktop</a>
+    <a href="about.html" aria-current="page">About Marcin</a>
+    <a href="work/timeline.html" target="_top">Career timeline</a>
     <a href="road.html" target="_top">The Road</a>
     <a href="reel.html" target="_top" data-reel-name><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="margin-right:5px;vertical-align:-2px;opacity:.7"><path d="M8 5v14l11-7z"/></svg>Meet Marcin</a>
     <a href="work/brag-book.html" target="_top">Tools I Built</a>
-    <a href="work/timeline.html" target="_top">Timeline</a>
-    <a href="assets/resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="assets/resume.pdf" target="_blank" rel="noopener">CV</a>
     <a href="index.html#contact" target="_top">Contact</a>
     <span class="sep" aria-hidden="true"></span>
     <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light and dark">
@@ -235,11 +239,11 @@ html[data-theme="dark"] .sun,html:not([data-theme="dark"]) .moon{display:none}
       </div>
       <p class="body">Engineer → product → software strategy. 12+ years at GM across the US, Mexico and China. Led OnStar offering strategy for China-built exports across 8 regions, and built practical AI tools for faster decisions. <a class="reel-lnk" href="reel.html">Watch the 1-minute video →</a></p>
       <ul class="links">
-        <li><a href="assets/resume.pdf" data-tab="Resume">Resume</a></li>
+        <li><a href="work/timeline.html" data-tab="Timeline">Career timeline</a></li>
         <li><a href="road.html" data-tab="The Road">The Road</a></li>
         <li><a href="reel.html" data-reel-name>Meet Marcin</a></li>
-        <li><a href="work/timeline.html" data-tab="Timeline">Timeline</a></li>
         <li><a href="work/brag-book.html" data-tab="Tools I Built">Tools I Built</a></li>
+        <li><a href="assets/resume.pdf" data-tab="Resume">CV</a></li>
         <li><a href="index.html#contact" target="_top" data-act="contact">Contact</a></li>
       </ul>
     </section>
@@ -309,7 +313,7 @@ html[data-theme="dark"] .sun,html:not([data-theme="dark"]) .moon{display:none}
 <!-- Cloudflare Web Analytics --><script>if (!window.__mfMe) { (function () { var s = document.createElement("script"); s.type = "module"; s.src = "https://static.cloudflareinsights.com/beacon.min.js"; s.setAttribute("data-cf-beacon", '{"token": "18aafd4fcbc5429e9148c50c5ca2d470"}'); document.body.appendChild(s); })(); }</script><!-- End Cloudflare Web Analytics -->
 
 <script src="js/top-nav.js?v=43"></script>
-<script src="js/phone-menu.js?v=90"></script>
+<script src="js/phone-menu.js?v=91"></script>
 <script>
   (function(){
     var btn = document.getElementById('themeBtn');
