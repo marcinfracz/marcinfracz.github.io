@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="robots" content="noindex, nofollow">
-<title>Raceway · Drive mode · Marcin Fracz</title>
+<title>Raceway · Games · Marcin Fracz</title>
 <meta name="theme-color" content="#E9EDF2">
 <link rel="icon" type="image/png" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,9 +26,9 @@
 <canvas id="rw-lines" aria-hidden="true"></canvas>
 
 <header class="dv-top rw-top">
-  <a class="dv-back" href="drive.html" aria-label="Back to Drive mode">
+  <a class="dv-back" href="drive.html?play" aria-label="Back to Games">
     <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
-    <span>Drive mode</span>
+    <span>Games</span>
   </a>
   <a class="dv-back rw-home" href="index.html" aria-label="Home" title="Home">
     <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.6V20h4.5v-5.5h3V20H18V9.6"/></svg>
@@ -86,9 +86,9 @@
 
 <section class="dv-intro rw-screen" id="rw-start" role="dialog" aria-labelledby="rw-start-h" hidden>
   <div class="dv-intro-in rw-in">
-    <div class="dv-selhead rw-head"><p class="dv-kick">Drive mode · Raceway</p>
+    <div class="dv-selhead rw-head"><p class="dv-kick">Games · Raceway</p>
       <span class="rw-headlinks">
-        <a class="rw-chip" href="drive.html">Drive mode</a>
+        <a class="rw-chip" href="drive.html?play">More games</a>
         <a class="rw-chip" href="index.html" aria-label="Home"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7"/><path d="M6 9.6V20h4.5v-5.5h3V20H18V9.6"/></svg>Home</a>
       </span>
     </div>
@@ -120,7 +120,7 @@
   <div class="dv-intro-in rw-in rw-small">
     <p class="dv-kick">Raceway</p>
     <h1 id="rw-pause-h">Paused</h1>
-    <div class="dv-go"><button type="button" class="primary" id="rw-resume">Resume</button><button type="button" id="rw-restart">Restart race</button><button type="button" id="rw-menu">Change ride</button><a href="drive.html">Drive mode</a></div>
+    <div class="dv-go"><button type="button" class="primary" id="rw-resume">Resume</button><button type="button" id="rw-restart">Restart race</button><button type="button" id="rw-menu">Change ride</button><a href="drive.html?play">More games</a></div>
   </div>
 </section>
 
@@ -129,13 +129,13 @@
     <div class="rw-podium"><i class="rw-medal" id="rw-medal" aria-hidden="true"></i><div><p class="dv-kick" id="rw-end-k">Race result</p><h1 id="rw-end-h">You finished P1</h1></div></div>
     <div class="rw-stats" id="rw-stats"></div>
     <ol class="rw-table" id="rw-table"></ol>
-    <div class="dv-go"><button type="button" class="primary" id="rw-again">Race again</button><button type="button" id="rw-change">Change ride</button><a href="drive.html">Back to menu</a></div>
+    <div class="dv-go"><button type="button" class="primary" id="rw-again">Race again</button><button type="button" id="rw-change">Change ride</button><a href="drive.html?play">Back to games</a></div>
   </div>
 </section>
 
 <section class="dv-phone" id="dv-phone" hidden>
   <div class="dv-intro-in">
-    <p class="dv-kick">Drive mode · Raceway</p>
+    <p class="dv-kick">Games · Raceway</p>
     <h1>Best on a laptop or tablet.</h1>
     <p class="dv-lead">The Raceway needs a bigger screen. The Road has the same stories, built for your phone.</p>
     <div class="dv-go"><a class="primary" href="road.html">Open The Road</a><a href="index.html">Home</a></div>
