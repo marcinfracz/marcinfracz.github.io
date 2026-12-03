@@ -566,10 +566,12 @@ var ICO={next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke
   zin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8 11h6M11 8v6"/></svg>',
   zout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8 11h6"/></svg>'};
 /* the arrow, era bands, ticks and years (HTML, positioned in %, so it can zoom without redrawing) */
-function axisHTML(full){var h='<div class="band-wrap">';ERAS.forEach(function(e){h+='<i class="band" style="--c:'+CH[e[0]]+';left:'+pct(e[1])+'%;width:'+(pct(e[2])-pct(e[1]))+'%"></i>'});h+='</div><i class="line"></i><i class="head"></i>';
-  if(full)for(var y=2007;y<=2027;y++)h+='<i class="tk" style="left:'+pct(y)+'%"></i>';
+function axisHTML(full){var h='';ERAS.forEach(function(e,k){h+='<i class="seg" style="--c:'+CH[e[0]]+';left:'+pct(e[1])+'%;width:'+(pct(e[2])-pct(e[1]))+'%"></i>'});
+  h+='<i class="head" style="--c:'+CH.dig+'"></i>';
   (full?[2007,2010,2013,2016,2019,2022,2025]:[2007,2013,2019,2025]).forEach(function(y){h+='<span class="yr" style="left:'+pct(y)+'%">'+y+'</span>'});
   h+='<span class="yr end" style="left:100%">Now</span>';return h}
+function edge(p){return p<9?' l':p>91?' r':''}
+  function medge(p){return p<30?' l':p>70?' r':''}
 function themeBtn(){var b=$('#themeBtn');if(b)b.addEventListener('click',function(){var d=root.getAttribute('data-theme')!=='dark';root.setAttribute('data-theme',d?'dark':'light');try{var k='mf-site-prefs-v7',q=JSON.parse(localStorage.getItem(k)||'{}');q.dark=d;localStorage.setItem(k,JSON.stringify(q));localStorage.removeItem('bb-theme')}catch(e){}})}
 
 /* ================= launch page (v3): the tools, with a slim career line above them ================= */
@@ -579,8 +581,8 @@ function launch(){
   ct.innerHTML='<div class="reveal">'+axisHTML(true)+'</div>';
   function del(c){return Math.round(180+pct(c.yr)*13)+'ms'}
   var dots=CASES.map(function(c,i){
-    var a=H('a',{class:'tdot',href:toolHref(c),style:'left:'+pct(c.yr)+'%;--c:'+CH[c.ch]+';--d:'+del(c),'aria-label':(i+1)+'. '+c.short+', '+c.yrs},ct,
-      '<b>'+(i+1)+'</b><span class="tip">'+esc(c.short)+'<small>'+esc(c.yrs)+'</small></span>');
+    var a=H('a',{class:'tdot'+edge(pct(c.yr)),href:toolHref(c),style:'left:'+pct(c.yr)+'%;--c:'+CH[c.ch]+';--d:'+del(c),'aria-label':(i+1)+'. '+c.short+', '+c.yrs},ct,
+      '<b>'+(i+1)+'</b><span class="tip">'+esc(c.short)+' <small>'+esc(c.yrs)+'</small></span>');
     a.addEventListener('mouseenter',function(){hl(i)});a.addEventListener('mouseleave',function(){hl(-1)});
     a.addEventListener('focus',function(){hl(i)});a.addEventListener('blur',function(){hl(-1)});
     return a});
@@ -588,8 +590,8 @@ function launch(){
     var li=H('li',{class:c.id==='site'?'wide':(i===N-1?'wide-ph':''),style:'--c:'+CH[c.ch]+';--d:'+del(c)},grid);
     var a=H('a',{class:'tcard',href:toolHref(c)},li,
       '<span class="tc-th" aria-hidden="true"><span class="tc-s" inert></span></span>'+
-      '<span class="tc-b"><span class="tc-n">'+(i+1)+'</span><span class="tc-t"><b>'+esc(c.short)+'</b><small>'+esc(c.yrs)+'</small></span></span>'+
-      '<span class="tc-f"><b>'+esc(c.figs[0][0])+'</b>'+esc(c.figs[0][1])+'</span>');
+      '<span class="tc-b"><span class="tc-m"><i>'+String(i+1).padStart(2,'0')+'</i>'+esc(c.yrs)+'</span><b class="tc-t">'+esc(c.short)+'</b></span>'+
+      '<span class="tc-f"><b>'+esc(c.figs[0][0])+'</b> '+esc(c.figs[0][1])+'</span>');
     a.addEventListener('mouseenter',function(){hl(i)});a.addEventListener('mouseleave',function(){hl(-1)});
     a.addEventListener('focus',function(){hl(i)});a.addEventListener('blur',function(){hl(-1)});
     return a});
@@ -620,7 +622,7 @@ function toolPage(id){
   var nx=CASES[(i+1)%N],pv=CASES[(i-1+N)%N];
   /* the mini timeline, upper right */
   var mini=$('#mini');
-  var dots=CASES.map(function(d,k){return '<a class="mdot'+(k===i?' on':'')+'" href="'+toolHref(d)+'" style="left:'+pct(d.yr)+'%;--c:'+CH[d.ch]+'" aria-label="'+esc(d.short)+', '+esc(d.yrs)+'"'+(k===i?' aria-current="page"':'')+'><span class="tip'+(k===i?' keep':'')+'">'+esc(d.short)+'<small>'+esc(d.yrs)+'</small></span></a>'}).join('');
+  var dots=CASES.map(function(d,k){return '<a class="mdot'+(k===i?' on':'')+medge(pct(d.yr))+'" href="'+toolHref(d)+'" style="left:'+pct(d.yr)+'%;--c:'+CH[d.ch]+'" aria-label="'+esc(d.short)+', '+esc(d.yrs)+'"'+(k===i?' aria-current="page"':'')+'><span class="tip'+(k===i?' keep':'')+'">'+esc(d.short)+'<small>'+esc(d.yrs)+'</small></span></a>'}).join('');
   mini.innerHTML='<a class="icon-btn" href="'+toolHref(pv)+'" aria-label="Previous tool: '+esc(pv.short)+'">'+ICO.l+'</a><div class="mini-t">'+axisHTML(false)+dots+'</div><a class="icon-btn" href="'+toolHref(nx)+'" aria-label="Next tool: '+esc(nx.short)+'">'+ICO.r+'</a>';
   $('#backN').textContent=(i+1)+' of '+N;
   var caseEl=$('#case');
