@@ -359,6 +359,11 @@ function start() {
   /* intro */
   const intro = $('#dv-intro');
   let started = false;
+  /* v2: drive.html?play opens the games menu only (Raceway, Field notes, Free play, City Chase); plain drive.html is the career drive.
+     The first key, pedal or trigger starts the default for that menu. */
+  const PLAY = root.getAttribute('data-entry') === 'play';
+  const DEF_MODE = PLAY ? 'free' : 'road';
+  const firstOpt = () => $(PLAY ? '.dv-opt[data-mode="free"]' : '#dv-start');
   /* ---------- modes: The Road (drive it, with or without narration), then Games: Learn (Field notes) and
      Just play (Free play, City Chase). Every switch happens under the veil, so nothing pops in view. ---------- */
   const MODES = { road: 'Drive The Road', notes: 'Field notes', free: 'Free play', chase: 'City Chase' };
@@ -372,7 +377,7 @@ function start() {
   }
   function openIntro(again) {
     intro.hidden = false; intro.classList.toggle('again', !!again);
-    const on = document.querySelector('.dv-opt.on') || $('#dv-start'); on.focus();
+    const on = document.querySelector('.dv-opt.on') || firstOpt(); on.focus();
   }
   function begin(withVoice) { choose('road', !!withVoice); }    // kept for the QA hook and older callers
   function applyMode(m, withVoice) {
@@ -396,7 +401,7 @@ function start() {
   }
   document.querySelectorAll('.dv-opt[data-mode]').forEach(b => b.addEventListener('click', () => choose(b.dataset.mode, !!b.dataset.voice)));
   $('#b-modes').addEventListener('click', () => openIntro(true));
-  $('#dv-start').focus();
+  firstOpt().focus();
 
   /* touch pedals, for tablets */
   const coarse = matchMedia('(pointer: coarse)').matches;
@@ -405,7 +410,7 @@ function start() {
     const pad = $('#dv-touch'); pad.hidden = false; root.classList.add('dv-coarse');
     pad.querySelectorAll('button').forEach(b => {
       const k = b.dataset.k;
-      const on = e => { e.preventDefault(); touch[k] = true; b.classList.add('on'); if (!started) choose('road', false); };
+      const on = e => { e.preventDefault(); touch[k] = true; b.classList.add('on'); if (!started) choose(DEF_MODE, false); };
       const off = e => { e.preventDefault(); touch[k] = false; b.classList.remove('on'); };
       b.addEventListener('pointerdown', on); b.addEventListener('pointerup', off); b.addEventListener('pointercancel', off); b.addEventListener('pointerleave', off);
     });
@@ -429,7 +434,7 @@ function start() {
     }
     if (!intro.hidden) {
       if (k === 'escape') { e.preventDefault(); if (started) { intro.hidden = true; canvas.focus && canvas.focus(); } return; }
-      if (['w', 'arrowup'].includes(k) && !started) choose('road', false);
+      if (['w', 'arrowup'].includes(k) && !started) choose(DEF_MODE, false);
       return;
     }
     if (k === 'c' && !e.repeat) toggleCam();
@@ -456,7 +461,7 @@ function start() {
       const a = p.buttons[0] && p.buttons[0].pressed ? 1 : 0, b = p.buttons[1] && p.buttons[1].pressed ? 1 : 0;
       const y = p.buttons[3] && p.buttons[3].pressed;
       if (y && !padCamWas) toggleCam(); padCamWas = !!y;
-      if ((rt > 0.05 || a) && !started) choose('road', false);
+      if ((rt > 0.05 || a) && !started) choose(DEF_MODE, false);
       const boost = !!(p.buttons[5] && p.buttons[5].pressed), hand = !!(p.buttons[2] && p.buttons[2].pressed);   // right bumper boosts, X is the handbrake or the hop
       return { steer: -ax, gas: Math.max(rt, a), brake: Math.max(lt, b), boost, hand };
     }
