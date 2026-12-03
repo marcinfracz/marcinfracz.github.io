@@ -552,80 +552,39 @@ function axisHTML(full){var h='<div class="band-wrap">';ERAS.forEach(function(e)
   h+='<span class="yr end" style="left:100%">Now</span>';return h}
 function themeBtn(){var b=$('#themeBtn');if(b)b.addEventListener('click',function(){var d=root.getAttribute('data-theme')!=='dark';root.setAttribute('data-theme',d?'dark':'light');try{var k='mf-site-prefs-v7',q=JSON.parse(localStorage.getItem(k)||'{}');q.dark=d;localStorage.setItem(k,JSON.stringify(q));localStorage.removeItem('bb-theme')}catch(e){}})}
 
-/* ================= launch page ================= */
+/* ================= launch page (v3): the ten tools, with a slim career line above them ================= */
 function launch(){
-  var wrap=$('#ltWrap'),lt=$('#lt'),pv=$('#pv'),N=CASES.length,cur=-1,timer=null,playing=!reduce,hover=false,seen=true,zoom=true,lastType='mouse';
-  var DUR=6500;
-  var start=0;try{var f=new URLSearchParams(location.search).get('from');var k=CASES.findIndex(function(c){return c.id===f});if(k>=0)start=k}catch(e){}
-  var revealH='<div class="reveal">'+axisHTML(true)+'</div>';
-  lt.innerHTML=revealH;
-  var nodes=CASES.map(function(c,i){var a=H('a',{class:'lnode'+(i%2?' up':''),href:toolHref(c),style:'left:'+pct(c.yr)+'%;--c:'+CH[c.ch]+';--d:'+(250+pct(c.yr)*12)+'ms','aria-label':c.short+', '+c.yrs+'. Open its page'},lt);
-    H('span',{class:'lb'},a,esc(c.short)+'<small>'+esc(c.yrs)+'</small>');
-    a.addEventListener('pointerdown',function(e){lastType=e.pointerType||'mouse'});
-    a.addEventListener('mouseenter',function(){if(lastType==='mouse'||lastType==='pen')show(i)});
-    a.addEventListener('focus',function(){show(i)});
-    a.addEventListener('click',function(e){if(lastType==='touch'&&i!==cur){e.preventDefault();stop();show(i)}});
+  var ct=$('#ct'),grid=$('#tgrid'),N=CASES.length,motion=!reduce;
+  var from=-1;try{var f=new URLSearchParams(location.search).get('from');from=CASES.findIndex(function(c){return c.id===f})}catch(e){}
+  ct.innerHTML='<div class="reveal">'+axisHTML(true)+'</div>';
+  function del(c){return Math.round(180+pct(c.yr)*13)+'ms'}
+  var dots=CASES.map(function(c,i){
+    var a=H('a',{class:'tdot',href:toolHref(c),style:'left:'+pct(c.yr)+'%;--c:'+CH[c.ch]+';--d:'+del(c),'aria-label':(i+1)+'. '+c.short+', '+c.yrs},ct,
+      '<b>'+(i+1)+'</b><span class="tip">'+esc(c.short)+'<small>'+esc(c.yrs)+'</small></span>');
+    a.addEventListener('mouseenter',function(){hl(i)});a.addEventListener('mouseleave',function(){hl(-1)});
+    a.addEventListener('focus',function(){hl(i)});a.addEventListener('blur',function(){hl(-1)});
     return a});
-  /* the intro: the arrow draws itself left to right, the tools pop up as it passes */
-  if(!reduce){lt.classList.add('intro');setTimeout(function(){lt.classList.remove('intro')},2900)}
-  function phoneW(){return phone()?1500:0}
-  function layout(anim){var ww=wrap.clientWidth-16,w=phone()?1500:(zoom?Math.max(ww*1.85,1700):Math.max(ww,1160));
-    lt.classList.toggle('anim',!!anim);lt.style.width=w+'px';wrap.classList.toggle('over',w>ww+20);}
-  function center(smooth){if(cur<0)return;var n=nodes[cur],x=n.offsetLeft,ww=wrap.clientWidth;var t=Math.max(0,x-ww/2);wrap.scrollTo({left:t,behavior:smooth&&!reduce?'smooth':'auto'})}
-  function caret(){if(cur<0)return;var r=nodes[cur].getBoundingClientRect(),p=pv.getBoundingClientRect();var x=r.left+r.width/2-p.left;x=Math.max(28,Math.min(p.width-28,x));$('.pv-caret',pv).style.left=x+'px'}
-  wrap.addEventListener('scroll',function(){requestAnimationFrame(caret)},{passive:true});
-
-  /* the preview card */
-  pv.innerHTML='<span class="pv-caret" aria-hidden="true"></span><div class="pv-in" id="pvIn"></div><div class="pv-prog" id="pvProg"><i></i></div>';
-  var pvIn=$('#pvIn'),prog=$('#pvProg');
-  function thumb(c,box){clearTimers();var s=H('div',{class:'th-s'},box);var w=VW(),inner=H('div',{style:'width:'+w+'px'},s);
-    try{c.fn(inner,function(){})}catch(e){}
-    var bw=box.clientWidth-32,sc=Math.min(1,bw/w);s.style.transform='scale('+sc+')';}
-  function show(i,dir){if(i===cur)return;var prev=cur;cur=i;var c=CASES[i];
-    nodes.forEach(function(n,k){n.classList.toggle('on',k===i)});
-    tiles.forEach(function(t,k){t.classList.toggle('on',k===i)});
-    pvIn.innerHTML=
-      '<div class="pv-info">'+
-        '<div class="org"><span class="logos">'+logosHTML(c)+'</span><span class="meta">'+esc(c.org)+'<br>'+esc(c.yrs)+'</span></div>'+
-        '<h2><a href="'+toolHref(c)+'">'+esc(c.title)+'</a></h2><p class="thesis">'+esc(c.thesis)+'</p>'+figsHTML(c)+
-        '<div class="pv-acts"><a class="btn pri" href="'+toolHref(c)+'">See the highlights '+ICO.next+'</a>'+
-          '<button class="icon-btn" type="button" id="pvP" aria-label="Previous tool">'+ICO.l+'</button><button class="icon-btn" type="button" id="pvN" aria-label="Next tool">'+ICO.r+'</button>'+
-          '<span class="count">'+(i+1)+' / '+N+'</span></div>'+
-      '</div>'+
-      '<a class="pv-thumb" href="'+toolHref(c)+'" tabindex="-1" aria-hidden="true"><span class="th-h"><b>'+esc(c.ex)+'</b><span class="tag">'+esc(c.tag)+'</span></span><span class="th-go">Open '+ICO.next.replace('<svg','<svg width="14" height="14"')+'</span></a>';
-    var d=dir||(prev<0?0:(i>prev?1:-1));pvIn.classList.remove('in-r','in-l');void pvIn.offsetWidth;if(d)pvIn.classList.add(d>0?'in-r':'in-l');
-    thumb(c,$('.pv-thumb',pvIn));
-    $('#pvP').onclick=function(){stop();show((cur-1+N)%N,-1)};$('#pvN').onclick=function(){stop();show((cur+1)%N,1)};
-    center(true);setTimeout(caret,30);setTimeout(caret,520);
-    tick();
-  }
-  /* autoplay: one tool every few seconds, paused while the visitor points at it, reads it, or leaves */
-  function tick(){clearTimeout(timer);prog.classList.remove('run','hold');void prog.offsetWidth;
-    if(!playing)return;prog.style.setProperty('--dur',DUR+'ms');prog.classList.add('run');if(hover||!seen)prog.classList.add('hold');
-    left=DUR;t0=Date.now();if(!hover&&seen)timer=setTimeout(function(){show((cur+1)%N,1)},left)}
-  var left=DUR,t0=0;
-  function hold(){if(!playing)return;clearTimeout(timer);left=Math.max(400,left-(Date.now()-t0));prog.classList.add('hold')}
-  function resume(){if(!playing||hover||!seen)return;prog.classList.remove('hold');t0=Date.now();clearTimeout(timer);timer=setTimeout(function(){show((cur+1)%N,1)},left)}
-  function stop(){playing=false;clearTimeout(timer);prog.classList.remove('run','hold');setPlay()}
-  var stage=$('#stage');
-  stage.addEventListener('mouseenter',function(){hover=true;hold()});stage.addEventListener('mouseleave',function(){hover=false;resume()});
-  stage.addEventListener('focusin',function(){hover=true;hold()});stage.addEventListener('focusout',function(e){if(!stage.contains(e.relatedTarget)){hover=false;resume()}});
-  wrap.addEventListener('touchstart',function(){stop()},{passive:true});
-  if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting&&!document.hidden;if(seen)resume();else hold()},{threshold:.35}).observe(pv);
-  document.addEventListener('visibilitychange',function(){seen=!document.hidden;if(seen)resume();else hold()});
-  var pb=$('#playBtn');function setPlay(){pb.innerHTML=playing?ICO.pause:ICO.play;pb.setAttribute('aria-label',playing?'Pause the tour':'Play the tour');pb.setAttribute('aria-pressed',String(playing))}
-  pb.onclick=function(){if(playing){stop()}else{playing=true;setPlay();hover=false;show((cur+1)%N,1)}};setPlay();
-  var zb=$('#zoomSeg');[].forEach.call(zb.children,function(b){b.onclick=function(){zoom=b.dataset.z==='in';[].forEach.call(zb.children,function(x){x.setAttribute('aria-pressed',String(x===b))});layout(true);setTimeout(function(){center(true);caret()},720)}});
-
-  /* all ten, as tiles */
-  var ul=$('#tiles'),tiles=CASES.map(function(c,i){var li=H('li',null,ul);var a=H('a',{href:toolHref(c),style:'--c:'+CH[c.ch]},li,'<b>'+esc(c.figs[0][0])+'</b><span class="tn">'+esc(c.short)+'</span><small>'+esc(c.yrs)+'</small>');
-    a.addEventListener('mouseenter',function(){if(!matchMedia('(hover:hover)').matches)return;stop();show(i)});return a});
-
-  layout(false);
-  show(start,0);
-  if(!reduce&&!phone()){/* start the camera on the left, then glide to the first tool as the arrow draws */wrap.scrollLeft=0;setTimeout(function(){center(true)},900)}
-  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout(false);var k=cur;cur=-1;show(k,0)},160)});
-  addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'){stop();show((cur+1)%N,1)}else if(e.key==='ArrowLeft'){stop();show((cur-1+N)%N,-1)}});
+  var cards=CASES.map(function(c,i){
+    var li=H('li',{style:'--c:'+CH[c.ch]+';--d:'+del(c)},grid);
+    var a=H('a',{class:'tcard',href:toolHref(c)},li,
+      '<span class="tc-th" aria-hidden="true"><span class="tc-s" inert></span></span>'+
+      '<span class="tc-b"><span class="tc-n">'+(i+1)+'</span><span class="tc-t"><b>'+esc(c.short)+'</b><small>'+esc(c.yrs)+'</small></span></span>'+
+      '<span class="tc-f"><b>'+esc(c.figs[0][0])+'</b>'+esc(c.figs[0][1])+'</span>');
+    a.addEventListener('mouseenter',function(){hl(i)});a.addEventListener('mouseleave',function(){hl(-1)});
+    a.addEventListener('focus',function(){hl(i)});a.addEventListener('blur',function(){hl(-1)});
+    return a});
+  function hl(i){var k=i<0?from:i;dots.forEach(function(d,j){d.classList.toggle('on',j===k)});cards.forEach(function(c,j){c.classList.toggle('on',j===k&&i<0)})}
+  hl(-1);
+  /* the intro: the arrow draws itself left to right, and each tool pops up as the line reaches it */
+  if(motion){ct.classList.add('intro');grid.classList.add('intro');setTimeout(function(){ct.classList.remove('intro');grid.classList.remove('intro')},2600)}
+  /* each card shows its own exhibit, drawn once and held still (no motion inside the cards) */
+  reduce=true;
+  var W=VW();
+  cards.forEach(function(a,i){var s=$('.tc-s',a);var inner=H('div',{style:'width:'+W+'px'},s);try{CASES[i].fn(inner,function(){})}catch(e){}});
+  setTimeout(function(){clearTimers()},1200);
+  function fit(){cards.forEach(function(a){var th=$('.tc-th',a),s=$('.tc-s',a);var sc=th.clientWidth/(W+32);s.style.setProperty('--sc',sc);s.style.transform='scale('+sc+')'})}
+  fit();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,120)});
+  if(from>=0)setTimeout(function(){cards[from].scrollIntoView({block:'center',behavior:motion?'smooth':'auto'})},motion?700:0);
 }
 
 /* ================= one tool page ================= */
@@ -653,8 +612,8 @@ function toolPage(id){
    '<div class="flow"><span class="k">How it works</span><ol>'+c.flow.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ol></div></div>';
   function ex(){clearTimers();var b=$('#exBody');b.innerHTML='';var note=$('#exNote');c.fn(b,function(t){note.textContent=t})}
   ex();
-  $('#pager').innerHTML='<a class="pr" href="'+toolHref(pv)+'">Previous<b>← '+esc(pv.short)+'</b></a><a class="all" href="'+WORK+'brag-book.html?from='+c.id+'">All tools</a><a class="nx" href="'+toolHref(nx)+'">Next<b>'+esc(nx.short)+' →</b></a>';
-  $('#backA').href=WORK+'brag-book.html?from='+c.id;
+  $('#pager').innerHTML='<a class="pr" href="'+toolHref(pv)+'">Previous<b>← '+esc(pv.short)+'</b></a><a class="all" href="'+WORK+'tools.html?from='+c.id+'">All tools</a><a class="nx" href="'+toolHref(nx)+'">Next<b>'+esc(nx.short)+' →</b></a>';
+  $('#backA').href=WORK+'tools.html?from='+c.id;
   addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.target.closest&&e.target.closest('input,textarea,select,button,[role=group]'))return;if(e.key==='ArrowRight')location.href=toolHref(nx);else if(e.key==='ArrowLeft')location.href=toolHref(pv)});
   var lastPhone=phone(),rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(phone()!==lastPhone){lastPhone=phone();ex()}},150)});
 }
@@ -667,7 +626,7 @@ if(window.parent!==window)addEventListener('click',function(e){
   var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(err){return}
   if(u.origin!==location.origin)return;
   var w=new URL(WORK,location.href).pathname;
-  if(u.pathname===w+'brag-book.html'||u.pathname.indexOf(w+'tools/')===0)e.stopImmediatePropagation();
+  if(u.pathname===w+'tools.html'||u.pathname===w+'brag-book.html'||u.pathname.indexOf(w+'tools/')===0)e.stopImmediatePropagation();
 },true);
 themeBtn();
 var pg=document.body.getAttribute('data-page');

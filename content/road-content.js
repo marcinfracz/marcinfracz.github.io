@@ -515,23 +515,23 @@ window.ROAD_CONTENT.profile = {
 };
 
 /* Round 14: the work you can open, shown in the box at the matching stop.
-   Each link opens the Work & Tools page (work/brag-book.html) at that case, in a window over the Road.
+   Each link opens the Work & Tools page (work/tools.html) at that case, in a window over the Road.
    All demos run on synthetic data; routes are illustrative. */
 window.ROAD_CONTENT.work = {
   "connected": [
-    { href: "work/brag-book.html#case-ota", title: "Subscription Lab", thumb: "curve", at: "team", off: [3.2, 1.2, 0],
+    { href: "work/tools.html#case-ota", title: "Subscription Lab", thumb: "curve", at: "team", off: [3.2, 1.2, 0],
       text: "Trial length, conversion and churn for features sold after the sale, as a working model." }
   ],
   "shanghai": [
-    { href: "work/brag-book.html#case-jv", title: "JV Strategy Room", thumb: "bars", at: "clipboard", off: [3.2, 1.2, 0],
+    { href: "work/tools.html#case-jv", title: "JV Strategy Room", thumb: "bars", at: "clipboard", off: [3.2, 1.2, 0],
       text: "The multi-city willingness-to-pay research behind the driver-assist funding case." }
   ],
   "onstar": [
-    { href: "work/brag-book.html#case-export", title: "Export Command Center", thumb: "map", at: "exportDemo",
+    { href: "work/tools.html#case-export", title: "Export Command Center", thumb: "map", at: "exportDemo",
       text: "Built in China, launched worldwide, planned in Detroit: which features ship where, and who pays." },
-    { href: "work/brag-book.html#case-pmv", title: "Portfolio Made Visible", thumb: "gantt", pill: "Live demo", at: "pmvDemo",
+    { href: "work/tools.html#case-pmv", title: "Portfolio Made Visible", thumb: "gantt", pill: "Live demo", at: "pmvDemo",
       text: "The export portfolio tool, built with AI agents: any market and year in seconds." },
-    { href: "work/brag-book.html#tools", title: "The everyday kit", thumb: "clock", pill: "Kit", at: "kit", off: [-5, -2, 1],
+    { href: "work/tools.html#tools", title: "The everyday kit", thumb: "clock", pill: "Kit", at: "kit", off: [-5, -2, 1],
       text: "A live global meeting planner and other single-file tools for a team across time zones." }
   ]
 };
