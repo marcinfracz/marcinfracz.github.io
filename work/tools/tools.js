@@ -523,7 +523,7 @@ var CASES=[
   mech:'My own domain, hosting on GitHub Pages and every change saved in GitHub. Claude, Copilot and Grok write the code, ElevenLabs voices the tour, Three.js runs the 3D drive, and analytics show what visitors read.',
   win:'Send a link, not a deck: one site that tells the career story and shows the work, on a laptop, tablet or phone.',
   figs:[['Solo','idea to live site'],['4','game modes'],['3','screens: laptop, tablet, phone']],
-  more:[{t:'Games',d:'A driving game I built. Raceway, Free play, City Chase, Field notes.',h:'work/games.html',hot:1,i:'game'},
+  more:[{t:'Games',d:'A driving game I built. Raceway, Free play, City Chase, Field notes.',h:'drive.html?play',hot:1,i:'game'},
         {t:'The Road',d:'The career as a drive, with a narrated tour.',h:'road.html',i:'road'},
         {t:'Meet Marcin',d:'The animated reel.',h:'reel.html',i:'play'},
         {t:'Career timeline',d:'Every role on one line.',h:'work/timeline.html',i:'line'}],
@@ -555,7 +555,7 @@ var MI={game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-
   road:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3L5 21M15 3l4 18M12 5v2M12 11v2M12 17v2"/></svg>',
   play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
   line:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18"/><circle cx="7" cy="12" r="2"/><circle cx="13" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'};
-function moreHTML(c){if(!c.more)return '';return '<div class="more"><span class="k">Inside this site</span><div class="more-g">'+c.more.map(function(m){return '<a class="more-a'+(m.hot?' hot':'')+'" href="'+ROOT+m.h+'"><span class="more-i">'+(MI[m.i]||'')+'</span><span class="more-t"><b>'+esc(m.t)+'</b><small>'+esc(m.d)+'</small></span></a>'}).join('')+'</div></div>'}
+function moreHTML(c){if(!c.more)return '';var AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';return '<div class="more"><span class="k">Inside this site</span><div class="more-g">'+c.more.map(function(m){return '<a class="more-a'+(m.hot?' hot':'')+'" href="'+ROOT+m.h+'"><span class="more-i">'+(MI[m.i]||'')+'</span><span class="more-t"><b>'+esc(m.t)+(m.hot?'<em>Play</em>':'')+'</b><small>'+esc(m.d)+'</small></span><span class="more-go">'+AR+'</span></a>'}).join('')+'</div></div>'}
 function figsHTML(c){return '<div class="figs">'+c.figs.map(function(f){return '<div class="fig"><b'+(f[0].length>6?' class="lg"':'')+'>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'}).join('')+'</div>'}
 var ICO={next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
