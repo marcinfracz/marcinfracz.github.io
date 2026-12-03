@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Games · Marcin Fracz</title>
+<meta name="description" content="A small driving game Marcin Fracz built for fun: a raceway, free play, a city chase and a note hunt.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>
+/* theme before first paint: shared with the Desktop, the Road and the Timeline */
+(function () {
+  var dark = null;
+  try { var p = JSON.parse(localStorage.getItem('mf-site-prefs-v7') || '{}'); if (typeof p.dark === 'boolean') dark = p.dark; } catch (e) {}
+  if (dark === null) dark = false;
+  document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+})();
+</script>
+<style>
+:root{
+  --sky:#E9EDF2;--surface:#FAFAF7;--surface-2:#F1F3F5;--line:#D5DCE3;
+  --ink:#1E2124;--ink-2:#4A5562;--ink-3:#5E6A78;
+  --accent:#E8A33D;--accent-ink:#8A520C;--accent-soft:rgba(232,163,61,.16);
+  --shadow:0 10px 30px rgba(30,40,55,.10),0 1px 2px rgba(30,40,55,.08);
+  --glass:rgba(250,250,247,.86);
+  --font:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+html[data-theme="dark"]{
+  --sky:#0E1114;--surface:#161A20;--surface-2:#1C2128;--line:#2C333D;
+  --ink:#ECEEF1;--ink-2:#B5BDC8;--ink-3:#8A94A1;
+  --accent:#F2B456;--accent-ink:#F2B456;--accent-soft:rgba(242,180,86,.14);
+  --shadow:0 10px 30px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.3);
+  --glass:rgba(22,26,32,.86);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;background:var(--sky)}
+body{margin:0;min-height:100vh;font:15px/1.5 var(--font);color:var(--ink);-webkit-font-smoothing:antialiased;background:var(--sky)}
+a{color:inherit}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 12px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px))}
+.pill{display:flex;align-items:center;gap:8px;background:var(--glass);border:1px solid color-mix(in srgb,var(--ink) 8%,transparent);border-radius:999px;box-shadow:var(--shadow);text-decoration:none;font:600 13.5px/1 var(--font);padding:10px 14px}
+.pill:hover{background:var(--surface)}
+.pill.brand{padding:5px 16px 5px 5px;font-weight:700;font-size:14px}
+.pill.brand img{width:32px;height:32px;border-radius:50%;object-fit:cover}
+.right{display:flex;gap:8px}
+.theme-btn{border:0;cursor:pointer;width:40px;height:40px;padding:0;justify-content:center}
+.theme-btn .moon{display:none}
+html[data-theme="dark"] .theme-btn .sun{display:none}
+html[data-theme="dark"] .theme-btn .moon{display:block}
+main{max-width:680px;margin:0 auto;padding:44px 16px 64px}
+.kick{margin:0 0 8px;font:700 11.5px/1 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+h1{margin:0 0 8px;font:700 28px/1.15 var(--font);letter-spacing:-.01em}
+.lead{margin:0 0 24px;color:var(--ink-2)}
+.games{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none}
+.games a{display:flex;align-items:center;gap:12px;padding:14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);text-decoration:none;transition:border-color .15s ease,transform .15s ease}
+.games a:hover,.games a:focus-visible{border-color:var(--accent);transform:translateY(-1px)}
+.games i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--accent-soft);color:var(--accent-ink)}
+.games b{display:block;font-size:14.5px}
+.games span{display:block;font-size:12.5px;color:var(--ink-3)}
+.note{display:flex;align-items:center;gap:8px;margin:18px 0 0;font-size:13px;color:var(--ink-3)}
+.phone{display:none}
+@media (max-width:767px){
+  main{padding-top:32px}
+  h1{font-size:24px}
+  .games{grid-template-columns:1fr}
+  .phone{display:block;margin:18px 0 0;padding:14px;border-radius:14px;background:var(--surface-2);font-size:13.5px;color:var(--ink-2)}
+  .phone a{font-weight:600;color:var(--accent-ink)}
+  .note{display:none}
+  .back-label{display:none}
+}
+@media (prefers-reduced-motion:reduce){.games a{transition:none}.games a:hover{transform:none}}
+</style>
+<!-- Owner switch: ?me=1 keeps this browser out of analytics, ?me=0 turns it back on -->
+<script>
+(function () {
+  var me = false, q = null;
+  try { q = new URLSearchParams(location.search).get("me"); } catch (e) {}
+  try {
+    if (q === "1") localStorage.setItem("mf_me", "1");
+    else if (q === "0") localStorage.removeItem("mf_me");
+    me = localStorage.getItem("mf_me") === "1";
+  } catch (e) {}
+  if (q === "1") me = true; else if (q === "0") me = false;
+  window.__mfMe = me;
+  if (q !== null) {
+    try { var u = new URL(location.href); u.searchParams.delete("me"); history.replaceState(history.state, "", u.pathname + u.search + u.hash); } catch (e) {}
+  }
+})();
+</script>
+<!-- Microsoft Clarity with a Europe-only consent banner. Paste inside <head> on every page. -->
+<script>
+(function () {
+  if (window.__mfMe) return;
+  var ID = "zg4o4r3obc";
+  var KEY = "mf-analytics-consent";
+
+  function load(granted) {
+    if (!window.clarity) {
+      (function (c, l, a, r, i, t, y) {
+        c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+        t = l.createElement(r); t.async = 1; t.src = "https://www.clarity.ms/tag/" + i;
+        y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+      })(window, document, "clarity", "script", ID);
+    }
+    if (granted) window.clarity("consentv2", { ad_Storage: "denied", analytics_Storage: "granted" });
+    /* tagged links: ?ref=linkedin etc. go to Clarity as a tag, only once Clarity is allowed to load */
+    try { var ref = (new URLSearchParams(location.search).get("ref") || "").replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40); if (ref) window.clarity("set", "ref", ref); } catch (e) {}
+  }
+
+  var tz = "";
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
+  var europe = /^Europe\//.test(tz) ||
+    /^Atlantic\/(Reykjavik|Canary|Madeira|Azores|Faroe|Faeroe)$/.test(tz) ||
+    tz === "Arctic/Longyearbyen";
+
+  if (!europe) { load(false); return; }
+
+  var saved = null;
+  try { saved = localStorage.getItem(KEY); } catch (e) {}
+  if (saved === "yes") { load(true); return; }
+  if (saved === "no") return;
+
+  function save(v) { try { localStorage.setItem(KEY, v); } catch (e) {} }
+
+  function banner() {
+    var css = document.createElement("style");
+    css.textContent =
+      "#mf-consent{--bg:#e9eef3;--fg:#24303c;--mut:#5b6b7b;--line:#cdd6df;--btn:#3d5266;--btnfg:#fff;" +
+      "position:fixed;left:16px;right:16px;bottom:16px;z-index:2147483000;max-width:640px;margin:0 auto;" +
+      "display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border:1px solid var(--line);" +
+      "border-radius:12px;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;" +
+      "box-shadow:0 6px 24px rgba(20,30,40,.18)}" +
+      "@media (prefers-color-scheme:dark){#mf-consent{--bg:#1d252e;--fg:#e3e9ef;--mut:#9aabbb;--line:#33404d;--btn:#9fb6cc;--btnfg:#111820}}" +
+      "#mf-consent p{margin:0;flex:1 1 220px}" +
+      "#mf-consent a{color:var(--mut);text-decoration:underline}" +
+      "#mf-consent .b{display:flex;gap:8px}" +
+      "#mf-consent button{font:inherit;cursor:pointer;border-radius:8px;padding:6px 14px;border:1px solid var(--btn)}" +
+      "#mf-consent .y{background:var(--btn);color:var(--btnfg)}" +
+      "#mf-consent .n{background:transparent;color:var(--fg)}";
+    document.head.appendChild(css);
+
+    var el = document.createElement("div");
+    el.id = "mf-consent";
+    el.setAttribute("role", "region");
+    el.setAttribute("aria-label", "Cookie choice");
+    el.innerHTML =
+      '<p>This site uses cookies to see how it’s used. <a href="/privacy.html">Privacy</a></p>' +
+      '<div class="b"><button type="button" class="n">Decline</button><button type="button" class="y">Accept</button></div>';
+    el.querySelector(".y").onclick = function () { save("yes"); el.remove(); load(true); };
+    el.querySelector(".n").onclick = function () { save("no"); el.remove(); };
+    document.body.appendChild(el);
+  }
+
+  if (document.body) banner();
+  else document.addEventListener("DOMContentLoaded", banner);
+})();
+</script>
+</head>
+<body>
+<header class="bar">
+  <a class="pill brand" href="../index.html"><img src="../assets/headshots/pro-blue-gray-avatar.jpg" alt="" width="32" height="32">Marcin Fracz</a>
+  <div class="right">
+    <a class="pill" href="../work/brag-book.html" aria-label="Back to Tools I Built"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg><span class="back-label">Tools I Built</span></a>
+    <button class="pill theme-btn" id="themeBtn" type="button" aria-label="Switch light and dark"><svg class="sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5z"/></svg></button>
+  </div>
+</header>
+<main>
+  <p class="kick">Tools I Built · Just for fun</p>
+  <h1>A driving game I built.</h1>
+  <p class="lead">A side project that runs in the browser. Pick a game and drive.</p>
+  <ul class="games">
+    <li><a href="../raceway.html"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 21V4"/><path d="M5 4h13l-2.5 4L18 12H5"/><path d="M9 4v8M13 4v8M5 8h13"/></svg></i><div><b>Raceway</b><span>3 laps vs 5 rivals</span></div></a></li>
+    <li><a href="../drive.html?play"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg></i><div><b>Free play</b><span>No clock</span></div></a></li>
+    <li><a href="../drive.html?play"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="13.5" r="7.5"/><path d="M12 9.5v4l2.5 2M10 2.8h4M12 2.8V6"/></svg></i><div><b>City Chase</b><span>90 s, 6 pickups</span></div></a></li>
+    <li><a href="../drive.html?play"><i><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3.5h10l3 3V20.5H6z"/><path d="M9 10h7M9 13.5h7M9 17h4"/></svg></i><div><b>Field notes</b><span>Find 16 notes</span></div></a></li>
+  </ul>
+  <p class="note"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg>Best on a laptop or tablet. Keyboard, touch or gamepad.</p>
+  <p class="phone">The games need a bigger screen. On a phone, <a href="../road.html">The Road</a> tells the career story.</p>
+</main>
+<script>
+(function(){var root=document.documentElement;document.getElementById('themeBtn').addEventListener('click',function(){var d=root.getAttribute('data-theme')!=='dark';root.setAttribute('data-theme',d?'dark':'light');try{var k='mf-site-prefs-v7',q=JSON.parse(localStorage.getItem(k)||'{}');q.dark=d;localStorage.setItem(k,JSON.stringify(q));}catch(e){}});})();
+</script>
+</body>
+</html>
