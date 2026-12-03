@@ -310,6 +310,17 @@ body{margin:0;background:var(--wall);color:var(--ink);font:15px/1.45 Inter,syste
  100%{transform:none;filter:none;clip-path:inset(0 0 0 0)}}
 @media(prefers-reduced-motion:reduce){.ph-egg.glitch{animation:none}}
 @media(prefers-reduced-motion:reduce){.thumb,.cards,.line,.card{transition:none}}
+/* About Marcin as a Desktop window (laptop and tablet): drag by the title bar, red closes, green opens the full page; phones open the full page */
+.awin{position:fixed;z-index:6;left:calc(50% + 48px);top:calc(50% + 17px);transform:translate(-50%,-50%);width:min(1120px,calc(100vw - 140px));height:min(860px,calc(100vh - 74px));height:min(860px,calc(100dvh - 74px));display:flex;flex-direction:column}
+.awin[hidden]{display:none}
+.awin .winbar{flex:none}
+.awin iframe{flex:1;width:100%;border:0;display:block;background:var(--wall);opacity:0;transition:opacity .2s}
+.awin iframe.ready{opacity:1}
+.awin.dragging iframe{pointer-events:none}
+.awin .winbar button.dot{border:0;padding:0;cursor:pointer;display:grid;place-items:center;color:transparent}
+.awin .winbar button.dot svg{width:8px;height:8px}
+.awin .winbar:hover button.dot,.awin .winbar button.dot:focus-visible{color:rgba(0,0,0,.6)}
+.awin .winbar button.dot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 
 <div class="wall" id="wall" aria-hidden="true"></div>
@@ -344,6 +355,7 @@ body{margin:0;background:var(--wall);color:var(--ink);font:15px/1.45 Inter,syste
     <div class="menu"><button class="mbtn" type="button" aria-haspopup="true" aria-expanded="false">Window</button>
       <div class="drop" role="menu" hidden>
         <button role="menuitem" type="button" data-act="welcome"><span class="chk"></span>Welcome</button>
+        <button role="menuitem" type="button" data-act="about"><span class="chk"></span>About Marcin</button>
         <button role="menuitem" type="button" data-act="contact"><span class="chk"></span>Contact</button>
         <button role="menuitem" type="button" data-act="wallpaper"><span class="chk"></span>Wallpaper Settings</button>
         <hr>
@@ -398,6 +410,11 @@ body{margin:0;background:var(--wall);color:var(--ink);font:15px/1.45 Inter,syste
     </div>
   </nav>
 </main>
+
+<section class="win awin" id="aboutWin" aria-label="About Marcin" hidden>
+  <div class="winbar"><button class="dot aclose" type="button" aria-label="Close About" title="Close"><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 1.5l5 5M6.5 1.5l-5 5"/></svg></button><i class="dot"></i><button class="dot afull" type="button" aria-label="Open About as a full page" title="Open as a full page"><svg viewBox="0 0 8 8" fill="currentColor"><path d="M1.2 6.8V3.4l3.4 3.4zM6.8 1.2v3.4L3.4 1.2z"/></svg></button><span>About Marcin</span></div>
+  <iframe id="aboutFrame" title="About Marcin"></iframe>
+</section>
 
 <div class="wpveil" id="wpveil" hidden>
   <section class="win wpwin" role="dialog" aria-modal="true" aria-labelledby="wptitle">
@@ -607,7 +624,7 @@ const PK = "mf-site-prefs-v7";
 const getP = () => { try { return JSON.parse(localStorage.getItem(PK) || "{}") || {}; } catch(e) { return {}; } };
 const putP = o => { try { localStorage.setItem(PK, JSON.stringify(Object.assign(getP(), o))); } catch(e) {} };
 const isDark = () => document.documentElement.dataset.theme === "dark";
-function setDark(d){ document.documentElement.dataset.theme = d ? "dark" : "light"; putP({dark: d}); }
+function setDark(d){ document.documentElement.dataset.theme = d ? "dark" : "light"; putP({dark: d}); if (window.mfThemeFrame) window.mfThemeFrame(); }
 document.getElementById("theme").addEventListener("click", () => setDark(!isDark()));
 
 /* wallpaper: a full-screen photo or a plain color */
@@ -657,7 +674,7 @@ restore.addEventListener("click", () => setDesktop(false));
 const menus = [...document.querySelectorAll("#menus .menu")];
 let openM = null;
 function marks(){
-  const st = {light: !isDark(), dark: isDark(), desktop: welcome.classList.contains("gone"), welcome: !welcome.classList.contains("gone"), contact: !veil.hidden, wallpaper: !wpveil.hidden};
+  const st = {light: !isDark(), dark: isDark(), desktop: welcome.classList.contains("gone"), welcome: !welcome.classList.contains("gone"), contact: !veil.hidden, wallpaper: !wpveil.hidden, about: !document.getElementById("aboutWin").hidden};
   document.querySelectorAll("#menus [data-act]").forEach(b => { const k = b.querySelector(".chk"); if (k) k.textContent = st[b.dataset.act] ? "✓" : ""; if (b.getAttribute("role") === "menuitemradio") b.setAttribute("aria-checked", !!st[b.dataset.act]); });
 }
 function openMenu(m, focusFirst){
@@ -699,9 +716,63 @@ document.querySelectorAll("#menus [data-act]").forEach(b => b.addEventListener("
   else if (a === "dark") setDark(true);
   else if (a === "desktop") setDesktop(!welcome.classList.contains("gone"));
   else if (a === "welcome") { closeWp(); veil.hidden = true; setDesktop(false); }
-  else if (a === "close-front") { if (!veil.hidden) closeContact(); else if (!wpveil.hidden) closeWp(); else setDesktop(true); }
-  else if (a === "close-all") { if (!veil.hidden) closeContact(); closeWp(); setDesktop(true); }
+  else if (a === "about") openAbout();
+  else if (a === "close-front") { if (!veil.hidden) closeContact(); else if (!wpveil.hidden) closeWp(); else if (!aWin.hidden) closeAbout(); else setDesktop(true); }
+  else if (a === "close-all") { if (!veil.hidden) closeContact(); closeWp(); closeAbout(); setDesktop(true); }
 }));
+
+/* About Marcin opens as a Desktop window on laptop and tablet (phones go to the full page).
+   Drag it by the title bar; red closes it; green opens the full About page. */
+const aWin = document.getElementById("aboutWin"), aFrame = document.getElementById("aboutFrame");
+let aLast = null;
+window.mfThemeFrame = () => { try { aFrame.contentDocument.documentElement.setAttribute("data-theme", isDark() ? "dark" : "light"); } catch(e) {} };
+aFrame.addEventListener("load", () => {
+  try {
+    const d = aFrame.contentDocument, st = d.createElement("style");
+    st.textContent = "header.bar,#foot{display:none!important}main.wrap{padding-top:28px!important}";
+    d.head.appendChild(st);
+    d.querySelectorAll("a[href]:not([target])").forEach(a => { a.target = "_top"; });
+    window.mfThemeFrame();
+  } catch(e) {}
+  aFrame.classList.add("ready");
+});
+function openAbout(){
+  if (innerWidth <= 700) { location.href = "about.html"; return; }
+  closeMenu(); showFly(false);
+  if (!aFrame.getAttribute("src")) aFrame.src = "about.html";
+  if (aWin.hidden) { aLast = document.activeElement; aWin.style.translate = ""; aWin.dataset.dx = 0; aWin.dataset.dy = 0; aWin.hidden = false; }
+  aWin.querySelector(".aclose").focus({preventScroll: true});
+}
+function closeAbout(){
+  if (aWin.hidden) return;
+  aWin.hidden = true;
+  if (aLast && aLast.focus && document.contains(aLast) && aLast !== document.body) aLast.focus({preventScroll: true});
+}
+window.mfOpenAbout = openAbout;
+aWin.querySelector(".aclose").addEventListener("click", closeAbout);
+aWin.querySelector(".afull").addEventListener("click", () => { location.href = "about.html"; });
+document.querySelectorAll('a[href="about.html"]').forEach(a => a.addEventListener("click", e => {
+  if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || innerWidth <= 700) return;
+  e.preventDefault(); openAbout();
+}));
+document.addEventListener("keydown", e => { if (e.key === "Escape" && !aWin.hidden && veil.hidden && wpveil.hidden && !openM && cp.hidden) closeAbout(); }, true);
+addEventListener("resize", () => {
+  if (aWin.hidden) return;
+  if (innerWidth <= 700) { aWin.hidden = true; return; }
+  aWin.style.translate = ""; aWin.dataset.dx = 0; aWin.dataset.dy = 0;
+});
+/* links inside the About window: Contact opens the form here, Desktop closes the window, the CV opens in a new tab, other pages open full screen */
+addEventListener("message", e => {
+  if (e.origin !== location.origin || e.source !== aFrame.contentWindow) return;
+  const m = e.data && e.data.mfStart; if (!m) return;
+  if (m.act === "contact") openContact();
+  else if (m.act === "desktop") closeAbout();
+  else if (typeof m.href === "string") {
+    let u; try { u = new URL(m.href, location.href); } catch(_) { return; }
+    if (u.origin !== location.origin) return;
+    if (/\.pdf$/i.test(u.pathname)) window.open(u.href, "_blank", "noopener"); else location.href = u.href;
+  }
+});
 }
 </script>
 <script>
@@ -741,10 +812,10 @@ document.querySelectorAll("#menus [data-act]").forEach(b => b.addEventListener("
   box.addEventListener("click", function(e){
     clearTimeout(go); taps++;
     if (taps >= 5) { taps = 0; location.href = "kids/"; return; }
-    go = setTimeout(function(){ taps = 0; location.href = "about.html"; }, WAIT);
+    go = setTimeout(function(){ taps = 0; if (window.mfOpenAbout) window.mfOpenAbout(); else location.href = "about.html"; }, WAIT);
     if (e.pointerType === "touch" || e.pointerType === "pen" || reduce || !hovering) glitch();
   });
-  box.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); location.href = "about.html"; } });
+  box.addEventListener("keydown", function(e){ if (e.key === "Enter" || e.key === " ") { e.preventDefault(); if (window.mfOpenAbout) window.mfOpenAbout(); else location.href = "about.html"; } });
   addEventListener("pageshow", function(){ clearTimeout(go); taps = 0; });
 })();
 </script>
