@@ -508,12 +508,27 @@ var CASES=[
   title:'Portfolio Made Visible',tag:'Synthetic data',
   thesis:'Any market, any model year, any gap in the export portfolio, in seconds instead of days.',
   gap:'“What launches where, with which features, and when?” took days of deck requests and spreadsheet pulls.',
-  role:'Built it solo and unprompted with AI agents: first for my own work, then as a production app for peers with the same problem.',
+  role:'Built it solo and unprompted, first for my own work, then as a production app for peers. To stand it up I learned to brief and steer AI agents, turn a plan into rules as code, and ship every release through one gate.',
   mech:'The export plan of record becomes rules as code. Pick a market and year to see every launch, its package and its readiness, with gaps flagged. Every release passes one gate: test, commit, deploy, verify live.',
   win:'Later learned GM had retired a costly predecessor. This one outperformed it at a fraction of the legacy cost, and spread by word of mouth up to VPs.',
   figs:[['200+','programs'],['50+','markets'],['40+','monthly users']],
   ex:'The planner',fn:exPMV,road:'onstar',
   flow:['Plan of record','Rules as code','Market and year view','Gaps flagged','Shared up the chain']},
+ {id:'site',alias:['website','this-website','marcinfracz','games','game'],yr:2026.6,yrs:'2026',ch:'dig',short:'This website',
+  logos:[{mono:'.ai'}],org:'marcinfracz.ai · built solo',
+  title:'This website',tag:'Live',
+  thesis:'Business sense plus AI tools: from an idea to a live site that tells my story, in my own name.',
+  gap:'A CV says what I did. It can’t show that I can take an idea from zero to something live that people use.',
+  role:'Owned it end to end: the story, the brief and every approval, plus the tools I had to learn to build it.',
+  mech:'My own domain, hosting on GitHub Pages and every change saved in GitHub. Claude, Copilot and Grok write the code, ElevenLabs voices the tour, Three.js runs the 3D drive, and analytics show what visitors read.',
+  win:'Send a link, not a deck: one site that tells the career story and shows the work, on a laptop, tablet or phone.',
+  figs:[['Solo','idea to live site'],['4','game modes'],['3','screens: laptop, tablet, phone']],
+  more:[{t:'Games',d:'A driving game I built. Raceway, Free play, City Chase, Field notes.',h:'work/games.html',hot:1,i:'game'},
+        {t:'The Road',d:'The career as a drive, with a narrated tour.',h:'road.html',i:'road'},
+        {t:'Meet Marcin',d:'The animated reel.',h:'reel.html',i:'play'},
+        {t:'Career timeline',d:'Every role on one line.',h:'work/timeline.html',i:'line'}],
+  ex:'The building blocks',fn:exSite,road:'onstar',
+  flow:['The story','Domain','Build with AI','Voice and 3D','Publish','Measure']},
  {id:'kit',alias:['tools','more','habits','contact','talk','ai','builder'],yr:2027.1,yrs:'2025–now',ch:'dig',short:'The builder’s kit',
   logos:[{mono:'AI'}],org:'Built with AI agents',
   title:'The builder’s kit',tag:'Live and illustrative',
@@ -536,6 +551,11 @@ var ERAS=[['eng',2006.2,2011.6],['edu',2011.75,2014.45],['prod',2014.6,2020.0],[
 function toolHref(c){return WORK+'tools/'+c.id+'.html'}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function logosHTML(c){return c.logos.map(function(l){if(l.mono)return '<span class="mono">'+l.mono+'</span>';var img='<img src="'+ROOT+'assets/road/logos/'+l.src+'" alt=""'+(l.sq?' class="sq"':l.keep?' class="keep"':'')+'>';return l.color?'<span class="chip">'+img+'</span>':img}).join('')}
+var MI={game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.3A3 3 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M7.5 10.5v3M6 12h3"/></svg>',
+  road:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3L5 21M15 3l4 18M12 5v2M12 11v2M12 17v2"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  line:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18"/><circle cx="7" cy="12" r="2"/><circle cx="13" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'};
+function moreHTML(c){if(!c.more)return '';return '<div class="more"><span class="k">Inside this site</span><div class="more-g">'+c.more.map(function(m){return '<a class="more-a'+(m.hot?' hot':'')+'" href="'+ROOT+m.h+'"><span class="more-i">'+(MI[m.i]||'')+'</span><span class="more-t"><b>'+esc(m.t)+'</b><small>'+esc(m.d)+'</small></span></a>'}).join('')+'</div></div>'}
 function figsHTML(c){return '<div class="figs">'+c.figs.map(function(f){return '<div class="fig"><b'+(f[0].length>6?' class="lg"':'')+'>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'}).join('')+'</div>'}
 var ICO={next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
@@ -552,7 +572,7 @@ function axisHTML(full){var h='<div class="band-wrap">';ERAS.forEach(function(e)
   h+='<span class="yr end" style="left:100%">Now</span>';return h}
 function themeBtn(){var b=$('#themeBtn');if(b)b.addEventListener('click',function(){var d=root.getAttribute('data-theme')!=='dark';root.setAttribute('data-theme',d?'dark':'light');try{var k='mf-site-prefs-v7',q=JSON.parse(localStorage.getItem(k)||'{}');q.dark=d;localStorage.setItem(k,JSON.stringify(q));localStorage.removeItem('bb-theme')}catch(e){}})}
 
-/* ================= launch page (v3): the ten tools, with a slim career line above them ================= */
+/* ================= launch page (v3): the tools, with a slim career line above them ================= */
 function launch(){
   var ct=$('#ct'),grid=$('#tgrid'),N=CASES.length,motion=!reduce;
   var from=-1;try{var f=new URLSearchParams(location.search).get('from');from=CASES.findIndex(function(c){return c.id===f})}catch(e){}
@@ -565,7 +585,7 @@ function launch(){
     a.addEventListener('focus',function(){hl(i)});a.addEventListener('blur',function(){hl(-1)});
     return a});
   var cards=CASES.map(function(c,i){
-    var li=H('li',{style:'--c:'+CH[c.ch]+';--d:'+del(c)},grid);
+    var li=H('li',{class:c.id==='site'?'wide':(i===N-1?'wide-ph':''),style:'--c:'+CH[c.ch]+';--d:'+del(c)},grid);
     var a=H('a',{class:'tcard',href:toolHref(c)},li,
       '<span class="tc-th" aria-hidden="true"><span class="tc-s" inert></span></span>'+
       '<span class="tc-b"><span class="tc-n">'+(i+1)+'</span><span class="tc-t"><b>'+esc(c.short)+'</b><small>'+esc(c.yrs)+'</small></span></span>'+
@@ -580,9 +600,16 @@ function launch(){
   /* each card shows its own exhibit, drawn once and held still (no motion inside the cards) */
   reduce=true;
   var W=VW();
-  cards.forEach(function(a,i){var s=$('.tc-s',a);var inner=H('div',{style:'width:'+W+'px'},s);try{CASES[i].fn(inner,function(){})}catch(e){}});
+  cards.forEach(function(a,i){var s=$('.tc-s',a);var inner=H('div',{style:'width:'+(CASES[i].id==='site'?Math.round(W*1.15):W)+'px'},s);try{CASES[i].fn(inner,function(){})}catch(e){}});
   setTimeout(function(){clearTimers()},1200);
-  function fit(){cards.forEach(function(a){var th=$('.tc-th',a),s=$('.tc-s',a);var sc=th.clientWidth/(W+32);s.style.setProperty('--sc',sc);s.style.transform='scale('+sc+')'})}
+  function isWide(li){var cs=getComputedStyle(li);return (cs.gridColumnStart+cs.gridColumnEnd).indexOf('span')>=0}
+  function fit(){var base=null;cards.forEach(function(a){var li=a.parentNode;if(!base&&!isWide(li))base=$('.tc-th',a)});
+    var sc=(base?base.clientWidth:200)/(W+32),hh=base?base.clientHeight:0;
+    cards.forEach(function(a){var th=$('.tc-th',a),s=$('.tc-s',a);var wide=isWide(a.parentNode);
+      th.style.height=wide&&hh?hh+'px':'';th.style.aspectRatio=wide&&hh?'auto':'';
+      var k=sc;if(wide&&hh)k=Math.min(th.clientWidth/(s.offsetWidth||1),hh/(s.offsetHeight||1));
+      var off=wide?Math.max(0,(th.clientWidth-s.offsetWidth*k)/2):0;
+      s.style.setProperty('--sc',k);s.style.left=off+'px';s.style.transform='scale('+k+')'})}
   fit();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,120)});
   if(from>=0)setTimeout(function(){cards[from].scrollIntoView({block:'center',behavior:motion?'smooth':'auto'})},motion?700:0);
 }
@@ -606,7 +633,7 @@ function toolPage(id){
        '<li><span class="n">2</span><span class="k">My role</span><p>'+esc(c.role)+'</p></li>'+
        '<li><span class="n">3</span><span class="k">The mechanism</span><p>'+esc(c.mech)+'</p></li>'+
        '<li class="win"><span class="n">4</span><span class="k">The decision</span><p>'+esc(c.win)+'</p></li>'+
-     '</ol>'+figsHTML(c)+
+     '</ol>'+figsHTML(c)+moreHTML(c)+
    '</div>'+
    '<div class="c-right"><section class="exhibit" aria-label="'+esc(c.ex)+'"><div class="ex-head"><h3>'+esc(c.ex)+'</h3><span class="tag">'+esc(c.tag)+'</span></div><div class="ex-body" id="exBody"></div><p class="ex-note" id="exNote"></p></section>'+
    '<div class="flow"><span class="k">How it works</span><ol>'+c.flow.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ol></div></div>';
@@ -631,5 +658,25 @@ if(window.parent!==window)addEventListener('click',function(e){
 themeBtn();
 var pg=document.body.getAttribute('data-page');
 if(pg==='launch')launch();else if(pg==='tool')toolPage(document.body.getAttribute('data-tool'));
+
+/* ================= This website: the building blocks, stacked from the ground up ================= */
+function exSite(body,setNote){
+  var L=[['Live','What makes it real',[['marcinfracz.ai','my own domain'],['GitHub Pages','hosting'],['Analytics','Cloudflare and Clarity']]],
+         ['Code','Saved and shipped',[['GitHub','every change saved'],['HTML, CSS, JS','no framework'],['Three.js','the 3D drive']]],
+         ['AI tools','What I learned to use',[['Claude','builds and reviews'],['Copilot','code help'],['Grok','first drafts'],['ElevenLabs','the voiceovers']]],
+         ['What you see','The pages',[['Desktop'],['The Road'],['Meet Marcin','animated reel'],['Career timeline'],['Tools I Built'],['Games','4 game modes',1]]]];
+  var NOTE=['The foundation: a domain in my name, hosting and analytics, all set up myself.','Every change is saved in GitHub, so any version can come back in seconds.','The AI tools do the typing. The brief, the judgment and the approval are mine.','What a visitor sees: the career story, the tools, and a game I built for fun.'];
+  var st=H('div',{class:'stk'},body),rows=[];
+  for(var i=L.length-1;i>=0;i--){var l=L[i];
+    var r=H('button',{type:'button',class:'stk-r','data-k':i,style:'--d:'+(i*220)+'ms'},st,
+      '<span class="stk-h"><b>'+esc(l[0])+'</b><small>'+esc(l[1])+'</small></span><span class="stk-c">'+
+      l[2].map(function(c){return '<span class="stk-b'+(c[2]?' hot':'')+'"><b>'+esc(c[0])+'</b>'+(c[1]?'<small>'+esc(c[1])+'</small>':'')+'</span>'}).join('')+'</span>');
+    rows[i]=r;(function(k){r.addEventListener('click',function(){pick(k)});r.addEventListener('mouseenter',function(){pick(k)})})(i)}
+  H('div',{class:'stk-top'},st,'<b>The story first:</b> business sense decides what to build');
+  st.insertBefore(st.lastChild,st.firstChild);
+  function pick(k){rows.forEach(function(r,j){r.classList.toggle('on',j===k)});setNote(NOTE[k])}
+  if(!reduce){st.classList.add('grow');var k=0;later(function(){every(function(){pick(k);k=(k+1)%L.length},2200);pick(0)},1100)}
+  else pick(3);
+}
 
 })();

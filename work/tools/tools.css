@@ -424,3 +424,43 @@ svg.viz{display:block;width:100%;height:auto;overflow:visible}
   .tc-t b{font-size:13.5px}.tc-f{padding:4px 10px 12px 38px;font-size:11px}.tc-f b{font-size:13px}
 }
 @media (prefers-reduced-motion:reduce){.tgrid.intro li,.ct.intro .tdot,.ct.intro .reveal{animation:none}.tcard,.tc-s{transition:none}}
+
+/* ================= v4 (Dec 3 pm): eleven tools, This website as a wide card ================= */
+.tgrid{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.tgrid li.wide{grid-column:span 2}
+.tc-s{left:0}
+@media (max-width:1180px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media (max-width:980px){.tgrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:767px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.tgrid li.wide{grid-column:auto}.tgrid li.wide-ph{grid-column:span 2}}
+/* the building blocks exhibit */
+.stk{display:flex;flex-direction:column;gap:8px}
+.stk-top{font-size:13px;color:var(--ink-2);text-align:center;padding:2px 0 4px}
+.stk-top b{color:var(--ink)}
+.stk-r{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:132px 1fr;gap:12px;align-items:center;padding:10px 12px;border-radius:14px;background:var(--surface-2);box-shadow:0 0 0 1px var(--line);transition:box-shadow .2s,background .2s,transform .2s}
+.stk-r:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stk-r.on{box-shadow:0 0 0 2px var(--accent);background:var(--surface)}
+.stk-h b{display:block;font-size:14px;font-weight:800}
+.stk-h small{display:block;font-size:11.5px;color:var(--ink-3)}
+.stk-c{display:flex;flex-wrap:wrap;gap:6px}
+.stk-b{display:inline-flex;flex-direction:column;padding:6px 10px;border-radius:10px;background:var(--surface);box-shadow:0 0 0 1px var(--line);font-size:12.5px;line-height:1.25}
+.stk-r.on .stk-b{box-shadow:0 0 0 1px color-mix(in srgb,var(--accent) 45%,var(--line))}
+.stk-b b{font-weight:700}
+.stk-b small{font-size:11px;color:var(--ink-3)}
+.stk-b.hot{background:var(--accent);color:#1E2124;box-shadow:none}
+.stk-b.hot small{color:#1E2124;opacity:.75}
+.stk.grow .stk-r{animation:stkIn .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d)}
+@keyframes stkIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:767px){.stk-r{grid-template-columns:1fr;gap:8px}}
+/* subpages on a tool page */
+.more{margin-top:22px}
+.more>.k{display:block;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:10px}
+.more-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.more-a{display:flex;gap:12px;align-items:center;padding:12px 14px;border-radius:14px;background:var(--surface);box-shadow:0 0 0 1px var(--line);text-decoration:none;color:inherit;transition:transform .2s,box-shadow .2s}
+.more-a:hover,.more-a:focus-visible{transform:translateY(-2px);box-shadow:0 0 0 2px var(--accent),var(--shadow)}
+.more-a.hot{grid-column:1/-1;box-shadow:0 0 0 2px var(--accent)}
+.more-i{flex:0 0 auto;width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--surface-2);color:var(--ink)}
+.more-a.hot .more-i{background:var(--accent);color:#1E2124}
+.more-i svg{width:20px;height:20px}
+.more-t b{display:block;font-size:15px;font-weight:800}
+.more-t small{display:block;font-size:12.5px;color:var(--ink-3);line-height:1.35}
+@media (prefers-reduced-motion:reduce){.stk.grow .stk-r{animation:none}.more-a{transition:none}}
