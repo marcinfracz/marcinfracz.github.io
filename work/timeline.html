@@ -866,6 +866,46 @@ html[data-theme="dark"] .sv{--acc-ink:color-mix(in srgb,var(--acc) 45%,#fff)}
   .sv .m-x{top:12px;right:12px}
 }
 @media (prefers-reduced-motion:reduce){.sv{animation:none}.story.pdr{transition:none}.story.pdr:hover{transform:none}}
+
+/* v95: one layout for every role page. Highlights are rows: the figure (or an icon) in a fixed column, the text beside it.
+   At a glance and Stories share the same two columns, so every section lines up on the same left edge and centre line. */
+.kpis{display:grid;grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--line)}
+.kpi,.kpi.t{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center;padding:13px 0;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
+.k-fig{display:flex;align-items:center;min-height:36px}
+.kpi .kv{font-size:26px;line-height:1;white-space:nowrap;color:var(--acc-ink)}
+.kpi .badge{width:36px;height:36px;border-radius:10px}
+.kpi .badge .ico{width:18px;height:18px}
+.kpi .kt,.kpi.t .kt{display:block;margin:0;max-width:760px;font-size:15px;line-height:1.5;color:var(--ink);text-wrap:pretty}
+.kpi .kt b{color:var(--ink);font-weight:800}
+.viz{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;align-items:stretch}
+.viz .card{display:flex;flex-direction:column;min-height:0}
+.viz .card .card-h{min-height:20px}
+.viz .card>.note,.viz .card>.places{margin-top:auto;padding-top:12px}
+.viz .card.full{grid-column:1/-1}
+.stories.pdrs{--c:2!important;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:auto;gap:16px 32px}
+@supports (grid-template-rows:subgrid){
+  .stories.pdrs{row-gap:16px}
+  .story.pdr{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:subgrid;grid-row:span 6;row-gap:0;align-content:start}
+  .story.pdr>.st-t{grid-row:1;margin-bottom:10px}
+  .story.pdr>.row:nth-child(2){grid-row:2;margin-bottom:8px}
+  .story.pdr>.row:nth-child(3){grid-row:3;margin-bottom:10px}
+  .story.pdr>.row.res{grid-row:4;margin-top:0;align-self:start}
+  .story.pdr>.row.res{margin-left:-10px;margin-right:-10px}
+  .story.pdr>.st-marks{grid-row:5;margin-top:10px}
+  .story.pdr>.st-more{grid-row:6;align-self:end;margin-top:10px}
+}
+@media (max-width:860px){.viz{grid-template-columns:1fr}.viz .card.full{grid-column:auto}}
+@media (max-width:767px){
+  .kpi,.kpi.t{grid-template-columns:88px minmax(0,1fr);gap:14px;padding:12px 0}
+  .kpi .kv{font-size:20px}
+  .kpi .badge{width:32px;height:32px}
+  .kpi .kt,.kpi.t .kt{font-size:14.5px}
+  .stories.pdrs{grid-template-columns:1fr;gap:12px}
+  @supports (grid-template-rows:subgrid){.story.pdr{grid-row:auto;grid-template-rows:none;display:flex;flex-direction:column;row-gap:0}}
+}
+/* the Education link under the degree pins: a bracket opening upward, label below */
+.br.edu{height:10px;border:2px solid var(--axis-e);border-top:0;border-radius:0 0 6px 6px}
+.br.edu .br-l{top:14px;bottom:auto}
 </style>
 <!-- Owner switch: ?me=1 keeps this browser out of analytics, ?me=0 turns it back on -->
 <script>
@@ -1184,8 +1224,8 @@ const EMP = [
    the assignment abroad in Shanghai. */
 const CHAPTERS = [
   { id: 'ch-eng', tier: 1, a: 'fm-coop', b: 'johnson-controls', t: 'Engineering', short: 'Engineering', years: '2003–2014', acc: 'var(--f-eng)',
-    text: 'A decade of automotive engineering: co-op and product engineering at Federal-Mogul, design release at Chrysler Group and senior product engineering at Johnson Controls, with a Kettering degree and an evening MBA at Michigan Ross, including a consulting project on site in Canada.',
-    ids: ['fm-coop', 'kettering', 'federal-mogul', 'chrysler', 'johnson-controls', 'ross'] },
+    text: 'A decade of automotive engineering: co-op and product engineering at Federal-Mogul, design release at Chrysler Group and senior product engineering at Johnson Controls, with a Kettering engineering degree.',
+    ids: ['fm-coop', 'kettering', 'federal-mogul', 'chrysler', 'johnson-controls'] },
   { id: 'ch-gm', tier: 1, a: 'traverse', b: 'onstar', t: 'Business · General Motors', short: 'General Motors', years: '2014–2026', acc: 'var(--f-digital)', cls: 'gm',
     text: 'Twelve years at General Motors: the leadership development program, global product management for crossovers, connected services strategy, Deputy Director of Software Strategy at SAIC-GM, GM\'s joint venture in Shanghai, and OnStar International.',
     ids: ['traverse', 'customer-experience', 'mexico', 'equinox', 'trailblazer-encore', 'connected', 'shanghai', 'onstar'] },
@@ -1199,7 +1239,11 @@ const CHAPTERS = [
     text: "An international assignment to SAIC-GM, GM's joint venture in Shanghai, as Deputy Director of Software Strategy.",
     ids: ['shanghai'] }
 ];
-const CH = Object.fromEntries(CHAPTERS.map(c => [c.id, c]));
+/* v95: Education is its own chapter. It has no bracket above the boxes; its link sits under the two degree pins */
+const EDU = { id: 'ch-edu', tier: 1, a: 'fm-coop', b: 'johnson-controls', t: 'Education', short: 'Education', years: '2003–2014', acc: 'var(--cap-bg)', lit: 'Both degrees, marked',
+  text: 'A mechanical engineering degree, cum laude, from Kettering University, earned alongside four years of paid co-op at Federal-Mogul, then an evening MBA in Marketing & Strategy at Michigan Ross, earned while working full time, including a consulting project on site in Victoria, BC.',
+  ids: ['kettering', 'ross'] };
+const CH = Object.fromEntries([...CHAPTERS, EDU].map(c => [c.id, c]));
 const ORDER = ['fm-coop', 'kettering', 'federal-mogul', 'chrysler', 'johnson-controls', 'ross', 'traverse', 'customer-experience', 'mexico', 'equinox', 'trailblazer-encore', 'connected', 'shanghai', 'onstar'];
 const FOCUS_OF = id => SLOT[id] ? SLOT[id].focus : id === 'now' ? 'now' : 'eng';
 const accOf = id => id === 'kettering' || id === 'ross' ? 'var(--cap-bg)' : FOCUS_OF(id) === 'now' ? 'var(--now)' : `var(--f-${FOCUS_OF(id)})`;
@@ -1288,6 +1332,8 @@ const bxEls = ROLES.map(s => {
 });
 const CAP = '<svg viewBox="0 0 24 24" width="15" height="15" aria-hidden="true"><path d="M12 4 1 9l11 5 9-4.1V16h2V9z" fill="currentColor"/><path d="M6 12.6V16c0 1.7 2.7 3 6 3s6-1.3 6-3v-3.4l-6 2.7z" fill="currentColor"/></svg>';
 const STAR = '<svg viewBox="0 0 24 24" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7L12 17.3 5.8 21l1.6-7L2 9.2l7.1-.6z"/></svg>';
+const eduEl = mk('a', 'br t1 edu', `<span class="br-l"><span class="f">${esc(EDU.t)} <i>· ${esc(EDU.years)}</i></span><span class="s">${esc(EDU.short)}</span></span>`, { href: '#' + EDU.id, 'data-open': EDU.id, 'aria-label': `${EDU.t}, ${EDU.years}` });
+let eduW = null;
 const pinEls = PINS.map(p => mk('a', `pin ${p.kind}`,
   `<span class="pin-i">${p.round ? `<img alt="" src="../assets/road/logos/${p.round}.png">` : p.kind === 'deg' ? CAP : p.kind === 'now' ? STAR : `<img alt="" data-flag="${p.c}">`}</span><span class="pin-t">${p.logo ? `<span class="pin-lg${lgCls(p.logo[0])}"><img src="../assets/road/logos/${p.logo[0]}.png" alt="${esc(p.logo[2])}" width="${Math.round(18 * p.logo[1])}" height="18"></span>` : ''}<b>${esc(p.t)}</b><i>${esc(p.sub)}</i></span>`,
   { href: '#' + p.id, 'data-open': p.id, 'aria-label': `${p.t}, ${p.sub}` }));
@@ -1484,6 +1530,13 @@ function render() {
     lastEnd = x + 26 + (fits ? pinW[i] : 0);
   });
 
+  /* v95: the Education link, a bracket under both degrees, label kept on screen like the chapter brackets */
+  { const ea = sx(SLOT[EDU.a].s) + 3, eb = Math.max(sx(SLOT[EDU.b].e) - 3, sx(UY(PINS[PINS.length - 1].at)) + 13), ew = Math.max(0, eb - ea);
+    if (!eduW) { eduEl.classList.remove('short', 'none'); const f = eduEl.firstChild.offsetWidth; eduEl.classList.add('short'); eduW = { f, s: eduEl.firstChild.offsetWidth }; eduEl.classList.remove('short'); if (!f) eduW = null; }
+    const lw = eduW || { f: 160, s: 80 }, vis = Math.min(eb, W - M) - Math.max(ea, M), v = lw.f + 16 <= vis ? 'f' : lw.s + 16 <= vis ? 's' : 'n';
+    eduEl.classList.toggle('short', v === 's'); eduEl.classList.toggle('none', v === 'n');
+    eduEl.style.width = ew + 'px'; T(eduEl, ea, y0 + 62);
+    eduEl.firstChild.style.transform = `translateX(${Math.max(0, Math.min(M - ea, ew - (v === 'f' ? lw.f : lw.s) - 16)).toFixed(1)}px)`; }
   $('#sky').style.backgroundPosition = `${(-u0 * U * 0.22).toFixed(1)}px 0,${(11 - u0 * U * 0.38).toFixed(1)}px 17px`;
 }
 
@@ -1808,7 +1861,7 @@ function kpisHTML(p) {
   return (p.hl || []).map(h => {
     const m = h.match(/\*\*(.+?)\*\*/), v = m ? m[1] : '';
     const num = /^[\$\d~]|%$/.test(v) && v.length < 14;
-    return `<div class="kpi${num ? '' : ' t'}"><span class="badge">${ico(pick(h))}</span><div>${num ? `<span class="kv">${esc(v)}</span>` : ''}<span class="kt">${md(h)}</span></div></div>`;
+    return `<div class="kpi${num ? '' : ' t'}"><span class="k-fig">${num ? `<span class="kv">${esc(v)}</span>` : `<span class="badge">${ico(pick(h))}</span>`}</span><span class="kt">${md(h)}</span></div>`;
   }).join('');
 }
 
@@ -1977,7 +2030,7 @@ function flagHTML(pn) {
 function chapterHTML(c) {
   return `${stickHTML('', 'Chapter · ' + esc(c.years), c.t)}${X_BTN}<header class="m-top"><p class="eyebrow">Chapter · ${esc(c.years)}</p><h2 class="m-role" id="m-title">${esc(c.t)}</h2></header>
     <div class="m-body"><p class="m-sum">${esc(c.text)}</p>
-      <div class="viz" style="grid-template-columns:1fr;margin-top:16px">${arcHTML(c.ids, 'This chapter, lit', 520)}</div>
+      <div class="viz" style="grid-template-columns:1fr;margin-top:16px">${arcHTML(c.ids, c.lit || 'This chapter, lit', 520)}</div>
       <p class="m-h">Roles</p><ul class="ch-list">${c.ids.map(roleRow).join('')}</ul><div style="height:22px"></div></div>`;
 }
 /* tooltips and linked highlights inside the box */
@@ -2162,7 +2215,7 @@ const VT = (() => {
       html += ch('ch-eng');
       let gm = false, prog = false;
       for (const it of items) {
-        if (!gm && it.y >= 2014.4) { gm = true; html += ch('ch-gm'); }
+        if (!gm && it.y >= 2014.4) { gm = true; html += ch('ch-edu', 1) + ch('ch-gm'); }
         if (gm && !prog && it.k === 'role' && it.r.id === 'traverse') { prog = true; html += ch('ch-program', 1); }
         html += it.k === 'role' ? card(it.r) : pin(it.p);
       }
@@ -2177,6 +2230,7 @@ const VT = (() => {
         if (!eng && it.y < 2014.4) { eng = true; html += ch('ch-eng'); }
         html += it.k === 'role' ? card(it.r) : pin(it.p);
       }
+      html += ch('ch-edu', 1);
     }
     box.innerHTML = html + '</div>';
     box.setAttribute('aria-label', REV ? 'Career timeline, newest to oldest' : 'Career timeline, oldest to newest');
