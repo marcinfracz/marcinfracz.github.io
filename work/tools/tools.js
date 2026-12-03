@@ -1,0 +1,676 @@
+var GEO={"cols":225,"rows":83,"lon0":-180,"lat0":76,"step":1.6,"b64":"AAAAAAH8bf4AD///8AAAAAAADgAA//4AA+wAAAAAAAAPgTuVgAP///gAAAAAABgAD///cQBgAAAAAAAADv+cP/AA///wAAAAAAAYB3/////gPwAAAAH8ABAH4c//gH//4AAAAD4AAAe////////+AAAH/////wg5x8AP//AAAAH/8AIc3/////////3/Af///////+T8D/+AAAAD//5P/+///////////fP///////8A8gf8AfwAA/Px//////////////4AH//////+aD4B/AB4AAfz/f/////////////+AH///////giGAHwAAAAP8////////////////oA/+/////4AfAAGAAAAB/n/////////////5fgAB8AP///+AD5gAAAAAAP8f///////////8GOAAABQAP///8Af+AAAAADAHF///////////+AHgAAAgAA////8D/wAAAAAYCw////////////AA8AAAAAAD////8//wAAAANgR////////////4AHAAAAAAAP////n//AAAABuf/////////////8AwAAAAAAA///////oAAAAB3/////////////+gEAAAAAAAF/////+DAAAAAH//////////////2AAAAAAAAAP/////48AAAAB//////////////+gAAAAAAAAB//////4AAAAAD///7+P////////kAAAAAAAAAP/////0AAAAAAf5/yfj////////4gAAAAAAAAB/////wAAAAAB/pn8A8f///////+OAAAAAAAAAP/////AAAAAAP4GPjHz///////+BAAAAAAAAAB/////AAAAAAB+CJ3/+P//////nAIAAAAAAAAAP////4AAAAAAPgBE//x//////4MBAAAAAAAAAA////+AAAAAAA4eAj//v//////4g4AAAAAAAAAD////wAAAAAAD/wBC////////8E+AAAAAAAAAAH///4AAAAAAA/+AAH////////wOAAAAAAAAAAA///+AAAAAAAP/+OB/////////BAAAAAAAAAAAC//9wAAAAAAD//9//////////wAAAAAAAAAAAAP/wCAAAAAAAf/////3///////AAAAAAAAAAAABf8AQAAAAAAP////n+P//////wAAAAAAAAAAAAF/gAAAAAAAD////+f8v/////8AAAAAAAAAAAAAX4AAAAAAAAf////7/8B/////IAAAAAAAAAAAAAfAHgAAAAAH/////P/4H/9//gAAAAAAAAAAAAAB8MCAAAAAA/////9/+AP+P+QAAAAAAAAAAAAAAPhgDAAAAAH/////n/wB/A/2AAAAAAAAAAAAAAAf4AAAAAAA/////+f4APwD+AIAAAAAAAAAAAAAAXAAAAAAAH/////z8AB8An4DAAAAAAAAAAAAAAAfAAAAAAA//////eAAHgA/gIAAAAAAAAAAAAAAAYAAAAAAH/////9AAA8AF8AAAAAAAAAAAAAAAABA8AAAAAf/////xAADAAnACAAAAAAAAAAAAAAAEP+AAAAB//////4AAYAAQEgAAAAAAAAAAAAAAAX/8AAAAP//////AAAgAgAHAAAAAAAAAAAAAAAAf/gAAAAf/////wAAAACAIQAAAAAAAAAAAAAAAD//wAAABgP///+AAAADYDgAAAAAAAAAAAAAAAAf//AAAAAAP///gAAAANA4AAAAAAAAAAAAAAAAH//4AAAAAD///4AAAAA0fAgAAAAAAAAAAAAAAB///AAAAAAf//8AAAAADD6EAAAAAAAAAAAAAAAP///AAAAAD///gAAAAAceYEAAAAAAAAAAAAAAB////gAAAAP//4AAAAABxzO/ggAAAAAAAAAAAAP///+AAAAA//+AAAAAAGAQA/EAAAAAAAAAAAAB////8AAAAH//wAAAAAAIAAT8IAAAAAAAAAAAAH////gAAAAf/+AAAAAAAcAAcgAAAAAAAAAAAAA////4AAAAD//wAAAAAAACQACBgAAAAAAAAAAAD///+AAAAAf//AAAAAAAAAAEAAAAAAAAAAAAAAP///wAAAAD//4IAAAAAAAB4gAAAAAAAAAAAAAB///8AAAAA///DAAAAAAABeEAAAAAAAAAAAAAAH///gAAAAH//44AAAAAAAf4wAAAAAAAAAAAAAAP//8AAAAA//8OAAAAAAAH//AAAQAAAAAAAAAAA///gAAAAH//BwAAAAAAB//4AAAAAAAAAAAAAAH//4AAAAAf/wOAAAAAAB///wBAAAAAAAAAAAAA//+AAAAAD//BgAAAAAAf//+AAAAAAAAAAAAAAP//AAAAAAP/4MAAAAAAH///4AAAAAAAAAAAAAB//gAAAAAB/8AAAAAAAAf///gAAAAAAAAAAAAAP/8AAAAAAP/gAAAAAAAD///8AAAAAAAAAAAAAB//gAAAAAA/8AAAAAAAAf///gAAAAAAAAAAAAAP/4AAAAAAH/AAAAAAAAD///8AAAAAAAAAAAAAB/+AAAAAAAfwAAAAAAAAP8//gAAAAAAAAAAAAAP/gAAAAAAD4AAAAAAAAD8Bf4AAAAAAAAAAAAAD/wAAAAAAAAAAAAAAAAAAAD/AAAAAAAAAAAAAAf+AAAAAAAAAAAAAAAAAAAAPwABAAAAAAAAAAAD/gAAAAAAAAAAAAAAAAAAAA4AAGAAAAAAAAAAA/wAAAAAAAAAAAAAAAAAAAAAAAAgAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAMAAQAAAAAAAAAAAfAAAAAAAAAAAAAAAAAAAAAAgAGAAAAAAAAAAAH4AAAAAAAAAAAAAAAAAAAAAAADgAAAAAAAAAAB8AAAAAAAAAAAAAAAAAAAAAAAAYAAAAAAAAAAAPwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAB8AAAAAAAAAAAAABAAAAAAAAAAAAAAAAAAAAAAHAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA0AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAADwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==","on":5868};
+(function(){
+'use strict';
+var ME=document.currentScript;var ROOT=new URL('../../',ME&&ME.src||location.href).href,WORK=ROOT+'work/';
+var $=function(s,r){return (r||document).querySelector(s)};
+var NS='http://www.w3.org/2000/svg';
+function S(tag,a,p,txt){var n=document.createElementNS(NS,tag);if(a)for(var k in a)n.setAttribute(k,a[k]);if(txt!=null)n.textContent=txt;if(p)p.appendChild(n);return n}
+function H(tag,a,p,html){var n=document.createElement(tag);if(a)for(var k in a){if(k==='class')n.className=a[k];else n.setAttribute(k,a[k])}if(html!=null)n.innerHTML=html;if(p)p.appendChild(n);return n}
+function rng(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function(){return (s=s*16807%2147483647)/2147483647}}
+var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var phone=function(){return innerWidth<768};
+var root=document.documentElement;
+function grow(el,attr,to,delay){if(reduce){el.setAttribute(attr,to);return}el.style.transition=attr+' .55s '+(delay||0)+'ms cubic-bezier(.2,.7,.2,1)';requestAnimationFrame(function(){requestAnimationFrame(function(){el.setAttribute(attr,to)})})}
+function seg(labels,cur,on){var w=H('div',{class:'seg',role:'group'});labels.forEach(function(l,i){var b=H('button',{type:'button','aria-pressed':String(i===cur)},w,l);b.onclick=function(){[].forEach.call(w.children,function(x){x.setAttribute('aria-pressed',String(x===b))});on(i)}});return w}
+function chips(labels,cur,on){var w=H('div',{class:'chips',role:'group'});labels.forEach(function(l,i){var b=H('button',{type:'button','aria-pressed':String(i===cur)},w,l);b.onclick=function(){[].forEach.call(w.children,function(x){x.setAttribute('aria-pressed',String(x===b))});on(i)}});return w}
+function range(label,min,max,step,val,fmt,on){var w=H('label',{class:'rng'});H('span',null,w,label);var i=H('input',{type:'range',min:min,max:max,step:step,value:val},w);var o=H('output',null,w,fmt(val));i.oninput=function(){o.textContent=fmt(+i.value);on(+i.value)};return w}
+function sw(label,checked,on){var w=H('label',{class:'sw'});var i=H('input',{type:'checkbox'},w);i.checked=checked;H('span',null,w,label);i.onchange=function(){on(i.checked)};return w}
+var timers=[];function later(fn,ms){var t=setTimeout(fn,ms);timers.push(t);return t}
+function every(fn,ms){var t=setInterval(fn,ms);timers.push(t);return t}
+function clearTimers(){timers.forEach(function(t){clearTimeout(t);clearInterval(t)});timers=[]}
+/* viewBox width: narrower on phones so labels stay readable */
+function VW(){return phone()?520:820}
+
+/* ======================= EXHIBITS ======================= */
+
+/* Portfolio Made Visible: plan explorer + how it spread */
+function exPMV(body,setNote){
+  var view=0,mk=0,yr=0,gaps=true;
+  var MK=['Mexico','South America','Middle East','South Korea','Australia & NZ'];
+  var VEH=['Vehicle A · Compact sedan','Vehicle B · Small EV crossover','Vehicle C · Compact SUV','Vehicle D · Mid SUV','Vehicle E · Luxury SUV','Vehicle F · Mid sedan'];
+  var PK=[['Basics','var(--data-3)'],['Connected','var(--data-2)'],['Connected + ADAS','var(--data)']];
+  var top=H('div',{class:'ctrl-row'},body);
+  top.appendChild(seg(['Plan explorer','Ship log','How it spread'],0,function(i){view=i;draw()}));
+  var ctl=H('div',{class:'ctrl-row',style:'margin-top:10px'},body);
+  var area=H('div',{style:'margin-top:10px'},body);
+  function plan(){var r=rng(97+mk*31+yr*7),rows=[];VEH.forEach(function(v){if(r()<.22&&rows.length>2)return;var q=Math.floor(r()*3.2),p=Math.min(2,Math.floor(r()*3)),g=r()<.22;rows.push({v:v,q:q,p:p,g:g,st:g?'Gap':(r()<.25?'At risk':'Ready')})});if(!rows.some(function(o){return o.g}))rows[rows.length-1].g=true,rows[rows.length-1].st='Gap';return rows}
+  function drawPlan(){
+    ctl.innerHTML='';ctl.appendChild(chips(MK,mk,function(i){mk=i;drawPlan()}));
+    ctl.appendChild(seg(['MY2026','MY2027','MY2028'],yr,function(i){yr=i;drawPlan()}));
+    ctl.appendChild(sw('Flag gaps',gaps,function(v){gaps=v;drawPlan()}));
+    area.innerHTML='';var rows=plan(),W=VW(),ph=phone();
+    var L=ph?0:250,R=ph?120:130,rowH=ph?62:38,Hh=34+rows.length*rowH+30,qW=(W-L-R)/4;
+    var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Launch plan for '+MK[mk]},area);
+    ['Q1','Q2','Q3','Q4'].forEach(function(q,i){S('text',{x:L+qW*i+8,y:20,class:'ts'},svg,q);S('line',{x1:L+qW*i,x2:L+qW*i,y1:28,y2:Hh-28,class:'grid'},svg)});
+    S('text',{x:W-R+10,y:20,class:'ts'},svg,'Readiness');
+    rows.forEach(function(o,i){var y=32+i*rowH,by=ph?y+26:y+8,bh=ph?28:rowH-16;
+      S('text',{x:0,y:ph?y+16:y+rowH/2+4,class:'t'},svg,o.v);
+      var x=L+qW*o.q+3,w=W-R-x-8;
+      if(o.g&&gaps){S('rect',{x:x,y:by,width:w,height:bh,rx:6,class:'gap-bar'},svg);S('text',{x:x+10,y:by+bh/2+4,class:'ts',style:'fill:var(--gap)'},svg,ph?'No plan':'No connected plan')}
+      else{var b=S('rect',{x:x,y:by,width:0,height:bh,rx:6,fill:PK[o.p][1]},svg);S('text',{x:x+10,y:by+bh/2+4,class:'ts',style:'fill:'+(o.p===0?'var(--ink)':'#fff')},svg,PK[o.p][0]);grow(b,'width',w,i*60)}
+      var st=o.g&&!gaps?'Ready':o.st,col=st==='Gap'?'var(--gap)':st==='At risk'?'var(--accent-ink)':'var(--ok)';
+      S('circle',{cx:W-R+14,cy:by+bh/2,r:5,fill:col},svg);S('text',{x:W-R+26,y:by+bh/2+5,class:'t',style:'fill:'+col},svg,st);
+    });
+    var lx=0;PK.forEach(function(p){S('rect',{x:lx,y:Hh-14,width:12,height:12,rx:3,fill:p[1]},svg);S('text',{x:lx+18,y:Hh-4,class:'ts'},svg,p[0]);lx+=p[0].length*(ph?8:7)+40});
+    var n=rows.length,g=rows.filter(function(r){return r.g}).length,ready=rows.filter(function(r){return !r.g&&r.st==='Ready'}).length;
+    H('div',{class:'read'},area,'<span><b>'+n+'</b>launches</span><span><b class="good">'+ready+'</b>ready</span><span><b class="'+(gaps&&g?'bad':'')+'">'+(gaps?g:'–')+'</b>gaps flagged</span><span><b>&lt;1s</b>to answer</span>');
+    setNote('Vehicles, packages and readiness are invented. The real tool ran on the export plan of record, behind GM sign-in.');
+  }
+  function drawSpread(){
+    ctl.innerHTML='';var rp=H('button',{type:'button',class:'btn ghost sm'},ctl,'Replay');
+    area.innerHTML='';var W=VW(),ph=phone(),Hh=ph?470:390,cx=ph?W/2:W/2+90,cy=ph?Hh-200:Hh/2+6,sx=ph?1.0:1.45,sy=ph?.82:.78;
+    var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Adoption spread by word of mouth from analysts to directors and VPs'},area);
+    var rings=[['Analysts',72,16,'var(--data-2)'],['Managers',122,12,'var(--data)'],['Directors',168,8,'var(--accent)'],['VPs',208,4,'var(--accent-ink)']];
+    rings.forEach(function(r){S('ellipse',{cx:cx,cy:cy,rx:r[1]*sx,ry:r[1]*sy,fill:'none',class:'grid','stroke-dasharray':'2 5'},svg)});
+    var gE=S('g',null,svg),gN=S('g',null,svg),r0=rng(5),prev=[[cx,cy]],all=[];
+    rings.forEach(function(r,ri){var cur=[];for(var k=0;k<r[2];k++){var a=(k/r[2])*Math.PI*2+r0()*.5+ri*.4,x=cx+Math.cos(a)*r[1]*sx,y=cy+Math.sin(a)*r[1]*sy;var from=prev[Math.floor(r0()*prev.length)];all.push({x:x,y:y,f:from,c:r[3],ri:ri,k:k});cur.push([x,y])}prev=cur});
+    S('circle',{cx:cx,cy:cy,r:28,fill:'var(--ink)'},svg);S('text',{x:cx,y:cy+5,'text-anchor':'middle',class:'tb',style:'fill:var(--surface)'},svg,'PMV');
+    var lab=[['Analysts','shared charts and links'],['Managers','opened the links'],['Directors','came back on their own'],['VPs','asked for views by market']];
+    lab.forEach(function(l,i){var y=22+i*24;S('circle',{cx:7,cy:y-4,r:6,fill:rings[i][3]},svg);S('text',{x:20,y:y,class:'tb'},svg,l[0]);S('text',{x:ph?104:100,y:y,class:'ts'},svg,l[1])});
+    function play(){clearTimers();gE.innerHTML='';gN.innerHTML='';all.forEach(function(p){later(function(){var ln=S('line',{x1:p.f[0],y1:p.f[1],x2:p.x,y2:p.y,stroke:p.c,'stroke-width':1.3,opacity:.5},gE);var c=S('circle',{cx:p.x,cy:p.y,r:0,fill:p.c},gN);grow(c,'r',p.ri===3?7.5:p.ri===2?6:4.5,0)},reduce?0:p.ri*650+p.k*45)})}
+    rp.onclick=play;play();
+    H('div',{class:'read'},area,'<span><b>11</b>AI-built apps</span><span><b>40+</b>monthly users</span><span><b>0</b>launch emails</span>');
+    setNote('The shape of the spread, not a user map: analysts sent charts and links upward, and leaders up to VP level started visiting on their own.');
+  }
+  function drawShip(){
+    ctl.innerHTML='';var add=H('button',{type:'button',class:'btn ghost sm'},ctl,'Ship a change');
+    area.innerHTML='';var G=['Test','Commit','Deploy','Verify live'];
+    var LOG=['Flag gaps by default','Add MY2028 packages for Korea','Faster market switching','One-click export deck','Readiness legend on every view','Fix quarter labels on phones'],n=0;
+    var list=H('ol',{class:'tlist',style:'grid-template-columns:1fr'},area);
+    function row(txt,anim){var li=H('li',{style:'grid-template-columns:28px 1fr auto;align-items:center;padding:10px 0'},null,'<span class="no">'+String(++n).padStart(2,'0')+'</span><b style="font-size:14px">'+txt+'</b><span class="gates" style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"></span>');list.insertBefore(li,list.firstChild);
+      var g=li.querySelector('.gates');G.forEach(function(x,k){var c=H('span',{style:'display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font:700 11.5px/1 var(--font);background:var(--surface-2);color:var(--ink-3);box-shadow:inset 0 0 0 1px var(--line);transition:all .25s'},g,(phone()?'':'')+x);
+        function on(){c.style.background='color-mix(in srgb,var(--ok) 14%,transparent)';c.style.color='var(--ok)';c.style.boxShadow='inset 0 0 0 1px color-mix(in srgb,var(--ok) 40%,transparent)';c.textContent='✓ '+x}
+        if(anim&&!reduce)later(on,300+k*450);else on()})}
+    LOG.slice(1).reverse().forEach(function(t){row(t,false)});row(LOG[0],true);
+    var pool=['Market-year deep links','Gap report for directors','Dark mode','Model-year compare'],pi=0;
+    add.onclick=function(){row(pool[pi%pool.length],true);pi++};
+    H('div',{class:'read'},area,'<span><b>4</b>gates on every release</span><span><b class="good">0</b>skipped</span>');
+    setNote('Change names are invented. The gate is real: nothing reached users without passing test, commit, deploy and a live check.');
+  }
+  function draw(){clearTimers();[drawPlan,drawShip,drawSpread][view]()}
+  draw();
+}
+
+/* OnStar export: map + launch track + service tiers */
+function exExport(body,setNote){
+  var view=0,sel=0;
+  var REG=[['Mexico',-99.1,19.4],['South America',-46.6,-23.5],['Middle East & Africa',55.3,25.2],['Israel',34.8,32.1],['Central Asia',76.9,43.2],['Asia Pacific',100.5,13.7],['Korea',127,37.5],['Australia & NZ',151.2,-33.9]];
+  var STG=['Capability','Service catalog','Price & package','Carrier & data','Launch'];
+  var DONE=[5,3,4,4,2,3,5,3];
+  var top=H('div',{class:'ctrl-row'},body);top.appendChild(seg(['Launch map','Launch funnel','Who pays?','Service tiers'],0,function(i){view=i;draw()}));
+  var area=H('div',{style:'margin-top:12px'},body);
+  var bitf=null;function bits(){if(bitf)return bitf;var s=atob(GEO.b64),a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i);bitf=function(r,c){var j=r*GEO.cols+c;return (a[j>>3]>>(7-(j&7)))&1};return bitf}
+  function drawMap(){
+    area.innerHTML='';var ph=phone();
+    var lon0=-125,lon1=165,lat0=62,lat1=-46,W=820,Hh=Math.round(W*(lat0-lat1)/(lon1-lon0)*1.05);
+    function P(lo,la){return [(lo-lon0)/(lon1-lon0)*W,(lat0-la)/(lat0-lat1)*Hh]}
+    var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Export map: built in China, launched in eight regions, planned in Detroit'},area);
+    var b=bits(),d='',rr=1.35;
+    for(var r=0;r<GEO.rows;r++)for(var c=0;c<GEO.cols;c++){var lo=GEO.lon0+c*GEO.step+.8,la=GEO.lat0-r*GEO.step-.8;if(lo<lon0||lo>lon1||la>lat0||la<lat1)continue;if(!b(r,c))continue;var p=P(lo,la);d+='M'+(p[0]-rr).toFixed(1)+' '+p[1].toFixed(1)+'a'+rr+' '+rr+' 0 1 0 '+(2*rr)+' 0a'+rr+' '+rr+' 0 1 0 '+(-2*rr)+' 0'}
+    S('path',{d:d,fill:'var(--ink-3)',opacity:.3},svg);
+    var sh=P(121.5,31.2),dt=P(-83,42.3);
+    S('path',{d:'M'+dt[0]+' '+dt[1]+' Q '+((dt[0]+sh[0])/2)+' '+(Math.min(dt[1],sh[1])-110)+' '+sh[0]+' '+sh[1],fill:'none',stroke:'var(--ink-3)','stroke-width':1.4,'stroke-dasharray':'3 5',opacity:.8},svg);
+    var arcs=REG.map(function(g){var p=P(g[1],g[2]),mx=(sh[0]+p[0])/2,my=(sh[1]+p[1])/2-Math.max(30,Math.abs(sh[0]-p[0])*.22);var a=S('path',{d:'M'+sh[0]+' '+sh[1]+' Q '+mx+' '+my+' '+p[0]+' '+p[1],fill:'none',stroke:'var(--data)','stroke-width':1.6,opacity:.5},svg);return {a:a,p:p}});
+    var mk=REG.map(function(g,i){var p=arcs[i].p,gg=S('g',{style:'cursor:pointer'},svg);var c=S('circle',{cx:p[0],cy:p[1],r:6,fill:'var(--data)',stroke:'var(--surface)','stroke-width':2},gg);gg.onclick=function(){pick(i)};return c});
+    var fs=ph?'font-size:30px':'';
+    function pin(p,txt,anchor,dy){S('circle',{cx:p[0],cy:p[1],r:8,fill:'var(--accent)',stroke:'var(--surface)','stroke-width':2.5},svg);S('text',{x:p[0]+(anchor==='end'?-12:12),y:p[1]+(dy||4),'text-anchor':anchor||'start',class:'tb',style:fs},svg,txt)}
+    pin(sh,'Built in China',ph?'end':'start',ph?-16:-12);pin(dt,'Planned in Detroit','start',-14);
+    var lbl=S('text',{class:'tb','text-anchor':'middle',style:fs},svg);
+    var ch=chips(REG.map(function(r){return r[0]}),sel,function(i){pick(i)});ch.style.marginTop='12px';area.appendChild(ch);
+    var tr=H('div',{style:'margin-top:16px'},area);
+    function pick(i){sel=i;[].forEach.call(ch.children,function(x,k){x.setAttribute('aria-pressed',String(k===i))});
+      arcs.forEach(function(o,k){o.a.setAttribute('opacity',k===i?1:.22);o.a.setAttribute('stroke-width',k===i?2.8:1.4);o.a.setAttribute('stroke',k===i?'var(--accent)':'var(--data)')});
+      mk.forEach(function(m,k){m.setAttribute('r',k===i?8:5.5);m.setAttribute('fill',k===i?'var(--accent)':'var(--data)')});
+      var p=arcs[i].p,lx=Math.min(Math.max(p[0],90),W-90);lbl.setAttribute('x',lx);lbl.setAttribute('y',p[1]+(p[1]>Hh-40?-16:26));lbl.textContent=REG[i][0];
+      tr.innerHTML='';var W2=VW(),s2=S('svg',{class:'viz',viewBox:'0 0 '+W2+' '+(phone()?84:70),role:'img','aria-label':'Launch track for '+REG[i][0]},tr),st=(W2-40)/(STG.length-1),dn=DONE[i];
+      S('line',{x1:20,x2:W2-20,y1:16,y2:16,class:'grid','stroke-width':2},s2);S('line',{x1:20,x2:20+st*(dn-1),y1:16,y2:16,stroke:'var(--accent)','stroke-width':3},s2);
+      STG.forEach(function(s,k){var x=20+st*k,a=k===0?'start':k===STG.length-1?'end':'middle',dx=k===0?-12:k===STG.length-1?12:0;S('circle',{cx:x,cy:16,r:8,fill:k<dn?'var(--accent)':'var(--surface)',stroke:k<dn?'var(--accent)':'var(--ink-3)','stroke-width':2},s2);
+        var words=phone()?(s.indexOf(' ')>0?[s.slice(0,s.lastIndexOf(' ')),s.slice(s.lastIndexOf(' ')+1)]:[s]):[s];words.forEach(function(wd,j){S('text',{x:x+dx,y:46+j*16,'text-anchor':a,class:k<dn?'t':'ts'},s2,wd)})});
+    }
+    pick(sel);
+    setNote('The eight regions are the ones I owned. Stage progress and routes are illustrative.');
+  }
+  function drawTiers(){
+    area.innerHTML='';var ph=phone();var SV=['Emergency and crash response','Remote commands in the app','In-vehicle Wi-Fi hotspot','Connected navigation','Over-the-air updates','Driver assist (L2 to L2++)'];
+    var TI=ph?['Basics','Connected','+ ADAS']:['Basics','Connected','Connected + ADAS'],IN=[[1,1,1],[0,1,1],[0,1,1],[0,1,1],[0,1,1],[0,0,1]];
+    var W=VW(),L=ph?250:300,rowH=ph?48:40,Hh=50+SV.length*rowH,cw=(W-L)/3;var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Service tiers by package'},area);
+    TI.forEach(function(t,j){S('text',{x:L+cw*j+cw/2,y:22,'text-anchor':'middle',class:'tb'},svg,t)});
+    SV.forEach(function(s,i){var y=40+i*rowH;S('line',{x1:0,x2:W,y1:y+rowH,y2:y+rowH,class:'grid'},svg);
+      var parts=ph&&s.length>24?[s.slice(0,s.lastIndexOf(' ',24)),s.slice(s.lastIndexOf(' ',24)+1)]:[s];parts.forEach(function(p,k){S('text',{x:0,y:y+rowH/2+5+(parts.length>1?(k?9:-9):0),class:'t'},svg,p)});
+      TI.forEach(function(t,j){var x=L+cw*j+cw/2,c;if(IN[i][j]){c=S('circle',{cx:x,cy:y+rowH/2,r:0,fill:j===2?'var(--data)':j===1?'var(--data-2)':'var(--ink-3)'},svg);grow(c,'r',8,(i*3+j)*35)}else S('circle',{cx:x,cy:y+rowH/2,r:6,fill:'none',stroke:'var(--line)','stroke-width':2},svg)})});
+    setNote('How a tiered catalog lets each region pick a package. Service names are generic; the real catalog and its prices stay with GM.');
+  }
+  function drawFunnel(){
+    area.innerHTML='';var reg=sel;
+    var ch=chips(REG.map(function(r){return r[0]}),reg,function(i){reg=i;sel=i;paint()});area.appendChild(ch);
+    var box=H('div',{style:'margin-top:14px'},area);
+    function paint(){box.innerHTML='';var ph=phone(),W=VW(),r=rng(11+reg*17),v=[100],k;for(k=1;k<STG.length;k++)v.push(Math.max(8,Math.round(v[k-1]*(.62+r()*.3))));
+      var Hh=ph?300:280,B=ph?58:46,tp=26,n=STG.length,cw=W/n,bw=cw*(ph?.62:.56);
+      var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Share of planned vehicle and market pairs that clear each launch stage in '+REG[reg][0]},box);
+      function Y(x){return tp+(Hh-tp-B)*(1-x/100)}
+      var d='';v.forEach(function(x,i){var cx=i*cw+cw/2;d+=(i?'L':'M')+(cx-bw/2)+' '+Y(x)+'L'+(cx+bw/2)+' '+Y(x)});for(k=n-1;k>=0;k--){var cx2=k*cw+cw/2;d+='L'+(cx2+bw/2)*(k===n-1?1:1)+' '+Y(0)+'L'+(cx2-bw/2)+' '+Y(0)}
+      S('path',{d:d+'z',fill:'var(--data)',opacity:.12},svg);
+      var worst=0,wd=0;v.forEach(function(x,i){var cx=i*cw+cw/2,b=S('rect',{x:cx-bw/2,y:Y(0),width:bw,height:0,rx:5,fill:i===n-1?'var(--accent)':'var(--data)',opacity:i===n-1?1:.55+.45*(1-i/n)},svg);
+        if(reduce){b.setAttribute('y',Y(x));b.setAttribute('height',Y(0)-Y(x))}else{b.style.transition='y .5s '+(i*80)+'ms,height .5s '+(i*80)+'ms';requestAnimationFrame(function(){requestAnimationFrame(function(){b.setAttribute('y',Y(x));b.setAttribute('height',Y(0)-Y(x))})})}
+        S('text',{x:cx,y:Y(x)-8,'text-anchor':'middle',class:'tb'},svg,x+'%');
+        var lab=STG[i].split(' ');if(ph&&lab.length>1){S('text',{x:cx,y:Hh-B+22,'text-anchor':'middle',class:'ts'},svg,lab.slice(0,-1).join(' '));S('text',{x:cx,y:Hh-B+40,'text-anchor':'middle',class:'ts'},svg,lab[lab.length-1])}else S('text',{x:cx,y:Hh-B+22,'text-anchor':'middle',class:'ts'},svg,STG[i]);
+        if(i){var dr=v[i-1]-x;if(dr>wd){wd=dr;worst=i}S('text',{x:cx-cw/2,y:Y((v[i-1]+x)/2),'text-anchor':'middle',class:'ts',style:'fill:var(--gap)'},svg,'−'+dr)}});
+      H('div',{class:'read'},box,'<span><b>'+v[n-1]+'%</b>end to end</span><span><b class="bad">'+STG[worst]+'</b>biggest drop</span><span><b>'+wd+' pts</b>lost there</span>');
+    }
+    paint();
+    setNote('Invented shares: of every vehicle and market pair in the plan, how many clear each stage. The funnel shows where to push first.');
+  }
+  function drawPays(){
+    area.innerHTML='';var tiered=false,take=30,price=15,trial=12,cost=60,count=true;
+    var c1=H('div',{class:'ctrl-row'},area);c1.appendChild(seg(['Bundled, one plan','Tiered catalog'],0,function(i){tiered=!!i;paint()}));c1.appendChild(sw('Count the trial cost',true,function(v){count=v;paint()}));
+    var c2=H('div',{style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px 22px;margin-top:12px'},area);
+    c2.appendChild(range('Paid take rate after trial',5,60,5,take,function(v){return v+'%'},function(v){take=v;paint()}));
+    c2.appendChild(range('Monthly price',5,25,1,price,function(v){return '$'+v},function(v){price=v;paint()}));
+    c2.appendChild(range('Free trial',0,36,3,trial,function(v){return v+' mo'},function(v){trial=v;paint()}));
+    c2.appendChild(range('Service cost per car per year',20,120,10,cost,function(v){return '$'+v},function(v){cost=v;paint()}));
+    var box=H('div',{style:'margin-top:14px'},area);
+    function paint(){box.innerHTML='';var ph=phone(),W=VW(),Hh=ph?300:240,L=ph?56:48,B=28,tp=12,R=ph?10:14,M=96,cm=cost/12,tk=take/100,rev=[0],cs=[0];
+      for(var m=1;m<=M;m++){var r=0,c=0;if(m<=trial){c=count?cm:0}else{r=tk*price;c=tiered?(tk*cm+(1-tk)*.4*cm):tk*cm}rev.push(rev[m-1]+r);cs.push(cs[m-1]+c)}
+      var mx=Math.max(rev[M],cs[M],1)*1.08;H('div',{class:'read',style:'margin:0 0 6px;font-size:12.5px'},box,'<span><i style="display:inline-block;width:16px;height:3px;background:var(--data);vertical-align:middle;margin-right:6px"></i>Cumulative revenue</span><span><i style="display:inline-block;width:16px;border-top:3px dashed var(--gap);vertical-align:middle;margin-right:6px"></i>Cumulative service cost</span>');var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Eight-year services case per vehicle'},box);
+      function X(m){return L+(W-L-R)*m/M}function Y(v){return tp+(Hh-tp-B)*(1-v/mx)}
+      [0,.5,1].forEach(function(f){S('line',{x1:L,x2:W-R,y1:Y(mx*f/1.08),y2:Y(mx*f/1.08),class:'grid'},svg);S('text',{x:L-8,y:Y(mx*f/1.08)+4,'text-anchor':'end',class:'ts'},svg,'$'+Math.round(mx*f/1.08))});
+      [0,2,4,6,8].forEach(function(y){S('text',{x:X(y*12),y:Hh-8,'text-anchor':'middle',class:'ts'},svg,'Yr '+y)});
+      if(trial)S('rect',{x:X(0),y:tp,width:X(trial)-X(0),height:Hh-tp-B,fill:'var(--accent-soft)'},svg);
+      function line(a,col,dash){var d='';a.forEach(function(v,m){d+=(m?'L':'M')+X(m).toFixed(1)+' '+Y(v).toFixed(1)});S('path',{d:d,fill:'none',stroke:col,'stroke-width':3,'stroke-dasharray':dash||'none'},svg)}
+      line(rev,'var(--data)');line(cs,'var(--gap)','6 4');
+      var net=rev[M]-cs[M];
+      H('div',{class:'read'},box,'<span><b>$'+Math.round(rev[M])+'</b>revenue per car</span><span><b>$'+Math.round(cs[M])+'</b>service cost</span><span><b class="'+(net<0?'bad':'good')+'">'+(net<0?'−$':'$')+Math.abs(Math.round(net))+'</b>net over 8 years</span>');
+    }
+    paint();
+    setNote('Invented inputs. Untick the trial cost and the case “improves” only because the cost moved to someone else’s budget. Tiered: a basics tier on every car costs 40% of full service.');
+  }
+  function draw(){[drawMap,drawFunnel,drawPays,drawTiers][view]()}
+  draw();
+}
+
+/* SAIC-GM org build: path to approval + headcount to scale */
+function exOrg(body,setNote){
+  var top=H('div',{class:'ctrl-row'},body);var rp=H('button',{type:'button',class:'btn ghost sm'},top,'Replay');
+  var area=H('div',{style:'margin-top:10px'},body);
+  function play(){clearTimers();area.innerHTML='';var ph=phone(),W=VW();
+    var steps=[['Benchmark','peers and parents'],['Negotiate','structure and scope'],['GM board','approved'],['SAIC board','approved'],['SAIC-GM board','approved'],['Team formed','~2,500 people']];
+    var cols=ph?25:50,rows=250/cols,cell=W/cols,pathH=ph?steps.length*44+10:110,gy=pathH+30,Hh=gy+rows*cell+90;
+    var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Path from benchmark to three board approvals to a 2,500-person team, with the 49-person strategy team highlighted'},area);
+    var prog;
+    if(ph){S('line',{x1:12,x2:12,y1:14,y2:14+44*(steps.length-1),class:'grid','stroke-width':2},svg);prog=S('line',{x1:12,x2:12,y1:14,y2:14,stroke:'var(--accent)','stroke-width':3},svg)}
+    else{S('line',{x1:24,x2:W-24,y1:24,y2:24,class:'grid','stroke-width':2},svg);prog=S('line',{x1:24,x2:24,y1:24,y2:24,stroke:'var(--accent)','stroke-width':3},svg)}
+    var st=(W-48)/(steps.length-1);
+    steps.forEach(function(s,i){var x=ph?12:24+st*i,y=ph?14+44*i:24,g=S('g',{opacity:reduce?1:.2},svg),isB=i>=2&&i<=4;
+      S('circle',{cx:x,cy:y,r:isB?11:8,fill:i===5?'var(--accent)':isB?'var(--data)':'var(--surface)',stroke:isB?'var(--data)':i===5?'var(--accent)':'var(--ink-3)','stroke-width':2},g);
+      if(isB)S('path',{d:'M'+(x-4.5)+' '+y+' l3 3 l6 -6',fill:'none',stroke:'#fff','stroke-width':2,'stroke-linecap':'round'},g);
+      if(ph){S('text',{x:x+24,y:y+1,class:'tb'},g,s[0]);S('text',{x:x+24,y:y+18,class:'ts'},g,s[1])}
+      else{var a=i===0?'start':i===5?'end':'middle',dx=i===0?-8:i===5?8:0;S('text',{x:x+dx,y:y+32,'text-anchor':a,class:'tb'},g,s[0]);S('text',{x:x+dx,y:y+48,'text-anchor':a,class:'ts'},g,s[1])}
+      later(function(){g.style.transition='opacity .35s';g.setAttribute('opacity',1);prog.style.transition='all .4s';if(ph)prog.setAttribute('y2',y);else prog.setAttribute('x2',x)},reduce?0:300+i*420)});
+    S('text',{x:0,y:gy-12,class:'ts'},svg,'Each dot is about 10 people');
+    var dots=[];for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){dots.push(S('circle',{cx:c*cell+cell/2,cy:gy+r*cell+cell/2,r:cell*.36,fill:'var(--data-3)',opacity:reduce?1:0},svg))}
+    [0,1,2,3,4].forEach(function(k){dots[k].setAttribute('fill','var(--accent)')});
+    var lgY=gy+rows*cell+30;
+    S('circle',{cx:7,cy:lgY-4,r:6,fill:'var(--accent)'},svg);S('text',{x:20,y:lgY,class:'t'},svg,ph?'49-person strategy team, co-led':'49-person strategy, data insights and software research team, co-led');
+    S('circle',{cx:7,cy:lgY+24,r:6,fill:'var(--data-3)'},svg);S('text',{x:20,y:lgY+28,class:'t'},svg,ph?'Software and digital team, ~2,500':'Software and digital business team, ~2,500 people');
+    dots.forEach(function(d,i){if(reduce)return;later(function(){d.style.transition='opacity .3s';d.setAttribute('opacity',1)},2900+(i%cols)*22+Math.floor(i/cols)*40)});
+  }
+  rp.onclick=play;play();
+  setNote('Headcount drawn to scale in round numbers. The approval path is simplified to its three board gates.');
+}
+
+/* Driver-assist research: willingness to pay */
+function exResearch(body,setNote){
+  var tier=0;var F=['Highway assist (L2)','Navigate on highway (L2+)','City navigation (L2++)','Automated parking','Driver monitoring'];
+  var D=[[38,34,29],[52,43,31],[61,41,24],[44,40,36],[21,19,15]];var T=['Tier 1 cities','Tier 2 cities','Tier 3 cities'];
+  var top=H('div',{class:'ctrl-row'},body);top.appendChild(seg(T,0,function(i){tier=i;draw()}));
+  var area=H('div',{style:'margin-top:12px'},body);
+  function draw(){area.innerHTML='';var ph=phone(),W=VW();
+    if(ph){var rowH=62,Hh=10+F.length*rowH;var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Share willing to pay by feature in '+T[tier]},area);
+      F.forEach(function(f,i){var y=8+i*rowH,v=D[i][tier],bw=W-70;S('text',{x:0,y:y+16,class:'t'},svg,f);S('rect',{x:0,y:y+26,width:bw,height:22,rx:6,fill:'var(--surface-2)'},svg);var b=S('rect',{x:0,y:y+26,width:0,height:22,rx:6,fill:i===2?'var(--accent)':'var(--data)'},svg);grow(b,'width',bw*v/70,i*50);S('text',{x:bw+10,y:y+43,class:'tb'},svg,v+'%')})}
+    else{var L=230,rowH=44,heatW=270,Hh=40+F.length*rowH,cw=heatW/3;
+      var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Share willing to pay by feature and city tier'},area);
+      T.forEach(function(t,j){S('text',{x:L+cw*j+cw/2,y:20,'text-anchor':'middle',class:j===tier?'tb':'ts'},svg,'Tier '+(j+1))});
+      S('text',{x:L+heatW+40,y:20,class:'ts'},svg,T[tier]+': share willing to pay');
+      F.forEach(function(f,i){var y=32+i*rowH;S('text',{x:0,y:y+rowH/2+4,class:'t'},svg,f);
+        D[i].forEach(function(v,j){var op=.14+(v/65)*.86;S('rect',{x:L+cw*j+2,y:y+4,width:cw-4,height:rowH-8,rx:6,fill:'var(--data)',opacity:op},svg);if(j===tier)S('rect',{x:L+cw*j+2,y:y+4,width:cw-4,height:rowH-8,rx:6,fill:'none',stroke:'var(--accent)','stroke-width':2.5},svg);S('text',{x:L+cw*j+cw/2,y:y+rowH/2+5,'text-anchor':'middle',class:'tb',style:'fill:'+(op>.55?'#fff':'var(--ink)')},svg,v+'%')});
+        var bx=L+heatW+40,bw=W-bx-50,v=D[i][tier];S('rect',{x:bx,y:y+12,width:bw,height:rowH-24,rx:5,fill:'var(--surface-2)'},svg);
+        var bar=S('rect',{x:bx,y:y+12,width:0,height:rowH-24,rx:5,fill:i===2?'var(--accent)':'var(--data-2)'},svg);grow(bar,'width',bw*v/70,i*50);S('text',{x:bx+bw*v/70+8,y:y+rowH/2+5,class:'tb'},svg,v+'%')})}
+    var best=D.map(function(r,i){return [r[tier],i]}).sort(function(a,b){return b[0]-a[0]})[0];
+    H('div',{class:'read'},area,'<span><b>'+F[best[1]].replace(/ \(.*/,'')+'</b>top upgrade in '+T[tier].toLowerCase()+'</span><span><b>9-figure</b>investment the case supported</span>');
+  }
+  draw();
+  setNote('An invented sample that shows the method: willingness to pay, feature by feature, split by city tier. The real study and its numbers stay with SAIC-GM.');
+}
+
+/* ADAS digital enhancements: trial length model */
+function exTrial(body,setNote){
+  var T=[3,6,12],ti=2,churn=2.5,CONV={3:.18,6:.22,12:.26};
+  var top=H('div',{class:'ctrl-row'},body);top.appendChild(seg(['3-month trial','6-month trial','12-month trial'],2,function(i){ti=i;draw()}));
+  top.appendChild(range('Monthly churn',0.5,6,0.5,churn,function(v){return v.toFixed(1)+'%'},function(v){churn=v;draw()}));
+  var area=H('div',{style:'margin-top:12px'},body);
+  function curve(t){var a=[];for(var m=0;m<=36;m++)a.push(m<t?null:100*CONV[t]*Math.pow(1-churn/100,m-t));return a}
+  function draw(){area.innerHTML='';var ph=phone(),W=VW(),Hh=ph?300:330,L=34,B=34,tp=14,maxY=30,R=ph?50:56;
+    var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Paying subscribers per 100 trial cars over 36 months'},area);
+    function X(m){return L+(W-L-R)*m/36}function Y(v){return tp+(Hh-tp-B)*(1-v/maxY)}
+    [0,10,20,30].forEach(function(v){S('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),class:'grid'},svg);S('text',{x:L-8,y:Y(v)+4,'text-anchor':'end',class:'ts'},svg,v)});
+    (ph?[0,12,24,36]:[0,6,12,18,24,30,36]).forEach(function(m){S('text',{x:X(m),y:Hh-10,'text-anchor':'middle',class:'ts'},svg,m+' mo')});
+    S('rect',{x:X(0),y:tp,width:X(T[ti])-X(0),height:Hh-tp-B,fill:'var(--accent-soft)'},svg);S('text',{x:X(0)+8,y:tp+16,class:'ts',style:'fill:var(--accent-ink)'},svg,'Free trial');
+    S('text',{x:X(36),y:tp+16,'text-anchor':'end',class:'ts'},svg,'Paying, per 100 cars');
+    T.forEach(function(t,k){var c=curve(t),d='';c.forEach(function(v,m){if(v==null)return;d+=(d?'L':'M')+X(m).toFixed(1)+' '+Y(v).toFixed(1)});
+      S('path',{d:d,fill:'none',stroke:k===ti?'var(--accent)':'var(--data-2)','stroke-width':k===ti?3.2:1.6,opacity:k===ti?1:.75},svg);
+      S('text',{x:X(36)+6,y:Y(c[36])+4+(k===0?6:k===2?-4:0),class:k===ti?'tb':'ts'},svg,t+' mo')});
+    var c=curve(T[ti]),paid=0;c.forEach(function(v){if(v!=null)paid+=v});
+    H('div',{class:'read'},area,'<span><b>'+Math.round(CONV[T[ti]]*100)+'%</b>convert when the trial ends</span><span><b>'+Math.round(c[36])+'</b>still paying at month 36</span><span><b>'+Math.round(paid)+'</b>paid months per 100 cars</span>');
+  }
+  draw();
+  setNote('A teaching model on invented rates: longer trials convert better but start earning later. The real trial economics stay with GM.');
+}
+
+/* Harness supply matching */
+function exHarness(body,setNote){
+  var matched=false,SUP=[95,55,40,50,75,90,100,100],DEM=85,SHOW=[12,10,0,0,0,0,0,0];
+  var top=H('div',{class:'ctrl-row'},body);top.appendChild(seg(['Build as ordered','Matched to harness supply'],0,function(i){matched=!!i;draw()}));
+  var area=H('div',{style:'margin-top:12px'},body);
+  function sim(){var w=[],back=0,stranded=0;for(var i=0;i<8;i++){var sh=SHOW[i],launch=DEM-sh;if(!matched){var over=Math.max(0,sh+launch-SUP[i]);stranded+=over;w.push({show:sh,launch:launch-over,over:over})}else{var need=sh+launch+back,can=Math.min(SUP[i],need),s=Math.min(sh,can);back=need-can;w.push({show:s,launch:can-s,over:0})}}return {w:w,stranded:stranded,back:back}}
+  function draw(){area.innerHTML='';var r=sim(),ph=phone(),W=VW(),Hh=ph?300:320,L=34,B=34,tp=34,maxY=110,bw=(W-L-10)/8;
+    var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Weekly builds against harness supply'},area);
+    function Y(v){return tp+(Hh-tp-B)*(1-v/maxY)}
+    [0,50,100].forEach(function(v){S('line',{x1:L,x2:W-10,y1:Y(v),y2:Y(v),class:'grid'},svg);S('text',{x:L-8,y:Y(v)+4,'text-anchor':'end',class:'ts'},svg,v)});
+    r.w.forEach(function(o,i){var x=L+i*bw+bw*.16,w=bw*.68,y=Y(0);
+      function sg(v,fill,extra,d){if(v<=0)return;var h=Y(0)-Y(v);y-=h;var e=S('rect',Object.assign({x:x,y:y,width:w,height:h,fill:fill},extra||{}),svg);if(!extra){e.setAttribute('opacity',reduce?1:0);later(function(){e.style.transition='opacity .3s';e.setAttribute('opacity',1)},d)}}
+      sg(o.show,'var(--accent)',null,i*60);sg(o.launch,'var(--data)',null,i*60+30);sg(o.over,'none',{stroke:'var(--gap)','stroke-width':1.6,'stroke-dasharray':'4 3'});
+      S('text',{x:x+w/2,y:Hh-10,'text-anchor':'middle',class:'ts'},svg,(ph?'W':'Wk ')+(i+1))});
+    var d='';SUP.forEach(function(v,i){var x1=L+i*bw,x2=x1+bw;d+=(i?'L':'M')+x1+' '+Y(v)+'L'+x2+' '+Y(v)});S('path',{d:d,fill:'none',stroke:'var(--ink)','stroke-width':2,'stroke-dasharray':'6 4'},svg);
+    var lx=L;[['Show and test cars','var(--accent)'],['Launch builds','var(--data)'],['Harness supply','line']].forEach(function(p){if(p[1]==='line')S('line',{x1:lx,x2:lx+14,y1:6,y2:6,stroke:'var(--ink)','stroke-width':2,'stroke-dasharray':'4 3'},svg);else S('rect',{x:lx,y:0,width:12,height:12,rx:3,fill:p[1]},svg);S('text',{x:lx+20,y:10,class:'ts'},svg,p[0]);lx+=p[0].length*(ph?8.2:7)+40});
+    H('div',{class:'read'},area,matched?'<span><b class="good">0</b>cars stranded without a harness</span><span><b class="good">On time</b>show cars</span><span><b>'+r.back+'</b>builds roll to week 9</span>':'<span><b class="bad">'+r.stranded+'</b>cars stranded without a harness</span><span><b class="bad">Late</b>show cars</span>');
+  }
+  draw();
+  setNote('Invented weekly volumes. The point: when a part is short, build the right vehicles first so test, launch and show cars stay on plan.');
+}
+
+/* Traverse build complexity */
+function exTraverse(body,setNote){
+  var N=60,cut=10,r=rng(42),take=[];for(var i=0;i<N;i++)take.push(Math.pow(i+1,-1.35)*(.9+r()*.2));var tot=take.reduce(function(a,b){return a+b},0);take=take.map(function(v){return v/tot*100}).sort(function(a,b){return b-a});
+  var top=H('div',{class:'ctrl-row'},body);top.appendChild(range('Trim the tail',0,40,1,cut,function(v){return v+'%'},function(v){cut=v;draw()}));
+  var area=H('div',{style:'margin-top:12px'},body);
+  function draw(){area.innerHTML='';var ph=phone(),W=VW(),Hh=ph?280:320,L=40,B=30,tp=30,bw=(W-L-10)/N,maxY=Math.ceil(take[0]/5)*5;
+    var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Build combinations ranked by take rate'},area);
+    function Y(v){return tp+(Hh-tp-B)*(1-v/maxY)}
+    [0,maxY/2,maxY].forEach(function(v){S('line',{x1:L,x2:W-10,y1:Y(v),y2:Y(v),class:'grid'},svg);S('text',{x:L-8,y:Y(v)+4,'text-anchor':'end',class:'ts'},svg,Math.round(v)+'%')});
+    var nc=Math.round(N*cut/100),lost=0;take.forEach(function(v,i){var off=i>=N-nc;if(off)lost+=v;S('rect',{x:L+i*bw+.5,y:Y(v),width:Math.max(1,bw-1.5),height:Y(0)-Y(v),rx:1.5,fill:off?'var(--gap)':'var(--data)',opacity:off?.6:.9},svg)});
+    var cum=0,d='';take.forEach(function(v,i){cum+=v;d+=(i?'L':'M')+(L+(i+.5)*bw).toFixed(1)+' '+(tp+(Hh-tp-B)*(1-cum/100)).toFixed(1)});S('path',{d:d,fill:'none',stroke:'var(--accent)','stroke-width':2.4},svg);
+    S('line',{x1:L,x2:L+16,y1:8,y2:8,stroke:'var(--accent)','stroke-width':2.4},svg);S('text',{x:L+22,y:12,class:'ts'},svg,'Cumulative share of orders');
+    S('text',{x:L,y:Hh-8,class:'ts'},svg,'Most ordered');S('text',{x:W-10,y:Hh-8,'text-anchor':'end',class:'ts'},svg,'Least ordered');
+    H('div',{class:'read'},area,'<span><b>'+cut+'%</b>of combinations cut</span><span><b>'+lost.toFixed(1)+'%</b>of orders touched</span><span><b>'+(N-nc)+'</b>combinations left</span>');
+  }
+  draw();
+  setNote('Invented take rates on a 60-combination lineup. The real tool ran on Traverse build data, and the result was a 10% cut.');
+}
+
+/* Ross MAP: weighted decision matrix */
+function exMAP(body,setNote){
+  var CR=['Market attractiveness','Fit with core strengths','Time to revenue','Execution risk (lower is better)'],COL=['var(--data)','var(--data-2)','var(--accent)','var(--ink-3)'];
+  var OP=['Option A','Option B','Option C'],SC=[[4,3,2,3],[3,5,4,4],[5,2,3,2]],w=[30,30,20,20];
+  var top=H('div',{class:'ctrl-row'},body);H('span',{style:'font:700 12px/1.3 var(--font);color:var(--ink-3)'},top,'Feeds: Five Forces · SWOT · VRIO · Risk analysis');
+  var ctl=H('div',{style:'display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 22px;margin-top:12px'},body);
+  CR.forEach(function(c,i){ctl.appendChild(range(c,0,50,5,w[i],function(v){return v+'%'},function(v){w[i]=v;draw()}))});
+  var area=H('div',{style:'margin-top:16px'},body);
+  function draw(){area.innerHTML='';var tw=w.reduce(function(a,b){return a+b},0)||1,tot=SC.map(function(s){return s.reduce(function(a,v,i){return a+v*w[i]},0)/tw}),best=tot.indexOf(Math.max.apply(null,tot));
+    var ph=phone(),W=VW(),rowH=56,Hh=OP.length*rowH+6,L=ph?90:110;var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Weighted score per option'},area);
+    OP.forEach(function(o,k){var y=k*rowH+4,x=L;S('text',{x:0,y:y+rowH/2,class:k===best?'tb':'t'},svg,o+(k===best?' ✓':''));
+      SC[k].forEach(function(s,i){var ww=(W-L-60)*(s*w[i]/tw)/5;S('rect',{x:x,y:y+8,width:Math.max(0,ww-2),height:rowH-24,rx:4,fill:COL[i],opacity:k===best?1:.42},svg);x+=ww});
+      S('text',{x:x+10,y:y+rowH/2,class:'tb'},svg,tot[k].toFixed(2))});
+    H('div',{class:'read',style:'margin-top:6px;font-size:12px'},area,CR.map(function(c,i){return '<span><i style="display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;background:'+COL[i]+'"></i>'+c.replace(/ \(.*/,'')+'</span>'}).join(''));
+  }
+  draw();
+  setNote('Options, scores and weights are illustrative. Move a weight to see how the recommendation can flip. The real options and recommendation stay with the client.');
+}
+
+/* Pentastar head gasket */
+function exPentastar(body,setNote){
+  var view=0;var top=H('div',{class:'ctrl-row'},body);top.appendChild(seg(['Cross-section','Top view','Volume'],0,function(i){view=i;draw()}));
+  var area=H('div',{style:'margin-top:12px'},body);
+  function cross(){var ph=phone(),W=VW(),Hh=ph?320:300,R=W-20;var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Multi-layer steel head gasket cross-section'},area);
+    var hy=20,by=ph?230:210,bore=ph?80:120;
+    S('rect',{x:20,y:hy,width:R-20,height:70,rx:4,fill:'var(--surface-2)',stroke:'var(--line)'},svg);S('text',{x:W/2+bore/2,y:hy+40,'text-anchor':'middle',class:'ts'},svg,'Cylinder head');
+    S('rect',{x:20,y:by,width:R-20,height:70,rx:4,fill:'var(--surface-2)',stroke:'var(--line)'},svg);S('text',{x:W/2+bore/2,y:by+40,'text-anchor':'middle',class:'ts'},svg,'Engine block');
+    S('rect',{x:20,y:hy+70,width:bore,height:by-hy-70,fill:'var(--accent-soft)'},svg);S('text',{x:20+bore/2,y:(hy+70+by)/2+4,'text-anchor':'middle',class:'ts',style:'fill:var(--accent-ink)'},svg,'Bore');
+    var x0=20+bore,mid=(hy+70+by)/2,gap=ph?30:34,ys=[mid-gap,mid,mid+gap],bx=x0+(ph?60:110);
+    function layer(y,bead,col,d){var p=S('path',{d:'M'+x0+' '+y+' L'+bx+' '+y+' q 20 '+(bead*-14)+' 40 0 L'+R+' '+y,fill:'none',stroke:col,'stroke-width':6,'stroke-linecap':'round','stroke-dasharray':'1200','stroke-dashoffset':reduce?0:1200},svg);grow(p,'stroke-dashoffset',0,d)}
+    layer(ys[0],1,'var(--data)',0);layer(ys[1],0,'var(--ink-3)',150);layer(ys[2],-1,'var(--data)',300);
+    S('rect',{x:x0,y:mid-13,width:44,height:26,rx:3,fill:'var(--accent)'},svg);
+    var PTS=[[bx+20,ys[0]-14,'Active layer with full bead','Spring steel that seals combustion'],[x0+22,mid,'Stopper at the bore','Limits bead crush, the fix for fatigue'],[ph?R-90:x0+330,ys[1],'Spacer layer','Sets the compressed thickness'],[bx+20,ys[2]+14,'Second active layer','Mirrored bead']];
+    PTS.forEach(function(p,i){var g=S('g',null,svg);S('circle',{cx:p[0],cy:p[1],r:ph?15:12,fill:'var(--ink)',stroke:'var(--surface)','stroke-width':2.5},g);S('text',{x:p[0],y:p[1]+(ph?6:4.5),'text-anchor':'middle',class:'tb',style:'fill:var(--surface)'},g,i+1)});
+    var ul=H('ol',{class:'tlist',style:'margin-top:10px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))'},area);
+    PTS.forEach(function(p,i){H('li',{style:'padding:8px 0'},ul,'<span class="no">'+(i+1)+'</span><div><b>'+p[2]+'</b><div class="d" style="font-size:13px">'+p[3]+'</div></div>')});
+  }
+  function bank(){var ph=phone(),W=VW(),n=ph?2:3,Hh=ph?300:330,cw=(W-60)/n,rad=Math.min(86,cw/2-18);var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Head gasket for one bank of a V6, top view'},area);
+    S('rect',{x:20,y:30,width:W-40,height:rad*2+80,rx:20,fill:'var(--surface-2)',stroke:'var(--ink-3)','stroke-width':1.5},svg);
+    var cy=30+rad+40;for(var i=0;i<n;i++){var x=30+cw*i+cw/2;var ring=S('circle',{cx:x,cy:cy,r:rad,fill:'var(--sky)',stroke:'var(--data)','stroke-width':6},svg);S('circle',{cx:x,cy:cy,r:rad+10,fill:'none',stroke:'var(--accent)','stroke-width':3,'stroke-dasharray':'2 4'},svg);S('text',{x:x,y:cy+5,'text-anchor':'middle',class:'tb'},svg,'Cylinder '+(2*i+1));
+      [[-1,-1],[1,-1],[-1,1],[1,1]].forEach(function(q){S('circle',{cx:x+q[0]*(cw/2-4)*(i===0&&q[0]<0||i===n-1&&q[0]>0?.92:1),cy:cy+q[1]*(rad+22),r:8,fill:'var(--surface)',stroke:'var(--ink-3)','stroke-width':2},svg)})}
+    S('text',{x:20,y:Hh-6,class:'ts'},svg,'Blue: combustion seal bead · Amber: stopper · Rings: bolt holes');
+  }
+  function vol(){var ph=phone(),W=VW(),Hh=250,L=0;var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Pentastar engines built: 1 million 18 months after launch, 10 million by 2019'},area);
+    [['1M','18 months after launch',1],['10M','by 2019, across 16 models',10]].forEach(function(b,i){var y=20+i*110,w=(W-(ph?190:240))*b[2]/10;var r=S('rect',{x:L,y:y,width:0,height:56,rx:8,fill:i?'var(--accent)':'var(--data)'},svg);grow(r,'width',w,i*250);S('text',{x:L+w+14,y:y+26,class:'tb',style:'font-size:24px'},svg,b[0]);S('text',{x:L+w+14,y:y+48,class:'ts'},svg,b[1])});
+  }
+  function draw(){area.innerHTML='';[cross,bank,vol][view]()}
+  draw();
+  setNote('Simplified drawings, not production geometry. Engine volumes are public figures.');
+}
+
+/* Builder's kit: agent loop + live meeting planner + toolbox */
+function exKit(body,setNote){
+  var view=0;var top=H('div',{class:'ctrl-row'},body);top.appendChild(seg(['Agent loop','Meeting planner','Rollout Gantt','ADAS workshop','Toolbox'],0,function(i){view=i;draw()}));
+  var area=H('div',{style:'margin-top:12px'},body);
+  function loop(){var ph=phone(),W=VW(),Hh=ph?420:360,cx=W/2,cy=Hh/2,rx=ph?120:245,ry=ph?150:128;var ST=[['Brief','what and why'],['Plan','steps and files'],['Approve','I sign off'],['Build','agents write it'],['Score','against the brief'],['Fix','close the gaps'],['Checkpoint','ship and save']];
+    var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Agent loop: brief, plan, approve, build, score, fix, checkpoint'},area);
+    S('ellipse',{cx:cx,cy:cy,rx:rx,ry:ry,fill:'none',class:'grid','stroke-width':2},svg);
+    var dots=ST.map(function(s,i){var a=-Math.PI/2+i*2*Math.PI/ST.length,x=cx+Math.cos(a)*rx,y=cy+Math.sin(a)*ry,g=S('g',null,svg);var c=S('circle',{cx:x,cy:y,r:13,fill:'var(--surface)',stroke:'var(--ink-3)','stroke-width':2.5},g);S('text',{x:x,y:y+4,'text-anchor':'middle',class:'ts',style:'font-weight:800'},g,i+1);
+      var right=x>=cx-1,top0=i===0;S('text',{x:top0?x+22:x+(right?22:-22),y:y-1,'text-anchor':top0||right?'start':'end',class:'tb'},g,s[0]);S('text',{x:top0?x+22:x+(right?22:-22),y:y+15,'text-anchor':top0||right?'start':'end',class:'ts'},g,s[1]);return c});
+    S('text',{x:cx,y:cy-4,'text-anchor':'middle',class:'tb',style:'font-size:17px'},svg,'Every change');S('text',{x:cx,y:cy+16,'text-anchor':'middle',class:'ts'},svg,'same seven steps');
+    var k=0;function step(){dots.forEach(function(d,i){d.setAttribute('fill',i===k?'var(--accent)':'var(--surface)');d.setAttribute('stroke',i===k?'var(--accent)':'var(--ink-3)')});k=(k+1)%dots.length}
+    step();if(!reduce)every(step,900);
+  }
+  function planner(){var C=[['Detroit','America/Detroit'],['Mexico City','America/Mexico_City'],['São Paulo','America/Sao_Paulo'],['Dubai','Asia/Dubai'],['Shanghai','Asia/Shanghai'],['Seoul','Asia/Seoul'],['Sydney','Australia/Sydney']];
+    var hr=8,ctl=H('div',{class:'ctrl-row'},area);var rg=range('Meeting time in Detroit',0,23,1,hr,function(v){return (v<10?'0':'')+v+':00'},function(v){hr=v;paint()});ctl.appendChild(rg);
+    var bb=H('button',{type:'button',class:'btn ghost sm'},ctl,'Find best overlap');
+    var box=H('div',{style:'margin-top:12px'},area);
+    function hourIn(tz,base,h){return +new Intl.DateTimeFormat('en-US',{timeZone:tz,hour:'numeric',hourCycle:'h23'}).format(new Date(base.getTime()+h*3600e3))%24}
+    var now=new Date(),base=new Date(now.getTime()-(hourIn('America/Detroit',now,0)*60+now.getMinutes())*60e3);
+    function score(h){return C.filter(function(c){var x=hourIn(c[1],base,h);return x>=8&&x<18}).length}
+    bb.onclick=function(){var b=0,bs=-1;for(var h=6;h<22;h++){var s=score(h);if(s>bs){bs=s;b=h}}hr=b;rg.querySelector('input').value=b;rg.querySelector('output').textContent=(b<10?'0':'')+b+':00';paint()};
+    function paint(){box.innerHTML='';var ph=phone(),W=VW(),L=ph?98:110,rowH=ph?40:34,Hh=C.length*rowH+26,cw=(W-L)/24;var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Working hours across seven cities'},box);
+      C.forEach(function(c,i){var y=i*rowH;S('text',{x:0,y:y+rowH/2+4,class:i===0?'tb':'t'},svg,c[0]);for(var h=0;h<24;h++){var x=hourIn(c[1],base,h),wk=x>=8&&x<18;S('rect',{x:L+h*cw+.5,y:y+5,width:cw-1,height:rowH-10,rx:2.5,fill:wk?'var(--data)':'var(--surface-2)',opacity:wk?.85:1},svg)}
+        var xh=hourIn(c[1],base,hr);S('text',{x:L+hr*cw+cw/2,y:y+rowH/2+4,'text-anchor':'middle',class:'ts',style:'font-weight:800;fill:'+(xh>=8&&xh<18?'#fff':'var(--ink)')},svg,xh)});
+      S('rect',{x:L+hr*cw-1,y:1,width:cw+2,height:C.length*rowH-2,rx:4,fill:'none',stroke:'var(--accent)','stroke-width':2.5},svg);
+      S('text',{x:L,y:Hh-4,class:'ts'},svg,'Detroit 0:00');S('text',{x:W,y:Hh-4,'text-anchor':'end',class:'ts'},svg,'23:00');
+      H('div',{class:'read'},box,'<span><b>'+score(hr)+' of 7</b>cities in working hours</span><span><b>Live</b>today’s daylight-saving rules</span>');
+    }
+    paint();
+  }
+  function gantt(){var MK=['Mexico','South America','Middle East','Korea','Australia & NZ','Central Asia'],PR=[['Program A','var(--data)'],['Program B','var(--data-2)'],['Program C','var(--accent)'],['Program D','var(--ink-3)']],on=[1,1,1,1];
+    var ch=H('div',{class:'chips',role:'group'},area);PR.forEach(function(p,i){var b=H('button',{type:'button','aria-pressed':'true'},ch,p[0]);b.onclick=function(){on[i]=on[i]?0:1;b.setAttribute('aria-pressed',String(!!on[i]));paint()}});
+    var box=H('div',{style:'margin-top:12px'},area),r=rng(77),bars=[];MK.forEach(function(m,i){PR.forEach(function(p,j){if(r()<.25)return;var st=Math.floor(r()*16),len=3+Math.floor(r()*6);bars.push({m:i,p:j,s:st,l:Math.min(len,24-st)})})});
+    function paint(){box.innerHTML='';var ph=phone(),W=VW(),L=ph?140:150,rowH=ph?54:44,Hh=26+MK.length*rowH,cw=(W-L)/24;var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Program launches by market over two years'},box);
+      ['Year 1','Year 2'].forEach(function(y,i){S('text',{x:L+i*12*cw+6,y:16,class:'ts'},svg,y);S('line',{x1:L+i*12*cw,x2:L+i*12*cw,y1:22,y2:Hh,class:'grid'},svg)});
+      MK.forEach(function(m,i){var y=26+i*rowH;S('text',{x:0,y:y+rowH/2+4,class:'t'},svg,m);S('line',{x1:0,x2:W,y1:y+rowH,y2:y+rowH,class:'grid'},svg)});
+      bars.forEach(function(b,k){if(!on[b.p])return;var y=26+b.m*rowH+4+b.p*((rowH-8)/4),h=(rowH-8)/4-2;var e=S('rect',{x:L+b.s*cw,y:y,width:0,height:h,rx:2,fill:PR[b.p][1]},svg);grow(e,'width',b.l*cw-2,k*25)});
+      H('div',{class:'read'},box,'<span><b>'+bars.filter(function(b){return on[b.p]}).length+'</b>market launches shown</span><span><b>1</b>view instead of six trackers</span>');}
+    paint();
+  }
+  function workshop(){var LV=['L2','L2+','L2++'],F=[['Adaptive cruise',0],['Lane centering',0],['Driver monitoring',0],['Hands-free highway',1],['Automatic lane change',1],['Navigate on highway',1],['Automated parking',1],['City navigation',2]],RG=['Mexico','South America','Middle East','Korea','Australia & NZ'],TG=[0,0,1,2,1],rg=0;
+    var ch=chips(RG,0,function(i){rg=i;paint()});area.appendChild(ch);var box=H('div',{style:'margin-top:12px'},area);
+    function paint(){box.innerHTML='';var ph=phone(),W=VW(),L=ph?250:300,rowH=ph?44:36,Hh=34+F.length*rowH,cw=(W-L)/3,t=TG[rg];var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Driver-assist features by level, with the target for '+RG[rg]},box);
+      LV.forEach(function(l,j){S('rect',{x:L+cw*j+3,y:0,width:cw-6,height:Hh,rx:8,fill:j===t?'var(--accent-soft)':'none'},svg);S('text',{x:L+cw*j+cw/2,y:20,'text-anchor':'middle',class:j===t?'tb':'ts'},svg,l)});
+      F.forEach(function(f,i){var y=30+i*rowH;S('text',{x:0,y:y+rowH/2+4,class:'t'},svg,f[0]);LV.forEach(function(l,j){var x=L+cw*j+cw/2,inc=f[1]<=j,tg=inc&&j===t;if(inc){var c=S('circle',{cx:x,cy:y+rowH/2,r:0,fill:tg?'var(--accent)':'var(--data-2)',opacity:j<=t?1:.35},svg);grow(c,'r',tg?8:6,(i+j)*30)}else S('circle',{cx:x,cy:y+rowH/2,r:5,fill:'none',stroke:'var(--line)','stroke-width':2},svg)})});
+      H('div',{class:'read'},box,'<span><b>'+LV[t]+'</b>target for '+RG[rg]+'</span><span><b>'+F.filter(function(f){return f[1]<=t}).length+'</b>features in scope</span>');}
+    paint();
+  }
+  function toolbox(){var T=[['Career timeline explorer','Every role since 2003 on one zoomable line. <a href=\"'+WORK+'timeline.html\" target=\"_top\" style=\"font-weight:700\">Open it</a>'],['Portfolio Made Visible','Any market and model year of the export portfolio, with gaps flagged.'],['Production rollout timeline','A Gantt of program launches by market, embedded in the team’s site.'],['Export ADAS strategy workshop','Aligned product, planning, regional and policy leaders on L2 to L2++, run as a live app.'],['Global meeting planner','Seven cities on one slider, with daylight-saving rules.'],['Narrated demo films','One script file becomes a narrated, captioned walkthrough.'],['Meeting close-out workflows','Scattered discussion into decisions, owners and hand-off notes.'],['This website','The Road, the Timeline and this page, built and shipped through the same loop.']];
+    var ul=H('ol',{class:'tlist'},area);T.forEach(function(t,i){H('li',null,ul,'<span class="no">'+String(i+1).padStart(2,'0')+'</span><div><b>'+t[0]+'</b><div class="d">'+t[1]+'</div></div>')});
+  }
+  function draw(){clearTimers();area.innerHTML='';[loop,planner,gantt,workshop,toolbox][view]();setNote(['Every change, from this page to a production app, goes through the same seven steps.','Real clocks and real daylight-saving rules: this one is the actual tool, not a mock-up.','Programs, markets and dates are invented. The real Gantt ran on the team\u2019s site behind GM sign-in.','Region targets are illustrative. The real workshop aligned product, planning, regional and policy leaders on L2 to L2++.','Single-file apps opened from a link. Work versions ran on GM data behind GM sign-in and are not shown.'][view])}
+  draw();
+}
+
+/* ======================= CASES ======================= */
+var CASES=[
+ {id:'pentastar',alias:['engineering','gasket','federal-mogul'],yr:2008.4,yrs:'2007–2011',ch:'eng',short:'Pentastar head gasket',
+  logos:[{src:'fm.png'},{src:'chrysler-group.png'}],org:'Federal-Mogul · Chrysler Group',
+  title:'3.6L Pentastar V6 head gasket',tag:'Simplified',
+  thesis:'Designed the head gasket at the supplier, then owned Pentastar sealing parts from inside Chrysler.',
+  gap:'An earlier Pentastar head gasket design was cracking from fatigue during development.',
+  role:'Product engineer at Federal-Mogul, then design release engineer for powertrain sealing at Chrysler Group.',
+  mech:'Designed a new multi-layer steel gasket, proved it on the thermal pulsator and took it to production. At Chrysler, stopped a plant over a rear main seal quality spill.',
+  win:'The engine passed 10 million built by 2019, across 16 models. One global head gasket strategy for Chrysler and Fiat saved $700k a year.',
+  figs:[['10M+','engines built by 2019'],['16','models'],['$700k','a year saved']],
+  ex:'The gasket',fn:exPentastar,road:'federal-mogul',
+  flow:['Fatigue cracks','New multi-layer steel design','Thermal pulsator proof','Production','Global sourcing']},
+ {id:'map',alias:['ross','ideaconnection','mba'],yr:2012.8,yrs:'Fall 2012',ch:'edu',short:'Ross MAP',
+  logos:[{src:'ross.png',keep:1},{src:'ideaconnection.png',color:1}],org:'Michigan Ross · IdeaConnection',
+  title:'Market entry for an open innovation firm',tag:'Illustrative',
+  thesis:'A consulting engagement for a firm with 40,000+ experts: which market to enter next, when, and how.',
+  gap:'IdeaConnection, an open innovation firm in Victoria, British Columbia, needed to choose its next target market and how to enter it.',
+  role:'MBA consultant on a three-person team. Owned client communications and the final report.',
+  mech:'Primary interviews and a survey, a week on site with the client, then Five Forces, SWOT, VRIO and risk analysis feeding a weighted decision matrix.',
+  win:'A board-style recommendation to the CEO, VP and faculty: target vertical, timing, path and positioning. The client: “It was definitely a great experience working with your team.”',
+  figs:[['1 week','on site with the client'],['5','strategy analyses'],['1','board-style readout']],
+  ex:'Weighted decision matrix',fn:exMAP,road:'ross',
+  flow:['Scope','Primary research','Strategic analysis','Decision matrix','Board readout']},
+ {id:'traverse',alias:['complexity','build-complexity'],yr:2015,yrs:'2014–2015',ch:'prod',short:'Build complexity tool',
+  logos:[{src:'chevrolet.png'}],org:'Chevrolet Traverse · GM',
+  title:'Build complexity tool',tag:'Synthetic data',
+  thesis:'Showed which build combinations buyers actually picked, and which ones they skipped.',
+  gap:'The Chevrolet Traverse carried more build combinations than buyers used, adding cost without adding sales.',
+  role:'Product marketing for the Traverse.',
+  mech:'Built a tool that ranked every combination by take rate, exposed the long tail and modeled what trimming it would touch.',
+  win:'Cut 2016 Traverse build combinations by 10%. A “starting at” trim lifted consideration 6% at launch, and the Graphite Edition was added.',
+  figs:[['10%','fewer build combinations'],['+6%','consideration at launch'],['1','new edition']],
+  ex:'Trim the tail',fn:exTraverse,road:'traverse',
+  flow:['Every combination','Take rate per combination','Long tail exposed','Trim plan','Leaner 2016 lineup']},
+ {id:'harness',alias:['trailblazer','encore','trailblazer-encore'],yr:2019.7,yrs:'2019–2020',ch:'prod',short:'Harness supply tool',
+  logos:[{src:'buick.png'},{src:'chevrolet.png'}],org:'Buick Encore GX · Chevrolet Trailblazer',
+  title:'Two launches through a harness squeeze',tag:'Synthetic data',
+  thesis:'A complexity tool matched builds to demand and to the wire harnesses that were actually available.',
+  gap:'Two new crossovers needed test, launch and show vehicles on schedule, while wire harness supply could not cover every build.',
+  role:'Product manager for both vehicles, from plan to launch.',
+  mech:'Built a complexity tool that matched builds to demand and to harness supply, so the right vehicles were built first. Used off-line paint so the show cars made their dates.',
+  win:'Show cars arrived on time and under budget. Added the Encore GX ST Black Roof Package within 6 months.',
+  figs:[['2','vehicle launches'],['On time','show cars, under budget'],['6 mo','to a new package']],
+  ex:'Builds against harness supply',fn:exHarness,road:'trailblazer-encore',
+  flow:['Demand by build','Harness supply by week','Match','Build sequence','Launch and show cars']},
+ {id:'ota',alias:['case-ota','trial','connected','adas-trial','super-cruise'],yr:2021.1,yrs:'2020–2022',ch:'dig',short:'ADAS upgrade trial',
+  logos:[{src:'generalmotors.png',sq:1}],org:'Connected & OTA services · GM',
+  title:'Selling driver assist after the sale',tag:'Synthetic data',
+  thesis:'Over-the-air updates let GM sell features after the sale. I built the case for which ones, and won approval to test it in market.',
+  gap:'OTA made feature revenue after the sale possible, but no one had proven which features customers would pay for, at what price, after what trial.',
+  role:'Business strategy for connected services. Grew the team from 2 to 7 across five value streams.',
+  mech:'Trial and pricing models for paid ADAS digital enhancements, plus the Super Cruise monetization strategy across every GM brand in North America, then for Ultra Cruise.',
+  win:'Executive approval for an in-market trial of paid ADAS digital enhancements, a high-margin ~$30M revenue opportunity.',
+  figs:[['~$30M','high-margin opportunity'],['2 → 7','strategy team'],['5','value streams']],
+  ex:'Trial length model',fn:exTrial,road:'connected',
+  flow:['Feature roadmap','Trial design','Pricing','Executive approval','In-market trial']},
+ {id:'org',alias:['saic-gm','shanghai','software-org'],yr:2022.6,yrs:'2022–2025',ch:'dig',short:'SAIC-GM software org',
+  logos:[{src:'sgm.png',color:1}],org:'SAIC-GM · Shanghai',
+  title:'Standing up a JV software org',tag:'Illustrative',
+  thesis:'Helped form SAIC-GM’s ~2,500-person software and digital business team, built for China’s speed and cost.',
+  gap:'To compete with Chinese automakers, the joint venture needed its own software and digital business, with buy-in from both parent companies.',
+  role:'Deputy Director, Software Strategy. Co-led a 49-person strategy, data insights and software research team.',
+  mech:'Benchmarked peers, shaped the structure through negotiations, and carried it through approval by the GM, SAIC and SAIC-GM boards.',
+  win:'The ~2,500-person software and digital business team was formed.',
+  figs:[['~2,500','software and digital team'],['49','person team, co-led'],['3','board approvals']],
+  ex:'From benchmark to team',fn:exOrg,road:'shanghai',
+  flow:['Benchmark','Negotiate','Three board approvals','Team formed','Strategy team co-led']},
+ {id:'research',alias:['case-jv','jv','driver-assist','l2'],yr:2023.9,yrs:'2022–2025',ch:'dig',short:'Driver-assist research',
+  logos:[{src:'sgm.png',color:1}],org:'SAIC-GM · Shanghai',
+  title:'What Chinese drivers will pay for',tag:'Synthetic data',
+  thesis:'Multi-city consumer research became the pitch behind a nine-figure driver-assist investment.',
+  gap:'In China, technology had become the new luxury. The JV needed proof of which driver-assist features buyers would pay for before it committed.',
+  role:'Co-designed the study with the SAIC-GM and GM China market research teams, then managed the specialist China research firm that ran it, from scope to invoices. Built the pitch, and shaped an AI “Model Integrator” strategy for voice and vision in the cockpit.',
+  mech:'The research firm ran multi-city consumer research to our design: willingness to pay feature by feature, from highway assist to city navigation, split by city tier. I turned the results into the investment case.',
+  win:'The research and pitch supported a nine-figure L2++ driver-assist investment.',
+  figs:[['9-figure','investment supported'],['L2++','driver-assist scope'],['Multi-city','consumer research']],
+  ex:'Willingness to pay',fn:exResearch,road:'shanghai',
+  flow:['Study designed with market research teams','Specialist firm runs the fieldwork','Willingness to pay by city tier','Investment case and pitch','Funding supported']},
+ {id:'export',alias:['case-export','onstar','onstar-international','overview','work','top'],yr:2025.1,yrs:'2025–2026',ch:'dig',short:'OnStar export services',
+  logos:[{src:'generalmotors.png',sq:1},{src:'onstar.png',sq:1}],org:'OnStar International · GM',
+  title:'Connected services for China\u2011built exports',tag:'Illustrative',
+  thesis:'Built in China, launched worldwide, planned in Detroit.',
+  gap:'China-built Chevrolet and Cadillac exports were heading to eight regions, each with its own carriers, rules and timing, and no single plan for which services shipped where.',
+  role:'Owned OnStar connected services commercialization for exports from SAIC-GM and SAIC-GM-Wuling, aligning OnStar, GM’s regions, two Chinese JVs and SAIC (Maxus).',
+  mech:'One rollout path per region: capability, service catalog, price and package, carrier and data, launch. A global L2 to L2++ workshop in August 2026 kept driver assist in scope.',
+  win:'Supported transfer prices for connected services on 3 launch vehicles, from an export plan spanning the Chevrolet Aveo, Spark EUV and Captiva and the Cadillac XT5.',
+  figs:[['8','export regions'],['3','launch vehicles priced'],['2 JVs','plus SAIC aligned']],
+  ex:'The export network',fn:exExport,road:'onstar',
+  flow:['Capability','Service catalog','Price and package','Carrier and data','Launch']},
+ {id:'pmv',alias:['case-pmv','portfolio-made-visible','marcin-hub'],yr:2026.1,yrs:'2026',ch:'dig',short:'Portfolio Made Visible',
+  logos:[{src:'generalmotors.png',sq:1},{src:'onstar.png',sq:1}],org:'OnStar International · GM',
+  title:'Portfolio Made Visible',tag:'Synthetic data',
+  thesis:'Any market, any model year, any gap in the export portfolio, in seconds instead of days.',
+  gap:'“What launches where, with which features, and when?” took days of deck requests and spreadsheet pulls.',
+  role:'Built it solo and unprompted with AI agents: first for my own work, then as a production app for peers with the same problem.',
+  mech:'The export plan of record becomes rules as code. Pick a market and year to see every launch, its package and its readiness, with gaps flagged. Every release passes one gate: test, commit, deploy, verify live.',
+  win:'Later learned GM had retired a costly predecessor. This one outperformed it at a fraction of the legacy cost, and spread by word of mouth up to VPs.',
+  figs:[['200+','programs'],['50+','markets'],['40+','monthly users']],
+  ex:'The planner',fn:exPMV,road:'onstar',
+  flow:['Plan of record','Rules as code','Market and year view','Gaps flagged','Shared up the chain']},
+ {id:'kit',alias:['tools','more','habits','contact','talk','ai','builder'],yr:2027.1,yrs:'2025–now',ch:'dig',short:'The builder’s kit',
+  logos:[{mono:'AI'}],org:'Built with AI agents',
+  title:'The builder’s kit',tag:'Live and illustrative',
+  thesis:'When a team keeps asking the same question, build the tool that answers it.',
+  gap:'A global team across time zones kept re-asking the same planning questions, and every answer became a new deck.',
+  role:'Self-taught builder. Every tool goes through one loop with AI agents, and I own the brief, the approval and the score.',
+  mech:'Single-file apps that open from a link: a portfolio planner, a rollout Gantt, an ADAS workshop app, a meeting planner, narrated demo films, close-out workflows, and this website.',
+  win:'11 AI-built apps grew by word of mouth to 40+ monthly users, up to VP level.',
+  figs:[['11','AI-built apps'],['40+','monthly users'],['7','step loop']],
+  ex:'How I build',fn:exKit,road:'onstar',
+  flow:['Brief','Plan','Approve','Build','Score','Fix','Checkpoint']}
+];
+
+
+/* ================= v2 (Dec 3): shared bits ================= */
+var CH={eng:'var(--c-eng)',edu:'var(--c-edu)',prod:'var(--c-prod)',dig:'var(--c-dig)'};
+var Y0=2006,Y1=2028.2;
+function pct(y){return (y-Y0)/(Y1-Y0)*100}
+var ERAS=[['eng',2006.2,2011.6],['edu',2011.75,2014.45],['prod',2014.6,2020.0],['dig',2020.15,2027.9]];
+function toolHref(c){return WORK+'tools/'+c.id+'.html'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function logosHTML(c){return c.logos.map(function(l){if(l.mono)return '<span class="mono">'+l.mono+'</span>';var img='<img src="'+ROOT+'assets/road/logos/'+l.src+'" alt=""'+(l.sq?' class="sq"':l.keep?' class="keep"':'')+'>';return l.color?'<span class="chip">'+img+'</span>':img}).join('')}
+function figsHTML(c){return '<div class="figs">'+c.figs.map(function(f){return '<div class="fig"><b'+(f[0].length>6?' class="lg"':'')+'>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'}).join('')+'</div>'}
+var ICO={next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
+  l:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>',
+  r:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>',
+  play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  pause:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>',
+  zin:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8 11h6M11 8v6"/></svg>',
+  zout:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5M8 11h6"/></svg>'};
+/* the arrow, era bands, ticks and years (HTML, positioned in %, so it can zoom without redrawing) */
+function axisHTML(full){var h='<div class="band-wrap">';ERAS.forEach(function(e){h+='<i class="band" style="--c:'+CH[e[0]]+';left:'+pct(e[1])+'%;width:'+(pct(e[2])-pct(e[1]))+'%"></i>'});h+='</div><i class="line"></i><i class="head"></i>';
+  if(full)for(var y=2007;y<=2027;y++)h+='<i class="tk" style="left:'+pct(y)+'%"></i>';
+  (full?[2007,2010,2013,2016,2019,2022,2025]:[2007,2013,2019,2025]).forEach(function(y){h+='<span class="yr" style="left:'+pct(y)+'%">'+y+'</span>'});
+  h+='<span class="yr end" style="left:100%">Now</span>';return h}
+function themeBtn(){var b=$('#themeBtn');if(b)b.addEventListener('click',function(){var d=root.getAttribute('data-theme')!=='dark';root.setAttribute('data-theme',d?'dark':'light');try{var k='mf-site-prefs-v7',q=JSON.parse(localStorage.getItem(k)||'{}');q.dark=d;localStorage.setItem(k,JSON.stringify(q));localStorage.removeItem('bb-theme')}catch(e){}})}
+
+/* ================= launch page ================= */
+function launch(){
+  var wrap=$('#ltWrap'),lt=$('#lt'),pv=$('#pv'),N=CASES.length,cur=-1,timer=null,playing=!reduce,hover=false,seen=true,zoom=true,lastType='mouse';
+  var DUR=6500;
+  var start=0;try{var f=new URLSearchParams(location.search).get('from');var k=CASES.findIndex(function(c){return c.id===f});if(k>=0)start=k}catch(e){}
+  var revealH='<div class="reveal">'+axisHTML(true)+'</div>';
+  lt.innerHTML=revealH;
+  var nodes=CASES.map(function(c,i){var a=H('a',{class:'lnode'+(i%2?' up':''),href:toolHref(c),style:'left:'+pct(c.yr)+'%;--c:'+CH[c.ch]+';--d:'+(250+pct(c.yr)*12)+'ms','aria-label':c.short+', '+c.yrs+'. Open its page'},lt);
+    H('span',{class:'lb'},a,esc(c.short)+'<small>'+esc(c.yrs)+'</small>');
+    a.addEventListener('pointerdown',function(e){lastType=e.pointerType||'mouse'});
+    a.addEventListener('mouseenter',function(){if(lastType==='mouse'||lastType==='pen')show(i)});
+    a.addEventListener('focus',function(){show(i)});
+    a.addEventListener('click',function(e){if(lastType==='touch'&&i!==cur){e.preventDefault();stop();show(i)}});
+    return a});
+  /* the intro: the arrow draws itself left to right, the tools pop up as it passes */
+  if(!reduce){lt.classList.add('intro');setTimeout(function(){lt.classList.remove('intro')},2900)}
+  function phoneW(){return phone()?1500:0}
+  function layout(anim){var ww=wrap.clientWidth-16,w=phone()?1500:(zoom?Math.max(ww*1.85,1700):Math.max(ww,1160));
+    lt.classList.toggle('anim',!!anim);lt.style.width=w+'px';wrap.classList.toggle('over',w>ww+20);}
+  function center(smooth){if(cur<0)return;var n=nodes[cur],x=n.offsetLeft,ww=wrap.clientWidth;var t=Math.max(0,x-ww/2);wrap.scrollTo({left:t,behavior:smooth&&!reduce?'smooth':'auto'})}
+  function caret(){if(cur<0)return;var r=nodes[cur].getBoundingClientRect(),p=pv.getBoundingClientRect();var x=r.left+r.width/2-p.left;x=Math.max(28,Math.min(p.width-28,x));$('.pv-caret',pv).style.left=x+'px'}
+  wrap.addEventListener('scroll',function(){requestAnimationFrame(caret)},{passive:true});
+
+  /* the preview card */
+  pv.innerHTML='<span class="pv-caret" aria-hidden="true"></span><div class="pv-in" id="pvIn"></div><div class="pv-prog" id="pvProg"><i></i></div>';
+  var pvIn=$('#pvIn'),prog=$('#pvProg');
+  function thumb(c,box){clearTimers();var s=H('div',{class:'th-s'},box);var w=VW(),inner=H('div',{style:'width:'+w+'px'},s);
+    try{c.fn(inner,function(){})}catch(e){}
+    var bw=box.clientWidth-32,sc=Math.min(1,bw/w);s.style.transform='scale('+sc+')';}
+  function show(i,dir){if(i===cur)return;var prev=cur;cur=i;var c=CASES[i];
+    nodes.forEach(function(n,k){n.classList.toggle('on',k===i)});
+    tiles.forEach(function(t,k){t.classList.toggle('on',k===i)});
+    pvIn.innerHTML=
+      '<div class="pv-info">'+
+        '<div class="org"><span class="logos">'+logosHTML(c)+'</span><span class="meta">'+esc(c.org)+'<br>'+esc(c.yrs)+'</span></div>'+
+        '<h2><a href="'+toolHref(c)+'">'+esc(c.title)+'</a></h2><p class="thesis">'+esc(c.thesis)+'</p>'+figsHTML(c)+
+        '<div class="pv-acts"><a class="btn pri" href="'+toolHref(c)+'">See the highlights '+ICO.next+'</a>'+
+          '<button class="icon-btn" type="button" id="pvP" aria-label="Previous tool">'+ICO.l+'</button><button class="icon-btn" type="button" id="pvN" aria-label="Next tool">'+ICO.r+'</button>'+
+          '<span class="count">'+(i+1)+' / '+N+'</span></div>'+
+      '</div>'+
+      '<a class="pv-thumb" href="'+toolHref(c)+'" tabindex="-1" aria-hidden="true"><span class="th-h"><b>'+esc(c.ex)+'</b><span class="tag">'+esc(c.tag)+'</span></span><span class="th-go">Open '+ICO.next.replace('<svg','<svg width="14" height="14"')+'</span></a>';
+    var d=dir||(prev<0?0:(i>prev?1:-1));pvIn.classList.remove('in-r','in-l');void pvIn.offsetWidth;if(d)pvIn.classList.add(d>0?'in-r':'in-l');
+    thumb(c,$('.pv-thumb',pvIn));
+    $('#pvP').onclick=function(){stop();show((cur-1+N)%N,-1)};$('#pvN').onclick=function(){stop();show((cur+1)%N,1)};
+    center(true);setTimeout(caret,30);setTimeout(caret,520);
+    tick();
+  }
+  /* autoplay: one tool every few seconds, paused while the visitor points at it, reads it, or leaves */
+  function tick(){clearTimeout(timer);prog.classList.remove('run','hold');void prog.offsetWidth;
+    if(!playing)return;prog.style.setProperty('--dur',DUR+'ms');prog.classList.add('run');if(hover||!seen)prog.classList.add('hold');
+    left=DUR;t0=Date.now();if(!hover&&seen)timer=setTimeout(function(){show((cur+1)%N,1)},left)}
+  var left=DUR,t0=0;
+  function hold(){if(!playing)return;clearTimeout(timer);left=Math.max(400,left-(Date.now()-t0));prog.classList.add('hold')}
+  function resume(){if(!playing||hover||!seen)return;prog.classList.remove('hold');t0=Date.now();clearTimeout(timer);timer=setTimeout(function(){show((cur+1)%N,1)},left)}
+  function stop(){playing=false;clearTimeout(timer);prog.classList.remove('run','hold');setPlay()}
+  var stage=$('#stage');
+  stage.addEventListener('mouseenter',function(){hover=true;hold()});stage.addEventListener('mouseleave',function(){hover=false;resume()});
+  stage.addEventListener('focusin',function(){hover=true;hold()});stage.addEventListener('focusout',function(e){if(!stage.contains(e.relatedTarget)){hover=false;resume()}});
+  wrap.addEventListener('touchstart',function(){stop()},{passive:true});
+  if('IntersectionObserver' in window)new IntersectionObserver(function(es){seen=es[0].isIntersecting&&!document.hidden;if(seen)resume();else hold()},{threshold:.35}).observe(pv);
+  document.addEventListener('visibilitychange',function(){seen=!document.hidden;if(seen)resume();else hold()});
+  var pb=$('#playBtn');function setPlay(){pb.innerHTML=playing?ICO.pause:ICO.play;pb.setAttribute('aria-label',playing?'Pause the tour':'Play the tour');pb.setAttribute('aria-pressed',String(playing))}
+  pb.onclick=function(){if(playing){stop()}else{playing=true;setPlay();hover=false;show((cur+1)%N,1)}};setPlay();
+  var zb=$('#zoomSeg');[].forEach.call(zb.children,function(b){b.onclick=function(){zoom=b.dataset.z==='in';[].forEach.call(zb.children,function(x){x.setAttribute('aria-pressed',String(x===b))});layout(true);setTimeout(function(){center(true);caret()},720)}});
+
+  /* all ten, as tiles */
+  var ul=$('#tiles'),tiles=CASES.map(function(c,i){var li=H('li',null,ul);var a=H('a',{href:toolHref(c),style:'--c:'+CH[c.ch]},li,'<b>'+esc(c.figs[0][0])+'</b><span class="tn">'+esc(c.short)+'</span><small>'+esc(c.yrs)+'</small>');
+    a.addEventListener('mouseenter',function(){if(!matchMedia('(hover:hover)').matches)return;stop();show(i)});return a});
+
+  layout(false);
+  show(start,0);
+  if(!reduce&&!phone()){/* start the camera on the left, then glide to the first tool as the arrow draws */wrap.scrollLeft=0;setTimeout(function(){center(true)},900)}
+  var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){layout(false);var k=cur;cur=-1;show(k,0)},160)});
+  addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.target.closest&&e.target.closest('input,textarea,select'))return;if(e.key==='ArrowRight'){stop();show((cur+1)%N,1)}else if(e.key==='ArrowLeft'){stop();show((cur-1+N)%N,-1)}});
+}
+
+/* ================= one tool page ================= */
+function toolPage(id){
+  var i=CASES.findIndex(function(c){return c.id===id});if(i<0)i=0;var c=CASES[i],N=CASES.length;
+  var nx=CASES[(i+1)%N],pv=CASES[(i-1+N)%N];
+  /* the mini timeline, upper right */
+  var mini=$('#mini');
+  var dots=CASES.map(function(d,k){return '<a class="mdot'+(k===i?' on':'')+'" href="'+toolHref(d)+'" style="left:'+pct(d.yr)+'%;--c:'+CH[d.ch]+'" aria-label="'+esc(d.short)+', '+esc(d.yrs)+'"'+(k===i?' aria-current="page"':'')+'><span class="tip'+(k===i?' keep':'')+'">'+esc(d.short)+'<small>'+esc(d.yrs)+'</small></span></a>'}).join('');
+  mini.innerHTML='<a class="icon-btn" href="'+toolHref(pv)+'" aria-label="Previous tool: '+esc(pv.short)+'">'+ICO.l+'</a><div class="mini-t">'+axisHTML(false)+dots+'</div><a class="icon-btn" href="'+toolHref(nx)+'" aria-label="Next tool: '+esc(nx.short)+'">'+ICO.r+'</a>';
+  $('#backN').textContent=(i+1)+' of '+N;
+  var caseEl=$('#case');
+  caseEl.innerHTML=
+   '<div class="c-left">'+
+     '<div class="org"><span class="logos">'+logosHTML(c)+'</span><span class="meta">'+esc(c.org)+'<br>'+esc(c.yrs)+'</span></div>'+
+     '<h1>'+esc(c.title)+'</h1><p class="thesis">'+esc(c.thesis)+'</p>'+
+     '<ol class="steps">'+
+       '<li><span class="n">1</span><span class="k">The gap</span><p>'+esc(c.gap)+'</p></li>'+
+       '<li><span class="n">2</span><span class="k">My role</span><p>'+esc(c.role)+'</p></li>'+
+       '<li><span class="n">3</span><span class="k">The mechanism</span><p>'+esc(c.mech)+'</p></li>'+
+       '<li class="win"><span class="n">4</span><span class="k">The decision</span><p>'+esc(c.win)+'</p></li>'+
+     '</ol>'+figsHTML(c)+
+   '</div>'+
+   '<div class="c-right"><section class="exhibit" aria-label="'+esc(c.ex)+'"><div class="ex-head"><h3>'+esc(c.ex)+'</h3><span class="tag">'+esc(c.tag)+'</span></div><div class="ex-body" id="exBody"></div><p class="ex-note" id="exNote"></p></section>'+
+   '<div class="flow"><span class="k">How it works</span><ol>'+c.flow.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ol></div></div>';
+  function ex(){clearTimers();var b=$('#exBody');b.innerHTML='';var note=$('#exNote');c.fn(b,function(t){note.textContent=t})}
+  ex();
+  $('#pager').innerHTML='<a class="pr" href="'+toolHref(pv)+'">Previous<b>← '+esc(pv.short)+'</b></a><a class="all" href="'+WORK+'brag-book.html?from='+c.id+'">All tools</a><a class="nx" href="'+toolHref(nx)+'">Next<b>'+esc(nx.short)+' →</b></a>';
+  $('#backA').href=WORK+'brag-book.html?from='+c.id;
+  addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.target.closest&&e.target.closest('input,textarea,select,button,[role=group]'))return;if(e.key==='ArrowRight')location.href=toolHref(nx);else if(e.key==='ArrowLeft')location.href=toolHref(pv)});
+  var lastPhone=phone(),rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(phone()!==lastPhone){lastPhone=phone();ex()}},150)});
+}
+
+/* inside the Desktop or Road window, moving between Tools I Built pages stays in that window
+   (this runs before top-nav.js, which would otherwise open each one as a new tab) */
+if(window.parent!==window)addEventListener('click',function(e){
+  if(e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.target==='_top'||a.target==='_blank')return;
+  var u;try{u=new URL(a.getAttribute('href'),location.href)}catch(err){return}
+  if(u.origin!==location.origin)return;
+  var w=new URL(WORK,location.href).pathname;
+  if(u.pathname===w+'brag-book.html'||u.pathname.indexOf(w+'tools/')===0)e.stopImmediatePropagation();
+},true);
+themeBtn();
+var pg=document.body.getAttribute('data-page');
+if(pg==='launch')launch();else if(pg==='tool')toolPage(document.body.getAttribute('data-tool'));
+
+})();
