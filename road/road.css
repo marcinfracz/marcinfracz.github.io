@@ -1082,6 +1082,14 @@ html { overflow: hidden; }
   html.touring.pd-on .tour3.at-last .tb-t { display: none; }
   html.touring.pd-on .tour3.at-last .tb-acts { margin-top: 6px; }
 }
+/* v91 phone tour: the bar is pinned to the top, so every button sits together up top and the caption comes in below them; turning captions on or off moves no button */
+@media (max-width: 767px) {
+  html.touring.pd-on .tour-box.tour3:not([hidden]) { display: flex; flex-direction: column; }
+  html.touring.pd-on .tour3 .tb-top { order: 0; }
+  html.touring.pd-on .tour3 .tb-acts, html.touring.pd-on .tour3.nocap .tb-acts, html.touring.pd-on .tour3.at-last .tb-acts { order: 1; margin-top: 6px; }
+  html.touring.pd-on .tour3 .tb-sub { order: 2; margin: 8px 0 0; }
+  html.touring.pd-on .tour3 .tb-t { order: 3; margin: 8px 0 0; }
+}
 
 /* v74: the finish as an executive closing card */
 .card.finale { width: clamp(340px, 27vw, 410px); padding: 20px 22px 16px; }
