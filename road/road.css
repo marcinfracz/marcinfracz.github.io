@@ -1019,6 +1019,9 @@ html { overflow: hidden; }
 .tour3 .tb-ic:disabled { opacity: .35; cursor: default; }
 .tour3 #tb-cc.off::after { content: ""; position: absolute; width: 18px; height: 2px; background: currentColor; transform: rotate(-40deg); border-radius: 2px; }
 .tour3 #tb-cc { position: relative; }
+/* v89: speech speed button */
+.tour3 .tb-rate { width: auto; min-width: 30px; padding: 0 6px; font-size: 12px; font-weight: 800; letter-spacing: .01em; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tour3 .tb-rate.fast { color: var(--accent-ink); }
 .tour3 .tb-sub { margin: 9px 0 0; font-size: 12px; font-weight: 800; letter-spacing: .02em; color: var(--ink-2); }
 .tour3 .tb-t { min-height: 0; margin: 8px 0 12px; }
 .tour3.nocap .tb-t { display: none; }
@@ -1161,15 +1164,15 @@ html.touring .card.start .st-more { display: none; }
 @media (min-width: 768px) {
   html.touring .road-step { display: none !important; }
   .tour-box.tour3.dock { bottom: 16px; padding: 10px 12px 12px 18px; border-radius: 16px; display: grid; column-gap: 8px; align-items: center;
-    grid-template-columns: auto minmax(0, max-content) minmax(48px, 1fr) auto auto auto auto;
-    grid-template-areas: "n where bar acts cc vo x" "sub sub sub sub sub sub sub" "t t t t t t t";
+    grid-template-columns: auto minmax(0, max-content) minmax(48px, 1fr) auto auto auto auto auto;
+    grid-template-areas: "n where bar acts sp cc vo x" "sub sub sub sub sub sub sub sub" "t t t t t t t t";
     transition: left .3s ease, width .3s ease; }
   .tour-box.tour3.dock[hidden] { display: none; }
   .tour3.dock .tb-top { display: contents; }
   .tour3.dock .tb-n { grid-area: n; }
   .tour3.dock .tb-where { grid-area: where; max-width: 220px; }
   .tour3.dock .tb-bar { grid-area: bar; margin: 0 6px; }
-  .tour3.dock #tb-cc { grid-area: cc; } .tour3.dock #tb-voice { grid-area: vo; } .tour3.dock #tb-x { grid-area: x; }
+  .tour3.dock #tb-rate { grid-area: sp; } .tour3.dock #tb-cc { grid-area: cc; } .tour3.dock #tb-voice { grid-area: vo; } .tour3.dock #tb-x { grid-area: x; }
   .tour3.dock .tb-acts { grid-area: acts; flex-wrap: nowrap; gap: 6px; margin: 0 6px 0 4px; }
   .tour3.dock .tb-btn { height: 36px; padding: 0 14px; white-space: nowrap; }
   .tour3.dock .tb-stories { margin-right: 0; }
@@ -1178,8 +1181,8 @@ html.touring .card.start .st-more { display: none; }
   .tour3.dock.nocap .tb-t { display: none; }
   .tour3.dock.nocap .tb-acts { margin-top: 0; }
   /* narrower screens (tablets): the buttons drop to their own row under the caption */
-  .tour-box.tour3.dock.narrow { grid-template-columns: auto minmax(0, max-content) minmax(40px, 1fr) auto auto auto;
-    grid-template-areas: "n where bar cc vo x" "sub sub sub sub sub sub" "t t t t t t" "acts acts acts acts acts acts"; }
+  .tour-box.tour3.dock.narrow { grid-template-columns: auto minmax(0, max-content) minmax(40px, 1fr) auto auto auto auto;
+    grid-template-areas: "n where bar sp cc vo x" "sub sub sub sub sub sub sub" "t t t t t t t" "acts acts acts acts acts acts acts"; }
   .tour3.dock.narrow .tb-where { max-width: 180px; }
   .tour3.dock.narrow .tb-acts { margin: 10px 0 0; }
   .tour3.dock.narrow .tb-stories { margin-right: auto; }

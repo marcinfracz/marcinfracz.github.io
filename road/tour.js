@@ -138,6 +138,10 @@ const Music = (() => {
 })();
 
 /* ---------------- voice: one audio element, unlocked by the click that starts the tour ---------------- */
+/* v89: speech speed, remembered between stops and visits */
+const RATES = [1, 1.25, 1.5, 1.75, 2];
+const RATE = { v: RATES.includes(prefs.rate) ? prefs.rate : 1 };
+const rateLabel = r => String(r).replace(/^0/, '') + 'x';
 const Voice = (() => {
   let on = prefs.voice === true, unlocking = false;
   const el = new Audio(); el.preload = 'auto';
@@ -152,9 +156,12 @@ const Voice = (() => {
   const PRE = { s06: `${AUDIO.voice}tour5-s06pre.mp3` };
   const seq = id => PRE[id] ? [PRE[id], src(id)] : [src(id)];
   window.__tourVoiceLevel = v => { el.volume = Math.min(1, v); };
+  /* v89: speech speed. A new clip resets the rate, so it is set again whenever a clip loads or plays; pitch stays natural */
+  const fit = () => { el.defaultPlaybackRate = RATE.v; if (el.playbackRate !== RATE.v) el.playbackRate = RATE.v; el.preservesPitch = el.mozPreservesPitch = el.webkitPreservesPitch = true; };
+  ['loadedmetadata', 'play', 'playing'].forEach(ev => el.addEventListener(ev, fit)); fit();
   el.volume = Math.min(1, Music.vol);
   return {
-    el, src, seq,
+    el, src, seq, fit,
     unlock(id) { /* a muted play inside the click lets later clips play on phones too */
       unlocking = true;
       const done = () => { if (unlocking) { unlocking = false; try { el.pause(); } catch (e) {} el.muted = false; } };
@@ -248,7 +255,7 @@ function runUnit(id, kind) {
   return new Promise(res => {
     const u = { id, kind, res, done: false, audio: false, left: 0, total: 0, t0: 0, timer: 0 };
     unit = u;
-    const timed = ms => { u.audio = false; u.total = u.left = ms; startTimer(u); };
+    const timed = ms => { u.audio = false; u.total = u.left = kind === 'window' ? ms : ms / RATE.v; startTimer(u); };
     if (kind === 'window') timed(WINDOW_MS);
     else if (Voice.on) {
       const a = Voice.el; u.audio = true;
@@ -370,6 +377,7 @@ function build() {
   if (ui) return;
   ui = document.createElement('div'); ui.className = 'tour-box tour3'; ui.setAttribute('role', 'region'); ui.setAttribute('aria-label', 'Audio tour of The Road'); ui.hidden = true;
   ui.innerHTML = `<div class="tb-top"><span class="tb-n" id="tb-n"></span><span class="tb-where" id="tb-where"></span><div class="tb-bar"><i id="tb-fill"></i></div>
+    <button type="button" class="tb-ic tb-rate" id="tb-rate" aria-label="Speech speed" title="Speech speed">1x</button>
     <button type="button" class="tb-ic" id="tb-cc" aria-pressed="true" aria-label="Captions" title="Captions">${ICON_CC}</button>
     <button type="button" class="tb-ic" id="tb-voice" aria-pressed="true" aria-label="Voice" title="Voice">${ICON_VOICE}</button>
     <button type="button" class="tb-ic" id="tb-x" aria-label="End the tour" title="End the tour (Esc)">×</button></div>
@@ -385,6 +393,8 @@ function build() {
   $('#tb-pause').addEventListener('click', togglePause);
   $('#tb-stories').addEventListener('click', stories);
   $('#tb-voice').addEventListener('click', () => { Voice.set(!Voice.on); syncVoice(); syncMenu(); replay(); });
+  $('#tb-rate').addEventListener('click', () => setRate(RATES[(RATES.indexOf(RATE.v) + 1) % RATES.length]));
+  syncRate();
   $('#tb-cc').addEventListener('click', () => { capsOn = !capsOn; prefs.captions = capsOn; savePrefs(); syncCaps(); });
   addEventListener('keydown', e => {
     if (!running || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -439,6 +449,16 @@ function head() {
   ui.classList.toggle('at-last', at === last);
 }
 function syncPause() { const b = $('#tb-pause'); if (!b) return; b.textContent = paused ? 'Play' : 'Pause'; b.setAttribute('aria-pressed', String(paused)); if (ui) ui.classList.toggle('paused', paused); }
+function syncRate() { const b = $('#tb-rate'); if (!b) return; b.textContent = rateLabel(RATE.v); b.setAttribute('aria-label', 'Speech speed ' + rateLabel(RATE.v)); b.classList.toggle('fast', RATE.v !== 1); }
+/* v89: a new speed applies at once: to the clip playing now, and to the time left on a reading timer */
+function setRate(r) {
+  const old = RATE.v; if (r === old) return;
+  RATE.v = r; prefs.rate = r; savePrefs(); Voice.fit(); syncRate();
+  const u = unit; if (!u || u.done || u.audio || u.kind === 'window') return;
+  if (!paused) u.left = Math.max(0, u.left - (performance.now() - u.t0));
+  const gone = u.total - u.left; u.total = u.total * old / r; u.left = Math.max(0, u.total - gone * old / r);
+  if (!paused) startTimer(u);
+}
 function syncVoice() { const b = $('#tb-voice'); if (!b) return; b.setAttribute('aria-pressed', String(Voice.on)); b.setAttribute('aria-label', Voice.on ? 'Voice on' : 'Voice off'); b.classList.toggle('off', !Voice.on); syncCaps(); }
 function syncCaps() { const b = $('#tb-cc'); if (!b) return; const show = capsOn || !Voice.on; b.setAttribute('aria-pressed', String(show)); b.classList.toggle('off', !show); b.disabled = !Voice.on; ui.classList.toggle('nocap', !show); }
 
