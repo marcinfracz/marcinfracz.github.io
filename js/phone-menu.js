@@ -89,7 +89,8 @@
       grid.appendChild(b);
     });
   } else {
-    /* v83: pages without the Desktop's dock get the same Apps grid. A tile uses the page's own
+    /* v93: Finder, Projects, Notes, Terminal and Browser tiles removed: the home page no longer has those apps.
+       v83: pages without the Desktop's dock get the same Apps grid. A tile uses the page's own
        link when it has one (same click rules as the Pages rows), otherwise it opens that app on the Desktop. */
     var S = '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">';
     var APPS = [
@@ -98,12 +99,7 @@
       ['Meet Marcin', 'reel.html', S + '<rect x="2.5" y="5" width="19" height="14" rx="3"/><path d="M10 9.2v5.6l4.6-2.8z" fill="currentColor"/></svg>'],
       ['Tools I Built', 'work/tools.html', S + '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>'],
       ['Contact', 'index.html#contact', S + '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>'],
-      ['LinkedIn', 'https://www.linkedin.com/in/marcinfracz/', '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>'],
-      ['Finder', 'index.html#finder', S + '<path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></svg>'],
-      ['Projects', 'index.html#projects', S + '<path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>'],
-      ['Notes', 'index.html#notes', S + '<path d="M15.5 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V8.5z"/><path d="M15 3v6h6M9 13h6M9 17h4"/></svg>'],
-      ['Terminal', 'index.html#terminal', S + '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3M12 15h5"/></svg>'],
-      ['Browser', 'index.html#browser', S + '<circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="currentColor" stroke="none"/></svg>']
+      ['LinkedIn', 'https://www.linkedin.com/in/marcinfracz/', '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>']
     ];
     var h3 = document.createElement('div'); h3.className = 'pm-h'; h3.textContent = 'Apps'; sheet.appendChild(h3);
     var grid2 = document.createElement('div'); grid2.className = 'pm-apps'; sheet.appendChild(grid2);
