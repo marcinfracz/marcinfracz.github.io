@@ -869,14 +869,20 @@ html[data-theme="dark"] .sv{--acc-ink:color-mix(in srgb,var(--acc) 45%,#fff)}
 
 /* v95: one layout for every role page. Highlights are rows: the figure (or an icon) in a fixed column, the text beside it.
    At a glance and Stories share the same two columns, so every section lines up on the same left edge and centre line. */
-.kpis{display:grid;grid-template-columns:1fr;gap:0;border-bottom:1px solid var(--line)}
-.kpi,.kpi.t{display:grid;grid-template-columns:132px minmax(0,1fr);gap:20px;align-items:center;padding:13px 0;margin:0;border:0;border-top:1px solid var(--line);border-radius:0;background:none}
-.k-fig{display:flex;align-items:center;min-height:36px}
-.kpi .kv{font-size:26px;line-height:1;white-space:nowrap;color:var(--acc-ink)}
-.kpi .badge{width:36px;height:36px;border-radius:10px}
-.kpi .badge .ico{width:18px;height:18px}
-.kpi .kt,.kpi.t .kt{display:block;margin:0;max-width:760px;font-size:15px;line-height:1.5;color:var(--ink);text-wrap:pretty}
+/* v96: highlights side by side again, compact: one column per highlight, figure or icon on top, text under it */
+.kpis{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.kpi,.kpi.t{display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 18px 12px 0;margin:0;border:0;border-radius:0;background:none;min-width:0}
+.kpi+.kpi{border-left:1px solid var(--line);padding-left:18px}
+.k-fig{display:flex;align-items:center;height:30px}
+.kpi .kv{font-size:24px;line-height:1;white-space:nowrap;color:var(--acc-ink)}
+.kpi .kv small{font-size:.62em;font-weight:800;letter-spacing:0}
+.kpi .badge{width:30px;height:30px;border-radius:9px}
+.kpi .badge .ico{width:16px;height:16px}
+.kpi .kt,.kpi.t .kt{display:block;margin:0;font-size:14px;line-height:1.45;color:var(--ink);text-wrap:pretty}
 .kpi .kt b{color:var(--ink);font-weight:800}
+.m-body .m-h{margin:22px 0 8px}
+@media (min-width:768px) and (max-width:1000px){.kpis[style="--n:4"]{--n:2!important}.kpis[style="--n:4"] .kpi:nth-child(odd){border-left:0;padding-left:0}.kpis[style="--n:4"] .kpi:nth-child(n+3){border-top:1px solid var(--line)}}
+.g-stats b{white-space:nowrap;flex-shrink:0}
 .viz{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 32px;align-items:stretch}
 .viz .card{display:flex;flex-direction:column;min-height:0}
 .viz .card .card-h{min-height:20px}
@@ -896,10 +902,14 @@ html[data-theme="dark"] .sv{--acc-ink:color-mix(in srgb,var(--acc) 45%,#fff)}
 }
 @media (max-width:860px){.viz{grid-template-columns:1fr}.viz .card.full{grid-column:auto}}
 @media (max-width:767px){
-  .kpi,.kpi.t{grid-template-columns:88px minmax(0,1fr);gap:14px;padding:12px 0}
-  .kpi .kv{font-size:20px}
-  .kpi .badge{width:32px;height:32px}
-  .kpi .kt,.kpi.t .kt{font-size:14.5px}
+  .kpis{grid-template-columns:fit-content(40%) minmax(0,1fr);column-gap:14px}
+  .kpi,.kpi.t{grid-column:1/-1;display:grid;grid-template-columns:86px minmax(0,1fr);column-gap:14px;align-items:center;padding:10px 0}
+  @supports (grid-template-columns:subgrid){.kpi,.kpi.t{grid-template-columns:subgrid}}
+  .kpi+.kpi{border-left:0;padding-left:0;border-top:1px solid var(--line)}
+  .k-fig{height:auto;min-height:28px}
+  .kpi .kv{font-size:19px}
+  .kpi .badge{width:28px;height:28px}
+  .kpi .kt,.kpi.t .kt{font-size:14px;line-height:1.42}
   .stories.pdrs{grid-template-columns:1fr;gap:12px}
   @supports (grid-template-rows:subgrid){.story.pdr{grid-row:auto;grid-template-rows:none;display:flex;flex-direction:column;row-gap:0}}
 }
@@ -1861,7 +1871,7 @@ function kpisHTML(p) {
   return (p.hl || []).map(h => {
     const m = h.match(/\*\*(.+?)\*\*/), v = m ? m[1] : '';
     const num = /^[\$\d~]|%$/.test(v) && v.length < 14;
-    return `<div class="kpi${num ? '' : ' t'}"><span class="k-fig">${num ? `<span class="kv">${esc(v)}</span>` : `<span class="badge">${ico(pick(h))}</span>`}</span><span class="kt">${md(h)}</span></div>`;
+    return `<div class="kpi${num ? '' : ' t'}"><span class="k-fig">${num ? `<span class="kv">${/^\d[\d,.]*-[a-z]+$/i.test(v) ? esc(v.split('-')[0]) + '<small>-' + esc(v.split('-').slice(1).join('-')) + '</small>' : esc(v)}</span>` : `<span class="badge">${ico(pick(h))}</span>`}</span><span class="kt">${md(h)}</span></div>`;
   }).join('');
 }
 
@@ -2007,7 +2017,7 @@ function roleHTML(id) {
       <div class="m-acts"><a class="btn pri" href="../road.html#${esc(id)}" target="_top">${ico('car')}See it on the Road</a>${work}</div></div></header>
     <div class="m-body">
       ${p.summary ? `<p class="m-sum">${esc(p.summary)}</p>` : ''}
-      ${p.hl && p.hl.length ? `<p class="m-h">Highlights</p><div class="kpis">${kpisHTML(p)}</div>` : ''}
+      ${p.hl && p.hl.length ? `<p class="m-h">Highlights</p><div class="kpis" style="--n:${Math.min(4, p.hl.length)}">${kpisHTML(p)}</div>` : ''}
       <p class="m-h">At a glance</p><div class="viz">${chart}${map}${arc}</div>
       ${stories ? `<p class="m-h">Stories</p><ol class="stories pdrs" style="--n:${nStories}" data-n="${nStories}">${stories}</ol>` : ''}
       ${trips ? `<p class="m-h">Trips abroad</p><ul class="trips">${trips}</ul>` : ''}${more}
