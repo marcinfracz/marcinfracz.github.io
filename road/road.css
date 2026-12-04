@@ -1165,7 +1165,7 @@ html.touring .card.start .st-more { display: none; }
   html.touring .road-step { display: none !important; }
   .tour-box.tour3.dock { bottom: 16px; padding: 10px 12px 12px 18px; border-radius: 16px; display: grid; column-gap: 8px; align-items: center;
     grid-template-columns: auto minmax(0, max-content) minmax(48px, 1fr) auto auto auto auto auto;
-    grid-template-areas: "n where bar acts sp cc vo x" "sub sub sub sub sub sub sub sub" "t t t t t t t t";
+    grid-template-areas: "sub sub sub sub sub sub sub sub" "t t t t t t t t" "n where bar acts sp cc vo x"; /* v90: caption above the controls, so the buttons stay put when captions turn on or off */
     transition: left .3s ease, width .3s ease; }
   .tour-box.tour3.dock[hidden] { display: none; }
   .tour3.dock .tb-top { display: contents; }
@@ -1176,13 +1176,13 @@ html.touring .card.start .st-more { display: none; }
   .tour3.dock .tb-acts { grid-area: acts; flex-wrap: nowrap; gap: 6px; margin: 0 6px 0 4px; }
   .tour3.dock .tb-btn { height: 36px; padding: 0 14px; white-space: nowrap; }
   .tour3.dock .tb-stories { margin-right: 0; }
-  .tour3.dock .tb-sub { grid-area: sub; margin: 6px 0 0; }
-  .tour3.dock .tb-t { grid-area: t; margin: 8px 0 0; font-size: 14.5px; line-height: 1.45; max-height: 5.8em; overflow-y: auto; overscroll-behavior: contain; }
+  .tour3.dock .tb-sub { grid-area: sub; margin: 2px 0 4px; }
+  .tour3.dock .tb-t { grid-area: t; margin: 0 0 10px; font-size: 14.5px; line-height: 1.45; max-height: 5.8em; overflow-y: auto; overscroll-behavior: contain; }
   .tour3.dock.nocap .tb-t { display: none; }
   .tour3.dock.nocap .tb-acts { margin-top: 0; }
   /* narrower screens (tablets): the buttons drop to their own row under the caption */
   .tour-box.tour3.dock.narrow { grid-template-columns: auto minmax(0, max-content) minmax(40px, 1fr) auto auto auto auto;
-    grid-template-areas: "n where bar sp cc vo x" "sub sub sub sub sub sub sub" "t t t t t t t" "acts acts acts acts acts acts acts"; }
+    grid-template-areas: "sub sub sub sub sub sub sub" "t t t t t t t" "n where bar sp cc vo x" "acts acts acts acts acts acts acts"; }
   .tour3.dock.narrow .tb-where { max-width: 180px; }
   .tour3.dock.narrow .tb-acts { margin: 10px 0 0; }
   .tour3.dock.narrow .tb-stories { margin-right: auto; }
