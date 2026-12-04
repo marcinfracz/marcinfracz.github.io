@@ -563,6 +563,7 @@ function groups(d){const web=d.filter(([a,b])=>!isChord(a,b)).map(([a,b,ly])=>{c
  return{bot:[...pieces(d,0,1),...pieces(d,2,1)],top1:pieces(d,1,1),web:web.map(w=>w.p),botS:[...pieces(d,0,2),...pieces(d,2,2)],top2:pieces(d,1,2),web2:web.filter(w=>w.ly>1).map(w=>w.p)}}
 const GROUPS=['bot','top1','web','botS','top2','web2'],LAYER={bot:0,top1:0,web:1,botS:2,top2:2,web2:3};
 const EXG=groups(WARREN_D);
+const FULL_D=[...chord(0,0,8,2),...chord(1,1,7,2),[0,10,1],[2,10,1],[2,12,1],[4,12,1],[4,14,1],[6,14,1],[6,16,1],[8,16,1]],FULLG=groups(FULL_D),FULLXA=autoXA(FULL_D);
 let G=groups(D);
 const isHalf=p=>Math.abs(p[2]-p[0])<3;
 function tally(){return tallyOf(G,XA)}
@@ -711,7 +712,7 @@ const ld={t:0,run:false,segs:[],w:null,labs:[]};
 let carObj=null,carRun=0;
 function build(s){if(!R)return;clear();let p=P[s.sc]||P.hero;auto=false;
  switch(s.sc){
- case'hero':case'done':case'wed':setGround(-3.43);board();supports();bridge();auto=true;
+ case'hero':case'done':case'wed':setGround(-3.43);board();supports();if(s.sc==='hero'){const g0=G,x0=XA;G=FULLG;XA=FULLXA;try{bridge()}finally{G=g0;XA=x0}}else bridge();auto=true;
   if(s.sc==='wed'){lab('Your bridge',[0,TH+1.4,0],'hot')}
   if(s.sc==='done'){lab('You did it! 🎉',[0,TH+1.4,0],'hot');lab('Dry overnight 🌙',[0,-2.2,3.4])}
   break;
@@ -824,14 +825,14 @@ function kindsScene(){setGround(-2.5);const W='#dcb575',ST='#7d8aa0',CB='#3a4658
   cp.slice(1,-1).forEach(q=>rod(q,[q[0],0.36,z],.025,CB))})}
  lab('Suspension',[ox,5.9,0]);
  // truss
- ox=16.5;blocks(ox);deck(ox);{const k=9/18,h=3.2;[-1.35,1.35].forEach(z=>['bot','top1','web'].forEach(g=>EXG[g].forEach(q=>rod([ox+(q[0]-9)*k,0.36+q[1]/TH*h,z],[ox+(q[2]-9)*k,0.36+q[3]/TH*h,z],.13,W))));
+ ox=16.5;blocks(ox);deck(ox);{const k=9/18,h=3.2;[-1.35,1.35].forEach(z=>['bot','top1','web'].forEach(g=>FULLG[g].forEach(q=>rod([ox+(q[0]-9)*k,0.36+q[1]/TH*h,z],[ox+(q[2]-9)*k,0.36+q[3]/TH*h,z],.13,W))));
   [-1.125,1.125].forEach(dx=>rod([ox+dx,0.36+h,-1.35],[ox+dx,0.36+h,1.35],.1,W))}
  lab('Truss ✅',[ox,4.6,0],'hot')}
 /* learn: 3 truss patterns */
 function trussScene(){setGround(-1.2);const PX=[0,4.5,9,13.5,18];
  const walls=[[11,'w'],[5.5,'p'],[0,'h']];
  walls.forEach(([oy,k])=>{const tf=(x,y)=>[x-9,y+oy,0],sk=(a,b,st)=>stick(tf(a[0],a[1]),tf(b[0],b[1]),[0,0,1],st);
-  if(k==='w'){['bot','top1','web'].forEach(g=>EXG[g].forEach(q=>sk([q[0],q[1]],[q[2],q[3]],'hl')));rowBand(oy);lab('Warren: zig-zags',[-9.6,oy+TH/2,0],'hot',{al:'l'});return}
+  if(k==='w'){['bot','top1','web'].forEach(g=>FULLG[g].forEach(q=>sk([q[0],q[1]],[q[2],q[3]],'hl')));rowBand(oy);lab('Warren: zig-zags',[-9.6,oy+TH/2,0],'hot',{al:'l'});return}
   PX.slice(1).forEach((x,i)=>{sk([PX[i],0],[x,0]);sk([PX[i],TH],[x,TH])});PX.forEach(x=>sk([x,0],[x,TH]));
   PX.slice(1).forEach((x,i)=>{const x0=PX[i],left=x<=9;if(k==='p')left?sk([x0,TH],[x,0]):sk([x,TH],[x0,0]);else left?sk([x0,0],[x,TH]):sk([x,0],[x0,TH])});
   rowBand(oy);lab(k==='p'?'Pratt: posts + diagonals':'Howe: diagonals flipped',[-9.6,oy+TH/2,0],'',{al:'l'})})}
