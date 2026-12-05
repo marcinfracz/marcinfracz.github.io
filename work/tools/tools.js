@@ -414,17 +414,38 @@ function exKit(body,setNote){
 }
 
 /* ======================= CASES ======================= */
+/* Head gasket: drawings from US 9,027,935 (Marcin Fracz is a named inventor) */
+function exPatentGasket(body,setNote){
+  var PAT='https://patents.google.com/patent/US9027935B2/en',IMG=WORK+'tools/patent/';
+  var V=[['Stopper','fig4',1051/972,'FIG. 4','The stopper is pressed into the gasket layer itself as a ring of teeth, next to the seal bead.'],
+         ['Top view','fig6',1100/776,'FIG. 6','Teeth ring each cylinder bore, so the crush is limited right where combustion pressure hits.'],
+         ['Section','fig10',1100/253,'FIG. 10','Two layers, beads sealing against each other. The formed stopper keeps the beads from flattening.']];
+  var view=0;var top=H('div',{class:'ctrl-row'},body);top.appendChild(seg(V.map(function(v){return v[0]}).concat(['Volume']),0,function(i){view=i;draw()}));
+  var area=H('div',{style:'margin-top:12px'},body);
+  function fig(){var v=V[view];
+    var f=H('figure',{class:'pfig'},area);
+    H('div',{class:'pfig-i',role:'img','aria-label':'Patent drawing '+v[3]+' from US 9,027,935: '+v[4],style:'--src:url("'+IMG+v[1]+'.png");aspect-ratio:'+v[2]},f);
+    H('figcaption',null,f,'<b>'+v[3]+'</b> '+v[4]);
+    var g=H('ul',{class:'pwin'},area);
+    [['−1','part','No separate stopper'],['−1','operation','No laser weld'],['Tunable','height','Compression set around the bore'],['Tradeoff','tooling','More tooling cost and wear']].forEach(function(w,k){H('li',{class:k===3?'cost':''},g,'<b>'+w[0]+' <small>'+w[1]+'</small></b><span>'+w[2]+'</span>')});
+    H('p',{class:'plink'},area,'<a href="'+PAT+'" target="_blank" rel="noopener">US 9,027,935 · Gasket with a compression limiter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a><span>My idea, patented. Inventors: Marcin Fracz, Jim Zwick, Edward Lesnau IV.</span>');
+  }
+  function vol(){var ph=phone(),W=VW(),Hh=250,L=0;var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Pentastar engines built: 1 million 18 months after launch, 10 million by 2019'},area);
+  }
+  function draw(){area.innerHTML='';if(view<3){fig();setNote('Drawings from U.S. Patent 9,027,935 (Federal-Mogul, 2015), shown as filed.')}else{vol();setNote('Engine volumes are public figures.')}}
+  draw();
+}
 var CASES=[
  {id:'pentastar',alias:['engineering','gasket','federal-mogul'],yr:2008.4,yrs:'2007–2011',ch:'eng',short:'Pentastar head gasket',
   logos:[{src:'fm.png'},{src:'chrysler-group.png'}],org:'Federal-Mogul · Chrysler Group',
-  title:'3.6L Pentastar V6 head gasket',tag:'Simplified',
+  title:'3.6L Pentastar V6 head gasket',tag:'Patent',
   thesis:'Designed the head gasket at the supplier, then owned Pentastar sealing parts from inside Chrysler.',
   gap:'An earlier Pentastar head gasket design was cracking from fatigue during development.',
   role:'Product engineer at Federal-Mogul, then design release engineer for powertrain sealing at Chrysler Group.',
   mech:'Designed a new multi-layer steel gasket, proved it on the thermal pulsator and took it to production. At Chrysler, stopped a plant over a rear main seal quality spill.',
   win:'The engine passed 10 million built by 2019, across 16 models. One global head gasket strategy for Chrysler and Fiat saved $700k a year.',
   figs:[['10M+','engines built by 2019'],['16','models'],['$700k','a year saved']],
-  ex:'The gasket',fn:exPentastar,road:'federal-mogul',
+  ex:'The patent drawings',fn:exPatentGasket,road:'federal-mogul',
   flow:['Fatigue cracks','New multi-layer steel design','Thermal pulsator proof','Production','Global sourcing']},
  {id:'map',alias:['ross','ideaconnection','mba'],yr:2012.8,yrs:'Fall 2012',ch:'edu',short:'Ross MAP',
   logos:[{src:'ross.png',keep:1},{src:'ideaconnection.png',color:1}],org:'Michigan Ross · IdeaConnection',
