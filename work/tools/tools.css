@@ -659,3 +659,31 @@ html[data-theme="dark"] .more-t b em{color:var(--accent)}
 .bt-box.tiny b,.bt-box.tiny span{display:none}
 .bt-more{background:transparent}
 .bt-och span{white-space:nowrap}
+/* Build tree round 12 (Dec 6): explore panel under the tree */
+.bt-vt{margin-top:16px;padding-top:12px}
+.bt-vh{margin-bottom:8px}
+.bt-ex{margin-top:14px;padding:14px 14px 12px;border-radius:14px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}
+.bt-cnt{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin-bottom:12px}
+.bt-cnt b{font:800 26px/1 var(--font);color:var(--ink);letter-spacing:-.01em}
+.bt-cnt s{font:700 15px/1 var(--font);color:var(--ink-3)}
+.bt-cnt span{font:600 13px/1 var(--font);color:var(--ink-2)}
+.bt-cnt em{font:700 13px/1 var(--font);font-style:normal;color:var(--ink-2)}
+.bt-cnt em.good{color:var(--data)}
+.bt-cnt .bt-reset{margin-left:auto}
+.bt-ex .bt-och{background:var(--surface)}
+.bt-ex .bt-more{background:transparent}
+.bt-och.std{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.bt-och.std span{color:var(--accent)}
+.bt-och.on.std span{color:#fff}
+.bt-ex .bt-act{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);gap:8px 12px}
+.bt-k{line-height:1.35;font-weight:600}
+.bt-k b{color:var(--ink);font-weight:800}
+.bt-tip{font:600 12.5px/1.3 var(--font);color:var(--ink-3)}
+.bt-st{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.bt-st button{border:0;background:none;cursor:pointer;padding:8px 12px;border-radius:999px;font:700 12.5px/1 var(--font);color:var(--ink-2);display:inline-flex;gap:5px;align-items:baseline;white-space:nowrap}
+.bt-st button i{font-style:normal;font-weight:600;font-size:11.5px;color:var(--ink-3)}
+.bt-st button[aria-pressed="true"]{background:var(--ink);color:var(--surface)}
+@media (max-width:767px){.bt-ex{padding:12px 10px 10px;margin-left:-4px;margin-right:-4px}.bt-cnt b{font-size:22px}.bt-st button{padding:8px 9px}}
+.bt-ex .bt-och.on{background:var(--data);color:#fff;box-shadow:none}
+.bt-box.tight{padding-left:2px;padding-right:2px}
+.bt-och{text-align:left}
