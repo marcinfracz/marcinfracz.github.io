@@ -610,3 +610,52 @@ html[data-theme="dark"] .more-t b em{color:var(--accent)}
 .bt-drop{border:0;border-radius:999px;padding:7px 13px;background:var(--ink);color:var(--surface);font:700 12px/1 var(--font);cursor:pointer}
 .bt-drop.back{background:var(--accent);color:#fff}
 @media (max-width:767px){.bt-node{min-width:84px;padding:6px 10px 8px}.bt-lv{margin-top:22px}}
+/* Build tree round 3 (Dec 6): whole vehicle tree spread open, every build a square */
+.bt-pk3 .bt-lv{margin-top:14px}.bt-pk3 .bt-lv:first-child{margin-top:4px}
+.bt-vt{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.bt-vh{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font:600 12.5px/1.35 var(--font);color:var(--ink-3)}
+.bt-vh b{color:var(--ink);font-weight:800;font-size:14px}
+.bt-back{border:0;border-radius:999px;padding:6px 11px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:700 12px/1 var(--font);cursor:pointer}
+.bt-zp{font-weight:700;color:var(--ink-2)}
+.bt-ice-sc{margin-top:10px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:thin}
+.bt-ice{position:relative}
+.bt-icap{position:absolute;left:0;font:700 10px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);white-space:nowrap;position:sticky;display:block;width:max-content;padding-right:8px}
+.bt-icap{position:absolute}
+.bt-ilinks{position:absolute;left:0;top:0;pointer-events:none;overflow:visible}
+.bt-ilinks .bt-link{stroke-width:1.2}
+.bt-box{position:absolute;z-index:1;overflow:hidden;padding:5px 8px 6px;border:0;border-radius:8px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;text-align:left;color:var(--ink);font-family:var(--font)}
+.bt-box b{display:block;font:700 12px/1.25 var(--font);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt-box span{display:block;font:600 10.5px/1.3 var(--font);color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bt-box i{position:absolute;left:0;bottom:0;height:3px;background:var(--data);border-radius:0 2px 0 0}
+.bt-box:hover,.bt-box:focus-visible{box-shadow:inset 0 0 0 1.5px var(--data);outline:none}
+.bt-box.tight{padding:5px 4px 6px;text-align:center}
+.bt-box.tight b{font-size:10.5px}
+.bt-box.tiny b,.bt-box.tiny span{font-size:9px;text-overflow:clip}
+.bt-box.man{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.bt-box.off{background:transparent;opacity:.7}
+.bt-box.off b{text-decoration:line-through;color:var(--ink-3)}
+.bt-box.focus{background:var(--data);color:#fff;box-shadow:none}
+.bt-box.focus span{color:rgba(255,255,255,.85)}
+.bt-box.focus i{background:#fff}
+.bt-cv{position:absolute;left:0;cursor:pointer}
+.bt-sch{margin:6px 0 0;font:600 11.5px/1.4 var(--font);color:var(--ink-3)}
+.bt-opts{margin-top:16px}
+.bt-ocap{font:700 10.5px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
+.bt-ochips{display:flex;flex-wrap:wrap;gap:6px}
+.bt-och{border:0;border-radius:999px;padding:6px 11px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;color:var(--ink);font-family:var(--font);display:inline-flex;gap:6px;align-items:baseline}
+.bt-och b{font:700 12px/1.2 var(--font)}
+.bt-och span{font:600 11px/1.2 var(--font);color:var(--ink-3)}
+.bt-och:hover{box-shadow:inset 0 0 0 1.5px var(--data)}
+.bt-och.on{background:var(--data);color:#fff;box-shadow:none}
+.bt-och.on span{color:rgba(255,255,255,.85)}
+.bt-och.off b{text-decoration:line-through;color:var(--ink-3)}
+.bt-zoom{border:0;border-radius:999px;padding:7px 13px;background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font:700 12px/1 var(--font);cursor:pointer}
+.bt-wo button{padding:6px 11px}
+.bt-icap{z-index:2;background:var(--surface);padding:0 8px 0 0;border-radius:4px}
+.bt-box.tight b{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.15;font-size:10px;word-break:break-word}
+.bt-box.tight span{font-size:9.5px}
+.bt-box.tight:has(b:only-child) b{-webkit-line-clamp:3}
+.bt-box.tiny{padding:0}
+.bt-box.tiny b,.bt-box.tiny span{display:none}
+.bt-more{background:transparent}
+.bt-och span{white-space:nowrap}
