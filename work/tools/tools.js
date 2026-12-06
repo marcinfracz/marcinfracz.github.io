@@ -458,12 +458,12 @@ function btEnum(M,manual){
 function exBuildTree(body,setNote,noteEl){
   /* round 3: pick brand, segment and vehicle at the top; the vehicle's whole tree is then spread open at once,
      trims, then cab and bed, engine and transmission and drive, with every build as one square at the bottom.
-     Options are looked at afterwards: tap one to light up the builds that have it, flip to without it, or drop it. */
-  var D=null,manual=false,showAll=false,HS=null,path=[],boxDrops={},optDrops={},sel=null,mode=1,focus=null,pick=null,zoom=null,last='',cache=[{},{}],base={};
+     Under the tree, explore the options: tap one to light up its builds, then keep it optional, make it standard or drop it,
+     and watch the squares and the count change (round 12: no manual switch, far less text). */
+  var D=null,showAll=false,HS=null,path=[],boxDrops={},optDrops={},sel=null,mode=1,focus=null,pick=null,zoom=null,last='',cache=[{},{}],base={};
   var SEGS=['SUVs','Trucks','Cars','Electric'];
-  var top=H('div',{class:'ctrl-row bt-top'},body),stage=H('div',{class:'bt-stage'},body,'<p class="bt-wait">Loading the order guides…</p>');
+  var stage=H('div',{class:'bt-stage'},body,'<p class="bt-wait">Loading the order guides…</p>');
   btLoad(function(d){if(!d){stage.innerHTML='<p class="bt-wait">The order guide data did not load. Try again in a moment.</p>';return}D=d;
-    top.appendChild(sw('Offer a manual on every powertrain',false,function(v){manual=v;last=v?'Manual added wherever the guide has none: watch the squares grow.':'';pick=null;draw()}));
     D.models.forEach(function(M){base[mk(M)]=leaves(M,false).reduce(function(a,l){return a+l.m.length},0)});
     go(['Chevrolet','SUVs','Trailblazer'])});
   var rt=0,lw=0;window.addEventListener('resize',function rz(){if(!stage.isConnected){window.removeEventListener('resize',rz);return}clearTimeout(rt);rt=setTimeout(function(){if(stage.clientWidth!==lw)draw()},150)});
@@ -473,8 +473,10 @@ function exBuildTree(body,setNote,noteEl){
   function mdl(a){return D.models.filter(function(M){return M.brand===a[0]&&M.seg===a[1]&&M.model===a[2]})[0]}
   function boxOff(lp){for(var i=1;i<=lp.length;i++)if(boxDrops[key(lp.slice(0,i))])return true;return false}
   function has(l,m,nm){for(var i=0;i<l.L.length;i++)if(l.L[i].n===nm&&(m>>i&1))return true;return false}
-  function bOff(M,l,m){if(boxOff(l.lp))return true;var od=optDrops[mk(M)];if(od)for(var nm in od)if(has(l,m,nm))return true;return false}
-  function live(M){if(!M||boxOff([M.brand,M.seg,M.model]))return 0;var n=0;leaves(M,manual).forEach(function(l){l.m.forEach(function(m){if(!bOff(M,l,m))n++})});return n}
+  function offered(l,nm){for(var i=0;i<l.L.length;i++)if(l.L[i].n===nm)return true;return false}
+  function bOff(M,l,m){if(boxOff(l.lp))return true;var od=optDrops[mk(M)];if(od)for(var nm in od){if(od[nm]===2?offered(l,nm)&&!has(l,m,nm):has(l,m,nm))return true}return false}
+  function liveAs(M,nm,v){var o=optDrops[mk(M)]=optDrops[mk(M)]||{},was=o[nm];if(v)o[nm]=v;else delete o[nm];var n=live(M);if(was)o[nm]=was;else delete o[nm];return n}
+  function live(M){if(!M||boxOff([M.brand,M.seg,M.model]))return 0;var n=0;leaves(M,false).forEach(function(l){l.m.forEach(function(m){if(!bOff(M,l,m))n++})});return n}
   function count(a){return D.models.reduce(function(s,M){return s+((a.length<1||M.brand===a[0])&&(a.length<2||M.seg===a[1])&&(a.length<3||M.model===a[2])?live(M):0)},0)}
   function uniq(xs){var o=[];xs.forEach(function(x){if(o.indexOf(x)<0)o.push(x)});return o}
   function kids(a){
@@ -485,7 +487,7 @@ function exBuildTree(body,setNote,noteEl){
     path=a;sel=null;focus=null;pick=null;zoom=null;draw()}
   /* the vehicle's tree: every level down to the builds, which sit in the last level's boxes */
   function tree(M){
-    var ls=leaves(M,manual),hasB=ls.length&&ls[0].lp.length===7,caps=['Trim'].concat(hasB?['Cab and bed']:[],['Engine and transmission','Drive']);
+    var ls=leaves(M,false),hasB=ls.length&&ls[0].lp.length===7,caps=['Trim'].concat(hasB?['Cab and bed']:[],['Engine','Drive']);
     var root={lp:[M.brand,M.seg,M.model],k:[],n:0,d:0};
     ls.forEach(function(l){var nd=root;
       for(var i=3;i<l.lp.length;i++){var v=l.lp[i],c=null;nd.k.forEach(function(x){if(x.v===v)c=x});
@@ -507,8 +509,7 @@ function exBuildTree(body,setNote,noteEl){
     if(!D)return;lw=stage.clientWidth;
     var sx=stage.querySelector('.bt-ice-sc'),keepX=sx?sx.scrollLeft:0;
     stage.innerHTML='';
-    var M=mdl(path);HS=sel&&!(optDrops[mk(M)]||{})[sel]?sel:null;var tot=count([]),mn=live(M),bn=M?base[mk(M)]:0,dl=mn-bn,pct=bn?dl/bn*100:0;
-    H('div',{class:'read bt-read'},stage,'<span><b>'+btFmt(mn)+'</b>'+esc(M.model)+' builds</span><span><b class="'+(dl<0?'good':dl>0?'bad':'')+'">'+(dl>0?'+':dl<0?'−':'')+btFmt(Math.abs(dl))+'</b>vs. the guide ('+(dl>0?'+':dl<0?'−':'')+Math.abs(pct).toFixed(pct&&Math.abs(pct)<1?1:0)+'%)</span><span><b>'+btFmt(tot)+'</b>across '+D.models.length+' vehicles</span>');
+    var M=mdl(path);HS=sel&&(optDrops[mk(M)]||{})[sel]!==1?sel:null;var tot=count([]),mn=live(M),bn=M?base[mk(M)]:0,dl=mn-bn,pct=bn?dl/bn*100:0;
     /* pickers: brand, segment, vehicle */
     var pk=H('div',{class:'bt-pk3'},stage);
     for(var r=0;r<3;r++){var pa=path.slice(0,r),k=kids(pa),pn=count(pa);
@@ -520,8 +521,7 @@ function exBuildTree(body,setNote,noteEl){
     /* the vehicle's whole tree */
     var T=tree(M),root=zoom?find(T.root,zoom)||T.root:T.root;if(root===T.root)zoom=null;
     var sec=H('div',{class:'bt-vt'},stage);
-    var hd=H('div',{class:'bt-vh'},sec,'<b>'+esc(M.model)+'</b> · '+esc(T.caps.join(', ').toLowerCase())+', then every build');
-    if(zoom){var bk=H('button',{type:'button',class:'bt-back'},hd,'← All '+esc(M.model)+' trims');bk.onclick=function(){zoom=null;draw()};
+    if(zoom){var hd=H('div',{class:'bt-vh'},sec);var bk=H('button',{type:'button',class:'bt-back'},hd,'← All '+esc(M.model)+' trims');bk.onclick=function(){zoom=null;draw()};
       H('span',{class:'bt-zp'},hd,esc(zoom.slice(3).join(' · ')))}
     var sc=H('div',{class:'bt-ice-sc'},sec),ice=H('div',{class:'bt-ice'},sc);
     var gs=groups(root,[]),W0=sc.clientWidth||600,minW=W0<500?34:44,fit=gs.length*minW>W0*1.25;if(fit)minW=Math.max(3,Math.min(minW,W0/gs.length*.7));
@@ -550,7 +550,7 @@ function exBuildTree(body,setNote,noteEl){
             '<b>'+esc(nd.v)+'</b><span>'+(isOff?'dropped':HS?btFmt(st.h)+' of '+btFmt(st.on):btFmt(st.on))+'</span>'+(HS&&st.on?'<i style="width:'+(st.h/st.on*100).toFixed(1)+'%"></i>':''));
           el.onclick=function(){focus=a;pick=null;last='';draw()};return}
         nd.k&&nd.k.forEach(each)})(root)}
-    H('div',{class:'bt-icap',style:'top:'+y0+'px'},ice,'Builds · each square is one');
+    H('div',{class:'bt-icap',style:'top:'+y0+'px'},ice,'Builds');
     /* links from each box down to its children */
     var svg=S('svg',{class:'bt-ilinks',width:Wt,height:bandY,'aria-hidden':'true'},ice);
     (function ln(nd){if(nd.b||!nd.k)return;var dd=nd.lp.length-root.lp.length;if(dd>=1){var py=lvY[dd-1]+CAP+BOX,px=nd.x+nd.w/2;
@@ -565,41 +565,41 @@ function exBuildTree(body,setNote,noteEl){
     gs.forEach(function(g){var s=g.s,c=Math.max(1,Math.floor((g.w-(fit?2:4))/s)),rows=Math.ceil(g.n/c),gw=Math.min(g.n,c)*s,ox=g.x+(g.w-gw)/2,gp=s>=6?1:s>=4?.5:0;
       g.b.forEach(function(x,i){var px=ox+(i%c)*s,py=Math.floor(i/c)*s,off=bOff(M,x.l,x.m),hl=HS&&!off&&has(x.l,x.m,HS)===(mode===1);
         hit.push([px,py,s,x,g]);
-        if(off){cx.strokeStyle=C.ln;cx.lineWidth=1;cx.strokeRect(px+gp+.5,py+gp+.5,Math.max(1,s-2*gp-1),Math.max(1,s-2*gp-1));return}
-        cx.globalAlpha=HS?(hl?1:.16):(x.l.man?1:.78);cx.fillStyle=x.l.man?C.a:C.d;
+        if(off){cx.globalAlpha=.55;cx.strokeStyle=C.ln;cx.lineWidth=1;cx.strokeRect(px+gp+.5,py+gp+.5,Math.max(1,s-2*gp-1),Math.max(1,s-2*gp-1));cx.globalAlpha=1;return}
+        cx.globalAlpha=HS?(hl?1:.3):.82;cx.fillStyle=x.l.man?C.a:C.d;
         cx.fillRect(px+gp,py+gp,s-2*gp,s-2*gp);cx.globalAlpha=1;
         if(pick&&pick.l===x.l&&pick.m===x.m){cx.strokeStyle=C.k;cx.lineWidth=2;cx.strokeRect(px+gp-1,py+gp-1,s-2*gp+2,s-2*gp+2)}})});
     cv.onclick=function(e){var r=cv.getBoundingClientRect(),X=e.clientX-r.left,Y=e.clientY-r.top;
       for(var i=0;i<hit.length;i++){var h=hit[i];if(X>=h[0]&&X<h[0]+h[2]&&Y>=h[1]&&Y<h[1]+h[2]){pick=h[3];focus=null;last='';draw();return}}};
     sc.scrollLeft=keepX;
-    if(fit)H('p',{class:'bt-sch'},sec,(zoom?'This branch':'The whole '+esc(M.model))+' at a glance. Tap a box, then Zoom in to read it.');else if(Wt>W0+4)H('p',{class:'bt-sch'},sec,'Swipe sideways for the rest, or tap a trim and zoom in.');
-    /* options: looked at after the tree */
-    var os=opts(M,{root:root}),od=optDrops[mk(M)]||{};
-    if(os.length){var ob=H('div',{class:'bt-opts'},sec);H('div',{class:'bt-ocap'},ob,'Options '+(zoom?'on this branch':'on the '+esc(M.model))+' · tap one to light up its builds');
-      var ow=H('div',{class:'bt-ochips'},ob);
-      var LIM=12,more=os.length>LIM+2&&!showAll;os.forEach(function(nm,oi){if(more&&oi>=LIM&&nm!==sel)return;var n=0;groups(root,[]).forEach(function(g){g.b.forEach(function(x){if(!boxOff(x.l.lp)&&has(x.l,x.m,nm))n++})});
-        var c=H('button',{type:'button',class:'bt-och'+(sel===nm?' on':'')+(od[nm]?' off':''),'aria-pressed':String(sel===nm)},ow,'<b>'+esc(nm)+'</b><span>'+(od[nm]?'dropped':'on '+btFmt(n))+'</span>');
-        c.onclick=function(){if(sel===nm){sel=null}else{sel=nm;mode=1}focus=null;pick=null;last='';draw()}});
-      if(os.length>LIM+2){var mb=H('button',{type:'button',class:'bt-och bt-more'},ow,showAll?'<b>Show fewer</b>':'<b>All '+os.length+' options</b>');mb.onclick=function(){showAll=!showAll;draw()}}}
-    /* the action bar: what is selected, and what you can do with it */
-    var act=H('div',{class:'bt-act'},stage);
-    if(sel){var st=stat(M,T.root),dro=!!od[sel];
-      H('span',{class:'bt-k'},act,esc(sel)+' · '+(dro?'dropped':btFmt(st.h)+' of '+btFmt(st.on)+' builds '+(mode===1?'have it':'go without it')));
-      if(!dro){var sg=H('div',{class:'zseg bt-wo'},act);['With it','Without it'].forEach(function(t,i){var b=H('button',{type:'button','aria-pressed':String(mode===(i?0:1))},sg,t);b.onclick=function(){mode=i?0:1;draw()}})}
-      var dbo=H('button',{type:'button',class:'bt-drop'+(dro?' back':'')},act,dro?'Bring it back':'Drop this option');
-      dbo.onclick=function(){var o=optDrops[mk(M)]=optDrops[mk(M)]||{};if(dro){delete o[sel];last=sel+' is back.'}else{var b4=live(M);o[sel]=1;last=sel+' dropped: −'+btFmt(b4-live(M))+' builds.'}draw()}}
-    else if(focus){var fn=find(T.root,focus);if(fn){var fs=stat(M,fn),fo=!!boxDrops[key(focus)],fl=focus.slice(3).join(' · ');
-      H('span',{class:'bt-k'},act,esc(fl)+' · '+(fo?'dropped':btFmt(fs.on)+(fs.on===1?' build':' builds')));
-      if(fn.k&&fn.k.length&&!(zoom&&key(zoom)===key(focus))){var zb=H('button',{type:'button',class:'bt-zoom'},act,'Zoom in');zb.onclick=function(){zoom=focus;focus=null;draw()}}
-      var db=H('button',{type:'button',class:'bt-drop'+(fo?' back':'')},act,fo?'Bring it back':'Drop this branch');
-      db.onclick=function(){if(fo){delete boxDrops[key(focus)];last=fl+' is back.'}else{boxDrops[key(focus)]=1;last=fl+' dropped: −'+btFmt(fs.on)+' builds.'}draw()}}}
-    else if(pick){var on=pick.l.L.filter(function(p,i){return pick.m>>i&1}).map(function(p){return p.n});
-      H('span',{class:'bt-k'},act,esc(pick.l.lp.slice(3).join(' · '))+' · '+(on.length?esc(on.join(', ')):'no packages'))}
+    /* explore: the count, the options, and what you can do with the one you tapped */
+    var ex=H('div',{class:'bt-ex'},stage),od=optDrops[mk(M)]||{};
+    var cn=H('div',{class:'bt-cnt'},ex,(dl?'<s>'+btFmt(bn)+'</s>':'')+'<b>'+btFmt(mn)+'</b><span>'+esc(M.model)+' builds</span>'+(dl?'<em class="'+(dl<0?'good':'bad')+'">'+(dl>0?'+':'−')+btFmt(Math.abs(dl))+' ('+(dl>0?'+':'−')+Math.abs(pct).toFixed(Math.abs(pct)<1?1:0)+'%)</em>':''));
     var anyD=Object.keys(boxDrops).length||Object.keys(optDrops).some(function(k){return Object.keys(optDrops[k]).length});
-    if(anyD){var rb=H('button',{type:'button',class:'bt-reset'},act,'Reset');rb.onclick=function(){boxDrops={};optDrops={};last='';draw()}}
-    H('p',{class:'bt-hint'},stage,last?esc(last):'Tap a box to drop that branch or zoom in, tap a square to see that build, or tap an option to light up the builds that have it.');
+    if(anyD){var rb=H('button',{type:'button',class:'bt-reset'},cn,'Reset');rb.onclick=function(){boxDrops={};optDrops={};sel=null;focus=null;draw()}}
+    var os=opts(M,{root:root});
+    if(os.length){var ow=H('div',{class:'bt-ochips'},ex);
+      var LIM=12,more=os.length>LIM+2&&!showAll;os.forEach(function(nm,oi){if(more&&oi>=LIM&&nm!==sel&&!od[nm])return;var n=0;groups(root,[]).forEach(function(g){g.b.forEach(function(x){if(!bOff(M,x.l,x.m)&&has(x.l,x.m,nm))n++})});
+        var c=H('button',{type:'button',class:'bt-och'+(sel===nm?' on':'')+(od[nm]===1?' off':'')+(od[nm]===2?' std':''),'aria-pressed':String(sel===nm)},ow,'<b>'+esc(nm)+'</b><span>'+(od[nm]===1?'dropped':od[nm]===2?'standard':btFmt(n))+'</span>');
+        c.onclick=function(){sel=sel===nm?null:nm;focus=null;pick=null;draw()}});
+      if(os.length>LIM+2){var mb=H('button',{type:'button',class:'bt-och bt-more'},ow,showAll?'<b>Fewer</b>':'<b>+'+(os.length-LIM)+' more</b>');mb.onclick=function(){showAll=!showAll;draw()}}}
+    var act=H('div',{class:'bt-act'},ex);
+    if(sel){var st=stat(M,T.root),cur=od[sel]||0;
+      H('span',{class:'bt-k'},act,'<b>'+esc(sel)+'</b>'+(cur===1?'':' · '+btFmt(st.h)+' of '+btFmt(st.on)+' have it'));
+      var sg=H('div',{class:'bt-st',role:'group','aria-label':sel},act);
+      [[0,'Optional'],[2,'Standard'],[1,'Drop']].forEach(function(o){var v=o[0],d=v===cur?null:liveAs(M,sel,v)-mn;
+        var b=H('button',{type:'button','aria-pressed':String(v===cur)},sg,esc(o[1])+(d!==null?'<i>'+(d>0?'+':d<0?'−':'±')+btFmt(Math.abs(d))+'</i>':''));
+        b.onclick=function(){var o2=optDrops[mk(M)]=optDrops[mk(M)]||{};if(v)o2[sel]=v;else delete o2[sel];draw()}})}
+    else if(focus){var fn=find(T.root,focus);if(fn){var fs=stat(M,fn),fo=!!boxDrops[key(focus)],fl=focus.slice(3).join(' · ');
+      H('span',{class:'bt-k'},act,'<b>'+esc(fl)+'</b>'+(fo?'':' · '+btFmt(fs.on)));
+      if(fn.k&&fn.k.length&&!(zoom&&key(zoom)===key(focus))){var zb=H('button',{type:'button',class:'bt-zoom'},act,'Zoom in');zb.onclick=function(){zoom=focus;focus=null;draw()}}
+      var db=H('button',{type:'button',class:'bt-drop'+(fo?' back':'')},act,fo?'Bring it back':'Drop branch');
+      db.onclick=function(){if(fo)delete boxDrops[key(focus)];else boxDrops[key(focus)]=1;draw()}}}
+    else if(pick){var on=pick.l.L.filter(function(p,i){return pick.m>>i&1}).map(function(p){return p.n});
+      H('span',{class:'bt-k'},act,'<b>'+esc(pick.l.lp.slice(3).join(' · '))+'</b> · '+(on.length?esc(on.join(', ')):'no packages'))}
+    else H('span',{class:'bt-tip'},act,'Tap an option, a box or a square.');
     var gm=M.brand==='Chevrolet';
-    noteEl.innerHTML='Real 2026 order guide data: trims, engines, drive and main factory packages. Paint, interiors and dealer accessories are left out, and packages combine freely unless the guide says one needs or blocks another. Source for the '+esc(M.model)+': <a href="'+esc(M.src)+'" target="_blank" rel="noopener">'+(gm?'GM fleet order guide':'Ford order guide')+'</a>, checked Dec 6, 2026.'+(M.partial?' Partial: '+esc(M.partial):'');
+    noteEl.innerHTML='Source: <a href="'+esc(M.src)+'" target="_blank" rel="noopener">'+(gm?'GM fleet order guide':'Ford order guide')+'</a>, Dec 6, 2026. Main factory packages only'+(M.partial?', partial':'')+'.';
   }
 }
 function exTraverseX(body,setNote){
