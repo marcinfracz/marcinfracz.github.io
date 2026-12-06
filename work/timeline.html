@@ -950,6 +950,11 @@ html[data-theme="dark"] .stl-peek{box-shadow:0 12px 30px -18px rgba(0,0,0,.8)}
   .stl-stage{margin-bottom:14px}
 }
 @media (prefers-reduced-motion:reduce){.stl-dot,.stl-peek{transition:none!important}}
+/* v101: Chinese name and title under the role title */
+.m-zh{display:flex;flex-direction:column;gap:2px;margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--ink2)}
+.m-zh [lang="zh-CN"]{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Zen Hei",sans-serif;font-weight:500}
+.m-zh b{font-weight:800;color:var(--ink)}
+.m-zhg{font-size:12.5px;color:var(--muted)}
 </style>
 <!-- Owner switch: ?me=1 keeps this browser out of analytics, ?me=0 turns it back on -->
 <script>
@@ -1361,6 +1366,8 @@ const lgEls = EMP.map(e => mk('span', 'lg-chip span' + (e.wrap ? ' wrap' : '') +
   `<img src="../assets/road/logos/${e.n}.png" alt="" width="${Math.round(20 * e.r)}" height="20"><b>${esc(e.t)}</b>${e.d ? `<em>${esc(e.d)}</em>` : ''}`,
   { title: e.d ? `${e.t}, ${e.d}` : e.t }));
 /* v86: company logo inside the role box, for the roles outside GM's own badge */
+/* v101: his Chinese name and title on the Shanghai role, with the English meaning */
+const ZH = { shanghai: { n: '费迈新', t: '数字化战略副总监，软件及数字化业务规划部', g: 'Deputy Director of Digital Strategy, Software and Digital Business Planning Department' } };
 const BXLG = { shanghai: ['sgm', 'SAIC-GM'], onstar: ['onstar', 'OnStar'] };
 const bxEls = ROLES.map(s => {
   const p = PROF[s.id] || {};
@@ -2046,7 +2053,7 @@ function roleHTML(id) {
   const arc = arcHTML([id], '', innerWidth < 600 ? 480 : AW);
   return `${stickHTML(tileHTML(id), `${esc(p.company || s.title)}${p.group ? ' · ' + esc(p.group) : ''}`, s.role || s.title)}${X_BTN}<header class="m-top"><div class="m-hgrid">${tileHTML(id)}<div>
       <p class="eyebrow">${esc(p.company || s.title)}${p.group ? ' · ' + esc(p.group) : ''}</p>
-      <h2 class="m-role" id="m-title">${esc(s.role || s.title)}</h2>
+      <h2 class="m-role" id="m-title">${esc(s.role || s.title)}</h2>${ZH[id] ? `<p class="m-zh"><span lang="zh-CN"><b>${ZH[id].n}</b> · ${ZH[id].t}</span><span class="m-zhg">${esc(ZH[id].g)}</span></p>` : ''}
       <ul class="chips">${chips}</ul></div>
       <div class="m-acts"><a class="btn pri" href="../road.html#${esc(id)}" target="_top">${ico('car')}See it on the Road</a>${work}</div></div></header>
     <div class="m-body">
