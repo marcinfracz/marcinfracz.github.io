@@ -414,38 +414,24 @@ function exKit(body,setNote){
 }
 
 /* ======================= CASES ======================= */
-/* Head gasket: drawings from US 9,027,935 (Marcin Fracz is a named inventor) */
-function exPatentGasket(body,setNote){
-  var PAT='https://patents.google.com/patent/US9027935B2/en',IMG=WORK+'tools/patent/';
-  var V=[['Stopper','fig4',1051/972,'FIG. 4','The stopper is pressed into the gasket layer itself as a ring of teeth, next to the seal bead.'],
-         ['Top view','fig6',1100/776,'FIG. 6','Teeth ring each cylinder bore, so the crush is limited right where combustion pressure hits.'],
-         ['Section','fig10',1100/253,'FIG. 10','Two layers, beads sealing against each other. The formed stopper keeps the beads from flattening.']];
-  var view=0;var top=H('div',{class:'ctrl-row'},body);top.appendChild(seg(V.map(function(v){return v[0]}).concat(['Volume']),0,function(i){view=i;draw()}));
-  var area=H('div',{style:'margin-top:12px'},body);
-  function fig(){var v=V[view];
-    var f=H('figure',{class:'pfig'},area);
-    H('div',{class:'pfig-i',role:'img','aria-label':'Patent drawing '+v[3]+' from US 9,027,935: '+v[4],style:'--src:url("'+IMG+v[1]+'.png");aspect-ratio:'+v[2]},f);
-    H('figcaption',null,f,'<b>'+v[3]+'</b> '+v[4]);
-    var g=H('ul',{class:'pwin'},area);
-    [['−1','part','No separate stopper'],['−1','operation','No laser weld'],['Tunable','height','Compression set around the bore'],['Tradeoff','tooling','More tooling cost and wear']].forEach(function(w,k){H('li',{class:k===3?'cost':''},g,'<b>'+w[0]+' <small>'+w[1]+'</small></b><span>'+w[2]+'</span>')});
-    H('p',{class:'plink'},area,'<a href="'+PAT+'" target="_blank" rel="noopener">US 9,027,935 · Gasket with a compression limiter <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a><span>My idea, patented. Inventors: Marcin Fracz, Jim Zwick, Edward Lesnau IV.</span>');
-  }
-  function vol(){var ph=phone(),W=VW(),Hh=250,L=0;var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Pentastar engines built: 1 million 18 months after launch, 10 million by 2019'},area);
-  }
-  function draw(){area.innerHTML='';if(view<3){fig();setNote('Drawings from U.S. Patent 9,027,935 (Federal-Mogul, 2015), shown as filed.')}else{vol();setNote('Engine volumes are public figures.')}}
-  draw();
+/* Head gasket: engine volumes only (Dec 6). Patent drawings in src/patent.js are a different stopper design, kept for a later patent entry. */
+function exPentastarVol(body,setNote){
+  var area=H('div',{style:'margin-top:4px'},body);
+  var ph=phone(),W=VW(),Hh=250,L=0;var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Pentastar engines built: 1 million 18 months after launch, 10 million by 2019'},area);
+  [['1M','18 months after launch',1],['10M','by 2019, across 16 models',10]].forEach(function(b,i){var y=20+i*110,w=(W-(ph?190:240))*b[2]/10;var r=S('rect',{x:L,y:y,width:0,height:56,rx:8,fill:i?'var(--accent)':'var(--data)'},svg);grow(r,'width',w,i*250);S('text',{x:L+w+14,y:y+26,class:'tb',style:'font-size:24px'},svg,b[0]);S('text',{x:L+w+14,y:y+48,class:'ts'},svg,b[1])});
+  setNote('Engine volumes are public figures.');
 }
 var CASES=[
  {id:'pentastar',alias:['engineering','gasket','federal-mogul'],yr:2008.4,yrs:'2007–2011',ch:'eng',short:'Pentastar head gasket',
   logos:[{src:'fm.png'},{src:'chrysler-group.png'}],org:'Federal-Mogul · Chrysler Group',
-  title:'3.6L Pentastar V6 head gasket',tag:'Patent',
+  title:'3.6L Pentastar V6 head gasket',tag:'Public figures',
   thesis:'Designed the head gasket at the supplier, then owned Pentastar sealing parts from inside Chrysler.',
   gap:'An earlier Pentastar head gasket design was cracking from fatigue during development.',
   role:'Product engineer at Federal-Mogul, then design release engineer for powertrain sealing at Chrysler Group.',
   mech:'Designed a new multi-layer steel gasket, proved it on the thermal pulsator and took it to production. At Chrysler, stopped a plant over a rear main seal quality spill.',
   win:'The engine passed 10 million built by 2019, across 16 models. One global head gasket strategy for Chrysler and Fiat saved $700k a year.',
   figs:[['10M+','engines built by 2019'],['16','models'],['$700k','a year saved']],
-  ex:'The patent drawings',fn:exPatentGasket,road:'federal-mogul',
+  ex:'Engines built',fn:exPentastarVol,road:'federal-mogul',
   flow:['Fatigue cracks','New multi-layer steel design','Thermal pulsator proof','Production','Global sourcing']},
  {id:'map',alias:['ross','ideaconnection','mba'],yr:2012.8,yrs:'Fall 2012',ch:'edu',short:'Ross MAP',
   logos:[{src:'ross.png',keep:1},{src:'ideaconnection.png',color:1}],org:'Michigan Ross · IdeaConnection',
@@ -662,7 +648,7 @@ function toolPage(id){
    '<div class="flow"><span class="k">How it works</span><ol>'+c.flow.map(function(f){return '<li>'+esc(f)+'</li>'}).join('')+'</ol></div></div>';
   function ex(){clearTimers();var b=$('#exBody');b.innerHTML='';var note=$('#exNote');c.fn(b,function(t){note.textContent=t})}
   ex();
-  $('#pager').innerHTML='<a class="pr" href="'+toolHref(pv)+'">Previous<b>← '+esc(pv.short)+'</b></a><a class="all" href="'+WORK+'tools.html?from='+c.id+'">All tools</a><a class="nx" href="'+toolHref(nx)+'">Next<b>'+esc(nx.short)+' →</b></a>';
+  $('#pager').innerHTML='<a class="pr" href="'+toolHref(pv)+'">Previous<b>← '+esc(pv.short)+'</b></a><a class="all" href="'+WORK+'tools.html?from='+c.id+'">Portfolio</a><a class="nx" href="'+toolHref(nx)+'">Next<b>'+esc(nx.short)+' →</b></a>';
   $('#backA').href=WORK+'tools.html?from='+c.id;
   addEventListener('keydown',function(e){if(e.altKey||e.ctrlKey||e.metaKey)return;if(e.target.closest&&e.target.closest('input,textarea,select,button,[role=group]'))return;if(e.key==='ArrowRight')location.href=toolHref(nx);else if(e.key==='ArrowLeft')location.href=toolHref(pv)});
   var lastPhone=phone(),rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(function(){if(phone()!==lastPhone){lastPhone=phone();ex()}},150)});
@@ -687,7 +673,7 @@ function exSite(body,setNote){
   var L=[['Live','What makes it real',[['marcinfracz.ai','my own domain'],['GitHub Pages','hosting'],['Analytics','Cloudflare and Clarity']]],
          ['Code','Saved and shipped',[['GitHub','every change saved'],['HTML, CSS, JS','no framework'],['Three.js','the 3D drive']]],
          ['AI tools','What I learned to use',[['Claude','builds and reviews'],['Copilot','code help'],['Grok','first drafts'],['ElevenLabs','the voiceovers']]],
-         ['What you see','The pages',[['Desktop'],['The Road'],['Meet Marcin','animated reel'],['Career timeline'],['Tools I Built'],['Games','4 game modes',1]]]];
+         ['What you see','The pages',[['Desktop'],['The Road'],['Meet Marcin','animated reel'],['Career timeline'],['Portfolio'],['Games','4 game modes',1]]]];
   var NOTE=['The foundation: a domain in my name, hosting and analytics, all set up myself.','Every change is saved in GitHub, so any version can come back in seconds.','The AI tools do the typing. The brief, the judgment and the approval are mine.','What a visitor sees: the career story, the tools, and a game I built for fun.'];
   var st=H('div',{class:'stk'},body),rows=[];
   for(var i=L.length-1;i>=0;i--){var l=L[i];
