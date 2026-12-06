@@ -918,7 +918,7 @@ html[data-theme="dark"] .sv{--acc-ink:color-mix(in srgb,var(--acc) 45%,#fff)}
 .br.edu .br-l{top:14px;bottom:auto}
 
 /* v98: stories in their own box: a line of numbered dots, and a stage under it where one story pops open at a time */
-.stl{--stl-line:color-mix(in srgb,var(--ink) 28%,transparent);position:relative;margin:2px 0 0;padding:18px 18px 16px;border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--acc) 4%,var(--surface))}
+.stl{--stl-line:color-mix(in srgb,var(--ink) 28%,transparent);position:relative;margin:2px 0 0;padding:18px 18px 16px}
 .stl-track{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));margin:0;padding:0;list-style:none}
 .stl-track>li{position:relative;display:flex;justify-content:center;min-width:0}
 .stl-track>li::before{content:"";position:absolute;left:0;right:0;top:17px;height:2px;background:var(--stl-line)}
@@ -940,7 +940,6 @@ html[data-theme="dark"] .sv{--acc-ink:color-mix(in srgb,var(--acc) 45%,#fff)}
 .stl-pr{font-size:13.5px;line-height:1.42;color:var(--ink);background:color-mix(in srgb,var(--acc) 10%,transparent);border-radius:8px;padding:7px 9px;text-wrap:pretty}
 .stl-pr b{color:var(--acc-ink);font-weight:800}
 .stl-pm{font-size:12.5px;font-weight:700;color:var(--acc-ink)}
-html[data-theme="dark"] .stl{background:color-mix(in srgb,var(--acc) 8%,var(--surface))}
 html[data-theme="dark"] .stl-peek{box-shadow:0 12px 30px -18px rgba(0,0,0,.8)}
 @media (max-width:767px){
   .stl{padding:14px 10px 12px}
