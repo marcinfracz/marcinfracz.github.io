@@ -104,6 +104,13 @@ ul.edu .mark.seal{width:44px;height:44px;justify-self:center}
 @media (max-width:1100px){.grid>.two{margin-top:calc(6px - clamp(32px,4vw,72px))}}
 @media (min-width:1101px) and (max-height:820px){.wrap{padding-top:18px;padding-bottom:12px}.sec{margin-top:12px;margin-bottom:8px}.foot{margin-top:10px;padding-top:10px}.who p.body{margin-top:8px}}
 @media (max-width:640px){.proof{grid-template-columns:1fr}}
+/* v68: the About links stay one tidy row (the header's pill padding no longer widens them), a balanced 3 and 3 grid when the column is narrow, and the paragraph clears the photo */
+.who{container-type:inline-size;container-name:who}
+ul.links{margin-left:-5px}
+ul.links a{padding:0 5px}
+ul.links li:not(:last-child)::after{margin:0 2px}
+@container who (max-width:450px){ul.links{display:grid;grid-template-columns:repeat(3,max-content);gap:0 26px;margin:10px 0 0}ul.links li::after{display:none}.wrap ul.links a{display:flex;height:auto;margin:0;padding:11px 0;line-height:22px}}
+.who>.top+p.body{margin-top:18px}
 
 .bar{position:fixed;z-index:20;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));display:flex;justify-content:space-between;align-items:center;gap:10px;pointer-events:none}
 .pill{pointer-events:auto;display:flex;align-items:center;gap:2px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:0 6px 20px -12px rgba(0,0,0,.25)}
