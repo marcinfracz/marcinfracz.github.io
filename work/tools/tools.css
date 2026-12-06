@@ -558,3 +558,21 @@ html[data-theme="dark"] .more-t b em{color:var(--accent)}
 .plink a:hover{text-decoration:underline}
 .plink svg{width:14px;height:14px}
 @media (max-width:767px){.pwin{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}.pwin li:nth-child(3){padding-left:0;border-left:0}.pfig-i{max-height:260px}}
+/* Build tree (Dec 6): second screen of the build complexity tool */
+.bt-switch{margin-bottom:12px}
+.bt-top{margin-bottom:4px}
+.bt-sel{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;padding:8px 30px 8px 13px;background:var(--surface-2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3 4.5l3 3 3-3' fill='none' stroke='%23888' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 10px center/12px;box-shadow:inset 0 0 0 1px var(--line);font:600 12.5px/1 var(--font);color:var(--ink);cursor:pointer;max-width:100%}
+.bt-wait,.bt-hint{font:600 12.5px/1.4 var(--font);color:var(--ink-3);margin:8px 0 0}
+.bt-read{margin:6px 0 10px}
+.bt-viz .bt-n{cursor:pointer;outline:none}
+.bt-viz .bt-n rect{fill:var(--data);opacity:.88;transition:opacity .15s,fill .15s}
+.bt-viz .bt-n.man rect{fill:var(--accent)}
+.bt-viz .bt-n:hover rect,.bt-viz .bt-n:focus-visible rect{opacity:1;stroke:var(--ink);stroke-width:1.5}
+.bt-viz .bt-n.off rect{fill:var(--line);opacity:.7}
+.bt-viz .bt-n.off text{fill:var(--ink-3);text-decoration:line-through}
+.bt-viz .bt-l{fill:#fff;font-size:12px;font-weight:700;pointer-events:none}
+.bt-viz .bt-c{fill:rgba(255,255,255,.82);font-size:11px;font-weight:600;pointer-events:none}
+.bt-pk{margin-top:14px;padding-top:12px;border-top:1px solid var(--line)}
+.bt-pk .chips{margin-top:10px}
+.bt-k{font:700 12.5px/1 var(--font);color:var(--ink-2)}
+.bt-reset{border:0;background:none;cursor:pointer;font:700 12.5px/1 var(--font);color:var(--accent);padding:6px 4px}
