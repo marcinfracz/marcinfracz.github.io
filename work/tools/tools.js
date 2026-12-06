@@ -421,6 +421,108 @@ function exPentastarVol(body,setNote){
   [['1M','18 months after launch',1],['10M','by 2019, across 16 models',10]].forEach(function(b,i){var y=20+i*110,w=(W-(ph?190:240))*b[2]/10;var r=S('rect',{x:L,y:y,width:0,height:56,rx:8,fill:i?'var(--accent)':'var(--data)'},svg);grow(r,'width',w,i*250);S('text',{x:L+w+14,y:y+26,class:'tb',style:'font-size:24px'},svg,b[0]);S('text',{x:L+w+14,y:y+48,class:'ts'},svg,b[1])});
   setNote('Engine volumes are public figures.');
 }
+/* Build complexity, second screen (Dec 6): real 2026 order guide data drawn as the buyer's decision tree.
+   Trim -> (cab and bed) -> engine and transmission -> drive, each branch sized by the builds under it. */
+var BTD=null,BTP=null;
+function btLoad(cb){if(BTD){cb(BTD);return}if(!BTP)BTP=fetch(ROOT+'work/tools/buildtree.json?v=8').then(function(r){if(!r.ok)throw 0;return r.json()});BTP.then(function(d){BTD=d;cb(d)},function(){cb(null)})}
+function btFmt(n){return Math.round(n).toLocaleString('en-US')}
+function btCombos(pk,pt,pkOff){
+  var all={};pk.forEach(function(p){all[p.c]=1});
+  var L=pk.filter(function(p){return !pkOff[p.c]&&(!p.e||pt.e.indexOf(p.e)>=0)&&(!p.d||pt.d===p.d)});
+  var n=Math.min(L.length,14),ix={};L=L.slice(0,n);L.forEach(function(p,i){ix[p.c]=i});
+  function has(m,c){var k=ix[c];return k!=null&&(m>>k&1)}
+  var cnt=0;
+  for(var m=0;m<(1<<n);m++){var ok=true;
+    for(var i=0;i<n&&ok;i++){if(!(m>>i&1))continue;var p=L[i];
+      if(p.req)p.req.forEach(function(c){if(all[c]&&!has(m,c))ok=false});
+      if(ok&&p.any){var hit=false,known=false;p.any.forEach(function(c){if(all[c])known=true;if(has(m,c))hit=true});if(known&&!hit)ok=false}
+      if(ok&&p.not)p.not.forEach(function(c){if(has(m,c))ok=false})}
+    if(ok)cnt++}
+  return cnt}
+/* every leaf: trim, body, powertrain, drive, option combos */
+function btLeaves(M,manual,pkOff){
+  var out=[];
+  M.trims.forEach(function(T){
+    var pts=T.pt.slice(),off=pkOff[T.t]||{};
+    if(manual){var seen={};pts.forEach(function(p){if(/manual/i.test(p.x))seen[p.e+'|'+p.d+'|'+(p.b||[]).join(',')]=1});
+      T.pt.forEach(function(p){var k=p.e+'|'+p.d+'|'+(p.b||[]).join(',');if(!seen[k]&&!/electric|battery|range|motor/i.test(p.e)){seen[k]=1;pts.push({e:p.e,x:'Manual',d:p.d,b:p.b,man:1})}})}
+    var bodies=T.body&&T.body.length?T.body:[''];
+    var ord={};pts.forEach(function(p){var k=p.e+(p.x?' · '+p.x:'');if(!(k in ord))ord[k]=Object.keys(ord).length});
+    pts=pts.map(function(p,i){return [p,i]}).sort(function(a,b){var ka=a[0].e+(a[0].x?' · '+a[0].x:''),kb=b[0].e+(b[0].x?' · '+b[0].x:'');return ord[ka]-ord[kb]||a[1]-b[1]}).map(function(a){return a[0]});
+    bodies.forEach(function(B){pts.forEach(function(p){if(B&&p.b&&p.b.indexOf(B)<0)return;
+      out.push({t:T.t,b:B,p:p.e+(p.x?' · '+p.x:''),d:p.d,man:p.man,n:btCombos(T.pk||[],p,off)})})})});
+  return out}
+function exBuildTree(body,setNote,noteEl){
+  var brand='Chevrolet',mi=0,manual=false,off={},pkOff={},focusT=0,D=null,last='';
+  var top=H('div',{class:'ctrl-row bt-top'},body),stage=H('div',{class:'bt-stage'},body,'<p class="bt-wait">Loading the order guides…</p>');
+  btLoad(function(d){if(!d){stage.innerHTML='<p class="bt-wait">The order guide data did not load. Try again in a moment.</p>';return}D=d;
+    top.appendChild(seg(['Chevrolet','Ford'],0,function(i){brand=i?'Ford':'Chevrolet';mi=pick();reset();fill();draw()}));
+    sel=H('select',{class:'bt-sel','aria-label':'Vehicle'},top);sel.onchange=function(){mi=+sel.value;reset();draw()};
+    top.appendChild(sw('Offer a manual on every powertrain',false,function(v){manual=v;off={};draw()}));
+    mi=pick();fill();draw()});
+  var sel;
+  function models(){return D.models.filter(function(m){return m.brand===brand})}
+  function pick(){var L=models(),k=L.findIndex(function(m){return /^Trailblazer$|^Escape$/.test(m.model)});return k<0?0:k}
+  function reset(){off={};pkOff={};focusT=0;last=''}
+  function fill(){sel.innerHTML='';models().forEach(function(m,i){H('option',{value:i},sel,esc(m.model))});sel.value=mi}
+  function isOff(k){var p=k.split('\u0001');for(var i=1;i<=p.length;i++)if(off[p.slice(0,i).join('\u0001')])return true;return false}
+  function draw(){
+    var M=models()[mi];if(!M)return;
+    var base=btLeaves(M,false,{}),cur=btLeaves(M,manual,pkOff),hasB=M.trims.some(function(t){return t.body&&t.body.length});
+    var tb=base.reduce(function(a,l){return a+l.n},0);
+    var keys=['t'].concat(hasB?['b']:[],['p','d']);
+    cur.forEach(function(l){l.k=keys.map(function(k){return l[k]}).join('\u0001');l.gone=isOff(l.k)});
+    var tot=cur.reduce(function(a,l){return a+l.n},0),now=cur.reduce(function(a,l){return a+(l.gone?0:l.n)},0);
+    stage.innerHTML='';
+    var dl=now-tb,pct=tb?dl/tb*100:0;
+    H('div',{class:'read bt-read'},stage,'<span><b>'+btFmt(now)+'</b>builds</span><span><b class="'+(dl<0?'good':dl>0?'bad':'')+'">'+(dl>0?'+':dl<0?'−':'')+btFmt(Math.abs(dl))+'</b>vs. the guide ('+(dl>0?'+':dl<0?'−':'')+Math.abs(pct).toFixed(pct&&Math.abs(pct)<1?1:0)+'%)</span><span><b>'+M.trims.length+'</b>trims</span>');
+    /* icicle */
+    var ph=phone(),W=VW(),nL=cur.filter(function(l){return l.n>0}).length,Hh=Math.min(1300,Math.max(ph?560:440,nL*16)),tp=24,cols=keys.length,gx=ph?3:4,cw=(W-gx*(cols-1))/cols;
+    var NAMES={t:'Trim',b:'Cab and bed',p:ph?'Engine · trans':'Engine and transmission',d:'Drive · builds'};
+    var svg=S('svg',{class:'viz bt-viz',viewBox:'0 0 '+W+' '+Hh,role:'group','aria-label':M.model+' build tree: tap a branch to drop it'},stage);
+    keys.forEach(function(k,c){S('text',{x:c*(cw+gx),y:13,class:'ts'},svg,NAMES[k])});
+    var A=Hh-tp,mH=Math.min(6,A/Math.max(nL,1)*.5),scale=(A-mH*nL)/Math.max(tot,1),ch=ph?6.2:6.6;
+    cur.forEach(function(l){l.h=l.n>0?mH+l.n*scale:0});
+    function fit(s,w){var m=Math.floor((w-12)/ch);return s.length>m?s.slice(0,Math.max(1,m-1))+'…':s}
+    keys.forEach(function(k,c){var y=tp,i=0;
+      while(i<cur.length){var pre=keys.slice(0,c+1).map(function(kk){return cur[i][kk]}).join('\u0001'),j=i,sum=0,hs=0,live=0;
+        while(j<cur.length&&keys.slice(0,c+1).map(function(kk){return cur[j][kk]}).join('\u0001')===pre){sum+=cur[j].n;hs+=cur[j].h;live+=cur[j].gone?0:cur[j].n;j++}
+        var h=hs,x=c*(cw+gx),gone=isOff(pre),lab=cur[i][k]||'Standard',man=k==='p'&&cur[i].man;
+        if(sum>0){
+          var g=S('g',{class:'bt-n'+(gone?' off':'')+(man?' man':''),tabindex:0,role:'button','aria-pressed':String(!gone),'aria-label':lab+': '+btFmt(sum)+' builds'+(gone?', dropped':'')},svg);
+          S('title',null,g,lab+' · '+btFmt(sum)+' builds'+(gone?' (dropped)':''));
+          S('rect',{x:x,y:y+.5,width:cw,height:Math.max(.6,h-1),rx:Math.min(5,h/3),style:gone?'':'opacity:'+(1-c*.12)},g);
+          if(h>=15){var t2=k==='d'?lab+' · '+btFmt(sum)+(cw>150?' builds':''):lab;S('text',{x:x+7,y:y+(h>=34?17:h/2+4.5),class:'bt-l'},g,fit(t2,cw));
+            if(h>=34&&k!=='d')S('text',{x:x+7,y:y+31,class:'bt-c'},g,btFmt(sum)+' builds')}
+          (function(key,label,n){function hit(){if(off[key])delete off[key];else off[key]=1;last=label+(off[key]?' dropped: −':' back: +')+btFmt(n)+' builds';draw()}
+            g.addEventListener('click',hit);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();hit()}})})(pre,lab,live||sum)}
+        y+=h;i=j}});
+    H('p',{class:'bt-hint'},stage,last?esc(last):'Tap any branch to drop it. Every build under it goes too.');
+    /* options on one trim */
+    var T=M.trims[Math.min(focusT,M.trims.length-1)],po=pkOff[T.t]||(pkOff[T.t]={});
+    var box=H('div',{class:'bt-pk'},stage);
+    var hd=H('div',{class:'ctrl-row'},box);H('span',{class:'bt-k'},hd,'Options on');
+    var ts=H('select',{class:'bt-sel','aria-label':'Trim'},hd);M.trims.forEach(function(t,i){H('option',{value:i},ts,esc(t.t))});ts.value=focusT;ts.onchange=function(){focusT=+ts.value;draw()};
+    if(off&&Object.keys(off).length||Object.keys(pkOff).some(function(k){return Object.keys(pkOff[k]).length})){var rb=H('button',{type:'button',class:'bt-reset'},hd,'Reset');rb.onclick=function(){reset();draw()}}
+    if(!T.pk||!T.pk.length){H('p',{class:'bt-hint'},box,'No main option packages on this trim.')}
+    else{var cp=H('div',{class:'chips'},box);T.pk.forEach(function(p){var b=H('button',{type:'button','aria-pressed':String(!po[p.c]),title:p.req?'Needs '+p.req.map(function(c){var q=T.pk.filter(function(x){return x.c===c})[0];return q?q.n:''}).filter(Boolean).join(', '):''},cp,esc(p.n));b.onclick=function(){if(po[p.c])delete po[p.c];else po[p.c]=1;draw()}});
+      H('p',{class:'bt-hint'},box,'Tap an option to stop offering it. Options that need it drop out too.')}
+    var gm=M.brand==='Chevrolet';
+    noteEl.innerHTML='Real 2026 order guide data: trims, engines, drive and main factory packages. Paint, interiors and dealer accessories are left out, and packages combine freely unless the guide says one needs or blocks another. Source: <a href="'+esc(M.src)+'" target="_blank" rel="noopener">'+(gm?'GM fleet order guide':'Ford order guide')+'</a>, checked '+esc(M.checkedLabel||'Dec 6, 2026')+'.'+(M.partial?' Partial: '+esc(M.partial):'');
+  }
+}
+function exTraverseX(body,setNote){
+  var exh=body.closest&&body.closest('.exhibit');
+  if(!exh){exTraverse(body,setNote);return}
+  var h3=exh.querySelector('.ex-head h3'),tag=exh.querySelector('.ex-head .tag'),note=exh.querySelector('.ex-note');
+  var H0=h3.textContent,T0=tag.textContent;
+  var sw0=H('div',{class:'ctrl-row bt-switch'},body),inner=H('div',null,body);
+  sw0.appendChild(seg(['Trim the tail','Build tree'],0,function(i){go(i)}));
+  function go(i){clearTimers&&clearTimers();inner.innerHTML='';note.textContent='';
+    if(i){h3.textContent='Build tree';tag.textContent='Real 2026 data';exBuildTree(inner,setNote,note)}
+    else{h3.textContent=H0;tag.textContent=T0;exTraverse(inner,setNote)}}
+  go(0);
+}
 var CASES=[
  {id:'pentastar',alias:['engineering','gasket','federal-mogul'],yr:2008.4,yrs:'2007–2011',ch:'eng',short:'Pentastar head gasket',
   logos:[{src:'fm.png'},{src:'chrysler-group.png'}],org:'Federal-Mogul · Chrysler Group',
@@ -453,7 +555,7 @@ var CASES=[
   mech:'Built a tool that ranked every combination by take rate, exposed the long tail and modeled what trimming it would touch.',
   win:'Cut 2016 Traverse build combinations by 10%. A “starting at” trim lifted consideration 6% at launch, and the Graphite Edition was added.',
   figs:[['10%','fewer build combinations'],['+6%','consideration at launch'],['1','new edition']],
-  ex:'Trim the tail',fn:exTraverse,road:'traverse',
+  ex:'Trim the tail',fn:exTraverseX,road:'traverse',
   flow:['Every combination','Take rate per combination','Long tail exposed','Trim plan','Leaner 2016 lineup']},
  {id:'harness',alias:['trailblazer','encore','trailblazer-encore'],yr:2019.7,yrs:'2019–2020',ch:'prod',short:'Harness supply tool',
   logos:[{src:'buick.png'},{src:'chevrolet.png'}],org:'Buick Encore GX · Chevrolet Trailblazer',
