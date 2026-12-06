@@ -421,94 +421,133 @@ function exPentastarVol(body,setNote){
   [['1M','18 months after launch',1],['10M','by 2019, across 16 models',10]].forEach(function(b,i){var y=20+i*110,w=(W-(ph?190:240))*b[2]/10;var r=S('rect',{x:L,y:y,width:0,height:56,rx:8,fill:i?'var(--accent)':'var(--data)'},svg);grow(r,'width',w,i*250);S('text',{x:L+w+14,y:y+26,class:'tb',style:'font-size:24px'},svg,b[0]);S('text',{x:L+w+14,y:y+48,class:'ts'},svg,b[1])});
   setNote('Engine volumes are public figures.');
 }
-/* Build complexity, second screen (Dec 6): real 2026 order guide data drawn as the buyer's decision tree.
-   Trim -> (cab and bed) -> engine and transmission -> drive, each branch sized by the builds under it. */
-var BTD=null,BTP=null;
-function btLoad(cb){if(BTD){cb(BTD);return}if(!BTP)BTP=fetch(ROOT+'work/tools/buildtree.json?v=8').then(function(r){if(!r.ok)throw 0;return r.json()});BTP.then(function(d){BTD=d;cb(d)},function(){cb(null)})}
+/* Build complexity, second screen (Dec 6, round 2): real 2026 order guide data drawn as a top-to-bottom decision tree.
+   Lineup -> brand -> segment -> vehicle -> trim -> (cab and bed) -> engine and transmission -> drive -> each factory package, one decision per level.
+   Every box counts the builds under it; one path is open at a time and any branch can be dropped. */
+var BTD=null,BTP=null,BT_SEP='\u0001';
+function btLoad(cb){if(BTD){cb(BTD);return}if(!BTP)BTP=fetch(ROOT+'work/tools/buildtree.json?v=9').then(function(r){if(!r.ok)throw 0;return r.json()});BTP.then(function(d){BTD=d;cb(d)},function(){cb(null)})}
 function btFmt(n){return Math.round(n).toLocaleString('en-US')}
-function btCombos(pk,pt,pkOff){
+/* valid package combinations for one powertrain, as bitmasks over the packages that apply to it */
+function btMasks(pk,pt){
   var all={};pk.forEach(function(p){all[p.c]=1});
-  var L=pk.filter(function(p){return !pkOff[p.c]&&(!p.e||pt.e.indexOf(p.e)>=0)&&(!p.d||pt.d===p.d)});
-  var n=Math.min(L.length,14),ix={};L=L.slice(0,n);L.forEach(function(p,i){ix[p.c]=i});
+  var L=pk.filter(function(p){return (!p.e||pt.e.indexOf(p.e)>=0)&&(!p.d||pt.d===p.d)}).slice(0,14),ix={};
+  L.forEach(function(p,i){ix[p.c]=i});
   function has(m,c){var k=ix[c];return k!=null&&(m>>k&1)}
-  var cnt=0;
+  var out=[],n=L.length;
   for(var m=0;m<(1<<n);m++){var ok=true;
     for(var i=0;i<n&&ok;i++){if(!(m>>i&1))continue;var p=L[i];
       if(p.req)p.req.forEach(function(c){if(all[c]&&!has(m,c))ok=false});
       if(ok&&p.any){var hit=false,known=false;p.any.forEach(function(c){if(all[c])known=true;if(has(m,c))hit=true});if(known&&!hit)ok=false}
       if(ok&&p.not)p.not.forEach(function(c){if(has(m,c))ok=false})}
-    if(ok)cnt++}
-  return cnt}
-/* every leaf: trim, body, powertrain, drive, option combos */
-function btLeaves(M,manual,pkOff){
-  var out=[];
+    if(ok)out.push(m)}
+  return {L:L,m:out}}
+/* every leaf of one vehicle: trim, body, powertrain, drive, plus its package masks */
+function btEnum(M,manual){
+  var out=[],hasB=M.trims.some(function(t){return t.body&&t.body.length});
   M.trims.forEach(function(T){
-    var pts=T.pt.slice(),off=pkOff[T.t]||{};
+    var pts=T.pt.slice();
     if(manual){var seen={};pts.forEach(function(p){if(/manual/i.test(p.x))seen[p.e+'|'+p.d+'|'+(p.b||[]).join(',')]=1});
       T.pt.forEach(function(p){var k=p.e+'|'+p.d+'|'+(p.b||[]).join(',');if(!seen[k]&&!/electric|battery|range|motor/i.test(p.e)){seen[k]=1;pts.push({e:p.e,x:'Manual',d:p.d,b:p.b,man:1})}})}
     var bodies=T.body&&T.body.length?T.body:[''];
     var ord={};pts.forEach(function(p){var k=p.e+(p.x?' · '+p.x:'');if(!(k in ord))ord[k]=Object.keys(ord).length});
     pts=pts.map(function(p,i){return [p,i]}).sort(function(a,b){var ka=a[0].e+(a[0].x?' · '+a[0].x:''),kb=b[0].e+(b[0].x?' · '+b[0].x:'');return ord[ka]-ord[kb]||a[1]-b[1]}).map(function(a){return a[0]});
     bodies.forEach(function(B){pts.forEach(function(p){if(B&&p.b&&p.b.indexOf(B)<0)return;
-      out.push({t:T.t,b:B,p:p.e+(p.x?' · '+p.x:''),d:p.d,man:p.man,n:btCombos(T.pk||[],p,off)})})})});
+      var r=btMasks(T.pk||[],p),lab=p.e+(p.x?' · '+p.x:'');
+      out.push({lp:[M.brand,M.seg,M.model,T.t].concat(hasB?[B||'Standard']:[],[lab,p.d]),man:p.man,L:r.L,m:r.m})})})});
   return out}
 function exBuildTree(body,setNote,noteEl){
-  var brand='Chevrolet',mi=0,manual=false,off={},pkOff={},focusT=0,D=null,last='';
+  var D=null,manual=false,drops={},path=[],focus=null,last='',cache=[{},{}],base={};
+  var SEGS=['SUVs','Trucks','Cars','Electric'];
   var top=H('div',{class:'ctrl-row bt-top'},body),stage=H('div',{class:'bt-stage'},body,'<p class="bt-wait">Loading the order guides…</p>');
   btLoad(function(d){if(!d){stage.innerHTML='<p class="bt-wait">The order guide data did not load. Try again in a moment.</p>';return}D=d;
-    top.appendChild(seg(['Chevrolet','Ford'],0,function(i){brand=i?'Ford':'Chevrolet';mi=pick();reset();fill();draw()}));
-    sel=H('select',{class:'bt-sel','aria-label':'Vehicle'},top);sel.onchange=function(){mi=+sel.value;reset();draw()};
-    top.appendChild(sw('Offer a manual on every powertrain',false,function(v){manual=v;off={};draw()}));
-    mi=pick();fill();draw()});
-  var sel;
-  function models(){return D.models.filter(function(m){return m.brand===brand})}
-  function pick(){var L=models(),k=L.findIndex(function(m){return /^Trailblazer$|^Escape$/.test(m.model)});return k<0?0:k}
-  function reset(){off={};pkOff={};focusT=0;last=''}
-  function fill(){sel.innerHTML='';models().forEach(function(m,i){H('option',{value:i},sel,esc(m.model))});sel.value=mi}
-  function isOff(k){var p=k.split('\u0001');for(var i=1;i<=p.length;i++)if(off[p.slice(0,i).join('\u0001')])return true;return false}
+    top.appendChild(sw('Offer a manual on every powertrain',false,function(v){manual=v;last=v?'Manual added wherever the guide has none: watch the counts grow.':'';open(path.slice(0,Math.min(path.length,4)));draw()}));
+    D.models.forEach(function(M){base[M.model+BT_SEP+M.brand]=leaves(M,false).reduce(function(a,l){return a+l.m.length},0)});
+    open(['Chevrolet','SUVs','Trailblazer']);draw()});
+  var rt=0;window.addEventListener('resize',function rz(){if(!stage.isConnected){window.removeEventListener('resize',rz);return}clearTimeout(rt);rt=setTimeout(draw,120)});
+  function key(a){return a.join(BT_SEP)}
+  function leaves(M,man){var c=cache[man?1:0],k=M.brand+BT_SEP+M.model;return c[k]||(c[k]=btEnum(M,man))}
+  function dropped(a){for(var i=1;i<=a.length;i++)if(drops[key(a.slice(0,i))])return true;return false}
+  function mdl(a){return D.models.filter(function(M){return M.brand===a[0]&&M.seg===a[1]&&M.model===a[2]})[0]}
+  function leafLive(l,bits){
+    var K=key(l.lp),dp=[];Object.keys(drops).forEach(function(k){if(k.indexOf(K+BT_SEP)===0)dp.push(k.slice(K.length+1).split(BT_SEP))});
+    var n=0;l.m.forEach(function(m){
+      for(var j=0;j<bits.length;j++)if(((m>>j)&1)!==+bits[j])return;
+      for(var q=0;q<dp.length;q++){var hit=true;for(var j2=0;j2<dp[q].length;j2++)if(((m>>j2)&1)!==+dp[q][j2]){hit=false;break}if(hit)return}
+      n++});
+    return n}
+  function count(a){
+    if(a.length<3){return D.models.reduce(function(s,M){return s+((a.length<1||M.brand===a[0])&&(a.length<2||M.seg===a[1])?modelCount(M,[M.brand,M.seg,M.model]):0)},0)}
+    return modelCount(mdl(a),a)}
+  function modelCount(M,a){
+    if(!M||dropped(a.slice(0,3)))return 0;
+    return leaves(M,manual).reduce(function(s,l){
+      for(var i=3;i<Math.min(a.length,l.lp.length);i++)if(a[i]!==l.lp[i])return s;
+      if(dropped(l.lp))return s;
+      return s+leafLive(l,a.slice(l.lp.length))},0)}
+  function uniq(xs){var o=[];xs.forEach(function(x){if(o.indexOf(x)<0)o.push(x)});return o}
+  /* the choices one level down, with what the level is called */
+  function kids(a){
+    if(a.length===0)return {cap:'Brand',v:uniq(D.models.map(function(M){return M.brand}))};
+    if(a.length===1)return {cap:'Segment',v:SEGS.filter(function(s){return D.models.some(function(M){return M.brand===a[0]&&M.seg===s})})};
+    if(a.length===2)return {cap:'Vehicle',v:D.models.filter(function(M){return M.brand===a[0]&&M.seg===a[1]}).map(function(M){return M.model})};
+    var M=mdl(a);if(!M)return {v:[]};
+    var ls=leaves(M,manual).filter(function(l){for(var i=3;i<Math.min(a.length,l.lp.length);i++)if(a[i]!==l.lp[i])return false;return true});
+    if(!ls.length)return {v:[]};
+    var hasB=ls[0].lp.length===8,depth=a.length;
+    if(depth<ls[0].lp.length){var caps=['Trim'].concat(hasB?['Cab and bed']:[],['Engine and transmission','Drive']);
+      return {cap:caps[depth-3],v:uniq(ls.map(function(l){return l.lp[depth]})),man:depth===ls[0].lp.length-2?ls.filter(function(l){return l.man}).map(function(l){return l.lp[depth]}):[]}}
+    var l=ls[0],i=depth-l.lp.length;
+    if(i>=l.L.length)return {v:[],end:l.L.length?'All '+l.L.length+' package decisions made: one build.':'No factory packages to choose here: this is one build.'};
+    return {cap:'Package '+(i+1)+' of '+l.L.length+': '+l.L[i].n,v:['1','0'],opt:l.L[i].n}}
+  function follow(a){for(var g=0;g<40;g++){var k=kids(a);if(!k.v.length)break;var best=null,bn=0;
+      k.v.forEach(function(v){var c=a.concat([v]);if(dropped(c))return;var n=count(c);if(n>bn){bn=n;best=v}});
+      if(best==null)break;a=a.concat([best])}return a}
+  function open(a){path=follow(a.slice());focus=a.length?a.slice():null}
+  function label(v,k){return k.opt?(v==='1'?'With it':'Without it'):v}
   function draw(){
-    var M=models()[mi];if(!M)return;
-    var base=btLeaves(M,false,{}),cur=btLeaves(M,manual,pkOff),hasB=M.trims.some(function(t){return t.body&&t.body.length});
-    var tb=base.reduce(function(a,l){return a+l.n},0);
-    var keys=['t'].concat(hasB?['b']:[],['p','d']);
-    cur.forEach(function(l){l.k=keys.map(function(k){return l[k]}).join('\u0001');l.gone=isOff(l.k)});
-    var tot=cur.reduce(function(a,l){return a+l.n},0),now=cur.reduce(function(a,l){return a+(l.gone?0:l.n)},0);
+    if(!D)return;
     stage.innerHTML='';
-    var dl=now-tb,pct=tb?dl/tb*100:0;
-    H('div',{class:'read bt-read'},stage,'<span><b>'+btFmt(now)+'</b>builds</span><span><b class="'+(dl<0?'good':dl>0?'bad':'')+'">'+(dl>0?'+':dl<0?'−':'')+btFmt(Math.abs(dl))+'</b>vs. the guide ('+(dl>0?'+':dl<0?'−':'')+Math.abs(pct).toFixed(pct&&Math.abs(pct)<1?1:0)+'%)</span><span><b>'+M.trims.length+'</b>trims</span>');
-    /* icicle */
-    var ph=phone(),W=VW(),nL=cur.filter(function(l){return l.n>0}).length,Hh=Math.min(1300,Math.max(ph?560:440,nL*16)),tp=24,cols=keys.length,gx=ph?3:4,cw=(W-gx*(cols-1))/cols;
-    var NAMES={t:'Trim',b:'Cab and bed',p:ph?'Engine · trans':'Engine and transmission',d:'Drive · builds'};
-    var svg=S('svg',{class:'viz bt-viz',viewBox:'0 0 '+W+' '+Hh,role:'group','aria-label':M.model+' build tree: tap a branch to drop it'},stage);
-    keys.forEach(function(k,c){S('text',{x:c*(cw+gx),y:13,class:'ts'},svg,NAMES[k])});
-    var A=Hh-tp,mH=Math.min(6,A/Math.max(nL,1)*.5),scale=(A-mH*nL)/Math.max(tot,1),ch=ph?6.2:6.6;
-    cur.forEach(function(l){l.h=l.n>0?mH+l.n*scale:0});
-    function fit(s,w){var m=Math.floor((w-12)/ch);return s.length>m?s.slice(0,Math.max(1,m-1))+'…':s}
-    keys.forEach(function(k,c){var y=tp,i=0;
-      while(i<cur.length){var pre=keys.slice(0,c+1).map(function(kk){return cur[i][kk]}).join('\u0001'),j=i,sum=0,hs=0,live=0;
-        while(j<cur.length&&keys.slice(0,c+1).map(function(kk){return cur[j][kk]}).join('\u0001')===pre){sum+=cur[j].n;hs+=cur[j].h;live+=cur[j].gone?0:cur[j].n;j++}
-        var h=hs,x=c*(cw+gx),gone=isOff(pre),lab=cur[i][k]||'Standard',man=k==='p'&&cur[i].man;
-        if(sum>0){
-          var g=S('g',{class:'bt-n'+(gone?' off':'')+(man?' man':''),tabindex:0,role:'button','aria-pressed':String(!gone),'aria-label':lab+': '+btFmt(sum)+' builds'+(gone?', dropped':'')},svg);
-          S('title',null,g,lab+' · '+btFmt(sum)+' builds'+(gone?' (dropped)':''));
-          S('rect',{x:x,y:y+.5,width:cw,height:Math.max(.6,h-1),rx:Math.min(5,h/3),style:gone?'':'opacity:'+(1-c*.12)},g);
-          if(h>=15){var t2=k==='d'?lab+' · '+btFmt(sum)+(cw>150?' builds':''):lab;S('text',{x:x+7,y:y+(h>=34?17:h/2+4.5),class:'bt-l'},g,fit(t2,cw));
-            if(h>=34&&k!=='d')S('text',{x:x+7,y:y+31,class:'bt-c'},g,btFmt(sum)+' builds')}
-          (function(key,label,n){function hit(){if(off[key])delete off[key];else off[key]=1;last=label+(off[key]?' dropped: −':' back: +')+btFmt(n)+' builds';draw()}
-            g.addEventListener('click',hit);g.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();hit()}})})(pre,lab,live||sum)}
-        y+=h;i=j}});
-    H('p',{class:'bt-hint'},stage,last?esc(last):'Tap any branch to drop it. Every build under it goes too.');
-    /* options on one trim */
-    var T=M.trims[Math.min(focusT,M.trims.length-1)],po=pkOff[T.t]||(pkOff[T.t]={});
-    var box=H('div',{class:'bt-pk'},stage);
-    var hd=H('div',{class:'ctrl-row'},box);H('span',{class:'bt-k'},hd,'Options on');
-    var ts=H('select',{class:'bt-sel','aria-label':'Trim'},hd);M.trims.forEach(function(t,i){H('option',{value:i},ts,esc(t.t))});ts.value=focusT;ts.onchange=function(){focusT=+ts.value;draw()};
-    if(off&&Object.keys(off).length||Object.keys(pkOff).some(function(k){return Object.keys(pkOff[k]).length})){var rb=H('button',{type:'button',class:'bt-reset'},hd,'Reset');rb.onclick=function(){reset();draw()}}
-    if(!T.pk||!T.pk.length){H('p',{class:'bt-hint'},box,'No main option packages on this trim.')}
-    else{var cp=H('div',{class:'chips'},box);T.pk.forEach(function(p){var b=H('button',{type:'button','aria-pressed':String(!po[p.c]),title:p.req?'Needs '+p.req.map(function(c){var q=T.pk.filter(function(x){return x.c===c})[0];return q?q.n:''}).filter(Boolean).join(', '):''},cp,esc(p.n));b.onclick=function(){if(po[p.c])delete po[p.c];else po[p.c]=1;draw()}});
-      H('p',{class:'bt-hint'},box,'Tap an option to stop offering it. Options that need it drop out too.')}
-    var gm=M.brand==='Chevrolet';
-    noteEl.innerHTML='Real 2026 order guide data: trims, engines, drive and main factory packages. Paint, interiors and dealer accessories are left out, and packages combine freely unless the guide says one needs or blocks another. Source: <a href="'+esc(M.src)+'" target="_blank" rel="noopener">'+(gm?'GM fleet order guide':'Ford order guide')+'</a>, checked '+esc(M.checkedLabel||'Dec 6, 2026')+'.'+(M.partial?' Partial: '+esc(M.partial):'');
+    var M=mdl(path),tot=count([]),mn=M?count(path.slice(0,3)):0,bn=M?base[M.model+BT_SEP+M.brand]:0,dl=mn-bn,pct=bn?dl/bn*100:0;
+    H('div',{class:'read bt-read'},stage,(M?'<span><b>'+btFmt(mn)+'</b>'+esc(M.model)+' builds</span><span><b class="'+(dl<0?'good':dl>0?'bad':'')+'">'+(dl>0?'+':dl<0?'−':'')+btFmt(Math.abs(dl))+'</b>vs. the guide ('+(dl>0?'+':dl<0?'−':'')+Math.abs(pct).toFixed(pct&&Math.abs(pct)<1?1:0)+'%)</span>':'')+'<span><b>'+btFmt(tot)+'</b>across '+D.models.length+' vehicles</span>');
+    var wrap=H('div',{class:'bt-tree'},stage),svg=S('svg',{class:'bt-links','aria-hidden':'true'},wrap),rows=[];
+    for(var r=0;r<=path.length;r++){
+      var pa=path.slice(0,r),k=r?kids(pa.slice(0,r-1)):{cap:'2026 lineup',v:[null]},pn=r?count(pa.slice(0,r-1)):tot;
+      if(r&&!k.v.length)break;
+      var lv=H('div',{class:'bt-lv'},wrap);H('div',{class:'bt-cap'},lv,esc(k.cap||''));
+      var row=H('div',{class:'bt-row'},lv),inn=H('div',{class:'bt-in'},row);rows.push(row);
+      k.v.forEach(function(v){
+        var a=v==null?[]:pa.slice(0,r-1).concat([v]),isOn=v==null||path[r-1]===v,isOff=v!=null&&dropped(a),n=count(a),was=0;
+        if(isOff&&drops[key(a)]){delete drops[key(a)];was=count(a);drops[key(a)]=1}
+        var lab=v==null?'All vehicles':label(v,k),man=k.man&&k.man.indexOf(v)>=0,none=!isOff&&n===0;
+        var b=H('button',{type:'button',class:'bt-node'+(isOn?' on':'')+(isOff?' off':'')+(none?' none':'')+(man?' man':'')+(focus&&key(focus)===key(a)?' focus':''),'aria-pressed':String(isOn),
+          'aria-label':lab+': '+(isOff?'dropped':none?'not offered on this path':btFmt(n)+' builds')},inn,
+          '<b>'+esc(lab)+'</b><span>'+(isOff?(was?'−'+btFmt(was)+' dropped':'dropped'):none?'not offered here':btFmt(n)+(n===1?' build':' builds'))+'</span><i style="width:'+(pn&&!isOff?Math.max(2,n/pn*100):0).toFixed(1)+'%"></i>');
+        b.onclick=function(){if(v==null){focus=null;draw();return}
+          if(none){last=(k.opt?k.opt+(v==='1'?' cannot be added':' is standard')+' on this path':lab+' is not offered on this path')+'.';focus=a;draw();return}
+          if(isOff){focus=a;last='';draw();return}
+          last='';open(a);draw()}})}
+    var k2=kids(path);if(k2.end)H('div',{class:'bt-end'},wrap,esc(k2.end));
+    /* what the tapped box is, and the drop control */
+    var act=H('div',{class:'bt-act'},stage);
+    if(focus&&focus.length){var fk=key(focus),fo=!!drops[fk],fn;
+      if(fo){delete drops[fk];fn=count(focus);drops[fk]=1}else fn=count(focus);
+      var kk=kids(focus.slice(0,-1)),fl=kk.opt?(focus[focus.length-1]==='1'?'With '+kk.opt:'Without '+kk.opt):focus[focus.length-1];
+      H('span',{class:'bt-k'},act,esc(fl)+' · '+btFmt(fn)+(fn===1?' build':' builds'));
+      if(fn||fo){var db=H('button',{type:'button',class:'bt-drop'+(fo?' back':'')},act,fo?'Bring it back':'Drop this branch');
+        db.onclick=function(){if(fo){delete drops[fk];last=fl+' is back: +'+btFmt(fn)+' builds.';open(focus)}else{drops[fk]=1;last=fl+' dropped: −'+btFmt(fn)+' builds.';path=follow(focus.slice(0,-1));}draw()}}}
+    if(Object.keys(drops).length){var rb=H('button',{type:'button',class:'bt-reset'},act,'Reset');rb.onclick=function(){drops={};last='';draw()}}
+    H('p',{class:'bt-hint'},stage,last?esc(last):'Tap a box to follow that choice down the tree. Drop it to see how many builds go with it.');
+    /* center the open box in each row, then draw the links */
+    rows.forEach(function(row){var on=row.querySelector('.bt-node.on');if(on&&row.scrollWidth>row.clientWidth)row.scrollLeft=on.offsetLeft-(row.clientWidth-on.offsetWidth)/2;row.addEventListener('scroll',links,{passive:true})});
+    function links(){
+      var W=wrap.getBoundingClientRect();svg.setAttribute('width',W.width);svg.setAttribute('height',W.height);svg.innerHTML='';
+      for(var r=1;r<rows.length;r++){var p=rows[r-1].querySelector('.bt-node.on');if(!p)continue;
+        var pr=p.getBoundingClientRect(),rr=rows[r].getBoundingClientRect(),px=pr.left+pr.width/2-W.left,py=pr.bottom-W.top;
+        rows[r].querySelectorAll('.bt-node').forEach(function(c){var cr=c.getBoundingClientRect(),cx=Math.max(rr.left+6,Math.min(rr.right-6,cr.left+cr.width/2))-W.left,cy=cr.top-W.top,my=(py+cy)/2;
+          S('path',{d:'M'+px+' '+py+'C'+px+' '+my+' '+cx+' '+my+' '+cx+' '+cy,class:'bt-link'+(c.classList.contains('on')?' on':'')+(c.classList.contains('off')||c.classList.contains('none')?' dim':'')},svg)})}}
+    links();requestAnimationFrame(links);
+    var gm=M&&M.brand==='Chevrolet';
+    noteEl.innerHTML=M?'Real 2026 order guide data: trims, engines, drive and main factory packages. Paint, interiors and dealer accessories are left out, and packages combine freely unless the guide says one needs or blocks another. Source for the '+esc(M.model)+': <a href="'+esc(M.src)+'" target="_blank" rel="noopener">'+(gm?'GM fleet order guide':'Ford order guide')+'</a>, checked Dec 6, 2026.'+(M.partial?' Partial: '+esc(M.partial):''):'Real 2026 order guide data from GM and Ford, checked Dec 6, 2026.';
   }
 }
 function exTraverseX(body,setNote){
