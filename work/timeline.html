@@ -1974,6 +1974,10 @@ function arcHTML(on, note, aw = AW) {
   if (lit.length) { const a = Math.min(...lit.map(s => s.from)), b = Math.max(...lit.map(s => s.to)); const xa = ax(a), xb = ax(b) - 2, cx = (xa + xb) / 2, lx = Math.min(aw - 40, Math.max(40, cx)), y0 = BY + BH + 3;
     const mark = lit.length > 1 ? `<path class="ptr-b" d="M${xa.toFixed(1)} ${y0}V${y0 + 4}H${xb.toFixed(1)}V${y0}M${cx.toFixed(1)} ${y0 + 4}V${y0 + 8}"/>` : `<path class="ptr" d="M${cx.toFixed(1)} ${y0}l8 10h-16z"/>`;
     here = `${mark}<text class="here" x="${lx.toFixed(1)}" y="${y0 + 23}" text-anchor="middle">${esc(lit.length > 1 ? 'This chapter' : 'This role')}</text>`; }
+  /* v102: a degree page marks its own span the same way a role page does */
+  const DEG = { kettering: [2003, 2007], ross: [2011.4, 2014.25] }, dg = on.filter(id => DEG[id]);
+  if (!lit.length && dg.length === 1) { const [a, b] = DEG[dg[0]], cx = (ax(a) + ax(b) - 2) / 2, lx = Math.min(aw - 40, Math.max(40, cx)), y0 = BY + BH + 3;
+    here = `<path class="ptr" d="M${cx.toFixed(1)} ${y0}l8 10h-16z"/><text class="here" x="${lx.toFixed(1)}" y="${y0 + 23}" text-anchor="middle">This degree</text>`; }
   const tx = ax(end) - 1;
   const today = `<g class="today"><line x1="${tx.toFixed(1)}" x2="${tx.toFixed(1)}" y1="${AY}" y2="${BY + BH}"/><circle cx="${tx.toFixed(1)}" cy="${AY}" r="3.5"/><text x="${tx.toFixed(1)}" y="${AY - 9}" text-anchor="middle">Today</text></g>`;
   const pin = (yr, id, lbl) => `<g class="c-hit" data-open="${id}" data-tt="${esc(lbl)}" data-ts="${Math.floor(yr)}"><circle cx="${ax(yr).toFixed(1)}" cy="${AY}" r="${set.has(id) ? 6 : 4.5}" fill="var(--cap-bg)" stroke="var(--cap-fg)" stroke-width="${set.has(id) ? 2.5 : 1.5}"/></g>`;
