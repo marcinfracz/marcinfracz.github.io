@@ -170,7 +170,7 @@ function buildFlow(withGL) {
     if (s.i === 0) inner += `<div class="st-acts"><button class="btn primary go-btn" type="button" data-act="drive1">Start the flyover <span aria-hidden="true">→</span></button><p class="st-label"><span>Or take the guided tour</span></p><div class="st-tours"><button class="btn tour-btn" type="button" data-act="tour" data-voice="1"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>Audio tour</button><button class="btn tour-btn tour-quiet" type="button" data-act="tour" data-voice="0"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10.5 10.2a2.2 2.2 0 1 0 0 3.6M17 10.2a2.2 2.2 0 1 0 0 3.6"/></svg>Tour without sound</button></div></div><p class="swipe-hint"><span aria-hidden="true">↑</span> Or swipe up at your own pace</p>`;
     inner += winsHTML(s) + calloutsHTML(s);
     if (s.reel) inner += window.MFReel ? `<div class="reel" data-mfreel="1"></div>` : `<div class="reel"><video src="${esc(s.reel.src)}" ${s.reel.poster ? `poster="${esc(s.reel.poster)}"` : ''} controls playsinline preload="none" aria-label="${esc(s.reel.label)}"></video></div>`;
-    if (s.reel) inner += `<div class="card-actions"><a class="btn primary" href="index.html">${esc(UI.back)}</a><a class="btn" href="${esc(UI.resumeHref)}" target="_blank" rel="noopener">${esc(UI.resume)}</a></div>`;
+    if (s.reel) inner += `<div class="card-actions"><a class="btn primary" href="index.html">${esc(UI.back)}</a><a class="btn" href="${esc(UI.resumeHref)}" target="_blank" rel="noopener">${esc(UI.resume)}</a><a class="btn" href="${esc(UI.contactHref)}">${esc(UI.talk || "Let's talk")}</a></div>`;
     inner += moreHTML(s, true);
     parts.push(`<section id="m-${s.id}" data-i="${s.i}"><div class="fcard">${inner}</div></section>`);
   });
@@ -730,7 +730,7 @@ function start() {
           + `<h1 class="fin-h">${esc(s.title)}</h1>`
           + (s.role ? `<p class="fin-role">${esc(s.role)}</p>` : '')
           + (s.what ? `<p class="fin-what">${esc(s.what)}</p>` : '')
-          + `<div class="card-actions fin-acts"><a class="btn primary" href="${esc(UI.resumeHref)}" target="_blank" rel="noopener">${esc(UI.resume)}</a><a class="btn" href="${esc(UI.contactHref)}">${esc(UI.contact)}</a>`
+          + `<div class="card-actions fin-acts"><a class="btn primary" href="${esc(UI.resumeHref)}" target="_blank" rel="noopener">${esc(UI.resume)}</a><a class="btn" href="${esc(UI.contactHref)}">${esc(UI.talk || "Let's talk")}</a>`
           + (UI.linkedin ? `<a class="btn" href="${esc(UI.linkedin)}" target="_blank" rel="noopener">LinkedIn</a>` : '') + `</div>`
           + (s.reel ? `<button class="link-btn fin-reel-btn" type="button" data-reel="1"><span class="fin-play" aria-hidden="true">▶</span>${esc((window.MF_REEL || {}).name || 'Meet Marcin')}, a ${esc((window.MF_REEL || {}).length || '1:04')} video</button>` : '')
           + `<div class="fin-foot"><span>Revisit a chapter</span><div class="fin-dots">${DOT}</div></div>`;
