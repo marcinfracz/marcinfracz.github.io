@@ -295,8 +295,8 @@ body{margin:0;background:var(--wall);color:var(--ink);font:15px/1.45 Inter,syste
 /* move windows by their title bar on laptop and tablet; phones stay fixed */
 @media(min-width:701px){.winbar{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.winbar button{cursor:pointer}.win.dragging .winbar{cursor:grabbing}}
 /* headshot easter egg: the round frame stays put; the whole photo glitches inside it */
-.photo{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .ph{position:relative;display:block;overflow:hidden;isolation:isolate;cursor:default}
+.photo{cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
 .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
 .ph-egg{opacity:0;pointer-events:none}
 .ph.on .ph-egg{opacity:1}
@@ -323,12 +323,35 @@ body{margin:0;background:var(--wall);color:var(--ink);font:15px/1.45 Inter,syste
 .awin .winbar button.dot svg{width:8px;height:8px}
 .awin .winbar:hover button.dot,.awin .winbar button.dot:focus-visible{color:rgba(0,0,0,.6)}
 .awin .winbar button.dot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+/* dead-click fixes (Dec 7): traffic lights work on every window, already-selected controls answer, menu name opens About, CV note */
+.winbar button.dot{border:0;padding:0;cursor:pointer;display:grid;place-items:center;color:transparent;position:relative;flex:none}
+.winbar button.dot::after{content:"";position:absolute;inset:-3px;border-radius:50%}
+.winbar button.dot svg{width:8px;height:8px}
+.winbar:hover button.dot,.winbar button.dot:focus-visible{color:rgba(0,0,0,.6)}
+.winbar button.dot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.win.zoomed{width:100%}
+.wpwin.zoomed{width:min(960px,100%)}
+.cwin.zoomed{width:min(680px,100%)}
+.win.mini{scale:.6;opacity:0;transform-origin:50% 100%;transition:scale .18s ease-in,opacity .18s ease-in}
+@keyframes mf-ack{50%{opacity:.45;scale:.96}}
+@keyframes mf-ackw{50%{scale:.985}}
+.ack{animation:mf-ack .22s ease}
+.win.ack{animation:mf-ackw .22s ease}
+@keyframes mf-blink{0%{background:transparent;color:var(--ink)}50%,100%{background:#2563eb;color:#fff}}
+.menubar .drop .blink{animation:mf-blink .2s step-end}
+@keyframes mf-tap{40%{scale:.92}}
+.ph.tap{animation:mf-tap .22s ease}
+.menubar .mname{font-weight:700;font-size:14px;margin-left:-6px}
+.toast{position:fixed;z-index:45;left:0;right:0;margin-inline:auto;width:fit-content;bottom:max(24px,env(safe-area-inset-bottom,0px));max-width:calc(100% - 32px);background:var(--glass);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:999px;box-shadow:var(--shadow);padding:10px 16px;font:500 13.5px/1.3 Inter,system-ui,sans-serif;color:var(--ink);text-align:center}
+.toast[hidden]{display:none}
+@media(max-width:700px){.toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}}
+@media(prefers-reduced-motion:reduce){@keyframes mf-ack{50%{opacity:.5}}@keyframes mf-ackw{50%{opacity:.85}}@keyframes mf-tap{40%{opacity:.7}}}
 </style>
 
 <div class="wall" id="wall" aria-hidden="true"></div>
 <script>(function(){try{var b=(JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}").homeBg)||{},w=document.getElementById("wall");if(b.kind==="color"&&/^#[0-9a-f]{6}$/i.test(b.value||"")){w.style.background=b.value;w.classList.add("solid")}else if(b.kind==="photo"&&/^[a-z0-9-]+$/.test(b.id||"")){w.style.backgroundImage="url(assets/wallpapers/"+b.id+".jpg)"}}catch(e){}})();</script>
 <header class="menubar">
-  <b>Marcin Fracz</b>
+  <button class="mname" id="mname" type="button" title="About Marcin">Marcin Fracz</button>
   <div class="menus" id="menus">
     <div class="menu"><button class="mbtn" type="button" aria-haspopup="true" aria-expanded="false">File</button>
       <div class="drop" role="menu" hidden>
@@ -375,8 +398,9 @@ body{margin:0;background:var(--wall);color:var(--ink);font:15px/1.45 Inter,syste
 <main class="stage">
   <div class="tip" id="tip" role="tooltip" hidden></div>
   <button class="restore" id="restore" type="button" hidden>Show the Welcome window</button>
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
   <section class="win" id="welcome" aria-label="Marcin Fracz">
-    <div class="winbar"><i class="dot"></i><i class="dot"></i><i class="dot"></i><span>Welcome</span></div>
+    <div class="winbar"><button class="dot wclose" type="button" aria-label="Close Welcome" title="Close"><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 1.5l5 5M6.5 1.5l-5 5"/></svg></button><button class="dot wmin" type="button" aria-label="Minimize Welcome" title="Minimize"><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 4h5"/></svg></button><button class="dot wzoom" type="button" aria-label="Zoom Welcome" title="Zoom"><svg viewBox="0 0 8 8" fill="currentColor"><path d="M1.2 6.8V3.4l3.4 3.4zM6.8 1.2v3.4L3.4 1.2z"/></svg></button><span>Welcome</span></div>
     <div class="body">
       <div class="hero">
         <span class="photo ph" id="photo"><img class="ph-base" src="assets/headshots/pro-blue-gray-avatar.jpg" alt="Marcin Fracz" draggable="false"><img class="ph-egg" alt="" aria-hidden="true" draggable="false"></span>
@@ -414,13 +438,13 @@ body{margin:0;background:var(--wall);color:var(--ink);font:15px/1.45 Inter,syste
 </main>
 
 <section class="win awin" id="aboutWin" aria-label="About Marcin" hidden>
-  <div class="winbar"><button class="dot aclose" type="button" aria-label="Close About" title="Close"><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 1.5l5 5M6.5 1.5l-5 5"/></svg></button><i class="dot"></i><button class="dot afull" type="button" aria-label="Open About as a full page" title="Open as a full page"><svg viewBox="0 0 8 8" fill="currentColor"><path d="M1.2 6.8V3.4l3.4 3.4zM6.8 1.2v3.4L3.4 1.2z"/></svg></button><span>About Marcin</span></div>
+  <div class="winbar"><button class="dot aclose" type="button" aria-label="Close About" title="Close"><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 1.5l5 5M6.5 1.5l-5 5"/></svg></button><button class="dot amin" type="button" aria-label="Minimize About" title="Minimize"><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 4h5"/></svg></button><button class="dot afull" type="button" aria-label="Open About as a full page" title="Open as a full page"><svg viewBox="0 0 8 8" fill="currentColor"><path d="M1.2 6.8V3.4l3.4 3.4zM6.8 1.2v3.4L3.4 1.2z"/></svg></button><span>About Marcin</span></div>
   <iframe id="aboutFrame" title="About Marcin"></iframe>
 </section>
 
 <div class="wpveil" id="wpveil" hidden>
   <section class="win wpwin" role="dialog" aria-modal="true" aria-labelledby="wptitle">
-    <div class="winbar"><button class="dot wpclose" type="button" aria-label="Close"></button><i class="dot"></i><i class="dot"></i><span id="wptitle">Wallpaper Settings</span></div>
+    <div class="winbar"><button class="dot wpclose" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 1.5l5 5M6.5 1.5l-5 5"/></svg></button><button class="dot dmin" type="button" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 4h5"/></svg></button><button class="dot dzoom" type="button" aria-label="Zoom" title="Zoom"><svg viewBox="0 0 8 8" fill="currentColor"><path d="M1.2 6.8V3.4l3.4 3.4zM6.8 1.2v3.4L3.4 1.2z"/></svg></button><span id="wptitle">Wallpaper Settings</span></div>
     <div class="wpbody">
       <div class="seg" role="radiogroup" aria-label="Wallpaper type">
         <button type="button" role="radio" data-kind="photo">Photo</button>
@@ -435,7 +459,7 @@ body{margin:0;background:var(--wall);color:var(--ink);font:15px/1.45 Inter,syste
 
 <div class="cveil" id="cveil" hidden>
   <section class="win cwin" role="dialog" aria-modal="true" aria-labelledby="ctitle">
-    <div class="winbar"><button class="dot cclose" type="button" aria-label="Close"></button><i class="dot"></i><i class="dot"></i><span>Contact</span></div>
+    <div class="winbar"><button class="dot cclose" type="button" aria-label="Close" title="Close"><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 1.5l5 5M6.5 1.5l-5 5"/></svg></button><button class="dot dmin" type="button" aria-label="Minimize" title="Minimize"><svg viewBox="0 0 8 8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><path d="M1.5 4h5"/></svg></button><button class="dot dzoom" type="button" aria-label="Zoom" title="Zoom"><svg viewBox="0 0 8 8" fill="currentColor"><path d="M1.2 6.8V3.4l3.4 3.4zM6.8 1.2v3.4L3.4 1.2z"/></svg></button><span>Contact</span></div>
     <div class="cbody">
       <h2 id="ctitle">Work with me</h2>
       <p class="cmuted">Exploring new leadership opportunities in automotive strategy, product and AI.</p>
@@ -504,6 +528,8 @@ const btns = [...lever.querySelectorAll("button")];
 const line = document.getElementById("line"), cards = document.getElementById("cards");
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 let cur = null;
+/* a quick pulse so a click on something already selected still visibly lands */
+function ack(el){ if (!el) return; el.classList.remove("ack"); void el.offsetWidth; el.classList.add("ack"); setTimeout(() => el.classList.remove("ack"), 260); }
 const glue = s => s.replace(/ (?=\S+$)/, "\u00a0");
 const cardsHtml = s => s.cards.map(c => `<a class="card" href="${SITE + c.href}">
     <span class="where"><span class="logos">${logoHtml(c.logos)}</span>${esc(c.where)}</span><h3>${esc(c.t)}</h3>
@@ -541,7 +567,9 @@ function set(k, anim){
   try { cards.scrollLeft = 0; } catch(e) {}
 }
 btns.forEach((b, j) => {
-  b.addEventListener("click", () => { set(b.dataset.k, true); try { history.replaceState(null, "", "#" + b.dataset.k); } catch(e) {} });
+  b.addEventListener("click", () => {
+    if (b.dataset.k === cur) { ack(thumb); cards.classList.add("fade"); line.classList.add("fade"); setTimeout(() => { cards.classList.remove("fade"); line.classList.remove("fade"); }, 160); return; }
+    set(b.dataset.k, true); try { history.replaceState(null, "", "#" + b.dataset.k); } catch(e) {} });
   b.addEventListener("keydown", e => {
     const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
     if (!d) return; e.preventDefault();
@@ -618,6 +646,11 @@ document.getElementById("contact-form").addEventListener("submit", e => {
 });
 if (location.hash === "#contact") openContact();
 
+/* CV: say what is happening, since some browsers download the PDF instead of opening a tab */
+const toast = document.getElementById("toast"); let toastT = 0;
+function say(t){ toast.textContent = t; toast.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => { toast.hidden = true; }, 3200); }
+document.querySelectorAll('a[href="assets/resume.pdf"]').forEach(a => a.addEventListener("click", () => say("Opening the CV (PDF). If no new tab opens, check your downloads.")));
+
 /* menubar clock and theme */
 const clock = document.getElementById("clock");
 const tick = () => { clock.textContent = new Date().toLocaleString([], {weekday:"short", hour:"numeric", minute:"2-digit"}); };
@@ -653,12 +686,12 @@ function drawWp(){
 }
 function saveBg(){ applyBg(); putP({homeBg: bg}); drawWp(); }
 wpveil.addEventListener("click", e => {
-  const s = e.target.closest(".seg button"); if (s) { shownKind = s.dataset.kind; drawWp(); return; }
+  const s = e.target.closest(".seg button"); if (s) { if (s.dataset.kind === shownKind) { ack(s); return; } shownKind = s.dataset.kind; drawWp(); return; }
   const p = e.target.closest("[data-id]"); if (p) { bg = {kind: "photo", id: p.dataset.id}; saveBg(); return; }
   const c = e.target.closest("[data-color]"); if (c) { bg = {kind: "color", value: c.dataset.color}; saveBg(); return; }
   if (e.target === wpveil) closeWp();
 });
-document.getElementById("wpReset").addEventListener("click", () => { bg = Object.assign({}, DEF); shownKind = "photo"; saveBg(); });
+document.getElementById("wpReset").addEventListener("click", e => { if (bg.kind === DEF.kind && bg.id === DEF.id && shownKind === DEF.kind) { ack(e.currentTarget); ack(wpP.querySelector("[aria-pressed=true]")); return; } bg = Object.assign({}, DEF); shownKind = "photo"; saveBg(); });
 document.getElementById("wpDone").addEventListener("click", () => closeWp());
 wpveil.querySelector(".wpclose").addEventListener("click", () => closeWp());
 let wpLast = null;
@@ -674,9 +707,12 @@ restore.addEventListener("click", () => setDesktop(false));
 
 /* menubar: File, View and Window */
 const menus = [...document.querySelectorAll("#menus .menu")];
-let openM = null;
+let openM = null, hov = {m: null, t: 0};
+function stNow(){
+  return {light: !isDark(), dark: isDark(), desktop: welcome.classList.contains("gone"), welcome: !welcome.classList.contains("gone"), contact: !veil.hidden, wallpaper: !wpveil.hidden, about: !document.getElementById("aboutWin").hidden};
+}
 function marks(){
-  const st = {light: !isDark(), dark: isDark(), desktop: welcome.classList.contains("gone"), welcome: !welcome.classList.contains("gone"), contact: !veil.hidden, wallpaper: !wpveil.hidden, about: !document.getElementById("aboutWin").hidden};
+  const st = stNow();
   document.querySelectorAll("#menus [data-act]").forEach(b => { const k = b.querySelector(".chk"); if (k) k.textContent = st[b.dataset.act] ? "✓" : ""; if (b.getAttribute("role") === "menuitemradio") b.setAttribute("aria-checked", !!st[b.dataset.act]); });
 }
 function openMenu(m, focusFirst){
@@ -693,8 +729,9 @@ function closeMenu(back){
 }
 menus.forEach((m, i) => {
   const b = m.querySelector(".mbtn");
-  b.addEventListener("click", e => { e.stopPropagation(); if (openM === m) closeMenu(); else openMenu(m); });
-  b.addEventListener("mouseenter", () => { if (openM && openM !== m) openMenu(m); });
+  /* a click right after hovering switched to this menu keeps it open (the hover already opened it) */
+  b.addEventListener("click", e => { e.stopPropagation(); if (openM === m && !(hov.m === m && performance.now() - hov.t < 600)) closeMenu(); else openMenu(m); hov.m = null; });
+  b.addEventListener("mouseenter", () => { if (openM && openM !== m) { openMenu(m); hov = {m, t: performance.now()}; } });
   b.addEventListener("keydown", e => {
     if (e.key === "ArrowDown") { e.preventDefault(); openMenu(m, true); }
     if (e.key === "ArrowRight" || e.key === "ArrowLeft") { e.preventDefault(); const n = menus[(i + (e.key === "ArrowRight" ? 1 : -1) + menus.length) % menus.length]; n.querySelector(".mbtn").focus(); if (openM) openMenu(n); }
@@ -710,8 +747,15 @@ document.addEventListener("click", e => { if (openM && !e.target.closest("#menus
 document.addEventListener("keydown", e => { if (e.key === "Escape" && openM) closeMenu(true); });
 document.querySelectorAll("#menus .drop a").forEach(a => a.addEventListener("click", () => closeMenu()));
 document.querySelectorAll("#menus [data-act]").forEach(b => b.addEventListener("click", e => {
-  e.stopPropagation(); closeMenu();
+  e.stopPropagation();
   const a = b.dataset.act;
+  /* already chosen: the item blinks, like macOS, and the thing it names pulses */
+  if (/^(light|dark|welcome|about)$/.test(a) && stNow()[a]) {
+    b.classList.add("blink");
+    setTimeout(() => { b.classList.remove("blink"); closeMenu(); ack(a === "welcome" ? welcome : a === "about" ? aWin : document.getElementById("theme")); }, 200);
+    return;
+  }
+  closeMenu();
   if (a === "contact") openContact();
   else if (a === "wallpaper") openWp();
   else if (a === "light") setDark(false);
@@ -768,6 +812,30 @@ function closeAbout(){
 window.mfOpenAbout = openAbout;
 aWin.querySelector(".aclose").addEventListener("click", closeAbout);
 aWin.querySelector(".afull").addEventListener("click", () => { location.href = "about.html"; });
+/* traffic lights on every window: red closes, yellow minimizes, green zooms (or minimizes when the window can't get any bigger) */
+const reduceM = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function mini(w, hide){ if (reduceM) { hide(); return; } w.classList.add("mini"); setTimeout(() => { hide(); w.classList.remove("mini"); }, 180); }
+function zoom(w, hide){
+  if (w.classList.contains("zoomed")) w.classList.remove("zoomed");
+  else {
+    const a = w.getBoundingClientRect().width; w.classList.add("zoomed");
+    if (w.getBoundingClientRect().width - a < 24) { w.classList.remove("zoomed"); mini(w, hide); return; }
+  }
+  w.style.translate = ""; w.dataset.dx = 0; w.dataset.dy = 0;
+  if (w === welcome) lockHeights();
+}
+const hideWelcome = () => { const f = welcome.contains(document.activeElement); setDesktop(true); if (f) restore.focus({preventScroll: true}); };
+welcome.querySelector(".wclose").addEventListener("click", hideWelcome);
+welcome.querySelector(".wmin").addEventListener("click", () => mini(welcome, hideWelcome));
+welcome.querySelector(".wzoom").addEventListener("click", () => zoom(welcome, hideWelcome));
+aWin.querySelector(".amin").addEventListener("click", () => mini(aWin, closeAbout));
+const wpWin = wpveil.querySelector(".wpwin"), cWin = veil.querySelector(".cwin");
+wpWin.querySelector(".dmin").addEventListener("click", () => mini(wpWin, closeWp));
+wpWin.querySelector(".dzoom").addEventListener("click", () => zoom(wpWin, closeWp));
+cWin.querySelector(".dmin").addEventListener("click", () => mini(cWin, closeContact));
+cWin.querySelector(".dzoom").addEventListener("click", () => zoom(cWin, closeContact));
+/* the name in the menu bar opens About, like the Apple menu's About This Mac */
+document.getElementById("mname").addEventListener("click", () => { const was = !aWin.hidden; openAbout(); if (was) ack(aWin); });
 document.querySelectorAll('a[href="about.html"]').forEach(a => a.addEventListener("click", e => {
   if (e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || innerWidth <= 700) return;
   e.preventDefault(); openAbout();
@@ -829,6 +897,7 @@ addEventListener("message", e => {
   box.setAttribute("role", "link"); box.tabIndex = 0; box.setAttribute("aria-label", "About Marcin"); box.title = "About Marcin";
   box.addEventListener("click", function(e){
     clearTimeout(go); taps++;
+    box.classList.remove("tap"); void box.offsetWidth; box.classList.add("tap");
     if (taps >= 5) { taps = 0; location.href = "kids/"; return; }
     go = setTimeout(function(){ taps = 0; if (window.mfOpenAbout) window.mfOpenAbout(); else location.href = "about.html"; }, WAIT);
     if (e.pointerType === "touch" || e.pointerType === "pen" || reduce || !hovering) glitch();
