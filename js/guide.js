@@ -73,12 +73,16 @@
 
   /* ---------- steps ---------- */
   function homeSteps() {
+    var road = function () { return first(['#tour .tourbtn', '.dock a[href="road.html"]']); };
     return [
-      { el: function () { return first(['#photo']); }, t: 'Meet Marcin', d: tap + ' my photo for a short video hello.', r: 999 },
-      { el: function () { return first(['#tour .tourbtn']); }, t: 'Take the tour', d: 'Drive my career as one road, stop by stop.' },
-      { el: function () { return first(['#lever']); }, t: 'Pick what you need', d: 'Strategy, product or transformation. The examples below change to match.' },
-      { el: function () { return first(['#cards']); }, t: 'Proof in three lines', d: 'Each card shows the problem, what I did and the result.' + (touch ? ' Swipe for more.' : '') + ' ' + tap + ' See the story for the full version.' },
-      { el: function () { return first(['.dock']); }, t: 'Everything else', d: 'Career timeline, video, portfolio, CV and contact all live here.' }
+      { el: function () { return first(['#photo']); }, t: 'Just saying hi?', d: tap + ' my photo for a short video hello.', r: 999 },
+      { el: function () { return first(['#lever', '#cards']); }, also: function () { return first(['#cards']); }, t: 'Short on time?', d: 'Pick what you need. Each card shows the problem, what I did and the result.' + (touch ? ' Swipe for more.' : '') },
+      { el: function () { return first(['.dock a[href="assets/resume.pdf"]']); }, t: 'Prefer the classic version?', d: 'My CV, as a PDF.' },
+      { el: function () { return first(['.dock a[href="about.html"]']); }, t: 'Want the person behind it?', d: 'Who I am and how I work.' },
+      { el: function () { return first(['.dock a[href="work/timeline.html"]']); }, t: 'Like to explore?', d: 'Every role on one line. Zoom in, filter by skill and open any story.' },
+      { el: function () { return first(['.dock a[href="work/tools.html"]']); }, t: 'Curious what I built?', d: 'Live demos of the AI tools I made.' },
+      { el: road, t: 'Have a few minutes?', d: 'Take the tour and drive my whole career, stop by stop.' },
+      { el: function () { return first(['#conBtn']); }, t: 'Ready to talk?', d: 'LinkedIn or a quick message. Explore in any order you like.' }
     ];
   }
   function timelineSteps() {
@@ -87,7 +91,9 @@
       { el: function () { return first(['.zoom']); }, t: 'Zoom in and out', d: 'Go from the whole career down to one role. Drag or scroll to move along the years.' },
       { el: function () { return first(['#lenses']); }, t: 'Highlight by skill', d: 'Pick a skill to light up the roles behind it.' },
       { el: function () { var o = $('#order'), s = $('#scale'); return (shown(o) && shown(s) && o.parentElement === s.parentElement) ? o.parentElement : first([o]); }, t: 'Change the view', d: touch && !shown($('#scale')) ? 'Flip between newest first and oldest first.' : 'Flip the order, or show each role at its true length.' },
-      { el: function () { return first(['.pm-btn', 'nav.pill.links']); }, t: 'Go further', d: 'Jump to The Road, the video or my CV from here.' }
+      { el: function () { return first(['nav.pill.links a[href="../assets/resume.pdf"]']); }, t: 'Prefer the classic version?', d: 'My CV, as a PDF.' },
+      { el: function () { return first(['nav.pill.links a[href="../road.html"]']); }, t: 'Have a few minutes?', d: 'Drive my whole career on The Road, stop by stop.' },
+      { el: function () { return shown($('nav.pill.links a[href="../road.html"]')) ? null : first(['.pm-btn']); }, t: 'Other ways in', d: 'Open the menu for The Road, the video, my CV and more.' }
     ];
   }
   function roleSteps() {
@@ -103,7 +109,13 @@
   }
 
   /* ---------- the guide ---------- */
-  var catcher, spot, tip, steps = [], idx = 0, raf = 0, active = false, curEl = null, lastFocus = null;
+  var catcher, spot, tip, steps = [], idx = 0, raf = 0, active = false, curEl = null, curAlso = null, lastFocus = null;
+  function rectOf() {
+    var r = curEl.getBoundingClientRect();
+    if (!curAlso || curAlso === curEl || !shown(curAlso)) return r;
+    var b = curAlso.getBoundingClientRect(), L = Math.min(r.left, b.left), T = Math.min(r.top, b.top), R = Math.max(r.right, b.right), B = Math.max(r.bottom, b.bottom);
+    return { left: L, top: T, right: R, bottom: B, width: R - L, height: B - T };
+  }
 
   function build() {
     catcher = document.createElement('div'); catcher.className = 'gd-catch';
@@ -166,9 +178,10 @@
     var s = steps[n];
     curEl = s.el();
     if (!curEl) { close(); return; }
-    var r = curEl.getBoundingClientRect();
+    curAlso = s.also ? s.also() : null;
+    var r = rectOf();
     if (r.top < 60 || r.bottom > innerHeight - 20) {
-      try { curEl.scrollIntoView({ block: r.height > innerHeight * 0.6 ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) { curEl.scrollIntoView(); }
+      try { curEl.scrollIntoView({ block: (curAlso || r.height > innerHeight * 0.6) ? 'start' : 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); } catch (e) { curEl.scrollIntoView(); }
     }
     spot.style.borderRadius = (s.r || 14) + 'px';
     tip.querySelector('.gd-n').textContent = (n + 1) + ' of ' + steps.length;
@@ -185,7 +198,7 @@
 
   function place() {
     if (!curEl) return;
-    var r = curEl.getBoundingClientRect();
+    var r = rectOf();
     var vw = innerWidth, vh = innerHeight, pad = 8;
     var x = Math.max(4, r.left - pad), y = Math.max(4, r.top - pad);
     var w = Math.min(vw - 8, r.right + pad) - x, h = Math.min(vh - 8, r.bottom + pad) - y;
@@ -193,6 +206,10 @@
     spot.style.left = x + 'px'; spot.style.top = y + 'px'; spot.style.width = w + 'px'; spot.style.height = h + 'px';
     var tw = tip.offsetWidth, th = tip.offsetHeight, gap = 14, m = 12;
     var below = vh - (y + h), above = y, tx, ty;
+    if (x + w < vw * 0.3 && vw - (x + w) >= tw + gap + m && w < vw * 0.2) { /* side dock: card to the right */
+      tx = x + w + gap; ty = Math.max(m, Math.min(vh - th - m, y + h / 2 - th / 2));
+      tip.style.left = Math.round(tx) + 'px'; tip.style.top = Math.round(ty) + 'px'; return;
+    }
     if (below >= th + gap + m) ty = y + h + gap;
     else if (above >= th + gap + m) ty = y - gap - th;
     else ty = vh - th - m; /* big spot: sit at the bottom edge */
