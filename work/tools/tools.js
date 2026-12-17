@@ -729,6 +729,18 @@ var CASES=[
         {t:'Career timeline',d:'Every role on one line.',h:'work/timeline.html',i:'line'}],
   ex:'The building blocks',fn:exSite,road:'onstar',
   flow:['The story','Domain','Build with AI','Voice and 3D','Publish','Measure']},
+ {id:'ev',alias:['ev-charging','charging','ev-app'],yr:2026.95,yrs:'Dec 2026',ch:'dig',short:'EV charging app',
+  logos:[{mono:'EV'}],org:'marcinfracz.ai · built solo',
+  title:'EV charging app',tag:'Live',
+  thesis:'A real home-charging question, turned into a product I specified, directed and shipped in one evening.',
+  gap:'EV owners guess what a charge will cost and when it will finish. The rate plan, the charger and the car all change the answer.',
+  role:'Product owner: found the problem, wrote the spec, directed the design through each round and checked the hardware facts myself.',
+  mech:'A phone app built on EPA FuelEconomy.gov data for 1,171 US EV versions, 2022 to 2026. It works out cost, time and miles on DTE rates, picks the cheapest hour, compares EVs with each other and with gas cars, and maps my GM Energy vehicle-to-home setup.',
+  win:'Live the same evening at marcinfracz.ai/ev-charging. It installs on a phone like an app and answers “charge now or wait?” on one screen.',
+  figs:[['1 night','idea to live app'],['1,171','EV versions'],['35','brands']],
+  more:[{t:'Open the app',d:'Live now. On a phone, add it to your Home Screen.',h:'ev-charging/',hot:1,em:'Live',i:'bolt'}],
+  ex:'The app',fn:exEv,road:'onstar',
+  flow:['The question','Spec','EPA data','Design rounds','Check the hardware','Ship']},
  {id:'kit',alias:['tools','more','habits','contact','talk','ai','builder'],yr:2027.1,yrs:'2025–now',ch:'dig',short:'The builder’s kit',
   logos:[{mono:'AI'}],org:'Built with AI agents',
   title:'The builder’s kit',tag:'Live and illustrative',
@@ -754,8 +766,9 @@ function logosHTML(c){return c.logos.map(function(l){if(l.mono)return '<span cla
 var MI={game:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.4 1.8L14.5 14h-5l-1.1 1.3A3 3 0 0 1 3 13.5V12a4 4 0 0 1 4-4z"/><path d="M7.5 10.5v3M6 12h3"/></svg>',
   road:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3L5 21M15 3l4 18M12 5v2M12 11v2M12 17v2"/></svg>',
   play:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>',
+  bolt:'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg>',
   line:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M3 12h18"/><circle cx="7" cy="12" r="2"/><circle cx="13" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>'};
-function moreHTML(c){if(!c.more)return '';var AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';return '<div class="more"><span class="k">Inside this site</span><div class="more-g">'+c.more.map(function(m){return '<a class="more-a'+(m.hot?' hot':'')+'" href="'+ROOT+m.h+'"><span class="more-i">'+(MI[m.i]||'')+'</span><span class="more-t"><b>'+esc(m.t)+(m.hot?'<em>Play</em>':'')+'</b><small>'+esc(m.d)+'</small></span><span class="more-go">'+AR+'</span></a>'}).join('')+'</div></div>'}
+function moreHTML(c){if(!c.more)return '';var AR='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';return '<div class="more"><span class="k">Inside this site</span><div class="more-g">'+c.more.map(function(m){return '<a class="more-a'+(m.hot?' hot':'')+'" href="'+ROOT+m.h+'"><span class="more-i">'+(MI[m.i]||'')+'</span><span class="more-t"><b>'+esc(m.t)+(m.hot?'<em>'+(m.em||'Play')+'</em>':'')+'</b><small>'+esc(m.d)+'</small></span><span class="more-go">'+AR+'</span></a>'}).join('')+'</div></div>'}
 function figsHTML(c){return '<div class="figs">'+c.figs.map(function(f){return '<div class="fig"><b'+(f[0].length>6?' class="lg"':'')+'>'+esc(f[0])+'</b><span>'+esc(f[1])+'</span></div>'}).join('')+'</div>'}
 var ICO={next:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
   back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>',
@@ -787,7 +800,7 @@ function launch(){
     a.addEventListener('focus',function(){hl(i)});a.addEventListener('blur',function(){hl(-1)});
     return a});
   var cards=CASES.map(function(c,i){
-    var li=H('li',{class:c.id==='site'?'wide':(i===N-1?'wide-ph':''),style:'--c:'+CH[c.ch]+';--d:'+del(c)},grid);
+    var li=H('li',{class:N%2&&c.id==='site'?'wide':(N%2&&i===N-1?'wide-ph':''),style:'--c:'+CH[c.ch]+';--d:'+del(c)},grid);
     var a=H('a',{class:'tcard',href:toolHref(c)},li,
       '<span class="tc-th" aria-hidden="true"><span class="tc-s" inert></span></span>'+
       '<span class="tc-b"><span class="tc-m"><i>'+String(i+1).padStart(2,'0')+'</i>'+esc(c.yrs)+'</span><b class="tc-t">'+esc(c.short)+'</b></span>'+
@@ -802,7 +815,7 @@ function launch(){
   /* each card shows its own exhibit, drawn once and held still (no motion inside the cards) */
   reduce=true;
   var W=VW();
-  cards.forEach(function(a,i){var s=$('.tc-s',a);var inner=H('div',{style:'width:'+(CASES[i].id==='site'?Math.round(W*1.15):W)+'px'},s);try{CASES[i].fn(inner,function(){})}catch(e){}});
+  cards.forEach(function(a,i){var s=$('.tc-s',a);var inner=H('div',{style:'width:'+(N%2&&CASES[i].id==='site'?Math.round(W*1.15):W)+'px'},s);try{CASES[i].fn(inner,function(){})}catch(e){}});
   setTimeout(function(){clearTimers()},1200);
   function isWide(li){var cs=getComputedStyle(li);return (cs.gridColumnStart+cs.gridColumnEnd).indexOf('span')>=0}
   function fit(){var base=null;cards.forEach(function(a){var li=a.parentNode;if(!base&&!isWide(li))base=$('.tc-th',a)});
@@ -879,6 +892,26 @@ function exSite(body,setNote){
   function pick(k){rows.forEach(function(r,j){r.classList.toggle('on',j===k)});setNote(NOTE[k])}
   if(!reduce){st.classList.add('grow');var k=0;later(function(){every(function(){pick(k);k=(k+1)%L.length},2200);pick(0)},1100)}
   else pick(3);
+}
+
+/* ================= EV charging app (Dec 17 draft): the live app's five screens in a phone ================= */
+function exEv(body,setNote){
+  var T=[['charge','Charge','Cost, time and miles for tonight’s charge, at the DTE off-peak rate.'],
+         ['curves','Curves','Fast charging versus home charging, on the same scale.'],
+         ['when','When','Each hour of the day, so the cheapest start is easy to see.'],
+         ['compare','Compare','Any two of 1,171 EV versions side by side, or an EV against a gas car.'],
+         ['home','Home','My GM Energy vehicle-to-home setup: the car charges, and in a blackout it powers the house.']];
+  var w=H('div',{class:'evx'},body),ph=H('div',{class:'evx-ph'},w),im=H('img',{alt:'',src:ROOT+'assets/portfolio/ev/charge.webp',width:'585',height:'1266',decoding:'async'},ph);
+  var side=H('div',{class:'evx-s'},w),tb=H('div',{class:'evx-t',role:'group','aria-label':'Screens'},side),bs=[];
+  T.forEach(function(t,i){var b=H('button',{type:'button','aria-pressed':String(i===0)},tb,esc(t[1]));bs.push(b);b.onclick=function(){stop();show(i)}});
+  var cap=H('p',{class:'evx-c'},side,'');
+  H('a',{class:'evx-go',href:ROOT+'ev-charging/',target:'_blank',rel:'noopener'},side,'Open the live app');
+  T.forEach(function(t){var p=new Image();p.src=ROOT+'assets/portfolio/ev/'+t[0]+'.webp'});
+  var k=0,tm=null;
+  function show(i){k=i;im.src=ROOT+'assets/portfolio/ev/'+T[i][0]+'.webp';bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});cap.textContent=T[i][2]}
+  function stop(){if(tm){clearInterval(tm);tm=null}}
+  show(0);setNote('Screens from the live app. It does not connect to the car yet: that is on the roadmap. Some battery sizes are estimated.');
+  if(!reduce)tm=every(function(){show((k+1)%T.length)},3200);
 }
 
 })();
