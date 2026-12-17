@@ -389,6 +389,53 @@
   .bk-row .track i{display:block;height:100%;border-radius:99px;background:var(--green2)}
   .bk-row b{text-align:right;font-size:14.5px;white-space:nowrap}
 
+  /* Settings: charger picker, installed amps, share */
+  #openChargers{margin-top:0}
+  #openChargers>span:first-child{flex:1;min-width:0}
+  #ampsChips button{padding:7px 15px;min-height:40px}
+  #ampsChips button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  #powerNote{color:var(--muted);font-size:13px}
+  #sheet-chargers{z-index:42}
+  .backbtn{color:var(--green);font-weight:800;font-size:13.5px;padding:6px 2px;min-height:36px;margin:-4px 0 4px}
+  .qmerit{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:11px 14px;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.5;margin:12px 0 2px}
+  .qmerit b{color:var(--ink)}
+  .ch-group{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--faint);margin:22px 2px 2px}
+  #chargerList .opt>span:nth-child(2){flex:1;min-width:0}
+  #chargerList .tick{width:18px;flex:none;color:var(--green);font-weight:800;text-align:center}
+  #shareDesc{color:var(--muted);font-size:13px}
+  .share-qr{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 16px 13px;margin-top:12px;text-align:center}
+  .share-qr canvas{display:block;width:min(272px,100%);height:auto;margin:0 auto}
+  #shareUrl{color:#5c635e;font-size:11.5px;font-weight:700;word-break:break-all;margin:11px 2px 0;line-height:1.45}
+  .share-main{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;min-height:52px;border-radius:14px;background:var(--green);color:#fff;font-weight:800;font-size:15.5px;margin-top:12px}
+  html[data-theme="dark"] .share-main{color:#0c1712}
+  .share-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .share-row button{display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border:1px solid var(--line);background:var(--panel);border-radius:13px;font-weight:800;font-size:13.5px;padding:0 8px}
+  .share-row button svg,.share-main svg{flex:none}
+  #shareStatus{min-height:19px;text-align:center;color:var(--green);font-size:12.5px;font-weight:700;margin:8px 0 0}
+  .home-note{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:15px 17px;margin-top:22px}
+  .home-note .t{font-weight:800;font-size:15px;letter-spacing:-.01em}
+  .home-note .d{color:var(--muted);font-size:13px;font-weight:500;line-height:1.6;margin-top:4px}
+
+  #openPlans{margin-top:0}
+  #openPlans>span:first-child{flex:1;min-width:0}
+  #sheet-plans{z-index:42}
+  #planList .opt>span:nth-child(2){flex:1;min-width:0}
+  #planList .tick{width:18px;flex:none;color:var(--green);font-weight:800;text-align:center}
+  .nowchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;color:var(--ink);margin-bottom:8px}
+  .nowchip i{width:8px;height:8px;border-radius:50%;background:var(--green2);flex:none}
+  .nowchip.peak i{background:var(--amber)}
+  .raterow{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:3px 15px;margin-top:8px}
+  .raterow span{color:var(--muted);font-size:13.5px;font-weight:700;flex:1;min-width:0}
+  .raterow input{width:84px;background:none;border:0;color:var(--ink);font:inherit;font-weight:800;font-size:16px;text-align:right;min-height:46px;outline:none}
+  .raterow em{font-style:normal;color:var(--faint);font-size:12px;font-weight:700}
+  .hourrow{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .hourrow label{color:var(--faint);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .hourrow select{margin-top:5px}
+  #customPlan .seg{margin-top:8px}
+  #customPlan .seg button{min-height:44px;font-size:13.5px;padding:4px 6px}
+  #habit button{font-size:13px;padding:4px 4px}
+  .plan-empty{color:var(--muted);font-size:13.5px;font-weight:600;padding:22px 4px;line-height:1.6}
+
   #widget{display:none}
   html[data-hatch-view="widget"] #app,html[data-hatch-view="widget"] nav,html[data-hatch-view="widget"] .sheet,html[data-hatch-view="widget"] #sheet-cars,html[data-hatch-view="widget"] .scrim{display:none}
   html[data-hatch-view="widget"] #widget{display:flex;flex-direction:column;justify-content:center;height:100dvh;padding:16px 24px 12px;overflow:hidden;color:#171a18}
@@ -526,7 +573,7 @@
       <div class="fine" id="aFine"></div>
     </div>
     <div class="alt" id="altBox"></div>
-    <p class="note charge-note">Cost is priced minute by minute across the real session, so a charge that runs through DTE peak pays peak for those minutes only. kWh from the wall includes charging losses; kWh into the battery is what the pack keeps.</p>
+    <p class="note charge-note">Cost is priced minute by minute across the real session, so a charge that runs through peak hours pays peak for those minutes only. kWh from the wall includes charging losses; kWh into the battery is what the pack keeps.</p>
     </div>
   </section>
 
@@ -556,7 +603,7 @@
     </div>
     <div class="legend">
       <span><i style="background:var(--green2)"></i>Cheapest</span>
-      <span><i style="background:var(--amber)"></i>Runs into peak</span>
+      <span><i style="background:var(--amber)"></i>Expensive start</span>
       <span id="nowLegend"></span>
     </div>
     <div class="answer">
@@ -569,7 +616,7 @@
     </div>
     <p class="label" id="planLabel">DTE today</p>
     <div class="card" id="windows" style="margin-top:0"></div>
-    <p class="note">All-in ¢/kWh — DTE rate + fuel charge, surcharges and 4% tax. Fixed monthly charges left out.</p>
+    <p class="note" id="planNote"></p>
   </section>
 
   <!-- COMPARE -->
@@ -594,7 +641,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span class="sum" id="compareCtlSummary">—</span><span class="chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
     </button>
     <div class="ctlpanel" id="compareCtl" hidden>
-      <p class="note">The home session below uses the Charge sliders, the selected DTE plan and each car's own onboard charger limit — the slower of the charger and the car. Change any of it here:</p>
+      <p class="note">The home session below uses the Charge sliders, the selected utility plan and each car's own onboard charger limit — the slower of the charger and the car. Change any of it here:</p>
       <div class="ctl-actions">
         <button id="goCharge">Charge sliders</button>
         <button data-settings>Plan &amp; charger</button>
@@ -638,12 +685,15 @@
   <!-- HOME -->
   <section class="screen" id="s-home">
     <h1 class="screen-title">Home system</h1>
-    <p class="screen-sub">Charges the car. In a blackout, the car powers the house.</p>
+    <p class="screen-sub" id="homeSub">Charges the car. In a blackout, the car powers the house.</p>
     <div id="flow"></div>
-    <p class="label" style="margin-top:28px">If the power goes out</p>
-    <div class="ctl-head" style="margin-top:0"><span style="color:var(--muted);font-size:13.5px;font-weight:700">Optiq battery · keeps 20% to drive</span><output id="oBackup">80%</output></div>
-    <input type="range" class="thin" id="backupSoc" min="25" max="100" step="1" value="80" aria-label="Optiq battery for backup">
-    <div id="backupBars"></div>
+    <div id="backupSection">
+      <p class="label" style="margin-top:28px">If the power goes out</p>
+      <div class="ctl-head" style="margin-top:0"><span style="color:var(--muted);font-size:13.5px;font-weight:700">Optiq battery · keeps 20% to drive</span><output id="oBackup">80%</output></div>
+      <input type="range" class="thin" id="backupSoc" min="25" max="100" step="1" value="80" aria-label="Optiq battery for backup">
+      <div id="backupBars"></div>
+    </div>
+    <div id="homeNote"></div>
 
     <details>
       <summary>Where the data comes from</summary>
@@ -655,8 +705,10 @@
         <li><b>Curves:</b> Rivian curves are calibrated to EVKX measured 10–80% times for that pack. Everything else is modeled from peak power and platform shape (flat 800V, normal, or steep taper), and labeled as modeled. Real sessions depend on battery temperature and the station.</li>
         <li><b>Home charging:</b> wall energy comes from EPA consumption, so losses are already in the cost. Full speed to 90%, then a taper to 100%. Priced minute by minute, so a charge crossing 3 or 7 p.m. pays both rates. kWh from the wall includes charging losses; kWh into the battery is what the pack keeps.</li>
         <li><b>Cold:</b> range from Recurrent's study of 59,000+ U.S. EVs — about 78% of best range at 32°F, 69% at 20°F. Cold cuts the miles you get, not the kWh you buy.</li>
-        <li><b>Snapshot:</b> gas and 31°F weather checked Dec 16, 2026; DTE rates as published then. The clock is live. Standard DTE Time of Day 3–7 p.m. assumed — change it in settings.</li>
+        <li><b>Utility plans:</b> a December 2026 snapshot of published residential EV and time-of-use tariffs — DTE (all-in with fuel, surcharges and 4% tax), Consumers Energy Smart Hours (surcharges and fuel in, before tax), PG&amp;E EV2-A (Schedule EV2 total bundled, Jun 1, 2026), SCE TOU-D-PRIME (SCE's rounded published totals, Oct 1, 2026), SDG&amp;E EV-TOU-5 (total rates, Aug 1, 2026), ComEd Time of Day (supply + delivery, before monthly adjustments and tax), Xcel Colorado RE-TOU (riders in, before city fees and tax), Xcel Minnesota Time of Use (energy charge only, before fuel and riders), APS TOU-E (tariff energy, before adjustors), SRP E-28 (published totals, Nov 2026 cycle), Duke Energy Carolinas and Progress EV overnight pilots in North Carolina (base energy, before fuel and riders), Georgia Power Overnight Advantage TOU-OA-15 (energy + fuel + riders, before franchise fee and tax), FPL EVolution Home RS-2EV (charger kWh only; the $27–36 monthly program charge is not in a session), and Dominion Virginia Off-Peak Plan 1G (Dominion's posted all-in prices, before tax). Each plan in Settings says exactly what its cents include. Fixed monthly charges are left out everywhere, weekday holidays are priced as weekdays, and rates change — your bill is the final word. Con Edison and Austin Energy are not listed: Con Ed publishes delivery only with market supply on top, and Austin's time-of-use rate is a 100-meter pilot. Use Custom plan for those, or anywhere else.</li>
+        <li><b>Snapshot:</b> gas and 31°F weather checked Dec 16, 2026; utility rates as published then. The clock is live, in the selected utility's time zone. DTE Time of Day 3–7 p.m. is the default — change it in settings.</li>
         <li><b>Brand marks:</b> monochrome line versions of the real emblems — Simple Icons, Cardog Icons and Wikimedia Commons artwork, with the Fisker badge redrawn in line form from the Wikimedia original. Lucid is its wide wordmark and Dodge its twin stripes, the marks those brands put on the cars. Trademarks belong to their owners; nothing here is endorsed by them.</li>
+        <li><b>Home chargers:</b> max amps are the manufacturers' figures, checked Dec 16, 2026 — Tesla, Rivian and Ford Connected 48 A, Ford Charge Station Pro and GM PowerShift 80 A, ChargePoint and Autel 50 A, Grizzl-E 40 A. Installed amps is yours to set, because the same charger derates on a smaller breaker; the breaker shown is amps × 1.25 rounded up to a standard size, and a plug-in NEMA 14-50 caps at 40 A. Qmerit is an installer network, not a charger brand, so it isn't in the list — pick the charger they installed.</li>
         <li><b>Not connected to the car yet.</b> Set the battery slider yourself; live state of charge is next.</li>
       </ul>
       <p>
@@ -666,6 +718,20 @@
         <a href="https://www.cadillac.com/electric/preceding-year/escalade-iq" target="_blank" rel="noopener">Cadillac Escalade IQ trims</a> ·
         <a href="https://www.dteenergy.com/us/en/residential/service-request/pricing/rate-options/residential-pricing-options.html" target="_blank" rel="noopener">DTE pricing</a> ·
         <a href="https://greencalculus.com/data/dte-energy-electricity-rates/" target="_blank" rel="noopener">DTE all-in rates</a> ·
+        <a href="https://www.consumersenergy.com/residential/account-and-billing/rates/smart-hours" target="_blank" rel="noopener">Consumers Smart Hours</a> ·
+        <a href="https://wattsandbtus.com/kilowatt-watch/peak-hours-pge" target="_blank" rel="noopener">PG&amp;E EV2-A</a> ·
+        <a href="https://wattsandbtus.com/kilowatt-watch/peak-hours-sce" target="_blank" rel="noopener">SCE PRIME</a> ·
+        <a href="https://wattsandbtus.com/kilowatt-watch/peak-hours-sdge" target="_blank" rel="noopener">SDG&amp;E EV-TOU-5</a> ·
+        <a href="https://sunprintsolar.com/comed-time-of-day-vs-hourly-pricing" target="_blank" rel="noopener">ComEd Time of Day</a> ·
+        <a href="https://greencalculus.com/data/xcel-energy-colorado-electricity-rates/" target="_blank" rel="noopener">Xcel Colorado</a> ·
+        <a href="https://greencalculus.com/data/xcel-energy-minnesota-electricity-rates/" target="_blank" rel="noopener">Xcel Minnesota</a> ·
+        <a href="https://greencalculus.com/data/aps-electricity-rates/" target="_blank" rel="noopener">APS</a> ·
+        <a href="https://wattsandbtus.com/kilowatt-watch/peak-hours-srp" target="_blank" rel="noopener">SRP E-28</a> ·
+        <a href="https://wattsandbtus.com/kilowatt-watch/peak-hours-duke-energy-carolinas" target="_blank" rel="noopener">Duke Carolinas</a> ·
+        <a href="https://wattsandbtus.com/kilowatt-watch/peak-hours-duke-energy-progress" target="_blank" rel="noopener">Duke Progress</a> ·
+        <a href="https://www.georgiapower.com/content/dam/georgia-power/pdfs/tariffs/tou-oa.pdf" target="_blank" rel="noopener">Georgia Power tariff</a> ·
+        <a href="https://www.fpl.com/electric-vehicles/for-drivers/evolution-home/charges.html" target="_blank" rel="noopener">FPL EVolution</a> ·
+        <a href="https://energycompany.com/learn/dominion-energy-virginia-ev-rates" target="_blank" rel="noopener">Dominion 1G</a> ·
         <a href="https://gasprices.aaa.com/?lt&amp;state=MI" target="_blank" rel="noopener">AAA gas prices</a> ·
         <a href="https://gmenergy.gm.com/vehicle-to-home/gm-energy-v2h-bundle" target="_blank" rel="noopener">GM Energy V2H</a> ·
         <a href="https://ev.guru/en-us/magazine/ev-winter-range-cold-weather-tips-2026/" target="_blank" rel="noopener">Winter range study</a>
@@ -739,27 +805,111 @@
   <div class="ctl-head"><p class="label">Outside</p><output id="oTemp">31°F</output></div>
   <input type="range" class="thin" id="temp" min="0" max="90" step="1" value="31" aria-label="Outside temperature">
   <p class="note" style="margin-top:4px">31°F when checked Dec 16, 2026. Cold cuts range, not charge time much.</p>
-  <p class="label">DTE plan</p>
-  <select id="planSel" aria-label="DTE plan">
-    <option value="tod37">Time of Day 3–7 p.m. (standard)</option>
-    <option value="tod117">Time of Day 11 a.m.–7 p.m.</option>
-    <option value="overnight">Overnight Savers · 1–7 a.m. cheapest</option>
-  </select>
-  <p class="label">Home charger</p>
-  <div class="seg" id="powers">
-    <button data-p="7.7">7.7 kW<small>32 A cord</small></button>
-    <button data-p="11.5">11.5 kW<small>48 A</small></button>
-    <button data-p="19.2" class="on">19.2 kW<small>100 A circuit</small></button>
+  <p class="label">Utility plan</p>
+  <button class="pickrow" id="openPlans" aria-haspopup="dialog">
+    <span><span class="t" id="planName">—</span><br><span class="d" id="planMeta">—</span></span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+  </button>
+  <div class="charger" id="planInfo"></div>
+  <div id="customPlan" hidden>
+    <p class="mini-label">Your rates</p>
+    <div class="seg" id="customMode">
+      <button data-m="flat">Flat rate</button>
+      <button data-m="tou">Peak / off-peak</button>
+    </div>
+    <div id="customFlatWrap">
+      <div class="raterow"><span>Every hour</span><input type="number" id="cpFlat" min="0" max="300" step="0.1" inputmode="decimal" aria-label="Flat rate, cents per kilowatt hour"><em>¢/kWh</em></div>
+    </div>
+    <div id="customTouWrap">
+      <div class="raterow"><span>Off-peak</span><input type="number" id="cpOff" min="0" max="300" step="0.1" inputmode="decimal" aria-label="Off-peak rate, cents per kilowatt hour"><em>¢/kWh</em></div>
+      <div id="cpPeakWrap">
+        <div class="raterow"><span>Peak</span><input type="number" id="cpPeak" min="0" max="300" step="0.1" inputmode="decimal" aria-label="Peak rate, cents per kilowatt hour"><em>¢/kWh</em></div>
+      </div>
+      <div class="seg" id="customSeasonal">
+        <button data-s="0">Same all year</button>
+        <button data-s="1">Summer / winter peak</button>
+      </div>
+      <div id="cpSeasonalWrap" hidden>
+        <div class="raterow"><span>Summer peak · Jun–Sep</span><input type="number" id="cpSummerPeak" min="0" max="300" step="0.1" inputmode="decimal" aria-label="Summer peak rate, cents per kilowatt hour"><em>¢/kWh</em></div>
+        <div class="raterow"><span>Winter peak · Oct–May</span><input type="number" id="cpWinterPeak" min="0" max="300" step="0.1" inputmode="decimal" aria-label="Winter peak rate, cents per kilowatt hour"><em>¢/kWh</em></div>
+      </div>
+      <div class="hourrow">
+        <label>Peak starts<select id="cpStart" aria-label="Peak start hour"></select></label>
+        <label>Peak ends<select id="cpEnd" aria-label="Peak end hour"></select></label>
+      </div>
+      <div class="seg" id="customDays">
+        <button data-d="wd">Weekdays only</button>
+        <button data-d="all">Every day</button>
+      </div>
+      <p class="note">Off-peak is every hour outside the peak window. Read the cents off your bill or tariff — include fuel and riders if you want the all-in price.</p>
+    </div>
   </div>
+  <p class="label">Home charger</p>
+  <button class="pickrow" id="openChargers" aria-haspopup="dialog">
+    <span><span class="t" id="chargerName">—</span><br><span class="d" id="chargerMeta">—</span></span>
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
+  </button>
   <div class="charger" id="chargerInfo"></div>
+  <div class="ctl-head"><p class="label">Installed amps</p><output id="oAmps">80 A</output></div>
+  <div class="chips" id="ampsChips" style="margin-top:8px"></div>
+  <div id="customAmpsWrap" hidden>
+    <input type="range" class="thin" id="customAmps" min="12" max="80" step="1" value="48" aria-label="Custom charger amps at 240 volts">
+    <div class="ticks"><span style="left:0">12 A</span><span style="left:29.4%">32</span><span style="left:52.9%">48</span><span style="left:100%">80 A</span></div>
+  </div>
+  <p class="note" id="ampsNote"></p>
   <p class="note" id="powerNote"></p>
+
+  <p class="label" style="margin-top:30px">Share</p>
+  <div class="seg" id="shareSeg">
+    <button data-share="app" class="on">App<small>Just the app</small></button>
+    <button data-share="setup">This setup<small>Car + session</small></button>
+  </div>
+  <p class="note" id="shareDesc"></p>
+  <div class="share-qr">
+    <canvas id="shareQr" role="img" aria-label="QR code for the EV Charging app"></canvas>
+    <p id="shareUrl"></p>
+  </div>
+  <button class="share-main" id="shareBtn">
+    <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 6.5 12 2.5l4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span id="shareBtnText">Share app</span>
+  </button>
+  <div class="share-row">
+    <button id="copyLinkBtn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copyLinkText">Copy link</span>
+    </button>
+    <button id="downloadQrBtn">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19h16"/></svg>Download QR
+    </button>
+  </div>
+  <p id="shareStatus" aria-live="polite"></p>
   <div id="installBox" hidden>
     <p class="label">App</p>
     <button class="installbtn" id="installBtn">Install EV Charging</button>
     <p class="note" id="installNote">Its own icon in your app list, full screen, no browser bars.</p>
   </div>
 </div>
+<div class="sheet" id="sheet-chargers" role="dialog" aria-label="Choose a home charger">
+  <div class="grab"></div>
+  <button class="backbtn" id="chargersBack">‹ Settings</button>
+  <h2>Home charger</h2>
+  <p class="sub">Pick what's on the wall. Installed amps comes next — the same charger runs slower on a smaller breaker.</p>
+  <p class="qmerit"><b>Had a Qmerit install?</b> Qmerit installs these; pick the charger they installed.</p>
+  <div id="chargerList"></div>
+</div>
+<div class="sheet" id="sheet-plans" role="dialog" aria-label="Choose a utility plan">
+  <div class="grab"></div>
+  <button class="backbtn" id="plansBack">‹ Settings</button>
+  <h2>Utility plan</h2>
+  <p class="sub">Published EV and time-of-use rates, December 2026. Not here? Custom plan at the bottom works anywhere.</p>
+  <input class="search" id="planSearch" type="search" placeholder="Search — PG&amp;E, Duke, Michigan…" aria-label="Search utility plans">
+  <div id="planList"></div>
+</div>
 
+<script>
+/* QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase,
+   MIT license (qrcode-generator 1.4.4). Embedded so the share QR is
+   drawn in the page: no QR service, works offline. */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,(function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1}))},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(n*r,o*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)};
+</script>
 <script>
 (function(){
   "use strict";
@@ -868,12 +1018,139 @@
   var CARS=RAW.map(makeCar);
   function findCar(y,make,model){return CARS.filter(function(c){return c.year===y&&c.make===make&&c.model===model})[0]}
 
-  var PLANS={
-    tod37:{name:"Time of Day 3–7 p.m.",summer:[6,7,8,9],rates:{off:{winter:21.54,summer:21.54},peak:{winter:23.15,summer:27.24}}},
-    tod117:{name:"Time of Day 11 a.m.–7 p.m.",summer:[6,7,8,9,10],rates:{off:{winter:17.98,summer:18.20},peak:{winter:26.43,summer:28.94}}},
-    overnight:{name:"Overnight Savers",summer:[6,7,8,9],rates:{super:{winter:14.85,summer:14.85},off:{winter:18.66,summer:28.56},peak:{winter:22.16,summer:38.66}}}
-  };
-  var TIER={super:"Super off-peak",off:"Off-peak",peak:"Peak"};
+  /* Utility plans, December 2026 snapshot. A season is months plus the
+     periods of a weekday and a weekend day; a period is
+     [start hour, end hour, label, cents/kWh, kind], and an end at or
+     before the start wraps past midnight. Every day is covered exactly.
+     DTE keeps its original pre-tax cents and 4% tax, so Marcin's numbers
+     do not move. Everywhere else the cents are as published and "basis"
+     says what they include; fixed monthly charges are never in a session,
+     and weekday holidays price as weekdays. */
+  var PLAN_LIST=[
+   {id:"tod37",group:"Michigan",utility:"DTE",name:"Time of Day 3–7 p.m.",state:"MI",tz:"America/Detroit",tax:TAX,
+    peak:"Peak 3–7 PM weekdays",basis:"All-in · fuel, surcharges + 4% tax",
+    source:"DTE standard Time of Day, all-in rates as published Dec 2026. The default.",
+    seasons:[
+     {m:[6,7,8,9],n:"Summer",wd:[[15,19,"Peak",27.24,"peak"],[19,15,"Off-peak",21.54,"off"]],we:[[0,24,"Off-peak",21.54,"off"]]},
+     {m:[1,2,3,4,5,10,11,12],n:"Winter",wd:[[15,19,"Peak",23.15,"peak"],[19,15,"Off-peak",21.54,"off"]],we:[[0,24,"Off-peak",21.54,"off"]]}]},
+   {id:"tod117",group:"Michigan",utility:"DTE",name:"Time of Day 11 a.m.–7 p.m.",state:"MI",tz:"America/Detroit",tax:TAX,
+    peak:"Peak 11 AM–7 PM weekdays",basis:"All-in · fuel, surcharges + 4% tax",
+    source:"DTE Time of Day 11 a.m.–7 p.m., all-in rates as published Dec 2026.",
+    seasons:[
+     {m:[6,7,8,9,10],n:"Summer",wd:[[11,19,"Peak",28.94,"peak"],[19,11,"Off-peak",18.20,"off"]],we:[[0,24,"Off-peak",18.20,"off"]]},
+     {m:[1,2,3,4,5,11,12],n:"Winter",wd:[[11,19,"Peak",26.43,"peak"],[19,11,"Off-peak",17.98,"off"]],we:[[0,24,"Off-peak",17.98,"off"]]}]},
+   {id:"overnight",group:"Michigan",utility:"DTE",name:"Overnight Savers",state:"MI",tz:"America/Detroit",tax:TAX,
+    peak:"Super off-peak 1–7 AM daily",basis:"All-in · fuel, surcharges + 4% tax",
+    source:"DTE Overnight Savers, all-in rates as published Dec 2026.",
+    seasons:[
+     {m:[6,7,8,9],n:"Summer",wd:[[1,7,"Super off-peak",14.85,"super"],[7,15,"Off-peak",28.56,"off"],[15,19,"Peak",38.66,"peak"],[19,1,"Off-peak",28.56,"off"]],
+      we:[[1,7,"Super off-peak",14.85,"super"],[7,1,"Off-peak",28.56,"off"]]},
+     {m:[1,2,3,4,5,10,11,12],n:"Winter",wd:[[1,7,"Super off-peak",14.85,"super"],[7,15,"Off-peak",18.66,"off"],[15,19,"Peak",22.16,"peak"],[19,1,"Off-peak",18.66,"off"]],
+      we:[[1,7,"Super off-peak",14.85,"super"],[7,1,"Off-peak",18.66,"off"]]}]},
+   {id:"consumers-smart",group:"Michigan",utility:"Consumers Energy",name:"Smart Hours",state:"MI",tz:"America/Detroit",
+    peak:"Peak 2–7 PM weekdays",basis:"Surcharges + fuel in · before tax",
+    source:"Consumers Energy Rate RSH, rate book read Nov 2026: distribution, every surcharge and the fuel factor in. The utility page's 24.5/19.7¢ summer figures leave those out.",
+    seasons:[
+     {m:[6,7,8,9],n:"Summer",wd:[[14,19,"Peak",27.42,"peak"],[19,14,"Off-peak",22.63,"off"]],we:[[0,24,"Off-peak",22.63,"off"]]},
+     {m:[1,2,3,4,5,10,11,12],n:"Winter",wd:[[14,19,"Peak",21.87,"peak"],[19,14,"Off-peak",20.27,"off"]],we:[[0,24,"Off-peak",20.27,"off"]]}]},
+
+   {id:"pge-ev2a",group:"California",utility:"PG&E",name:"EV2-A",state:"CA",tz:"America/Los_Angeles",
+    peak:"Peak 4–9 PM daily",basis:"Bundled total · before tax",
+    source:"PG&E Schedule EV2 total bundled rates, effective Jun 1, 2026. Part-peak 3–4 p.m. and 9 p.m.–midnight, every day.",
+    seasons:[
+     {m:[6,7,8,9],n:"Summer",wd:[[0,15,"Off-peak",22.558,"off"],[15,16,"Part-peak",42.760,"part"],[16,21,"Peak",53.809,"peak"],[21,24,"Part-peak",42.760,"part"]]},
+     {m:[1,2,3,4,5,10,11,12],n:"Winter",wd:[[0,15,"Off-peak",22.558,"off"],[15,16,"Part-peak",39.428,"part"],[16,21,"Peak",41.099,"peak"],[21,24,"Part-peak",39.428,"part"]]}]},
+   {id:"sce-prime",group:"California",utility:"SCE",name:"TOU-D-PRIME",state:"CA",tz:"America/Los_Angeles",
+    peak:"Peak 4–9 PM · winter midday cheapest",basis:"SCE published total, rounded · before tax",
+    source:"Southern California Edison TOU-D-PRIME as SCE lists it, Oct 1, 2026, whole cents. Winter super off-peak is 8 a.m.–4 p.m.",
+    seasons:[
+     {m:[6,7,8,9],n:"Summer",wd:[[16,21,"Peak",61,"peak"],[21,16,"Off-peak",26,"off"]],
+      we:[[16,21,"Mid-peak",39,"part"],[21,16,"Off-peak",26,"off"]]},
+     {m:[1,2,3,4,5,10,11,12],n:"Winter",wd:[[8,16,"Super off-peak",24,"super"],[16,21,"Mid-peak",45,"part"],[21,8,"Off-peak",30,"off"]]}]},
+   {id:"sdge-ev-tou-5",group:"California",utility:"SDG&E",name:"EV-TOU-5",state:"CA",tz:"America/Los_Angeles",
+    peak:"Super off-peak overnight · peak 4–9 PM",basis:"Total rates · before tax",
+    source:"SDG&E Schedule EV-TOU-5 total rates, effective Aug 1, 2026. Weekday super off-peak midnight–6 a.m. and 10 a.m.–2 p.m.; weekends until 2 p.m.",
+    seasons:[
+     {m:[6,7,8,9,10],n:"Summer",
+      wd:[[0,6,"Super off-peak",13.09,"super"],[6,10,"Off-peak",49.627,"off"],[10,14,"Super off-peak",13.09,"super"],[14,16,"Off-peak",49.627,"off"],[16,21,"Peak",80.205,"peak"],[21,24,"Off-peak",49.627,"off"]],
+      we:[[0,14,"Super off-peak",13.09,"super"],[14,16,"Off-peak",49.627,"off"],[16,21,"Peak",80.205,"peak"],[21,24,"Off-peak",49.627,"off"]]},
+     {m:[1,2,3,4,5,11,12],n:"Winter",
+      wd:[[0,6,"Super off-peak",12.332,"super"],[6,10,"Off-peak",46.566,"off"],[10,14,"Super off-peak",12.332,"super"],[14,16,"Off-peak",46.566,"off"],[16,21,"Peak",52.383,"peak"],[21,24,"Off-peak",46.566,"off"]],
+      we:[[0,14,"Super off-peak",12.332,"super"],[14,16,"Off-peak",46.566,"off"],[16,21,"Peak",52.383,"peak"],[21,24,"Off-peak",46.566,"off"]]}]},
+
+   {id:"comed-tod",group:"Midwest",utility:"ComEd",name:"Time of Day",state:"IL",tz:"America/Chicago",
+    peak:"Peak 1–7 PM daily · overnight cheapest",basis:"Supply + delivery · before monthly adjustments/tax",
+    source:"ComEd Rate BEST supply plus time-of-day delivery, single-family home without electric heat: Oct 2026–May 2027 and summer 2026 prices. Monthly adjustments move the bill and are not in these cents. Hourly Pricing moves with the market and is not listed.",
+    seasons:[
+     {m:[6,7,8,9],n:"Summer",wd:[[6,13,"Morning",10.13,"off"],[13,19,"Peak",30.34,"peak"],[19,21,"Evening",11.86,"part"],[21,6,"Overnight",8.05,"super"]]},
+     {m:[1,2,3,4,5,10,11,12],n:"Winter",wd:[[6,13,"Morning",11.17,"off"],[13,19,"Peak",28.60,"peak"],[19,21,"Evening",12.24,"part"],[21,6,"Overnight",8.78,"super"]]}]},
+   {id:"xcel-mn",group:"Midwest",utility:"Xcel Energy",name:"Time of Use · Minnesota",state:"MN",tz:"America/Chicago",
+    peak:"Peak 6–9 PM weekdays",basis:"Energy charge only · before fuel/riders/tax",
+    source:"Xcel Minnesota rate book energy charges from Oct 1, 2026. Fuel, riders and the interim surcharge sit on top, so a real bill is higher.",
+    seasons:[
+     {m:[6,7,8,9],n:"Summer",wd:[[0,6,"Off-peak",7.479,"super"],[6,18,"Mid-peak",13.468,"part"],[18,21,"Peak",21.329,"peak"],[21,24,"Mid-peak",13.468,"part"]],
+      we:[[0,6,"Off-peak",7.479,"super"],[6,24,"Mid-peak",13.468,"part"]]},
+     {m:[1,2,3,4,5,10,11,12],n:"Winter",wd:[[0,6,"Off-peak",7.479,"super"],[6,18,"Mid-peak",11.485,"part"],[18,21,"Peak",17.314,"peak"],[21,24,"Mid-peak",11.485,"part"]],
+      we:[[0,6,"Off-peak",7.479,"super"],[6,24,"Mid-peak",11.485,"part"]]}]},
+
+   {id:"xcel-co",group:"West",utility:"Xcel Energy",name:"RE-TOU · Colorado",state:"CO",tz:"America/Denver",
+    peak:"Peak 5–9 PM weekdays",basis:"Riders in · before city fees/tax",
+    source:"Xcel Colorado RE-TOU with every rider, prices from Oct 19, 2026.",
+    seasons:[
+     {m:[6,7,8,9],n:"Summer",wd:[[17,21,"Peak",36.44,"peak"],[21,17,"Off-peak",14.50,"off"]],we:[[0,24,"Off-peak",14.50,"off"]]},
+     {m:[1,2,3,4,5,10,11,12],n:"Winter",wd:[[17,21,"Peak",31.56,"peak"],[21,17,"Off-peak",12.72,"off"]],we:[[0,24,"Off-peak",12.72,"off"]]}]},
+   {id:"aps-tou-e",group:"West",utility:"APS",name:"Time-of-Use 4–7 p.m.",state:"AZ",tz:"America/Phoenix",
+    peak:"Peak 4–7 PM weekdays",basis:"Tariff energy · before adjustors/tax",
+    source:"APS Rate Schedule TOU-E bundled energy prices in force since Mar 8, 2024, before adjustment schedules. Winter weekday super off-peak 10 a.m.–3 p.m.",
+    seasons:[
+     {m:[5,6,7,8,9,10],n:"Summer",wd:[[16,19,"Peak",34.396,"peak"],[19,16,"Off-peak",12.345,"off"]],we:[[0,24,"Off-peak",12.345,"off"]]},
+     {m:[1,2,3,4,11,12],n:"Winter",wd:[[10,15,"Super off-peak",3.495,"super"],[15,16,"Off-peak",12.351,"off"],[16,19,"Peak",32.543,"peak"],[19,10,"Off-peak",12.351,"off"]],
+      we:[[0,24,"Off-peak",12.351,"off"]]}]},
+   {id:"srp-e28",group:"West",utility:"SRP",name:"Conserve 6–9 p.m. E-28",state:"AZ",tz:"America/Phoenix",
+    peak:"Cheapest 8 AM–3 PM · peak 6–9 PM weekdays",basis:"Published totals · before tax",
+    source:"SRP Standard Electric Price Plans, November 2026 billing cycle. Three seasons; July and August weekday evenings are the expensive ones.",
+    seasons:[
+     {m:[7,8],n:"Summer peak",wd:[[8,15,"Super off-peak",6.61,"super"],[15,18,"Off-peak",12.76,"off"],[18,21,"Peak",40.20,"peak"],[21,8,"Off-peak",12.76,"off"]],
+      we:[[8,15,"Super off-peak",6.61,"super"],[15,8,"Off-peak",12.76,"off"]]},
+     {m:[5,6,9,10],n:"Summer",wd:[[8,15,"Super off-peak",3.95,"super"],[15,18,"Off-peak",15.06,"off"],[18,21,"Peak",18.85,"peak"],[21,8,"Off-peak",15.06,"off"]],
+      we:[[8,15,"Super off-peak",3.95,"super"],[15,8,"Off-peak",15.06,"off"]]},
+     {m:[1,2,3,4,11,12],n:"Winter",wd:[[8,15,"Super off-peak",4.32,"super"],[15,18,"Off-peak",13.55,"off"],[18,21,"Peak",15.08,"peak"],[21,8,"Off-peak",13.55,"off"]],
+      we:[[8,15,"Super off-peak",4.32,"super"],[15,8,"Off-peak",13.55,"off"]]}]},
+
+   {id:"duke-carolinas-ev",group:"South",utility:"Duke Energy Carolinas",name:"EV Overnight Advantage · NC pilot",state:"NC",tz:"America/New_York",
+    peak:"Half price 11 PM–5 AM daily",basis:"Base energy · before fuel/riders/tax",
+    source:"Duke Energy Carolinas Schedule RT-EV pilot, North Carolina, effective Jan 1, 2026. Fuel, riders and sales tax are added per kWh.",
+    seasons:[{m:[1,2,3,4,5,6,7,8,9,10,11,12],n:"All year",
+      wd:[[23,5,"Discount",6.175,"super"],[5,23,"Standard",12.35,"off"]]}]},
+   {id:"duke-progress-ev",group:"South",utility:"Duke Energy Progress",name:"EV Overnight · NC pilot",state:"NC",tz:"America/New_York",
+    peak:"Half price 11 PM–5 AM daily",basis:"Base energy · before fuel/riders/tax",
+    source:"Duke Energy Progress Schedule R-TOU-EV pilot, North Carolina, effective Jan 1, 2026. Fuel, riders and sales tax are added per kWh.",
+    seasons:[{m:[1,2,3,4,5,6,7,8,9,10,11,12],n:"All year",
+      wd:[[23,5,"Discount",6.548,"super"],[5,23,"Standard",13.096,"off"]]}]},
+   {id:"georgia-oa",group:"South",utility:"Georgia Power",name:"Overnight Advantage",state:"GA",tz:"America/New_York",
+    peak:"Super off-peak 11 PM–7 AM · summer peak 2–7 PM",basis:"Energy + fuel + riders · before franchise/tax",
+    source:"Georgia Power TOU-OA-15 with June 2026 bills: 2.2272¢ super off-peak energy plus fuel and riders. Peak is June–September weekdays only.",
+    seasons:[
+     {m:[6,7,8,9],n:"Summer",wd:[[23,7,"Super off-peak",6.02,"super"],[7,14,"Off-peak",15.70,"off"],[14,19,"Peak",39.89,"peak"],[19,23,"Off-peak",15.70,"off"]],
+      we:[[23,7,"Super off-peak",6.02,"super"],[7,23,"Off-peak",15.70,"off"]]},
+     {m:[1,2,3,4,5,10,11,12],n:"Winter",wd:[[23,7,"Super off-peak",6.02,"super"],[7,23,"Off-peak",15.70,"off"]]}]},
+   {id:"fpl-evolution",group:"South",utility:"FPL",name:"EVolution Home RS-2EV",state:"FL",tz:"America/New_York",
+    peak:"Charger only · long weekday peak",basis:"Energy + fuel + clauses · before tax",
+    source:"FPL RS-2EV, Jan 1, 2026 energy with October 2026 fuel and clauses. Only the FPL charger's kWh, plus a $27–36 monthly program charge that is not in a session. Apr–Oct weekday peak noon–9 p.m.; Nov–Mar 6–10 a.m. and 6–10 p.m.",
+    seasons:[
+     {m:[4,5,6,7,8,9,10],n:"Apr–Oct",wd:[[12,21,"Peak",27.511,"peak"],[21,12,"Off-peak",6.620,"off"]],we:[[0,24,"Off-peak",6.620,"off"]]},
+     {m:[1,2,3,11,12],n:"Nov–Mar",wd:[[6,10,"Peak",27.511,"peak"],[10,18,"Off-peak",6.620,"off"],[18,22,"Peak",27.511,"peak"],[22,6,"Off-peak",6.620,"off"]],
+      we:[[0,24,"Off-peak",6.620,"off"]]}]},
+   {id:"dominion-1g",group:"South",utility:"Dominion Energy",name:"Off-Peak Plan 1G · Virginia",state:"VA",tz:"America/New_York",
+    peak:"Super off-peak midnight–5 AM",basis:"Posted all-in · before tax",
+    source:"Dominion Virginia Schedule 1G all-in prices as posted Dec 2026. Summer weekday peak 3–6 p.m.; winter 6–9 a.m. and 5–8 p.m.",
+    seasons:[
+     {m:[5,6,7,8,9],n:"Summer",wd:[[0,5,"Super off-peak",13.34,"super"],[5,15,"Off-peak",15.12,"off"],[15,18,"Peak",31.03,"peak"],[18,24,"Off-peak",15.12,"off"]],
+      we:[[0,5,"Super off-peak",13.34,"super"],[5,24,"Off-peak",15.12,"off"]]},
+     {m:[1,2,3,4,10,11,12],n:"Winter",wd:[[0,5,"Super off-peak",14.94,"super"],[5,6,"Off-peak",15.56,"off"],[6,9,"Peak",27.08,"peak"],[9,17,"Off-peak",15.56,"off"],[17,20,"Peak",27.08,"peak"],[20,24,"Off-peak",15.56,"off"]],
+      we:[[0,5,"Super off-peak",14.94,"super"],[5,24,"Off-peak",15.56,"off"]]}]}
+  ];
+  var PLANS={}; PLAN_LIST.forEach(function(pl){PLANS[pl.id]=pl});
   var RIVALS=[
     {id:"xt5",short:"XT5",name:"2025 Cadillac XT5",mpg:23,fuel:"premium",range:506,spec:"AWD · premium"},
     {id:"xt4",short:"XT4",name:"2025 Cadillac XT4",mpg:25,fuel:"premium",range:408,spec:"AWD · premium"},
@@ -886,7 +1163,7 @@
   ];
   var st={car:findCar(2025,"Cadillac","Optiq AWD"),
           carB:findCar(2026,"Rivian","R1S Dual Max (22in)")||CARS[0],
-          plan:"tod37",power:19.2,rival:RIVALS[0],habit:null,hour:null,pickFor:"car",seg:""};
+          plan:"tod37",custom:{mode:"tou",flat:18,off:14,peak:28,summerPeak:32,winterPeak:28,start:16,end:21,weekdays:true,seasonal:false},charger:"gm-powershift",amps:80,shareMode:"app",rival:RIVALS[0],habit:null,hour:null,pickFor:"car",seg:""};
 
   function $(id){return document.getElementById(id)}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -966,18 +1243,189 @@
       return '<div class="vsm"><div class="vsm-label">'+m[0]+'</div>'+bar("",wa,m[3],winA)+bar(clsB||"b",wb,m[4],winB)+'</div>';
     }).join("");
   }
-  var CHARGERS={
-    "7.7":["32A Level 2 cord · 7.7 kW","The common plug-in cord. Fine overnight for most cars; the cord, not the car, sets the pace."],
-    "11.5":["48A Level 2 · 11.5 kW","The usual hardwired home setup, and as fast as most cars can take AC anyway."],
-    "19.2":["GM Energy PowerShift · 19.2 kW · 100A circuit",
-      "GM Energy PowerShift Charger (product #24067708), part of the GM Energy V2H Bundle — 19.2 kW charging / 9.6 kW discharging, installed on a dedicated 100A circuit for max output. Full capability at the wall; most cars still cap AC at 11.5 kW."]
-  };
+  /* Home chargers. Max amps are the manufacturers' figures, checked
+     Dec 16, 2026: Tesla / Rivian / Ford Connected 48 A on a 60 A breaker,
+     Ford Pro and GM PowerShift 80 A on 100 A, ChargePoint and Autel 50 A,
+     Grizzl-E 40 A. Qmerit is an installer network, not a charger, so the
+     picker says so instead of listing it. Installed amps is separate:
+     chargers derate by breaker, and a plug-in NEMA 14-50 caps at 40 A. */
+  var CHARGER_GROUPS=[
+    ["Automaker chargers",[
+      {id:"gm-powershift",name:"GM Energy PowerShift",max:80,tag:"Bidirectional V2H",
+       desc:"GM Energy PowerShift Charger (product #24067708), part of the GM Energy V2H Bundle — 19.2 kW charging / 9.6 kW discharging. Full output takes a dedicated 100 A circuit; most cars still cap AC at 11.5 kW."},
+      {id:"tesla-wall",name:"Tesla Wall Connector",max:48},
+      {id:"tesla-universal",name:"Tesla Universal Wall Connector",max:48},
+      {id:"rivian-wall",name:"Rivian Wall Charger",max:48},
+      {id:"ford-pro",name:"Ford Charge Station Pro",max:80,tag:"Bidirectional",
+       desc:"80 A and bidirectional-capable. At full amps it can feed a 19.2 kW onboard charger; powering the house takes a compatible Ford and extra home hardware, not the charger alone."},
+      {id:"ford-connected",name:"Ford Connected Charge Station",max:48}
+    ]],
+    ["Popular US chargers",[
+      {id:"chargepoint-flex",name:"ChargePoint Home Flex",max:50},
+      {id:"emporia",name:"Emporia Level 2",max:48},
+      {id:"wallbox-pulsar",name:"Wallbox Pulsar Plus",max:48},
+      {id:"juicebox-48",name:"JuiceBox 48",max:48},
+      {id:"grizzl-e",name:"Grizzl-E Classic",max:40},
+      {id:"autel",name:"Autel MaxiCharger",max:50}
+    ]],
+    ["Generic by circuit",[
+      {id:"level1",name:"Level 1 outlet",max:12,volts:120,tag:"120 V",
+       desc:"A standard 120 V outlet at 12 A continuous. About 1.4 kW — slow, but it is everywhere, and overnight it still adds real miles."},
+      {id:"nema-14-50",name:"NEMA 14-50 plug-in",max:40,tag:"Plug-in",
+       desc:"Any charger or cord plugged into a NEMA 14-50. The outlet caps continuous charging at 40 A (9.6 kW) on a 50 A breaker, whatever the charger could do hardwired."},
+      {id:"hardwired-32",name:"Hardwired 32 A",max:32},
+      {id:"hardwired-40",name:"Hardwired 40 A",max:40},
+      {id:"hardwired-48",name:"Hardwired 48 A",max:48},
+      {id:"hardwired-80",name:"Hardwired 80 A",max:80},
+      {id:"custom",name:"Custom amps",max:80,custom:true,tag:"12–80 A · 240 V",
+       desc:"Something else, or an odd circuit. Slide to the amps it was installed at; the breaker it needs is shown below."}
+    ]]
+  ];
+  var CHARGERS={};
+  CHARGER_GROUPS.forEach(function(g){g[1].forEach(function(c){
+    c.volts=c.volts||240; CHARGERS[c.id]=c;});});
+  function charger(){return CHARGERS[st.charger]||CHARGERS["gm-powershift"]}
+  function chargerKW(ch,amps){return ch.volts*amps/1000}
+  function fmtKW(v){return (Math.round(v*10)/10).toFixed(1)}
+  /* Breaker = amps x 1.25, rounded up to a standard size (50 A charging
+     is 62.5, so it lands on a 70 A breaker, as ChargePoint specifies). */
+  function breakerFor(amps){
+    var need=amps*1.25,sizes=[15,20,25,30,35,40,45,50,60,70,80,90,100];
+    for(var i=0;i<sizes.length;i++)if(sizes[i]>=need-1e-9)return sizes[i];
+    return 100;
+  }
+  function ampsSteps(ch){
+    if(ch.id==="level1")return [12];
+    return [16,24,32,40,48,50,80].filter(function(a){return a<=ch.max});
+  }
+  function normalizeAmps(ch,amps){
+    amps=+amps;
+    if(ch.custom)return isFinite(amps)?Math.max(12,Math.min(80,Math.round(amps))):48;
+    if(!isFinite(amps))return ch.max;
+    var steps=ampsSteps(ch),best=steps[0];
+    steps.forEach(function(a){if(Math.abs(a-amps)<Math.abs(best-amps))best=a});
+    return best;
+  }
+  function saveCharger(){
+    try{localStorage.setItem("ev-charging-charger",
+      JSON.stringify({charger:st.charger,amps:st.amps}));}catch(e){}
+  }
+  function setCharger(id,amps,persist){
+    if(!CHARGERS[id])return false;
+    st.charger=id; st.amps=normalizeAmps(CHARGERS[id],amps);
+    if(persist)saveCharger();
+    return true;
+  }
+  function chargerDesc(ch){
+    if(ch.desc)return ch.desc;
+    return ch.name+" tops out at "+ch.max+" A ("+fmtKW(chargerKW(ch,ch.max))+
+      " kW) on a "+breakerFor(ch.max)+" A breaker. Installed on a smaller breaker, "+
+      "or plugged into a NEMA 14-50? Set the amps below to match yours.";
+  }
+  function renderChargerSettings(car){
+    var ch=charger(),kw=chargerKW(ch,st.amps);
+    $("chargerName").textContent=ch.name;
+    $("chargerMeta").textContent=st.amps+" A installed · "+fmtKW(kw)+" kW · "+
+      breakerFor(st.amps)+" A breaker"+(ch.tag?" · "+ch.tag:"");
+    $("chargerInfo").innerHTML='<div class="d" style="margin-top:0">'+esc(chargerDesc(ch))+'</div>';
+    $("oAmps").textContent=st.amps+" A";
+    $("ampsChips").hidden=!!ch.custom;
+    $("customAmpsWrap").hidden=!ch.custom;
+    if(ch.custom){$("customAmps").value=st.amps;paint($("customAmps"));}
+    else $("ampsChips").innerHTML=ampsSteps(ch).map(function(a){
+      return '<button data-a="'+a+'" class="'+(a===st.amps?"on":"")+
+        '" aria-pressed="'+(a===st.amps)+'">'+a+" A</button>";
+    }).join("");
+    $("ampsNote").textContent=ch.id==="level1"
+      ? "12 A continuous on a 15 A breaker. No setting to change — that is what a household outlet gives."
+      : st.amps+" A charging needs a "+breakerFor(st.amps)+" A breaker (amps × 1.25). "+
+        "A plug-in NEMA 14-50 caps at 40 A, even if the charger can do more.";
+    var pw=homePower(car);
+    $("powerNote").textContent=
+      car.ac<kw-.05 ? "The "+car.base+" takes up to "+fmtKW(car.ac)+" kW at home, so this session runs at "+
+          fmtKW(pw)+" kW. The car is the limit, not the "+ch.name+"."
+      : kw<car.ac-.05 ? "The "+ch.name+" at "+st.amps+" A gives "+fmtKW(kw)+" kW, so this session runs at "+
+          fmtKW(pw)+" kW even though the "+car.base+" can take "+fmtKW(car.ac)+" kW. The charger is the limit."
+      : "Matched: the "+ch.name+" at "+st.amps+" A and the "+car.base+" both land at "+fmtKW(pw)+
+          " kW, so nothing is holding this session back.";
+  }
+  function renderChargerList(){
+    $("chargerList").innerHTML=CHARGER_GROUPS.map(function(g){
+      return '<p class="ch-group">'+g[0]+'</p>'+g[1].map(function(ch){
+        var d=ch.custom ? "12–80 A · 240 V · set it yourself"
+          : ch.id==="level1" ? "120 V outlet · 12 A · 15 A breaker"
+          : ch.max+" A max · "+breakerFor(ch.max)+" A breaker"+(ch.tag?" · "+ch.tag:"");
+        return '<button class="opt'+(ch.id===st.charger?" on":"")+'" data-ch="'+ch.id+'">'+
+          '<span class="tick">'+(ch.id===st.charger?"✓":"")+'</span>'+
+          '<span><span class="t">'+esc(ch.name)+'</span><br><span class="d">'+esc(d)+'</span></span>'+
+          '<span class="r">'+(ch.custom?"—":fmtKW(chargerKW(ch,ch.max)))+
+          '<small>'+(ch.custom?"custom":"kW max")+'</small></span></button>';
+      }).join("");
+    }).join("");
+  }
+
+  /* Share. The canonical public address is hardcoded: this app also runs
+     inside Muse and as an installed app, where its own address is not
+     the one to send anyone. "This setup" carries the exact car (year,
+     make, model and EPA range, so duplicate model names stay distinct),
+     both percents, the charger with its installed amps, and the utility
+     plan (with the cents themselves when it is a custom plan). */
+  var APP_URL="https://marcinfracz.ai/ev-charging/";
+  function shareLink(car,from,to){
+    if(st.shareMode!=="setup")return APP_URL;
+    var p=new URLSearchParams();
+    p.set("v",[car.year,car.make,car.model,car.range].join("|"));
+    p.set("from",from); p.set("to",to);
+    p.set("ch",st.charger); p.set("a",st.amps);
+    p.set("plan",st.plan);
+    if(st.plan==="custom"){
+      var c=st.custom;
+      p.set("cp",[c.mode,c.flat,c.off,c.peak,c.summerPeak,c.winterPeak,
+        c.start,c.end,c.weekdays?1:0,c.seasonal?1:0].join(","));
+    }
+    return APP_URL+"#"+p.toString();
+  }
+  function shareText(car,from,to){
+    return st.shareMode==="setup"
+      ? "EV Charging: "+car.name+", "+from+"% to "+to+"% · "+charger().name+" at "+
+        st.amps+" A — what it costs and how long it takes"
+      : "EV Charging: what home charging costs and how long it takes, for any EV";
+  }
+  function drawQr(canvas,url,scale){
+    var qr=qrcode(0,"M"); qr.addData(url); qr.make();
+    var n=qr.getModuleCount(),quiet=4,size=(n+quiet*2)*scale;
+    canvas.width=size; canvas.height=size;
+    var x=canvas.getContext("2d");
+    x.fillStyle="#ffffff"; x.fillRect(0,0,size,size);
+    x.fillStyle="#111411";
+    for(var r=0;r<n;r++)for(var c=0;c<n;c++)
+      if(qr.isDark(r,c))x.fillRect((c+quiet)*scale,(r+quiet)*scale,scale,scale);
+  }
+  var lastQrUrl="";
+  function renderShare(car,from,to){
+    document.querySelectorAll("#shareSeg button").forEach(function(b){
+      b.classList.toggle("on",b.dataset.share===st.shareMode);});
+    var url=shareLink(car,from,to);
+    st._shareUrl=url; st._shareText=shareText(car,from,to);
+    $("shareDesc").textContent=st.shareMode==="setup"
+      ? car.name+" · "+from+"% → "+to+"% · "+charger().name+" at "+st.amps+
+        " A · "+planTitle(planOf(st.plan))+". Whoever opens it lands on exactly this car and session."
+      : "Send it to anyone with an EV. It opens in the browser, installs as an app, and works offline after the first load.";
+    $("shareBtnText").textContent=st.shareMode==="setup"?"Share this setup":"Share app";
+    $("shareUrl").textContent=url;
+    $("shareQr").setAttribute("aria-label",st.shareMode==="setup"
+      ? "QR code for this exact car, session and charger"
+      : "QR code for the EV Charging app");
+    if(url!==lastQrUrl){lastQrUrl=url; try{drawQr($("shareQr"),url,12);}catch(e){}}
+  }
   function money(v){return "$"+v.toFixed(2)}
   function money0(v){return "$"+Math.round(v).toLocaleString("en-US")}
   function cents(v){return (v*100).toFixed(1)+"¢"}
-  function detroitNow(){
-    var p={};
-    new Intl.DateTimeFormat("en-US",{timeZone:"America/Detroit",year:"numeric",month:"2-digit",day:"2-digit",
+  /* The clock lives where the meter does: a PG&E session is priced on
+     Pacific time, a custom plan on this device's own time zone. */
+  function planNow(){
+    var p={},tz=planOf(st.plan).tz;
+    new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",
       hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"})
       .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
     return new Date(Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second));
@@ -994,33 +1442,157 @@
     var d=Math.floor((Date.UTC(b.getUTCFullYear(),b.getUTCMonth(),b.getUTCDate())-Date.UTC(a.getUTCFullYear(),a.getUTCMonth(),a.getUTCDate()))/86400000);
     return d<=0?"today":d===1?"tomorrow":DAYS[b.getUTCDay()];
   }
-  function season(p,d){return PLANS[p].summer.indexOf(d.getUTCMonth()+1)>=0?"summer":"winter"}
-  function tierAt(p,d){
-    var h=d.getUTCHours(),wd=d.getUTCDay()>=1&&d.getUTCDay()<=5;
-    if(p==="overnight"&&h>=1&&h<7)return "super";
-    if(p==="tod117")return (wd&&h>=11&&h<19)?"peak":"off";
-    return (wd&&h>=15&&h<19)?"peak":"off";
+  var DEVICE_TZ="";
+  function customPlanDef(){
+    var c=st.custom;
+    if(!DEVICE_TZ){DEVICE_TZ="America/Detroit";
+      try{DEVICE_TZ=Intl.DateTimeFormat().resolvedOptions().timeZone||DEVICE_TZ;}catch(e){}}
+    var tz=DEVICE_TZ;
+    function day(peakCents){
+      var wd=[[c.start,c.end,"Peak",peakCents,"peak"],[c.end%24,c.start,"Off-peak",c.off,"off"]];
+      return {wd:wd,we:c.weekdays?[[0,24,"Off-peak",c.off,"off"]]:wd};
+    }
+    var seasons;
+    if(c.mode==="flat")
+      seasons=[{m:[1,2,3,4,5,6,7,8,9,10,11,12],n:"All year",wd:[[0,24,"Flat",c.flat,"flat"]]}];
+    else if(c.seasonal){
+      var su=day(c.summerPeak),wi=day(c.winterPeak);
+      seasons=[{m:[6,7,8,9],n:"Summer",wd:su.wd,we:su.we},
+               {m:[1,2,3,4,5,10,11,12],n:"Winter",wd:wi.wd,we:wi.we}];
+    }else{
+      var a=day(c.peak);
+      seasons=[{m:[1,2,3,4,5,6,7,8,9,10,11,12],n:"All year",wd:a.wd,we:a.we}];
+    }
+    return {id:"custom",group:"Anywhere",utility:"Custom",name:"Your plan",state:"",tz:tz,
+      peak:c.mode==="flat"?"Flat rate":"Peak "+fmtHour(c.start)+"–"+fmtHour(c.end%24)+(c.weekdays?" weekdays":" daily"),
+      basis:"Your rates, as entered",
+      source:"Entered by you and kept on this device. The clock is this device's time zone.",
+      seasons:seasons};
   }
-  function rateFor(p,t,d){return PLANS[p].rates[t][season(p,d)]/100*TAX}
-  function rateAt(p,d){return rateFor(p,tierAt(p,d),d)}
+  function planOf(id){return id==="custom"?customPlanDef():(PLANS[id]||PLANS.tod37)}
+  function planTitle(pl){return pl.id==="custom"?"Custom plan":pl.utility+" "+pl.name}
+  function seasonOf(pl,d){
+    var m=d.getUTCMonth()+1;
+    return pl.seasons.filter(function(x){return x.m.indexOf(m)>=0})[0]||pl.seasons[0];
+  }
+  function dayPeriods(pl,d){
+    var se=seasonOf(pl,d),wd=d.getUTCDay()>=1&&d.getUTCDay()<=5;
+    return {season:se,weekday:wd,periods:(wd||!se.we)?se.wd:se.we};
+  }
+  function inPeriod(per,h){
+    var a=per[0],b=per[1];
+    if(a===b)return false;
+    return b>a ? (h>=a&&h<b) : (h>=a||h<b);
+  }
+  function periodAt(p,d){
+    var pl=planOf(p),day=dayPeriods(pl,d),h=d.getUTCHours()+d.getUTCMinutes()/60+d.getUTCSeconds()/3600;
+    var per=day.periods.filter(function(x){return inPeriod(x,h)})[0]||day.periods[0];
+    return {start:per[0],end:per[1],label:per[2],cents:per[3]*(pl.tax||1),kind:per[4],
+            season:day.season.n,plan:pl};
+  }
+  function rateAt(p,d){return periodAt(p,d).cents/100}
+  /* The distinct prices in the current season, cheapest first — what
+     Compare's "you charge" buttons offer. */
+  function planPrices(p,d){
+    var pl=planOf(p),se=seasonOf(pl,d),seen={},out=[];
+    se.wd.concat(se.we||[]).filter(function(per){return per[0]!==per[1]}).forEach(function(per){
+      if(seen[per[2]])return; seen[per[2]]=1;
+      out.push({label:per[2],cents:per[3]*(pl.tax||1),kind:per[4]});
+    });
+    return out.sort(function(a,b){return a.cents-b.cents});
+  }
+  function fmtWindow(a,b){return a===0&&b===24?"All day":fmtHour(a%24)+"–"+fmtHour(b%24)}
+  function renderPlanSettings(now){
+    var pl=planOf(st.plan),per=periodAt(st.plan,now),prices=planPrices(st.plan,now);
+    $("planName").textContent=planTitle(pl);
+    $("planMeta").textContent=(pl.state?pl.state+" · ":"")+pl.peak+" · "+pl.basis;
+    $("planInfo").innerHTML='<span class="nowchip'+(per.kind==="peak"?" peak":"")+'"><i></i>'+
+      esc(per.label)+' now · '+cents(per.cents/100)+'/kWh</span>'+
+      '<div class="d" style="margin-top:0">'+esc(per.season)+' · cheapest '+
+      esc(prices[0].label.toLowerCase())+' '+cents(prices[0].cents/100)+
+      '/kWh. '+esc(pl.source)+'</div>';
+    $("customPlan").hidden=st.plan!=="custom";
+    if(st.plan!=="custom")return;
+    var c=st.custom;
+    document.querySelectorAll("#customMode button").forEach(function(b){
+      b.classList.toggle("on",b.dataset.m===c.mode)});
+    document.querySelectorAll("#customSeasonal button").forEach(function(b){
+      b.classList.toggle("on",(b.dataset.s==="1")===!!c.seasonal)});
+    document.querySelectorAll("#customDays button").forEach(function(b){
+      b.classList.toggle("on",(b.dataset.d==="wd")===!!c.weekdays)});
+    $("customFlatWrap").hidden=c.mode!=="flat";
+    $("customTouWrap").hidden=c.mode==="flat";
+    $("cpPeakWrap").hidden=!!c.seasonal;
+    $("cpSeasonalWrap").hidden=!c.seasonal;
+    [["cpFlat",c.flat],["cpOff",c.off],["cpPeak",c.peak],
+     ["cpSummerPeak",c.summerPeak],["cpWinterPeak",c.winterPeak]].forEach(function(x){
+      if(document.activeElement!==$(x[0]))$(x[0]).value=x[1];});
+    $("cpStart").value=c.start; $("cpEnd").value=c.end;
+  }
+  function renderPlanList(){
+    var q=($("planSearch").value||"").toLowerCase().trim();
+    var all=PLAN_LIST.concat([customPlanDef()]);
+    function hit(pl){
+      if(!q)return true;
+      var hay=(pl.utility+" "+pl.name+" "+pl.state+" "+pl.group+" "+pl.peak+
+        (pl.id==="custom"?" custom anywhere my own flat":"")).toLowerCase();
+      return q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0});
+    }
+    var groups=[];
+    all.forEach(function(pl){if(groups.indexOf(pl.group)<0)groups.push(pl.group)});
+    var html=groups.map(function(g){
+      var rows=all.filter(function(pl){return pl.group===g&&hit(pl)});
+      if(!rows.length)return "";
+      return '<p class="ch-group">'+esc(g)+'</p>'+rows.map(function(pl){
+        var cheap=Math.min.apply(null,pl.seasons.reduce(function(a,se){
+          return a.concat(se.wd.concat(se.we||[]).filter(function(x){return x[0]!==x[1]}).map(function(x){return x[3]*(pl.tax||1)}));
+        },[]));
+        return '<button class="opt'+(pl.id===st.plan?" on":"")+'" data-plan="'+pl.id+'">'+
+          '<span class="tick">'+(pl.id===st.plan?"✓":"")+'</span>'+
+          '<span><span class="t">'+esc(planTitle(pl))+'</span><br><span class="d">'+
+          esc((pl.state?pl.state+" · ":"")+pl.peak+" · "+pl.basis)+'</span></span>'+
+          '<span class="r">'+cents(cheap/100)+'<small>cheapest</small></span></button>';
+      }).join("");
+    }).join("");
+    $("planList").innerHTML=html||
+      '<p class="plan-empty">No plan matches that. Clear the search and pick Custom plan — flat or peak/off-peak, your own cents, anywhere.</p>';
+  }
+  function savePlan(){
+    try{localStorage.setItem("ev-charging-plan",
+      JSON.stringify({plan:st.plan,custom:st.custom}));}catch(e){}
+  }
+  function setPlan(id,persist){
+    if(id!=="custom"&&!PLANS[id])return false;
+    st.plan=id; st.habit=null; st.hour=null;
+    if(persist)savePlan();
+    return true;
+  }
   function rangeFactor(f){
     var pts=[[0,.60],[20,.69],[32,.78],[50,.90],[70,1],[80,1],[90,.97]];
     if(f<=0)return .60;
     for(var i=1;i<pts.length;i++)if(f<=pts[i][0]){var a=pts[i-1],b=pts[i];return a[1]+(b[1]-a[1])*(f-a[0])/(b[0]-a[0]);}
     return .97;
   }
-  function homePower(car){return Math.min(st.power,car.ac)}
+  function homePower(car){return Math.min(chargerKW(charger(),st.amps),car.ac)}
   /* AC: full power to 90%, then taper. Wall energy from EPA, losses included. */
   function acFactor(soc){return soc<90?1:soc<97?.75:.4}
   function session(plan,start,from,to,car){
     car=car||st.car;
-    var t=new Date(start.getTime()),cost=0,wall=0,peak=0,hours=0,pw=homePower(car);
-    for(var soc=from;soc<to-1e-9;soc+=.5){
-      var step=Math.min(.5,to-soc),k=step/100*car.wall;
-      var dt=k/(pw*acFactor(soc));
-      cost+=k*rateAt(plan,t);
-      if(tierAt(plan,t)==="peak")peak+=k;
-      wall+=k;hours+=dt;t=new Date(t.getTime()+dt*3600000);
+    /* Priced across the real clock: each stretch ends at the next hour
+       boundary, the next taper step, or the target, whichever comes
+       first — so a session crossing part-peak into off-peak pays each
+       price for exactly its own minutes, on any plan. */
+    var t=new Date(start.getTime()),cost=0,wall=0,peak=0,hours=0,pw=homePower(car),soc=from,guard=0;
+    while(soc<to-1e-9&&guard++<500){
+      var power=pw*acFactor(soc);
+      var nextSoc=Math.min(to,soc<90?90:soc<97?97:100);
+      var dtSoc=(nextSoc-soc)/100*car.wall/power;
+      var ms=t.getTime()%3600000,dtHour=(ms===0?3600000:3600000-ms)/3600000;
+      var dt=Math.min(dtSoc,dtHour),k=power*dt,per=periodAt(plan,t);
+      cost+=k*per.cents/100;
+      if(per.kind==="peak")peak+=k;
+      wall+=k;hours+=dt;soc+=k/car.wall*100;
+      t=new Date(t.getTime()+dt*3600000);
     }
     return {cost:cost,wall:wall,batt:Math.max(0,(to-from))/100*car.kwh,hours:hours,end:t,peakShare:wall?peak/wall:0,power:pw};
   }
@@ -1071,12 +1643,12 @@
   }
 
   function render(){
-    var now=detroitNow(),car=st.car,from=+$("socStart").value,temp=+$("temp").value;
+    var now=planNow(),car=st.car,from=+$("socStart").value,temp=+$("temp").value;
     /* The target can never sit below the battery: raising the battery
        carries the target up with it. */
     if(+$("socTarget").value<from)$("socTarget").value=from;
     var to=+$("socTarget").value;
-    var f=rangeFactor(temp),tier=tierAt(st.plan,now),needed=to>from;
+    var f=rangeFactor(temp),per=periodAt(st.plan,now),needed=to>from;
     var s=session(st.plan,now,from,to),miles=Math.max(0,(to-from))/100*car.range*f;
 
     var best={cost:s.cost,at:now,s:s};
@@ -1096,8 +1668,8 @@
     $("carName").textContent=car.base;
     $("carMeta").textContent=car.year+" "+car.model+(car.model.indexOf(car.drive)>=0?"":" · "+car.drive);
     $("specStrip").innerHTML=specStrip(car);
-    $("nowDot").className="dot"+(tier==="peak"?" peak":"");
-    $("nowPill").textContent=TIER[tier]+" · "+cents(rateAt(st.plan,now))+"/kWh · DTE "+PLANS[st.plan].name;
+    $("nowDot").className="dot"+(per.kind==="peak"?" peak":"");
+    $("nowPill").textContent=per.label+" · "+cents(per.cents/100)+"/kWh · "+planTitle(per.plan);
     $("socPct").textContent=from;
     $("socMi").innerHTML="<b>"+Math.round(from/100*car.range*f)+" mi</b>in the battery at "+temp+"°F ("+Math.round(f*100)+"% of EPA)";
     var cs=getComputedStyle(document.documentElement);
@@ -1122,7 +1694,7 @@
     }else{
       v.className="verdict"+(go?"":" wait");
       v.innerHTML=BOLT+(go?"Charge now <span>· cheapest next 24 hours</span>"
-                          :"Peak pricing <span>· waiting is cheaper</span>");
+                          :esc(per.kind==="peak"?"Peak pricing":per.label)+" <span>· waiting is cheaper</span>");
       $("aCost").textContent=money(s.cost);
       $("aTime").textContent=fmtDur(s.hours);
       $("aFine").innerHTML=
@@ -1130,10 +1702,10 @@
         '<span class="g"><b style="color:inherit">+'+Math.round(miles)+" mi</b> at "+temp+"°F</span>"+
         "<span><b>"+s.wall.toFixed(1)+" kWh</b> from wall</span>"+
         "<span><b>"+s.batt.toFixed(1)+" kWh</b> into battery</span>"+
-        "<span>"+s.power+" kW"+(s.peakShare>.01?" · "+Math.round(s.peakShare*100)+"% at peak":"")+"</span>";
+        "<span>"+fmtKW(s.power)+" kW"+(s.peakShare>.01?" · "+Math.round(s.peakShare*100)+"% at peak":"")+"</span>";
       $("altBox").style.display="";
       $("altBox").innerHTML=go
-        ? "<span>Cheapest start in the next 24 hours is <b>now</b> · "+cents(rateFor(st.plan,st.plan==="overnight"?"super":"off",now))+"/kWh.</span>"
+        ? "<span>Cheapest start in the next 24 hours is <b>now</b> · "+cents(per.cents/100)+"/kWh.</span>"
         : "<span>Wait until <b>"+fmtTime(best.at)+"</b> "+dayNote(now,best.at)+" — <b>"+money(best.cost)+"</b>, done "+fmtTime(best.s.end)+" "+dayNote(now,best.s.end)+"</span>"+
           '<span class="save2">Save '+money(extra)+"</span>";
     }
@@ -1141,16 +1713,15 @@
     renderCurves(car,from,to,temp,f,now);
     renderWhen(car,from,to,now,needed);
     renderCompare(car,from,to,temp,f,now);
-    renderHome(now,tier);
+    renderHome(now,per,car);
 
     $("oTemp").textContent=temp+"°F";paint($("temp"),cs.getPropertyValue("--blue").trim());
-    document.querySelectorAll("#powers button").forEach(function(b){b.classList.toggle("on",+b.dataset.p===st.power)});
-    var ch=CHARGERS[String(st.power)];
-    $("chargerInfo").innerHTML='<div class="t">'+esc(ch[0])+'</div><div class="d">'+esc(ch[1])+'</div>';
-    $("powerNote").textContent="The "+car.base+" takes up to "+car.ac+" kW at home, so this session runs at "+homePower(car)+" kW — the slower of the charger and the car"+(car.ac<st.power?". The car is the limit here, not the charger.":".");
+    renderPlanSettings(now);
+    renderChargerSettings(car);
+    renderShare(car,from,to);
     document.querySelectorAll("#themeSeg button").forEach(function(b){
       b.classList.toggle("on",b.dataset.th===document.documentElement.dataset.theme)});
-    $("wTag").textContent=car.base+" · "+TIER[tier];
+    $("wTag").textContent=car.base+" · "+per.label;
     $("wVerdict").textContent=!needed?"Full enough":go?"Charge now":"Wait until "+fmtTime(best.at);
     $("wVerdict").style.color=go||!needed?"#067a5b":"#b26a00";
     $("wSub").textContent=cents(rateAt(st.plan,now))+"/kWh now";
@@ -1193,7 +1764,7 @@
         : car.t1080 ? "Modeled from the "+car.dc+" kW peak, calibrated to the published "+Math.round(car.t1080)+" min 10–80%."
                     : "Modeled from the "+car.dc+" kW peak and this platform's taper. Not a measured session.";
       $("curveLegend").innerHTML='<span><i style="background:var(--green)"></i>DC fast · peak '+car.dc+' kW</span>'+
-        '<span><i style="background:var(--blue)"></i>Home AC · '+homePower(car)+' kW</span>';
+        '<span><i style="background:var(--blue)"></i>Home AC · '+fmtKW(homePower(car))+' kW</span>';
       var t1080=dcTime(car,10,80,dcGamma(car)),avg=(.7*car.kwh)/t1080;
       var sess=to>from?dcTime(car,from,to,dcGamma(car)):0;
       var mi10=0,soc=10,mins=0;
@@ -1215,7 +1786,7 @@
       ["Onboard AC",car.ac+" kW",car.h240?"EPA 240V full charge "+car.h240+" h":"Manufacturer"],
       ["DC peak",car.dc?car.dc+" kW":"Not published","Model-level, manufacturer / EVKX"],
       ["Drive · type",car.drive+" · "+SEG[segmentOf(car)].label,"EPA class: "+car.vclass],
-      ["Home full charge",fmtDur(session(st.plan,now,0,100,car).hours)+" at "+homePower(car)+" kW",money(session(st.plan,now,0,100,car).cost)+" starting now"]
+      ["Home full charge",fmtDur(session(st.plan,now,0,100,car).hours)+" at "+fmtKW(homePower(car))+" kW",money(session(st.plan,now,0,100,car).cost)+" starting now"]
     ];
     $("specTable").innerHTML=rows.map(function(r){
       return "<tr><th>"+r[0]+"</th><td>"+esc(r[1])+"<small>"+esc(r[2])+"</small></td></tr>"}).join("");
@@ -1229,11 +1800,11 @@
     for(var h=0;h<24;h++)runs.push({h:h,s:session(st.plan,new Date(mid.getTime()+h*3600000),from,to)});
     var costs=runs.map(function(r){return r.s.cost});
     var mn=Math.min.apply(null,costs),mx=Math.max.apply(null,costs);
-    $("whenSub").textContent=needed?"Tap an hour. "+car.base+" "+from+"% → "+to+"%, "+DAYS[now.getUTCDay()]+" on DTE "+PLANS[st.plan].name+"."
+    $("whenSub").textContent=needed?"Tap an hour. "+car.base+" "+from+"% → "+to+"%, "+DAYS[now.getUTCDay()]+" on "+planTitle(planOf(st.plan))+"."
                                    :"Target is where the battery is — slide it up on the Charge tab.";
     $("chart").innerHTML=runs.map(function(r){
       var hgt=mx>0?10+90*(r.s.cost/mx):10;
-      var cls=needed&&r.s.cost<=mn+.02?"cheap":r.s.peakShare>.25?"pricy":"";
+      var cls=needed&&r.s.cost<=mn+.02?"cheap":needed&&mx>mn&&r.s.cost>=mn+(mx-mn)*.62?"pricy":"";
       return '<button data-h="'+r.h+'" class="'+(r.h===st.hour?"sel":"")+'" aria-label="Start '+fmtHour(r.h)+(r.h===now.getUTCHours()?" (now)":"")+", "+money(r.s.cost)+'">'+(r.h===now.getUTCHours()?'<span class="nowdot"></span>':"")+'<span class="bar '+cls+'" style="height:'+hgt.toFixed(1)+'%"></span></button>';
     }).join("");
     document.querySelectorAll("#chart button").forEach(function(b){
@@ -1251,16 +1822,21 @@
        "<span>Worst start today <b>"+money(mx)+"</b></span>"+
       "<span>Best <b>"+fmtHour(cheap.h)+" · "+money(mn)+"</b></span>"+
       "<span><b>"+r.s.wall.toFixed(1)+" kWh</b> from wall</span>";
-    var wd=now.getUTCDay()>=1&&now.getUTCDay()<=5,wins=[];
-    if(st.plan==="tod37")wins=[["peak","3–7 PM · Mon–Fri"+(wd?"":" · not today")],["off","All other hours · all weekend"]];
-    else if(st.plan==="tod117")wins=[["peak","11 AM–7 PM · Mon–Fri"+(wd?"":" · not today")],["off","Evenings, nights, weekend"]];
-    else wins=[["super","1–7 AM · every day"],["off","7 AM–3 PM · 7 PM–1 AM"],["peak","3–7 PM · Mon–Fri"+(wd?"":" · not today")]];
-    $("planLabel").textContent="DTE "+PLANS[st.plan].name;
-    $("windows").innerHTML=wins.map(function(w){
-      return '<div class="row"><span class="sw" style="background:'+(w[0]==="peak"?"var(--amber)":"var(--green2)")+'"></span>'+
-        '<div><div class="t">'+TIER[w[0]]+'</div><div class="d">'+w[1]+'</div></div>'+
-        '<div class="r">'+cents(rateFor(st.plan,w[0],now))+'<small>per kWh</small></div></div>';
+    /* Today's windows, grouped by price, dearest first. */
+    var pl=planOf(st.plan),day=dayPeriods(pl,now),byLabel={},order=[];
+    day.periods.filter(function(x){return x[0]!==x[1]}).forEach(function(x){
+      if(!byLabel[x[2]]){byLabel[x[2]]={label:x[2],cents:x[3]*(pl.tax||1),kind:x[4],wins:[]};order.push(byLabel[x[2]]);}
+      byLabel[x[2]].wins.push(fmtWindow(x[0],x[1]));
+    });
+    order.sort(function(a,b){return b.cents-a.cents});
+    $("planLabel").textContent=planTitle(pl)+" · "+day.season.n+" · "+DAYS[now.getUTCDay()];
+    $("windows").innerHTML=order.map(function(w){
+      return '<div class="row"><span class="sw" style="background:'+
+        (w.kind==="peak"?"var(--amber)":w.kind==="part"?"var(--blue)":"var(--green2)")+'"></span>'+
+        '<div><div class="t">'+esc(w.label)+'</div><div class="d">'+esc(w.wins.join(" · "))+'</div></div>'+
+        '<div class="r">'+cents(w.cents/100)+'<small>per kWh</small></div></div>';
     }).join("");
+    $("planNote").textContent=pl.basis+". Fixed monthly charges left out; weekday holidays price as weekdays. "+pl.source;
   }
 
   function renderCompare(car,from,to,temp,f,now){
@@ -1269,11 +1845,12 @@
     $("carAName").textContent=car.base; $("carASpec").textContent=car.year+" "+car.make+" "+car.model;
     $("carBName").textContent=b.base;   $("carBSpec").textContent=b.year+" "+b.make+" "+b.model;
     $("compareCtlSummary").textContent=from+"→"+to+"% · "+
-      (st.plan==="overnight"?"Overnight Savers":"DTE "+PLANS[st.plan].name.replace("Time of Day ",""))+
-      " · "+st.power+" kW · "+temp+"°F";
-    var tiers=st.plan==="overnight"?["super","off","peak"]:["off","peak"];
-    if(tiers.indexOf(st.habit)<0)st.habit=tiers[0];
-    var habitRate=rateFor(st.plan,st.habit,now);
+      planTitle(planOf(st.plan))+
+      " · "+fmtKW(chargerKW(charger(),st.amps))+" kW · "+temp+"°F";
+    var prices=planPrices(st.plan,now);
+    if(!prices.filter(function(x){return x.label===st.habit})[0])st.habit=prices[0].label;
+    var habit=prices.filter(function(x){return x.label===st.habit})[0];
+    var habitRate=habit.cents/100;
     function sess(c){return session(st.plan,now,from,to,c)}
     function dct(c){return c.dc?dcTime(c,10,80,dcGamma(c)):null}
     function kwhTxt(c){return (c.kwh%1?c.kwh.toFixed(1):c.kwh)+(c.kwhEst?" est.":"")+" kWh"}
@@ -1286,7 +1863,7 @@
       ["DC peak",car.dc||0,b.dc||0,car.dc?car.dc+" kW":"—",b.dc?b.dc+" kW":"—",1],
       ["Home "+from+"–"+to+"% · time",sa.hours,sb.hours,fmtDur(sa.hours),fmtDur(sb.hours),-1],
       ["That session, now · cost",sa.cost,sb.cost,money(sa.cost),money(sb.cost),-1],
-      ["Cost per mile · "+(st.habit==="super"?"overnight":TIER[st.habit].toLowerCase()),
+      ["Cost per mile · "+st.habit.toLowerCase(),
         car.combE/100*habitRate,b.combE/100*habitRate,
         cents(car.combE/100*habitRate),cents(b.combE/100*habitRate),-1]
     ]);
@@ -1306,9 +1883,9 @@
         return "<tr><td>"+r[0]+'</td><td class="'+(wa?"win":"")+'">'+r[1]+'</td><td class="'+(wb?"win":"")+'">'+r[2]+"</td></tr>";
       }).join("");
 
-    $("habit").innerHTML=tiers.map(function(t){
-      return '<button data-t="'+t+'" class="'+(t===st.habit?"on":"")+'">'+(t==="super"?"Overnight":TIER[t])+
-        '<small>'+cents(rateFor(st.plan,t,now))+'/kWh</small></button>';
+    $("habit").innerHTML=prices.map(function(x){
+      return '<button data-t="'+esc(x.label)+'" class="'+(x.label===st.habit?"on":"")+'">'+esc(x.label)+
+        '<small>'+cents(x.cents/100)+'/kWh</small></button>';
     }).join("");
     document.querySelectorAll("#habit button").forEach(function(x){
       x.addEventListener("click",function(){st.habit=x.dataset.t;render();});
@@ -1322,7 +1899,7 @@
     $("saveAmt").style.color=diff>=0?"var(--green)":"var(--red)";
     $("saveLine").textContent=(diff>=0?"saved vs. the ":"more than the ")+rival.short+" · "+money0(Math.abs(diff)*5)+" over 5 years";
     $("gasCtlSummary").textContent=rival.short+" · "+mpg+" mpg · "+
-      (st.habit==="super"?"overnight":TIER[st.habit].toLowerCase())+" · "+money(gas)+"/gal";
+      st.habit.toLowerCase()+" · "+money(gas)+"/gal";
     $("rivalName").textContent=rival.name;
     $("rivalSpec").textContent=mpg+" mpg · "+rival.spec;
     $("gasBars").innerHTML='<div class="bar-legend"><span><i style="background:var(--green2)"></i>'+esc(car.base)+'</span>'+
@@ -1341,7 +1918,7 @@
     paint($("annualMiles"));paint($("customMpg"),getComputedStyle(document.documentElement).getPropertyValue("--amber").trim());
   }
 
-  function renderHome(now,tier){
+  function renderHome(now,per,car){
     var ic={
       grid:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 21 12 3l3 18M6 8h12M7.5 14h9M9 21h6"/></svg>',
       hub:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="5" y="4" width="14" height="16" rx="3"/><circle cx="12" cy="12" r="2.4"/></svg>',
@@ -1350,19 +1927,47 @@
       batt:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2.5" y="8" width="17" height="8" rx="2.5"/><path d="M22 11v2M6 11v2M10 11v2"/></svg>',
       car:'<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 6 9.5A2 2 0 0 1 8 8h8a2 2 0 0 1 2 1.5L20 16M3 16h18v3h-2.5M3 19h2.5"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/></svg>'
     };
-    var nodes=[
-      [ic.grid,"DTE grid","Time-of-day pricing",cents(rateAt(st.plan,now))+"/kWh"],
-      [ic.hub,"Home Hub","Runs the home grid, islands in an outage",""],
-      [ic.inv,"Inverter","DC to AC backup power","9.6 kW"],
-      [ic.batt,"Dark Start battery","Wakes the system when the grid is down","9.6 V"],
-      [ic.plug,"GM Energy PowerShift","V2H Bundle · dedicated 100A circuit · 9.6 kW discharging","19.2 kW"],
-      [ic.car,"Optiq","85 kWh · 302 mi · V2H capable","11.5 kW"]
-    ];
+    /* The V2H story is GM's, not everyone's: it only shows when the
+       PowerShift is the selected charger. Ford Pro gets its honest
+       bidirectional note; everything else charges one way. */
+    var ch=charger(),kw=chargerKW(ch,st.amps),nodes;
+    if(ch.id==="gm-powershift"){
+      $("homeSub").textContent="Charges the car. In a blackout, the car powers the house.";
+      $("backupSection").hidden=false; $("homeNote").innerHTML="";
+      nodes=[
+        [ic.grid,per.plan.id==="custom"?"Your utility":per.plan.utility+" grid",planTitle(per.plan),cents(per.cents/100)+"/kWh"],
+        [ic.hub,"Home Hub","Runs the home grid, islands in an outage",""],
+        [ic.inv,"Inverter","DC to AC backup power","9.6 kW"],
+        [ic.batt,"Dark Start battery","Wakes the system when the grid is down","9.6 V"],
+        [ic.plug,"GM Energy PowerShift","V2H Bundle · "+
+          (st.amps===80?"dedicated 100A circuit":st.amps+" A installed")+
+          " · 9.6 kW discharging",fmtKW(kw)+" kW"],
+        [ic.car,"Optiq","85 kWh · 302 mi · V2H capable","11.5 kW"]
+      ];
+    }else{
+      $("backupSection").hidden=true;
+      $("homeSub").textContent=ch.id==="ford-pro"
+        ? "Charges the car. Bidirectional-capable, with the right home hardware."
+        : "Charges the car at home. One-way only.";
+      nodes=[
+        [ic.grid,per.plan.id==="custom"?"Your utility":per.plan.utility+" grid",planTitle(per.plan),cents(per.cents/100)+"/kWh"],
+        [ic.plug,ch.name,st.amps+" A installed · "+breakerFor(st.amps)+" A breaker"+
+          (ch.tag?" · "+ch.tag:""),fmtKW(kw)+" kW"],
+        [ic.car,car.base,car.year+" "+car.make+" · "+car.range+" mi EPA",fmtKW(car.ac)+" kW"]
+      ];
+      $("homeNote").innerHTML='<div class="home-note"><div class="t">'+
+        (ch.id==="ford-pro"?"About powering the house":"No vehicle-to-home here")+
+        '</div><div class="d">'+(ch.id==="ford-pro"
+          ? "The Charge Station Pro can send power back, but the charger alone does not run a house: it takes a compatible Ford and home integration hardware to island safely in an outage. This app prices the charging side and does not estimate Ford backup time."
+          : "The "+esc(ch.name)+" charges one way, so in a blackout the car battery stays in the car. Vehicle-to-home needs a bidirectional charger, a compatible car, and transfer hardware — pick the GM Energy PowerShift in Settings to see that system and its backup time.")+
+        '</div></div>';
+    }
     $("flow").innerHTML=nodes.map(function(n,i){
       return (i?'<div class="link"></div>':"")+'<div class="node"><span class="ic">'+n[0]+'</span>'+
-        '<div><div class="t">'+n[1]+'</div><div class="d">'+n[2]+'</div></div>'+
+        '<div><div class="t">'+esc(n[1])+'</div><div class="d">'+esc(n[2])+'</div></div>'+
         (n[3]?'<span class="r">'+n[3]+'</span>':"")+'</div>';
     }).join("");
+    if(ch.id!=="gm-powershift")return;
     var bsoc=+$("backupSoc").value,usable=Math.max(0,(bsoc-20)/100*85*.90);
     $("oBackup").textContent=bsoc+"%";paint($("backupSoc"));
     function hrs(kw){var x=usable/kw;return x>=48?(x/24).toFixed(1)+" days":Math.round(x)+" hrs"}
@@ -1815,10 +2420,128 @@
   document.querySelectorAll("#targets button").forEach(function(b){
     b.addEventListener("click",function(){$("socTarget").value=b.dataset.t;render();});
   });
-  document.querySelectorAll("#powers button").forEach(function(b){
-    b.addEventListener("click",function(){st.power=+b.dataset.p;render();});
+  /* Charger picker, stacked over Settings; picking returns there. */
+  $("openChargers").addEventListener("click",function(){
+    renderChargerList(); openSheet("sheet-chargers"); $("sheet-chargers").scrollTop=0;
   });
-  $("planSel").addEventListener("change",function(){st.plan=this.value;st.habit=null;render();});
+  $("chargersBack").addEventListener("click",function(){
+    $("sheet-chargers").classList.remove("on");
+  });
+  $("chargerList").addEventListener("click",function(e){
+    var row=e.target.closest("[data-ch]"); if(!row)return;
+    var id=row.dataset.ch;
+    setCharger(id,id===st.charger?st.amps:(id==="custom"?48:undefined),true);
+    $("sheet-chargers").classList.remove("on");
+    render();
+  });
+  $("ampsChips").addEventListener("click",function(e){
+    var b=e.target.closest("[data-a]"); if(!b)return;
+    st.amps=normalizeAmps(charger(),+b.dataset.a); saveCharger(); render();
+  });
+  $("customAmps").addEventListener("input",function(){
+    st.amps=normalizeAmps(charger(),+this.value); saveCharger(); render();
+  });
+
+  /* Share: native sheet where there is one, copy where there is not,
+     and a QR drawn in the page, so it works offline too. */
+  var shareTimer=null;
+  function shareStatus(msg){
+    $("shareStatus").textContent=msg;
+    clearTimeout(shareTimer);
+    shareTimer=setTimeout(function(){
+      $("shareStatus").textContent=""; $("copyLinkText").textContent="Copy link";
+    },2600);
+  }
+  function copyShareLink(){
+    var url=st._shareUrl||APP_URL;
+    function done(){ $("copyLinkText").textContent="Copied ✓"; shareStatus("Link copied."); }
+    function legacy(){
+      var t=document.createElement("textarea");
+      t.value=url; t.setAttribute("readonly","");
+      t.style.cssText="position:fixed;left:-9999px;top:0";
+      document.body.appendChild(t); t.select();
+      var ok=false; try{ok=document.execCommand("copy");}catch(e){}
+      t.remove();
+      if(ok)done(); else shareStatus("Copy did not work here — the link is under the QR code.");
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText)
+      navigator.clipboard.writeText(url).then(done,legacy);
+    else legacy();
+  }
+  document.querySelectorAll("#shareSeg button").forEach(function(b){
+    b.addEventListener("click",function(){
+      st.shareMode=b.dataset.share; $("shareStatus").textContent="";
+      $("copyLinkText").textContent="Copy link"; render();
+    });
+  });
+  $("shareBtn").addEventListener("click",function(){
+    if(navigator.share){
+      navigator.share({title:"EV Charging",text:st._shareText,url:st._shareUrl})
+        .catch(function(e){ if(!e||e.name!=="AbortError")copyShareLink(); });
+    }else copyShareLink();
+  });
+  $("copyLinkBtn").addEventListener("click",copyShareLink);
+  $("downloadQrBtn").addEventListener("click",function(){
+    var c=document.createElement("canvas");
+    try{drawQr(c,st._shareUrl||APP_URL,24);}catch(e){shareStatus("QR did not draw — try again.");return;}
+    function save(href,revoke){
+      var a=document.createElement("a");
+      a.href=href;
+      a.download=st.shareMode==="setup"?"ev-charging-setup-qr.png":"ev-charging-qr.png";
+      document.body.appendChild(a); a.click(); a.remove();
+      if(revoke)setTimeout(function(){URL.revokeObjectURL(href)},4000);
+      shareStatus("QR saved as a PNG — print it or put it on a site.");
+    }
+    if(c.toBlob)c.toBlob(function(b){
+      if(b)save(URL.createObjectURL(b),true); else save(c.toDataURL("image/png"));
+    },"image/png");
+    else save(c.toDataURL("image/png"));
+  });
+  /* Utility plan picker and the custom plan builder. */
+  $("cpStart").innerHTML=Array.from({length:24},function(_,h){
+    return '<option value="'+h+'">'+fmtHour(h)+'</option>'}).join("");
+  $("cpEnd").innerHTML=Array.from({length:24},function(_,h){
+    return '<option value="'+(h+1)+'">'+fmtHour((h+1)%24)+'</option>'}).join("");
+  $("openPlans").addEventListener("click",function(){
+    renderPlanList(); openSheet("sheet-plans"); $("sheet-plans").scrollTop=0;
+  });
+  $("plansBack").addEventListener("click",function(){
+    $("sheet-plans").classList.remove("on");
+  });
+  $("planSearch").addEventListener("input",renderPlanList);
+  $("planList").addEventListener("click",function(e){
+    var row=e.target.closest("[data-plan]"); if(!row)return;
+    setPlan(row.dataset.plan,true);
+    $("sheet-plans").classList.remove("on");
+    render();
+  });
+  function customChanged(){ st.habit=null; savePlan(); render(); }
+  document.querySelectorAll("#customMode button").forEach(function(b){
+    b.addEventListener("click",function(){st.custom.mode=b.dataset.m;customChanged();});
+  });
+  document.querySelectorAll("#customSeasonal button").forEach(function(b){
+    b.addEventListener("click",function(){st.custom.seasonal=b.dataset.s==="1";customChanged();});
+  });
+  document.querySelectorAll("#customDays button").forEach(function(b){
+    b.addEventListener("click",function(){st.custom.weekdays=b.dataset.d==="wd";customChanged();});
+  });
+  [["cpFlat","flat"],["cpOff","off"],["cpPeak","peak"],
+   ["cpSummerPeak","summerPeak"],["cpWinterPeak","winterPeak"]].forEach(function(x){
+    $(x[0]).addEventListener("input",function(){
+      var n=parseFloat(this.value);
+      if(isFinite(n)&&n>=0){st.custom[x[1]]=Math.min(300,n);customChanged();}
+    });
+  });
+  $("cpStart").addEventListener("change",function(){
+    st.custom.start=+this.value;
+    if(st.custom.end===st.custom.start)st.custom.end=st.custom.start+1;
+    customChanged();
+  });
+  $("cpEnd").addEventListener("change",function(){
+    st.custom.end=+this.value;
+    if(st.custom.end===st.custom.start)st.custom.end=st.custom.start+1;
+    customChanged();
+  });
   ["socStart","temp","annualMiles","customMpg","backupSoc","gasPrice"].forEach(function(id){
     $(id).addEventListener("input",render);
   });
@@ -1844,6 +2567,53 @@
     if(p.userChoice)p.userChoice.then(function(c){ if(c&&c.outcome==="accepted")$("installBox").hidden=true; });
   });
   window.addEventListener("appinstalled",function(){$("installBox").hidden=true;installPrompt=null;});
+
+  /* Your charger sticks on this device; a shared setup link then wins
+     for this visit, without overwriting what you saved. Unknown or
+     broken values are ignored, piece by piece. */
+  (function(){
+    try{
+      var saved=JSON.parse(localStorage.getItem("ev-charging-charger")||"null");
+      if(saved)setCharger(saved.charger,saved.amps,false);
+    }catch(e){}
+    try{
+      var sp=JSON.parse(localStorage.getItem("ev-charging-plan")||"null");
+      if(sp){
+        if(sp.custom)st.custom=Object.assign(st.custom,sp.custom);
+        setPlan(sp.plan,false);
+      }
+    }catch(e){}
+    var p;
+    try{p=new URLSearchParams(location.hash.replace(/^#/,""));}catch(e){return;}
+    var v=p.get("v");
+    if(v){
+      var a=v.split("|");
+      if(a.length>=3){
+        var hits=CARS.filter(function(c){
+          return c.year===+a[0]&&c.make===a[1]&&c.model===a[2];});
+        var exact=hits.filter(function(c){return c.range===+a[3]})[0];
+        if(exact||hits.length===1)st.car=exact||hits[0];
+      }
+    }
+    function pct(key,id){
+      var n=parseFloat(p.get(key));
+      if(isFinite(n))$(id).value=Math.max(0,Math.min(100,Math.round(n)));
+    }
+    pct("from","socStart"); pct("to","socTarget");
+    if(p.get("ch"))setCharger(p.get("ch"),p.get("a"),false);
+    if(p.get("cp")){
+      var q=p.get("cp").split(",");
+      function num(i,lo,hi,keep){var n=parseFloat(q[i]);return isFinite(n)?Math.max(lo,Math.min(hi,n)):keep}
+      var c=st.custom;
+      c.mode=q[0]==="flat"?"flat":"tou";
+      c.flat=num(1,0,300,c.flat); c.off=num(2,0,300,c.off); c.peak=num(3,0,300,c.peak);
+      c.summerPeak=num(4,0,300,c.summerPeak); c.winterPeak=num(5,0,300,c.winterPeak);
+      c.start=Math.round(num(6,0,23,c.start)); c.end=Math.round(num(7,1,24,c.end));
+      if(c.end===c.start)c.end=c.start+1;
+      c.weekdays=q[8]!=="0"; c.seasonal=q[9]==="1";
+    }
+    if(p.get("plan"))setPlan(p.get("plan"),false);
+  })();
 
   $("gasHint").textContent="Gas · premium $/gal";
   rivalList();
