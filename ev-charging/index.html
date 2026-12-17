@@ -2301,6 +2301,109 @@
     letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:right}
   .map-legend i{display:inline-block;width:13px;height:13px;border-radius:3px;flex:none}
 
+  /* The first slider names itself in the row it already owns:
+     STARTING CHARGE over the miles, same type as CHARGE TO. */
+  .soc-meta{display:flex;flex-direction:column;justify-content:center;min-width:0}
+  .soc-label{font-family:var(--mono);font-size:10.5px;font-weight:600;line-height:1.25;
+    letter-spacing:.11em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+  .soc-meta .mi{line-height:1.2;white-space:nowrap}
+  #s-charge .verdict .cold-note{margin-left:auto;font-size:11px;font-weight:750;
+    color:var(--muted);white-space:nowrap;letter-spacing:0}
+  .rank-row,.rank-axis{grid-template-columns:32px minmax(96px,1.1fr) 1.6fr 76px}
+  @media (max-width:767px){.rank-row,.rank-axis{grid-template-columns:28px minmax(82px,1fr) 1.2fr 66px}}
+
+  /* ---- Quick charger: the session box says what it is priced on,
+     and one tap tries another charger for this session only ---- */
+  #s-charge .answer{cursor:pointer}
+  .session-charger{display:flex;align-items:center;gap:7px;width:100%;
+    height:48px;margin-top:7px;padding:6px 9px;text-align:left;
+    background:var(--soft);border:1px solid var(--line);border-radius:12px}
+  .session-charger:active{border-color:var(--green)}
+  .sc-ic{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    background:var(--panel);border:1px solid var(--line);color:var(--green);flex:none}
+  .sc-text{flex:1;min-width:0}
+  .sc-title{display:flex;align-items:baseline;gap:5px;font-size:13px;
+    font-weight:850;line-height:1.2;letter-spacing:-.01em}
+  .sc-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .sc-kw{flex:none;color:var(--muted);font-size:11.5px;font-weight:800;white-space:nowrap}
+  .sc-sub{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;
+    color:var(--muted);font-size:11.5px;font-weight:700;line-height:1.25;margin-top:1px}
+  .sc-change{flex:none;color:var(--green);font-size:12px;font-weight:850;white-space:nowrap}
+  @media (max-width:767px){
+    body[data-fit="tall"] .session-charger{height:52px;margin-top:8px}
+    body[data-fit="short"] .session-charger{height:44px;margin-top:6px}
+    body[data-fit="tiny"] .session-charger{height:39px;margin-top:5px;padding:3px 10px}
+    body[data-fit="tiny"] .sc-ic{width:26px;height:26px}
+    /* The charger row earns its place on the first screen, so the
+       tiny tier pays for it across the whole screen — a few pixels
+       from the header, each group and the answer — instead of
+       pushing the row under the tab bar. Thumb clearance and the
+       two-line cheapest-start box stay as they were. */
+    body[data-fit="tiny"] .top{min-height:30px}
+    body[data-fit="tiny"] .iconbtn,body[data-fit="tiny"] .helpbtn{width:30px;height:30px}
+    body[data-fit="tiny"] .carpick{height:46px}
+    body[data-fit="tiny"] .specstrip{min-height:42px}
+    body[data-fit="tiny"] .specstrip div{padding-top:4px;padding-bottom:4px}
+    body[data-fit="tiny"] #s-charge.on{padding-top:4px;padding-bottom:4px;gap:6px}
+    body[data-fit="tiny"] .statusline{height:15px}
+    body[data-fit="tiny"] .soc{height:36px}
+    body[data-fit="tiny"] .soc .pct{font-size:36px}
+    body[data-fit="tiny"] #s-charge .slider-wrap{height:44px}
+    body[data-fit="tiny"] #s-charge input[type=range]{margin-top:12px}
+    body[data-fit="tiny"] #s-charge .detents i{top:17px}
+    body[data-fit="tiny"] #s-charge .ticks{margin-top:8px}
+    body[data-fit="tiny"] .target-label{height:13px;line-height:13px}
+    body[data-fit="tiny"] .target-cluster{height:45px;margin-top:2px}
+    body[data-fit="tiny"] .target-preset{height:36px}
+    body[data-fit="tiny"] #s-charge .answer{padding:7px 14px}
+    body[data-fit="tiny"] #s-charge .verdict{height:22px}
+    body[data-fit="tiny"] #s-charge .verdict .bolt{width:22px;height:22px}
+    body[data-fit="tiny"] #s-charge .big3{height:40px;margin-top:2px}
+    body[data-fit="tiny"] #s-charge .range-bar{margin-top:4px}
+    body[data-fit="tiny"] #s-charge .range-sub{height:16px}
+    body[data-fit="tiny"] #s-charge .glance{height:37px;margin-top:4px;padding-top:4px}
+    body[data-fit="tiny"] #s-charge .fine{height:21px;margin-top:3px;padding-top:3px}
+    body[data-fit="tiny"] #s-charge .alt{margin-top:4px}
+  }
+  .quick-list{display:grid;gap:8px;margin-top:12px}
+  .quick-opt{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;
+    padding:10px 13px;text-align:left;background:var(--raised);
+    border:1.5px solid var(--line);border-radius:14px;color:var(--ink)}
+  .quick-opt.on{background:var(--tint);border-color:var(--green);
+    box-shadow:inset 0 0 0 1px var(--green)}
+  .quick-opt[disabled]{opacity:.55;cursor:default}
+  .quick-opt .tick{width:18px;flex:none;color:var(--green);font-weight:850;text-align:center}
+  .q-text{flex:1;min-width:0}
+  .q-title{display:block;font-size:15px;font-weight:850;line-height:1.25;letter-spacing:-.01em}
+  .q-detail{display:block;color:var(--muted);font-size:12.5px;font-weight:700;
+    line-height:1.35;margin-top:2px}
+  .q-time{flex:none;text-align:right;font-size:16px;font-weight:850;
+    line-height:1.15;white-space:nowrap}
+  .q-time small{display:block;color:var(--muted);font-size:11.5px;font-weight:750;margin-top:2px}
+  .quick-actions{display:grid;gap:8px;margin-top:14px}
+  .quick-actions button{display:flex;align-items:center;justify-content:center;gap:8px;
+    width:100%;min-height:50px;padding:8px 14px;border-radius:13px;
+    font-size:14px;font-weight:850}
+  .quick-actions button[hidden]{display:none}
+  #quickSaveCharger{background:var(--sel);border:1.5px solid var(--sel);color:var(--sel-ink)}
+  #quickAllChargers{background:var(--raised);border:1.5px solid var(--line);color:var(--ink)}
+  #quickAllChargers span{flex:1;text-align:left}
+  #quickAllChargers i{color:var(--faint);font-style:normal;font-size:18px}
+  /* A Level 1 session can honestly take days; the headline time
+     steps down instead of spilling out of its column. */
+  #s-charge .big3 #aTime.long{font-size:21.5px}
+  #s-charge .big3 #aTime.xlong{font-size:19px}
+  @media (min-width:768px){
+    #sheet-quick-charger{width:min(560px,calc(100vw - 48px))}
+    .session-charger{height:52px;margin-top:9px}
+    #s-charge .big3 #aTime.long{font-size:27px}
+    #s-charge .big3 #aTime.xlong{font-size:24px}
+  }
+  @media (min-width:1024px){
+    #s-charge .big3 #aTime.long{font-size:33px}
+    #s-charge .big3 #aTime.xlong{font-size:29px}
+  }
+
 </style>
 </head>
 <body data-screen="charge">
@@ -2385,10 +2488,10 @@
 
     <div class="soc">
       <div class="pct"><span id="socPct">30</span><small>%</small></div>
-      <div class="mi" id="socMi">—</div>
+      <div class="soc-meta"><span class="soc-label">Starting charge</span><div class="mi" id="socMi">—</div></div>
     </div>
     <div class="slider-wrap">
-      <input type="range" id="socStart" min="0" max="100" step="1" value="30" aria-label="Battery now, percent">
+      <input type="range" id="socStart" min="0" max="100" step="1" value="30" aria-label="Starting charge, percent">
       <div class="ticks" id="startTicks" aria-hidden="true"><span data-tick="0" style="left:0">0</span><span data-tick="25" style="left:25%">25</span><span data-tick="50" style="left:50%">50</span><span data-tick="75" style="left:75%">75</span><span data-tick="100" style="left:100%">100</span></div>
     </div>
 
@@ -2429,6 +2532,11 @@
       <div class="glance" id="aGlance"></div>
       <div class="fine" id="aFine"></div>
       <div class="alt" id="altBox"></div>
+      <button class="session-charger" id="sessionCharger" type="button" aria-haspopup="dialog" aria-label="Change the charger for this session">
+        <span class="sc-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v5"/></svg></span>
+        <span class="sc-text" id="sessionChargerText"></span>
+        <span class="sc-change">Change ›</span>
+      </button>
     </div>
     
     </div>
@@ -2608,7 +2716,7 @@
         <li><b>Onboard AC:</b> standard onboard charger at model level (EPA 240V times mix 32 A and 48 A setups, so they can't be trusted for this); GM's 11/19 kW cars come from the configuration itself — the EPA file lists LYRIQ, VISTIQ and the Silverado/Sierra EV separately by 11 kW and 19 kW charger, and those stay separate here — and the Escalade IQ/IQL follows Cadillac's trim figures: Luxury and Sport 11.5 kW, Premium Luxury and Premium Sport 19.2 kW (2025: Luxury/Sport 1 vs. 2). Optional faster onboard chargers on other brands aren't separated out. <b>DC peak</b> is a model-level manufacturer/EVKX figure; trim and year can move it.</li>
         <li><b>Curves:</b> Rivian curves are calibrated to EVKX measured 10–80% times for that pack. Everything else is modeled from peak power and platform shape (flat 800V, normal, or steep taper), and labeled as modeled. Real sessions depend on battery temperature and the station.</li>
         <li><b>Home charging:</b> wall energy comes from EPA consumption, so losses are already in the cost. Full speed to 90%, then a taper to 100%. Priced minute by minute, so a charge crossing 3 or 7 p.m. pays both rates. kWh from the wall includes charging losses; kWh into the battery is what the pack keeps.</li>
-        <li><b>Cold:</b> range from Recurrent's study of 59,000+ U.S. EVs — about 78% of best range at 32°F, 69% at 20°F. Cold cuts the miles you get, not the kWh you buy.</li>
+        <li><b>Cold:</b> range from Recurrent's study of 59,000+ U.S. EVs — about 78% of best range at 32°F, 69% at 20°F. Charge time carries a modeled cold-battery derate for a pack that isn't preconditioned: at 32°F about 3% longer on Level 2, 14% on Level 1 (battery heating eats a real share of 1.4 kW) and 33% on DC, deepening above 80% and below freezing. Idaho National Laboratory fleet sessions held about a third less charge after 30 DC minutes at 32°F; a garage, a drive or nav preconditioning beat the model. Session kWh is EPA wall energy, so charging losses are already in the time — an Optiq's 20–30% is 10.3 kWh from the wall for 8.5 kWh into the pack, about 54 minutes warm at 11.5 kW, 55 at 31°F.</li>
         <li><b>Utility plans:</b> a December 2026 snapshot of published residential EV and time-of-use tariffs — DTE (all-in with fuel, surcharges and 4% tax), Consumers Energy Smart Hours (surcharges and fuel in, before tax), PG&amp;E EV2-A (Schedule EV2 total bundled, Jun 1, 2026), SCE TOU-D-PRIME (SCE's rounded published totals, Oct 1, 2026), SDG&amp;E EV-TOU-5 (total rates, Aug 1, 2026), ComEd Time of Day (supply + delivery, before monthly adjustments and tax), Xcel Colorado RE-TOU (riders in, before city fees and tax), Xcel Minnesota Time of Use (energy charge only, before fuel and riders), APS TOU-E (tariff energy, before adjustors), SRP E-28 (published totals, Nov 2026 cycle), Duke Energy Carolinas and Progress EV overnight pilots in North Carolina (base energy, before fuel and riders), Georgia Power Overnight Advantage TOU-OA-15 (energy + fuel + riders, before franchise fee and tax), FPL EVolution Home RS-2EV (charger kWh only; the $27–36 monthly program charge is not in a session), and Dominion Virginia Off-Peak Plan 1G (Dominion's posted all-in prices, before tax). Each plan in Settings says exactly what its cents include. Fixed monthly charges are left out everywhere, weekday holidays are priced as weekdays, and rates change — your bill is the final word. Con Edison and Austin Energy are not listed: Con Ed publishes delivery only with market supply on top, and Austin's time-of-use rate is a 100-meter pilot. Use Custom plan for those, or anywhere else.</li>
         <li><b>Snapshot:</b> gas and 31°F weather checked Dec 16, 2026; utility rates as published then. The clock is live, in the selected utility's time zone. DTE Time of Day 3–7 p.m. is the default — change it in settings.</li>
         <li><b>Brand marks:</b> monochrome line versions of the real emblems — Simple Icons, Cardog Icons and Wikimedia Commons artwork, with the Fisker badge redrawn in line form from the Wikimedia original. Lucid is its wide wordmark and Dodge its twin stripes, the marks those brands put on the cars. Trademarks belong to their owners; nothing here is endorsed by them.</li>
@@ -2760,7 +2868,7 @@
   <div class="detail-seg" id="detailSegSettings" role="group" aria-label="How much text on vehicle rows"></div>
   <div class="ctl-head"><p class="label">Outside</p><output id="oTemp">31°F</output></div>
   <input type="range" class="thin" id="temp" min="0" max="90" step="1" value="31" aria-label="Outside temperature">
-  <p class="note" style="margin-top:4px">31°F when checked Dec 16, 2026. Cold cuts range, not charge time much.</p>
+  <p class="note" style="margin-top:4px">31°F when checked Dec 16, 2026. Cold cuts range and slows charging — a little on Level 2, a lot on DC if the battery isn't preconditioned.</p>
   <p class="label">Utility plan</p>
   <button class="pickrow" id="openPlans" aria-haspopup="dialog">
     <span><span class="t" id="planName">—</span><br><span class="d" id="planMeta">—</span></span>
@@ -2849,12 +2957,22 @@
     <p class="note" id="installNote">Its own icon in your app list, full screen, no browser bars.</p>
   </div>
 </div>
+<div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
+  <div class="grab"></div>
+  <h2>Charge with</h2>
+  <p class="sub" id="quickChargerSub">This session only.</p>
+  <div class="quick-list" id="quickChargerList"></div>
+  <div class="quick-actions">
+    <button id="quickSaveCharger" type="button" hidden>Save as my charger</button>
+    <button id="quickAllChargers" type="button" aria-haspopup="dialog"><span>All chargers</span><i>›</i></button>
+  </div>
+</div>
 <div class="sheet" id="sheet-chargers" role="dialog" aria-label="Choose a home charger">
   <div class="grab"></div>
   <button class="backbtn" id="chargersBack">‹ Settings</button>
-  <h2>Home charger</h2>
-  <p class="sub">Pick what's on the wall. Installed amps comes next — the same charger runs slower on a smaller breaker.</p>
-  <p class="qmerit"><b>Had a Qmerit install?</b> Qmerit installs these; pick the charger they installed.</p>
+  <h2 id="chargersTitle">Home charger</h2>
+  <p class="sub" id="chargersSub">Pick what's on the wall. Installed amps comes next — the same charger runs slower on a smaller breaker.</p>
+  <p class="qmerit" id="chargersQmerit"><b>Had a Qmerit install?</b> Qmerit installs these; pick the charger they installed.</p>
   <button class="whatis" data-learn="learn-levels"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>Level 1, Level 2 and amps</button>
   <div id="chargerList"></div>
 </div>
@@ -3152,7 +3270,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   ];
   var st={car:findCar(2025,"Cadillac","Optiq AWD"),
           carB:findCar(2026,"Rivian","R1S Dual Max (22in)")||CARS[0],
-          plan:"tod37",custom:{mode:"tou",flat:18,off:14,peak:28,summerPeak:32,winterPeak:28,start:16,end:21,weekdays:true,seasonal:false},charger:"hardwired-48",amps:48,home:{mode:"none",reserve:20,load:1},shareMode:"app",rival:RIVALS[0],habit:null,hour:null,pickFor:"car",seg:"",detail:"clean",sort:"brand",sortDir:1,pickPreview:null};
+          plan:"tod37",custom:{mode:"tou",flat:18,off:14,peak:28,summerPeak:32,winterPeak:28,start:16,end:21,weekdays:true,seasonal:false},charger:"hardwired-48",amps:48,chargeWith:null,home:{mode:"none",reserve:20,load:1},shareMode:"app",rival:RIVALS[0],habit:null,hour:null,pickFor:"car",seg:"",detail:"clean",sort:"brand",sortDir:1,pickPreview:null};
 
   function $(id){return document.getElementById(id)}
   function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
@@ -3355,13 +3473,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           " kW, so nothing is holding this session back.";
   }
   function renderChargerList(){
+    /* The same list serves Settings and the quick sheet. From the
+       quick sheet a pick is for this session only, at full amps, and
+       the heading says so instead of promising an amps step. */
+    var quick=quickSheetOpen(),setup=quick?sessionSetup():null,
+        sel=quick?(setup.dc?"":setup.id):st.charger;
+    $("chargersBack").textContent=quick?"‹ Charge with"
+      :navCurrent&&navLayerOf(navCurrent,"settings")?"‹ Settings":"‹ Back";
+    $("chargersTitle").textContent=quick?"All chargers":"Home charger";
+    $("chargersSub").textContent=quick
+      ? "For this session only, at the charger's full amps (Custom starts at 48 A). Your saved home charger doesn't change."
+      : "Pick what's on the wall. Installed amps comes next — the same charger runs slower on a smaller breaker.";
+    $("chargersQmerit").hidden=quick;
     $("chargerList").innerHTML=CHARGER_GROUPS.map(function(g){
       return '<p class="ch-group">'+g[0]+'</p>'+g[1].map(function(ch){
         var d=ch.custom ? "12–80 A · 240 V · set it yourself"
           : ch.id==="level1" ? "120 V outlet · 12 A · 15 A breaker"
           : ch.max+" A max · "+breakerFor(ch.max)+" A breaker"+(ch.tag?" · "+ch.tag:"");
-        return '<button class="opt'+(ch.id===st.charger?" on":"")+'" data-ch="'+ch.id+'">'+
-          '<span class="tick">'+(ch.id===st.charger?"✓":"")+'</span>'+
+        return '<button class="opt'+(ch.id===sel?" on":"")+'" data-ch="'+ch.id+'">'+
+          '<span class="tick">'+(ch.id===sel?"✓":"")+'</span>'+
           '<span><span class="t">'+esc(ch.name)+'</span><br><span class="d">'+esc(d)+'</span></span>'+
           '<span class="r">'+(ch.custom?"—":fmtKW(chargerKW(ch,ch.max)))+
           '<small>'+(ch.custom?"custom":"kW max")+'</small></span></button>';
@@ -3997,16 +4127,54 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function homePower(car){return Math.min(chargerKW(charger(),st.amps),car.ac)}
   /* AC: full power to 90%, then taper. Wall energy from EPA, losses included. */
   function acFactor(soc){return soc<90?1:soc<97?.75:.4}
-  function session(plan,start,from,to,car){
+  function outsideTemp(){
+    var t=+$("temp").value; return isFinite(t)?t:70;
+  }
+  /* Cold battery, modeled and labeled as such. Level 2 is gentle
+     enough that a cold pack barely limits it; Level 1 loses a real
+     share to battery heating; DC without preconditioning is where
+     winter bites (Idaho National Laboratory's fleet sessions held
+     about a third less charge after 30 minutes at 32°F). Above 80%
+     the derate deepens, on top of the normal taper. A garage, a
+     drive, or nav preconditioning all beat these numbers. */
+  function chargeTempFactor(temp,dc,pw){
+    var pts=dc?[[0,.50],[20,.63],[32,.75],[50,.90],[68,1]]
+      :pw<=2?[[0,.62],[20,.78],[32,.88],[45,1]]
+      :[[0,.85],[20,.93],[32,.97],[45,1]];
+    if(temp<=pts[0][0])return pts[0][1];
+    for(var i=1;i<pts.length;i++)if(temp<=pts[i][0]){
+      var a=pts[i-1],b=pts[i];
+      return a[1]+(b[1]-a[1])*(temp-a[0])/(b[0]-a[0]);
+    }
+    return 1;
+  }
+  function tempFactorAt(base,soc){
+    return soc>=80?Math.max(.25,1-(1-base)*1.3):base;
+  }
+  function session(plan,start,from,to,car,setup){
     car=car||st.car;
+    /* No setup means the saved home charger, which is what Compare,
+       Home, Curves and the picker still mean. Charge and When pass
+       the quick-sheet setup, so trying a 120 V outlet or a DC stop
+       there never rewrites what is on the wall at home. */
+    var dc=!!(setup&&setup.dc&&car.dc);
     /* Priced across the real clock: each stretch ends at the next hour
        boundary, the next taper step, or the target, whichever comes
        first — so a session crossing part-peak into off-peak pays each
-       price for exactly its own minutes, on any plan. */
-    var t=new Date(start.getTime()),cost=0,wall=0,peak=0,hours=0,pw=homePower(car),soc=from,guard=0;
-    while(soc<to-1e-9&&guard++<500){
-      var power=pw*acFactor(soc);
-      var nextSoc=Math.min(to,soc<90?90:soc<97?97:100);
+       price for exactly its own minutes, on any plan. DC walks the
+       car's own curve a percent at a time, the same buckets dcTime
+       uses; its battery kW is scaled to wall kW so the kWh and the
+       home-rate cost stay on the EPA wall basis as everything else. */
+    var t=new Date(start.getTime()),cost=0,wall=0,peak=0,hours=0,soc=from,guard=0,
+        pw=dc?car.dc:setup&&setup.id&&CHARGERS[setup.id]
+          ? Math.min(chargerKW(CHARGERS[setup.id],setup.amps),car.ac)
+          : homePower(car),
+        tf=chargeTempFactor(outsideTemp(),dc,pw);
+    while(soc<to-1e-9&&guard++<900){
+      var power=(dc?dcPower(car,Math.min(99.5,Math.floor(soc)+.5))*car.wall/car.kwh
+                  :pw*acFactor(soc))*tempFactorAt(tf,soc);
+      var nextSoc=dc?Math.min(to,Math.floor(soc)+1)
+                    :Math.min(to,soc<80?80:soc<90?90:soc<97?97:100);
       var dtSoc=(nextSoc-soc)/100*car.wall/power;
       var ms=t.getTime()%3600000,dtHour=(ms===0?3600000:3600000-ms)/3600000;
       var dt=Math.min(dtSoc,dtHour),k=power*dt,per=periodAt(plan,t);
@@ -4015,7 +4183,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       wall+=k;hours+=dt;soc+=k/car.wall*100;
       t=new Date(t.getTime()+dt*3600000);
     }
-    return {cost:cost,wall:wall,batt:Math.max(0,(to-from))/100*car.kwh,hours:hours,end:t,peakShare:wall?peak/wall:0,power:pw};
+    return {cost:cost,wall:wall,batt:Math.max(0,(to-from))/100*car.kwh,hours:hours,end:t,peakShare:wall?peak/wall:0,power:pw,
+      coldPct:tf<1?Math.round((1/tf-1)*100):0};
   }
 
   /* ---- DC curve ---- */
@@ -4048,6 +4217,109 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function dcPower(car,soc){return car.dc*Math.max(.04,Math.pow(shapeAt(SHAPES[car.shape],soc),dcGamma(car)))}
 
+  /* ---- Quick charger, this session only ----
+     st.chargeWith is the temporary override and nothing else: null
+     means the saved charger, it is never persisted, and the saved
+     home setup only moves when "Save as my charger" is tapped. */
+  var QUICK_CHARGERS=[
+    {preset:"l1",id:"level1",amps:12},
+    {preset:"l2-32",id:"hardwired-32",amps:32},
+    {preset:"l2-48",id:"hardwired-48",amps:48},
+    {preset:"l2-80",id:"hardwired-80",amps:80},
+    {preset:"dc",dc:true}
+  ];
+  function sessionSetup(){
+    /* A car with no published DC peak cannot keep a DC override. */
+    if(st.chargeWith&&st.chargeWith.dc&&!st.car.dc)st.chargeWith=null;
+    return st.chargeWith||{preset:"mine",id:st.charger,amps:st.amps};
+  }
+  function quickSheetOpen(){return !!(navCurrent&&navLayerOf(navCurrent,"quick"))}
+  function setupName(setup){
+    if(setup.dc)return "DC fast charging";
+    return {l1:"Level 1 outlet","l2-32":"Level 2 · 32 A",
+      "l2-48":"Level 2 · 48 A","l2-80":"Level 2 · 80 A"}[setup.preset]||
+      CHARGERS[setup.id].name;
+  }
+  function setupKW(car,setup){
+    return setup.dc?car.dc+" kW"
+      :fmtKW(chargerKW(CHARGERS[setup.id],setup.amps))+" kW";
+  }
+  function setupCapNote(car,setup){
+    return !setup.dc&&chargerKW(CHARGERS[setup.id],setup.amps)>car.ac+.05
+      ? "car caps at "+fmtKW(car.ac)+" kW":"";
+  }
+  /* EPA miles an hour: AC at the power the car actually takes, DC
+     averaged over this session's curve (10–80% when there is no
+     session to average), never the peak dressed up as the speed. */
+  function setupSpeed(car,setup,s,from,to){
+    if(setup.dc){
+      if(s&&s.hours>0&&to>from)return (to-from)/100*car.range/s.hours;
+      return .7*car.range/dcTime(car,10,80,dcGamma(car))*
+        chargeTempFactor(outsideTemp(),true,car.dc);
+    }
+    var pw=Math.min(chargerKW(CHARGERS[setup.id],setup.amps),car.ac);
+    return pw*chargeTempFactor(outsideTemp(),false,pw)/(car.combE/100);
+  }
+  function renderSessionCharger(car,setup){
+    var cap=setupCapNote(car,setup);
+    var sub=setup.dc?"Road trip · home-rate cost"
+      :(st.chargeWith?(cap?"This session":"This session only"):"My charger")+
+        (cap?" · car cap "+fmtKW(car.ac)+" kW":"");
+    $("sessionChargerText").innerHTML=
+      '<span class="sc-title"><span class="sc-name">'+esc(setupName(setup))+'</span>'+
+      '<span class="sc-kw">· '+esc(setupKW(car,setup))+'</span></span>'+
+      '<span class="sc-sub">'+esc(sub)+'</span>';
+    $("sessionCharger").setAttribute("aria-label",
+      "Charging with "+setupName(setup)+", "+setupKW(car,setup)+". Change the charger for this session");
+  }
+  function renderQuickChargers(){
+    var car=st.car,now=planNow(),from=+$("socStart").value,to=+$("socTarget").value,
+        active=sessionSetup();
+    $("quickChargerSub").textContent=car.base+" · "+from+"% → "+to+
+      "%. This session only — your saved home charger doesn't change unless you save it.";
+    var rows=[{setup:{preset:"mine",id:st.charger,amps:st.amps},title:"My charger",
+      detail:charger().name+" · "+fmtKW(chargerKW(charger(),st.amps))+" kW · "+st.amps+" A"+
+        (setupCapNote(car,{id:st.charger,amps:st.amps})
+          ? " · "+setupCapNote(car,{id:st.charger,amps:st.amps}):"")}];
+    /* A charger picked from the full list keeps its own row, so what
+       is selected is always on screen and highlighted. */
+    if(st.chargeWith&&!st.chargeWith.dc&&!st.chargeWith.preset)
+      rows.push({setup:st.chargeWith,title:setupName(st.chargeWith),
+        detail:st.chargeWith.amps+" A · "+setupKW(car,st.chargeWith)+" · this session"+
+          (setupCapNote(car,st.chargeWith)?" · "+setupCapNote(car,st.chargeWith):"")});
+    QUICK_CHARGERS.forEach(function(setup){
+      var detail;
+      if(setup.dc)detail=car.dc
+        ? "Road-trip estimate · "+car.dc+" kW peak · cost at home rate"+
+          (outsideTemp()<68?" · cold battery, not preconditioned":"")
+        : "No published DC peak for this car yet";
+      else detail=CHARGERS[setup.id].volts+" V · "+setupKW(car,setup)+
+        (setupCapNote(car,setup)?" · "+setupCapNote(car,setup):"");
+      rows.push({setup:setup,title:setupName(setup),detail:detail});
+    });
+    $("quickChargerList").innerHTML=rows.map(function(r){
+      var setup=r.setup,off=setup.dc&&!car.dc,
+          on=setup.preset==="mine"?!st.chargeWith
+            :setup.preset?active.preset===setup.preset
+            :!!(st.chargeWith&&!st.chargeWith.preset),
+          s=off?null:session(st.plan,now,from,to,car,setup);
+      return '<button class="quick-opt'+(on?" on":"")+'" type="button" data-quick="'+
+        (setup.preset||"current")+'"'+(off?" disabled":"")+
+        ' aria-pressed="'+on+'">'+
+        '<span class="tick">'+(on?"✓":"")+'</span>'+
+        '<span class="q-text"><span class="q-title">'+esc(r.title)+'</span>'+
+        '<span class="q-detail">'+esc(r.detail)+'</span></span>'+
+        (s?'<span class="q-time">'+fmtDur(s.hours)+'<small>'+
+          Math.round(setupSpeed(car,setup,s,from,to))+' mi/hr</small></span>':"")+
+        '</button>';
+    }).join("");
+    var save=$("quickSaveCharger"),
+        differs=!!(st.chargeWith&&!st.chargeWith.dc&&
+          (st.chargeWith.id!==st.charger||st.chargeWith.amps!==st.amps));
+    save.hidden=!differs;
+    if(differs)save.textContent="Save as my charger · "+setupName(st.chargeWith);
+  }
+
   function paint(el,color){
     var p=(el.value-el.min)/(el.max-el.min)*100;
     var cs=getComputedStyle(document.documentElement);
@@ -4077,13 +4349,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(+$("socTarget").value<from)$("socTarget").value=from;
     var to=+$("socTarget").value;
     var f=rangeFactor(temp),per=periodAt(st.plan,now),needed=to>from;
-    var s=session(st.plan,now,from,to),miles=Math.max(0,(to-from))/100*car.range*f;
+    var setup=sessionSetup();
+    var s=session(st.plan,now,from,to,car,setup),miles=Math.max(0,(to-from))/100*car.range*f;
 
     var best={cost:s.cost,at:now,s:s};
     if(needed){
       var nh=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),now.getUTCHours()+1));
       for(var m=0;m<24;m++){
-        var at=new Date(nh.getTime()+m*3600000),ss=session(st.plan,at,from,to);
+        var at=new Date(nh.getTime()+m*3600000),ss=session(st.plan,at,from,to,car,setup);
         if(ss.cost<best.cost-1e-9)best={cost:ss.cost,at:at,s:ss};
       }
     }
@@ -4125,7 +4398,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var rateNow=per.cents/100,cpm=car.combE/100*rateNow;
     $("aGlance").innerHTML=
       '<div title="'+esc(per.label+" · "+cents(rateNow)+"/kWh · EPA consumption")+'"><div class="v">'+cents(cpm)+'<small> /mi</small></div><div class="k">Per mile</div></div>'+
-      '<div><div class="v">'+Math.round(homePower(car)/(car.combE/100))+'<small> mi/hr</small></div><div class="k">Speed</div></div>'+
+      '<div><div class="v">'+Math.round(setupSpeed(car,setup,s,from,to))+'<small> mi/hr</small></div><div class="k">Speed</div></div>'+
       '<div><div class="v">'+money(cpm*100)+'</div><div class="k">100 miles</div></div>';
     /* What this charge is for: drivable range when it unplugs, at
        today's temperature, with the EPA figure for the same target
@@ -4143,6 +4416,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         : '<span>No miles added</span>')+
       "<span>· "+(f>=.995?"EPA rated":epaAt+" mi EPA")+" at "+to+"%</span>";
     $("ansHeadT").textContent="Session · "+from+" → "+to+"%";
+    renderSessionCharger(car,setup);
+    if($("sheet-quick-charger").classList.contains("on"))renderQuickChargers();
     var v=$("verdict");
     if(!needed){
       v.className="verdict";
@@ -4152,7 +4427,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       $("altBox").innerHTML="<span>Cheapest window appears here.</span>";
     }else{
       v.className="verdict"+(go?"":" wait");
-      v.innerHTML=BOLT+(go?"Charge now":esc(per.kind==="peak"?"Peak pricing":per.label));
+      v.innerHTML=BOLT+(go?"Charge now":esc(per.kind==="peak"?"Peak pricing":per.label))+
+        '<span class="cold-note">'+(s.coldPct>=2
+          ? "Cold +"+s.coldPct+"% time · losses incl."
+          : "Charging losses incl.")+'</span>';
       $("aCost").textContent=money(s.cost);
       $("aTime").textContent=fmtDur(s.hours);
       $("aFine").innerHTML=
@@ -4164,6 +4442,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         : "<span>Wait <b>"+fmtTime(best.at)+"</b> "+dayNote(now,best.at)+" · <b>"+money(best.cost)+"</b> · done "+fmtTime(best.s.end)+"</span>"+
           '<span class="save2">Save '+money(extra)+"</span>";
     }
+    var timeEl=$("aTime");
+    timeEl.classList.toggle("long",timeEl.textContent.length>=7);
+    timeEl.classList.toggle("xlong",timeEl.textContent.length>=8);
 
     renderCurves(car,from,to,temp,f,now);
     renderWhen(car,from,to,now,needed);
@@ -4312,11 +4593,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function renderWhen(car,from,to,now,needed){
     if(st.hour===null)st.hour=now.getUTCHours();
     var mid=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
-    var runs=[];
-    for(var h=0;h<24;h++)runs.push({h:h,s:session(st.plan,new Date(mid.getTime()+h*3600000),from,to)});
+    var runs=[],setup=sessionSetup();
+    for(var h=0;h<24;h++)runs.push({h:h,s:session(st.plan,new Date(mid.getTime()+h*3600000),from,to,car,setup)});
     var costs=runs.map(function(r){return r.s.cost});
     var mn=Math.min.apply(null,costs),mx=Math.max.apply(null,costs);
-    $("whenSub").textContent=needed?"Tap an hour. "+car.base+" "+from+"% → "+to+"%, "+DAYS[now.getUTCDay()]+" on "+planTitle(planOf(st.plan))+"."
+    $("whenSub").textContent=needed?"Tap an hour. "+car.base+" "+from+"% → "+to+"%, "+DAYS[now.getUTCDay()]+" on "+planTitle(planOf(st.plan))+(st.chargeWith?" · "+setupName(setup)+(setup.dc?", cost at home rate":""):"")+"."
                                    :"Target is where the battery is — slide it up on the Charge tab.";
     $("chart").innerHTML=runs.map(function(r){
       var hgt=mx>0?10+90*(r.s.cost/mx):10;
@@ -4334,7 +4615,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return '<span class="'+cls+(x.h===now.getUTCHours()?" now":"")+'" style="height:'+(mx>0?10+90*(x.s.cost/mx):10).toFixed(1)+'%"></span>';
     }).join("");
     $("miniWhenText").innerHTML=needed
-      ? "Cheapest start <b>"+fmtHour(cheap.h)+"</b> · <b>"+money(mn)+"</b> for "+from+"% → "+to+"% · starting now <b>"+money(runs[now.getUTCHours()].s.cost)+"</b>"
+      ? "Cheapest start <b>"+fmtHour(cheap.h)+"</b> · <b>"+money(mn)+"</b> for "+from+"% → "+to+"% · starting now <b>"+money(session(st.plan,now,from,to,car,setup).cost)+"</b>"
       : "Raise the target to compare hours.";
     $("whenTakeaway").innerHTML=needed
       ? (mx-mn>=.05
@@ -4399,13 +4680,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var vals=shown.map(function(c){return m.val(c)});
     var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),pad=(hi-lo)*.07||1;
     lo-=pad;hi+=pad;
+    /* Competition ranks on the value as shown: two cars reading
+       6.0¢ are tied at =02, and the next car is 04, never 03. */
+    function rankOf(c){
+      var txt=m.fmt(m.val(c)),
+          first=pool.findIndex(function(x){return m.fmt(m.val(x))===txt});
+      return {n:first+1,
+        tied:pool.filter(function(x){return m.fmt(m.val(x))===txt}).length>1};
+    }
     function row(c){
-      var r=pool.indexOf(c),you=c===car;
-      return '<div class="rank-row'+(you?" you":"")+'"><span class="no">'+String(r+1).padStart(2,"0")+'</span>'+
+      var r=rankOf(c),you=c===car;
+      return '<div class="rank-row'+(you?" you":"")+'"><span class="no"'+
+        (r.tied?' title="Tied"':"")+'>'+(r.tied?"=":"")+String(r.n).padStart(2,"0")+'</span>'+
         '<span class="nm">'+esc(c.base)+'<small>'+esc(c.make)+(you?" · yours":"")+'</small></span>'+
         '<span class="rank-track"><i style="left:'+((m.val(c)-lo)/(hi-lo)*100).toFixed(1)+'%"></i></span>'+
         '<span class="val">'+m.fmt(m.val(c))+'</span></div>';
     }
+    var my=myRank>=0?rankOf(car):null;
     $("rankPanel").innerHTML=
       '<div class="panel-head"><span class="ph-t">Ranked · '+esc(SEG[seg].short)+' · '+car.year+'</span>'+
       '<span class="ph-q">'+esc(m.q)+'</span></div>'+
@@ -4418,7 +4709,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       (myRank<0?'<div class="rank-gap">Your car has no published figure here</div>':"")+
       '<div class="rank-axis"><span class="ax"><span>'+m.fmt(lo+pad)+'</span><span>'+m.fmt(hi-pad)+'</span></span></div></div>'+
       '<div class="kpi-strip" style="grid-template-columns:1fr 1.4fr 1fr">'+
-      '<div><div class="v">'+(myRank>=0?"#"+(myRank+1):"—")+'</div><div class="k">Your rank of '+pool.length+'</div></div>'+
+      '<div><div class="v">'+(my?(my.tied?"=":"")+"#"+my.n:"—")+'</div><div class="k">Your rank of '+pool.length+(my&&my.tied?" · tied":"")+'</div></div>'+
       '<div><div class="v" style="font-size:16px;line-height:1.2">'+esc(pool[0].make+" "+pool[0].base)+'</div><div class="k">Leader · '+m.fmt(m.val(pool[0]))+'</div></div>'+
       '<div><div class="v">'+pool.length+'</div><div class="k">Models · best trim each</div></div></div>';
     document.querySelectorAll("#rankPanel [data-rank]").forEach(function(x){
@@ -6223,12 +6514,50 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.querySelectorAll("#targets .target-preset").forEach(function(b){
     b.addEventListener("click",function(){$("socTarget").value=b.dataset.t;render();});
   });
-  /* Charger picker, stacked over Settings; picking returns there. */
+  /* Quick charger: the whole session box opens it, the charger row
+     is the visible affordance, and one tap on a preset reprices the
+     session and closes. Nothing here persists; the saved charger
+     only moves on the explicit Save button. */
+  document.querySelector("#s-charge .answer").addEventListener("click",function(){
+    navOpen("quick");
+  });
+  $("quickChargerList").addEventListener("click",function(e){
+    var row=e.target.closest("[data-quick]"); if(!row||row.disabled)return;
+    var key=row.dataset.quick;
+    if(key==="mine")st.chargeWith=null;
+    else if(key!=="current"){
+      var preset=QUICK_CHARGERS.filter(function(x){return x.preset===key})[0];
+      if(!preset)return;
+      st.chargeWith=preset.dc?{preset:"dc",dc:true}
+        :{preset:preset.preset,id:preset.id,amps:preset.amps};
+    }
+    render(); navCloseTop();
+  });
+  $("quickSaveCharger").addEventListener("click",function(){
+    if(!st.chargeWith||st.chargeWith.dc)return;
+    setCharger(st.chargeWith.id,st.chargeWith.amps,true);
+    st.chargeWith=null;
+    render(); navCloseTop();
+  });
+  $("quickAllChargers").addEventListener("click",function(){navOpen("chargers")});
+  /* Charger picker, stacked over Settings or the quick sheet. From
+     Settings a pick saves and returns there; from the quick sheet it
+     is a session override and lands straight back on Charge. */
   $("openChargers").addEventListener("click",function(){navOpen("chargers")});
   $("chargersBack").addEventListener("click",function(){navCloseTop()});
   $("chargerList").addEventListener("click",function(e){
     var row=e.target.closest("[data-ch]"); if(!row)return;
     var id=row.dataset.ch;
+    if(quickSheetOpen()){
+      var amps=normalizeAmps(CHARGERS[id],
+        st.chargeWith&&st.chargeWith.id===id?st.chargeWith.amps
+        :id===st.charger?st.amps:id==="custom"?48:undefined);
+      st.chargeWith=id===st.charger&&amps===st.amps?null:{preset:"",id:id,amps:amps};
+      render();
+      var q=navLayerOf(navCurrent,"quick");
+      if(q&&q.base<navCurrent.n)navGo(q.base-navCurrent.n); else navCloseTop();
+      return;
+    }
     setCharger(id,id===st.charger?st.amps:(id==="custom"?48:undefined),true);
     render(); navCloseTop();
   });
@@ -6377,7 +6706,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var NAV_TABS=["charge","curves","when","compare","learn","home"];
   var TOUR_IDS=NAV_TABS.concat(["picker"]);
   var NAV_SHEETS={cars:"sheet-cars",rivals:"sheet-rivals",settings:"sheet-settings",
-    chargers:"sheet-chargers",plans:"sheet-plans"};
+    chargers:"sheet-chargers",plans:"sheet-plans",quick:"sheet-quick-charger"};
   var navCurrent=null,navStack=[],navReady=false,navApplying=false,
       navHistoryOK=true,navSyncTimer=null;
 
@@ -6445,11 +6774,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function navState(x){
     if(!x||typeof x!=="object"||x.ev!==1)return null;
     var layers=(Array.isArray(x.layers)?x.layers:[]).map(navLayer).filter(Boolean);
-    /* The only real stacks are one picker/rival sheet, Settings, or
-       Settings with one of its two pickers over it. */
-    if(layers.length&&layers[0].type!=="settings")layers=layers.slice(0,1);
-    else if(layers.length>1)
-      layers=(layers[1].type==="chargers"||layers[1].type==="plans")?layers.slice(0,2):layers.slice(0,1);
+    /* The only real stacks are one picker/rival sheet, Settings with
+       one of its two pickers over it, or the quick charger sheet with
+       the full charger list over it. */
+    if(layers.length>1)
+      layers=((layers[0].type==="settings"&&
+                 (layers[1].type==="chargers"||layers[1].type==="plans"))||
+              (layers[0].type==="quick"&&layers[1].type==="chargers"))
+        ?layers.slice(0,2):layers.slice(0,1);
     var tab=NAV_TABS.indexOf(x.tab)>=0?x.tab:"charge";
     return {ev:1,n:navInt(x.n,0),tab:tab,
       lesson:tab==="learn"?Math.round(navNum(x.lesson,0,0,8)):0,
@@ -6511,6 +6843,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     closeSheets();
     state.layers.forEach(function(layer){
       if(layer.type==="cars"){navApplyPicker(layer);return;}
+      if(layer.type==="quick")renderQuickChargers();
       if(layer.type==="chargers")renderChargerList();
       if(layer.type==="plans"){$("planSearch").value=layer.search||"";renderPlanList();}
       if(layer.type==="rivals")rivalList();
@@ -6805,9 +7138,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function tourSteps(id){
     if(id==="charge")return [
       ["#openCars","Your car","Tap here to change car. Every number in the app follows it."],
-      [".charge-now .slider-wrap","Battery now","Drag to set the charge you have right now."],
+      [".charge-now .slider-wrap","Starting charge","Drag to set your starting charge — what is in the battery right now."],
       [".charge-target","Charge to","80% for daily driving, 100% for trips. The slider snaps to both."],
-      [".charge-result .answer","The answer","Range, cost and time for this charge, priced minute by minute. The cheapest start sits at the bottom."],
+      [".charge-result .answer","The answer","Range, cost and time for this charge, priced minute by minute. The cheapest start sits above the charger."],
+      ["#sessionCharger","Try another charger","Tap here to price this session on a 120 V outlet, Level 2 or a DC fast charger. Your saved home setup stays put."],
       ["nav","The rest of the app","Curves for road trips, When for the clock, then Compare, Learn and your Home system."]];
     if(id==="curves")return [
       ["#curveSvg","Speed over the battery","The green line is your car on a DC fast charger. It eases off as the battery fills."],
