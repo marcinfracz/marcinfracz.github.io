@@ -35,7 +35,7 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
   :root{
@@ -958,6 +958,302 @@
   html[data-hatch-size="watch"] #widget,html[data-hatch-size="watch_round"] #widget{background:#000;color:#fff;text-align:center;align-items:center;padding:24px}
   html[data-hatch-size="watch"] #widget .w-verdict,html[data-hatch-size="watch_round"] #widget .w-verdict{font-size:24px;line-height:28px}
   html[data-hatch-size="watch"] #widget .w-note,html[data-hatch-size="watch_round"] #widget .w-note{display:none}
+
+  /* ================================================================
+     Technical broadsheet, operations console. Hairline rules carry
+     the structure, numbers are the headlines, mono micro-labels say
+     what a panel is and where its numbers came from, and one green
+     signal color means "yours / cheapest / go". Square-ish panels,
+     no soft shadows. Same data, same taps, same back stack.
+     ================================================================ */
+  :root{
+    --bg:#f3f4f1; --panel:#ffffff; --panel2:#e8eae5; --line:#d5d9d1;
+    --ink:#111412; --muted:#565e57; --faint:#7d857d;
+    --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+    --radius:5px;
+  }
+  html[data-theme="dark"]{
+    --bg:#0b0d0c; --panel:#121514; --panel2:#1b1f1d; --line:#2a2f2c;
+    --ink:#f0f3ef; --muted:#a3aba4; --faint:#747d75; --nav:#0b0d0c;
+    --track:#262b28; --chart:#454e47;
+  }
+  .label,.mini-label,.ch-group,.grouphead,.specstrip .k,.big2 .k,.glance .k,
+  .stat .k,.pd-glance .k,.pd-range span,.carpick .brand,.vsm-label,.term,
+  .plug-card .aka,.math-card .k,.ticks,.chart-x,.tag,.nowchip,.trimchip,
+  .delta,.specchip,.vs-mid,.hourrow label,.formula small,.side-name small{
+    font-family:var(--mono);font-weight:600;letter-spacing:.11em;text-transform:uppercase}
+  .label{font-size:10.5px;color:var(--muted)}
+  .mini-label{font-size:10px}
+  .specstrip .k,.glance .k,.pd-glance .k{font-size:8.5px;letter-spacing:.08em}
+  .big2 .k,.stat .k{font-size:9.5px}
+  .ticks,.chart-x{font-size:10px;letter-spacing:.04em}
+  .tag{border-radius:2px;font-size:9px;padding:2px 6px}
+  .answer,.card,.curve-card,.stat,.vs-cars,.learn-card,.water-card,.plug-card,
+  .race-card,.charger,.pickrow,.charge-when,.home-note,.qmerit,.brandtile,
+  .tree-seg-head,.pd-session,.share-qr,.math-card,#backupSection,.sim-stage,
+  .formula,.plug-face,.pd-sil,.adapter-row,.alt{border-radius:var(--radius);box-shadow:none}
+  .presets button,.seg,.seg button,.detail-seg,.detail-seg button,.disclose,
+  .search,select,.clearbtn,.ctl-actions button,.mini-when-btn,.gasprice,
+  .raterow,.sim-presets button,.share-row button,.installbtn,.share-main,
+  .sim-play,.pd-select,.opt,.opt.car,.var-row,.chiclet,.node .ic,.water-ic{
+    border-radius:4px;box-shadow:none}
+  .chips button,.quick button,.learn-jump button,.whatis,.trimchip,.delta,
+  .specchip,.nowchip,.vs-mid{border-radius:3px}
+  .bar,.mini-chart span,.day-strip span{border-radius:1px}
+  .rangebar,.rangebar i,.spanbar,.spanbar b,.spanbar i,.vbar .track,.vbar .track i,
+  .bk-row .track,.bk-row .track i,.level-row .track,.level-row .track i,
+  .volt-row .track,.volt-row .track i,.cold-row .track,.cold-row .track i,
+  .range-bar{border-radius:1px}
+  .iconbtn,.step,.pick-back{border-radius:4px}
+  .verdict .bolt{border-radius:3px}
+  .side-bolt{border-radius:4px}
+  nav button{border-radius:3px}
+  .sheet{border-radius:10px 10px 0 0}
+  @media (min-width:768px){.sheet{border-radius:6px}}
+  h1.screen-title{font-size:34px;letter-spacing:-.04em;line-height:1.02;margin-top:10px}
+  .screen-sub{font-size:13.5px}
+  #s-curves h1::before,#s-when h1::before,#s-compare h1::before,
+  #s-learn h1::before,#s-home h1::before{
+    display:block;font-family:var(--mono);font-size:10px;font-weight:600;
+    letter-spacing:.14em;color:var(--green);margin-bottom:7px}
+  #s-curves h1::before{content:"02 · DC FAST"}
+  #s-when h1::before{content:"03 · THE CLOCK"}
+  #s-compare h1::before{content:"04 · SIDE BY SIDE"}
+  #s-learn h1::before{content:"05 · PLAIN WORDS"}
+  #s-home h1::before{content:"06 · THE HOUSE"}
+  .learn-sec>h2{letter-spacing:-.035em;border-top:1px solid var(--line);padding-top:16px}
+  .specstrip .v,.big2 .v,.glance .v,.stat .v{letter-spacing:-.035em}
+  .where{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+  .statusline{font-family:var(--mono);font-size:11px;letter-spacing:.03em}
+  .dot{border-radius:1px}
+  .dot.peak{transform:rotate(45deg)}
+  .sw{border-radius:1px}
+  .legend i,.bar-legend i{border-radius:1px}
+  #updateToast{border-radius:5px;box-shadow:none}
+  #updateRefresh{border-radius:3px}
+
+  /* Panel grammar: mono title left, qualifier right, hairline,
+     visualization, KPI footer strip. */
+  .panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);margin-top:14px}
+  .panel-head{display:flex;align-items:baseline;gap:10px;padding:12px 16px 10px;border-bottom:1px solid var(--line)}
+  .panel-head .ph-t{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
+  .panel-head .ph-q{margin-left:auto;font-family:var(--mono);font-size:10px;letter-spacing:.05em;color:var(--faint);text-align:right}
+  .panel-body{padding:14px 16px}
+  .kpi-strip{display:grid;border-top:1px solid var(--line)}
+  .kpi-strip>div{padding:11px 14px 12px;min-width:0}
+  .kpi-strip>div+div{border-left:1px solid var(--line)}
+  .kpi-strip .v{font-size:21px;font-weight:800;letter-spacing:-.03em;line-height:1.05;white-space:nowrap}
+  .kpi-strip .v small{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0}
+  .kpi-strip .k{font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:3px;line-height:1.35}
+  .prov{display:inline-flex;align-items:center;gap:5px;font-family:var(--mono);font-size:8.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);border-radius:2px;padding:2px 6px;white-space:nowrap}
+  .prov::before{content:"";width:6px;height:6px;background:var(--green2);flex:none}
+  .prov.est::before{background:transparent;border:1.5px solid var(--amber);transform:rotate(45deg)}
+  .prov.mod::before{background:var(--faint);border-radius:50%}
+  .takeaway{font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.35;margin:10px 0 2px;max-width:720px}
+  .takeaway b{color:var(--green)}
+  .take-row{display:flex;align-items:flex-end;gap:14px}
+  .take-row .takeaway{flex:1;min-width:0}
+  .map-open{flex:none;min-height:44px;border:1px solid var(--ink);border-radius:4px;padding:0 15px;font-weight:800;font-size:13px;background:var(--panel)}
+  .ans-head{display:flex;align-items:center;gap:8px;padding-bottom:9px;margin-bottom:10px;border-bottom:1px solid var(--line)}
+  .ans-head .ph-t{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .ans-head .prov{margin-left:auto}
+
+  /* Curves: one thick green line, grey context, a thumb scrubber */
+  .curve-chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 4px}
+  .curve-chips button{display:inline-flex;align-items:center;gap:7px;min-height:38px;border:1px solid var(--line);border-radius:3px;padding:5px 11px;font-size:12.5px;font-weight:800;color:var(--faint);background:var(--panel)}
+  .curve-chips button i{width:16px;height:3px;background:var(--chart);flex:none}
+  .curve-chips button.on{color:var(--ink);border-color:var(--ink)}
+  .curve-chips button.you i{background:var(--green);height:4px}
+  .curve-chips button:disabled{cursor:default}
+  #curveTakeaway{margin:4px 4px 0;font-size:16.5px}
+  .scrub-row{display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;margin-top:2px}
+  .scrub-row .sk{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.11em;text-transform:uppercase;color:var(--faint)}
+  #curveRead{font-size:13px;font-weight:800;white-space:nowrap;font-variant-numeric:tabular-nums}
+  #curveRead small{color:var(--muted);font-weight:700}
+  .curve-card .kpi-strip{grid-template-columns:repeat(4,1fr);margin:12px -14px -10px}
+  @media (max-width:480px){
+    .curve-card .kpi-strip>div{padding:10px 9px 11px}
+    .curve-card .kpi-strip .v{font-size:17px}
+    .scrub-row{grid-template-columns:1fr auto}
+    .scrub-row .sk{display:none}
+  }
+  @media (min-width:1024px){.curve-card .kpi-strip{margin:14px -20px -14px}}
+
+  /* Ranked compare: dot plot, your car in green */
+  .rank-seg{display:flex;gap:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:12px 16px 4px}
+  .rank-seg button{flex:1;min-height:44px;font-size:12.5px;font-weight:800;color:var(--muted);padding:6px 2px;background:var(--panel)}
+  .rank-seg button+button{border-left:1px solid var(--line)}
+  .rank-seg button.on{background:var(--ink);color:var(--bg)}
+  .rank-rows{padding:8px 16px 6px}
+  .rank-row{display:grid;grid-template-columns:26px minmax(96px,1.1fr) 1.6fr 76px;gap:10px;align-items:center;padding:8px 0;border-top:1px solid var(--line);min-height:46px}
+  .rank-row:first-child{border-top:0}
+  .rank-row .no{font-family:var(--mono);font-size:11px;color:var(--faint)}
+  .rank-row .nm{font-size:13.5px;font-weight:800;line-height:1.2;min-width:0}
+  .rank-row .nm small{display:block;color:var(--faint);font-size:10.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .rank-row.you .nm{color:var(--green)}
+  .rank-track{position:relative;height:1px;background:var(--line)}
+  .rank-track i{position:absolute;top:50%;width:9px;height:9px;border-radius:50%;background:var(--faint);transform:translate(-50%,-50%)}
+  .rank-row.you .rank-track i{background:var(--green);width:13px;height:13px;box-shadow:0 0 0 3px var(--panel),0 0 0 4.5px var(--green)}
+  .rank-row .val{text-align:right;font-size:13.5px;font-weight:800;white-space:nowrap}
+  .rank-axis{display:grid;grid-template-columns:26px minmax(96px,1.1fr) 1.6fr 76px;gap:10px;padding:2px 0 8px}
+  .rank-axis .ax{grid-column:3;display:flex;justify-content:space-between;font-family:var(--mono);font-size:9px;letter-spacing:.05em;color:var(--faint)}
+  .rank-gap{font-family:var(--mono);font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);padding:7px 0;border-top:1px dashed var(--line)}
+  @media (max-width:480px){
+    .rank-row,.rank-axis{grid-template-columns:20px minmax(82px,1fr) 1.2fr 66px;gap:7px}
+    .rank-row .nm{font-size:12.5px}.rank-row .val{font-size:12.5px}
+    .rank-seg button{font-size:11.5px}
+  }
+
+  /* Utility map: thin states, dot field, shape + color */
+  .plan-layout{display:block}
+  .map-panel{margin-top:12px}
+  .map-seg{display:flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;margin:12px 16px 2px}
+  .map-seg button{flex:1;min-height:44px;font-size:12.5px;font-weight:800;color:var(--muted);background:var(--panel);padding:6px 2px}
+  .map-seg button+button{border-left:1px solid var(--line)}
+  .map-seg button.on{background:var(--ink);color:var(--bg)}
+  #planMap{padding:6px 8px 0}
+  #planMap svg{width:100%;height:auto}
+  .us-state{fill:var(--panel);stroke:var(--line);stroke-width:1}
+  .us-state.has{fill:var(--panel2)}
+  .map-city{font-family:var(--mono);font-size:10px;letter-spacing:.12em;fill:var(--faint)}
+  .map-dot{cursor:pointer}
+  .map-dot .hit{fill:transparent}
+  .map-dot .ring{fill:none;stroke:var(--green);stroke-width:2}
+  .map-dot.dim{opacity:.18}
+  .map-dot:focus{outline:none}
+  .map-dot:focus .ring{stroke:var(--ink)}
+  .map-legend{display:flex;flex-wrap:wrap;gap:6px 16px;padding:8px 16px 12px;color:var(--muted);font-size:11.5px;font-weight:700}
+  .map-legend span{display:inline-flex;align-items:center;gap:6px}
+  .map-panel .kpi-strip{grid-template-columns:1.5fr 1fr 1fr}
+  .map-panel .kpi-strip .v{font-size:16px;white-space:normal;line-height:1.2}
+  .map-note{padding:9px 16px 12px;color:var(--faint);font-size:11.5px;font-weight:600;line-height:1.5;border-top:1px solid var(--line)}
+  @media (min-width:1024px){
+    #sheet-plans{width:min(1220px,calc(100vw - 48px))}
+    .plan-layout{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(320px,.85fr);gap:26px;align-items:start}
+    .plan-layout .map-panel{position:sticky;top:0;margin-top:12px}
+    #planList{display:block}
+  }
+
+  /* Plugs: annotated faces, adapter chains, port, stepper */
+  .plug-face{height:auto;padding:12px 6px;background:transparent;border:1px solid var(--line)}
+  .plug-face svg{width:100%;height:auto}
+  .pin-lab{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.08em;fill:var(--muted)}
+  .pin-sub{font-size:10.5px;font-weight:600;fill:var(--faint)}
+  .leader{stroke:var(--faint);stroke-width:1}
+  .chain{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:13px 15px;margin-top:8px}
+  .chain-head{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+  .chain-head .ck{font-family:var(--mono);font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .chain-flow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;gap:7px;align-items:stretch}
+  .chain-box{border:1px solid var(--line);border-radius:4px;padding:9px 10px;min-width:0}
+  .chain-box.mid{border-color:var(--ink);background:var(--panel2)}
+  .chain-box .cb-k{font-family:var(--mono);font-size:8px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);line-height:1.4}
+  .chain-box .cb-t{font-size:13px;font-weight:800;line-height:1.25;margin-top:2px}
+  .chain-arr{align-self:center;color:var(--green);font-weight:800}
+  .port-stage{position:relative;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel2);padding:26px 20px 18px;margin-top:12px;color:var(--ink)}
+  .port-stage .chiclet{width:100%;height:auto;background:transparent}
+  .port-stage .chiclet svg{width:100%;height:auto}
+  .port-stage .chiclet .glass{fill:var(--panel2)}
+  .port-pin{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--green);border:3px solid var(--panel);box-shadow:0 0 0 1.5px var(--green);transform:translate(-50%,-50%)}
+  .port-pin::after{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:22px;background:var(--green)}
+  .port-cap{display:flex;flex-wrap:wrap;gap:6px 12px;align-items:center;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--muted)}
+  .port-cap b{color:var(--ink)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:12px;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden}
+  .steps>div{padding:13px 13px 14px;min-width:0}
+  .steps>div+div{border-left:1px solid var(--line)}
+  .steps .no{font-family:var(--mono);font-size:10px;color:var(--green);font-weight:600}
+  .steps .t{font-size:15px;font-weight:800;letter-spacing:-.01em;margin-top:3px}
+  .steps p{color:var(--muted);font-size:11.5px;font-weight:600;line-height:1.45;margin:4px 0 0}
+  @media (max-width:640px){
+    .steps{grid-template-columns:1fr 1fr}
+    .steps>div:nth-child(3){border-left:0}
+    .steps>div:nth-child(n+3){border-top:1px solid var(--line)}
+    .chain-box .cb-t{font-size:12px}
+  }
+
+  /* Indicator lights */
+  .led-grid{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--line);border-radius:var(--radius);background:var(--panel);overflow:hidden;margin-top:12px}
+  .led-row{display:flex;gap:13px;align-items:flex-start;padding:14px 15px;min-width:0}
+  .led-row:nth-child(even){border-left:1px solid var(--line)}
+  .led-row:nth-child(n+3){border-top:1px solid var(--line)}
+  .led{width:15px;height:15px;border-radius:50%;flex:none;margin-top:3px;background:var(--faint)}
+  .led.green{background:var(--green2)} .led.blue{background:var(--blue)}
+  .led.amber{background:var(--amber);border-radius:2px;transform:rotate(45deg)}
+  .led.red{background:var(--red);border-radius:2px}
+  .led.white{background:var(--panel);border:2px solid var(--faint)}
+  @media (prefers-reduced-motion:no-preference){
+    .led.blink{animation:ledblink 1.6s ease-in-out infinite}
+    .led.pulse{animation:ledblink 3.2s ease-in-out infinite}
+    @keyframes ledblink{0%,100%{opacity:1}50%{opacity:.18}}
+  }
+  .led-row .t{font-size:14px;font-weight:800;line-height:1.25}
+  .led-row .d{color:var(--muted);font-size:12px;font-weight:600;line-height:1.45;margin-top:2px}
+  @media (max-width:560px){.led-grid{grid-template-columns:1fr}
+    .led-row:nth-child(even){border-left:0}.led-row:nth-child(n+2){border-top:1px solid var(--line)}}
+
+  /* Sidebar as a console rail */
+  @media (min-width:768px){
+    nav button[data-s]{border-radius:3px;position:relative}
+    nav button[data-s].on{background:var(--panel2)}
+    nav button[data-s].on::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;background:var(--green)}
+    h1.screen-title{font-size:40px}
+  }
+  @media (min-width:1024px){
+    h1.screen-title{font-size:46px}
+    .takeaway{font-size:19px}
+    body:not([data-screen="charge"]) .specstrip{border-radius:var(--radius)}
+    /* When, with the takeaway row */
+    #s-when .take-row{grid-column:1/-1;grid-row:3}
+    #s-when #chart{grid-row:4} #s-when .chart-x{grid-row:5}
+    #s-when .when-legend{grid-row:6} #s-when .when-answer{grid-row:7}
+    #planLabel{grid-row:4} #windows{grid-row:4}
+    #planNote{grid-row:5/7} #s-when .when-learn{grid-row:7}
+    /* Compare, takeaway + ranked panel in the flow */
+    #s-compare h1{grid-row:1}
+    #s-compare #compareTakeaway{grid-column:1/-1;grid-row:2}
+    #s-compare .vs-cars{grid-row:3}
+    #s-compare .compare-disclose{grid-row:4}
+    #s-compare #compareCtl{grid-row:5}
+    #s-compare #vsBars{grid-row:6}
+    #s-compare .compare-learn{grid-row:7}
+    #s-compare #rankPanel{grid-column:1/-1;grid-row:8}
+    #s-compare .vs-table-card{grid-row:9} #s-compare .vs-note{grid-row:10}
+    #s-compare .gas-label{grid-row:9} #s-compare .save{grid-row:10}
+    #s-compare #gasBars{grid-row:11} #s-compare .gas-table-card{grid-row:12}
+    #s-compare .gas-disclose{grid-row:13} #s-compare #gasCtl{grid-row:14}
+    /* Home takeaway */
+    #s-home #homeTakeaway{grid-column:1/-1;grid-row:3}
+    #s-home #flow{grid-row:4} #backupSection{grid-row:4} #homeNote{grid-row:5}
+  }
+  /* Charge keeps one phone screen with the panel header in it */
+  @media (max-width:767px){
+    .ans-head{padding-bottom:7px;margin-bottom:8px}
+    h1.screen-title{font-size:32px}
+  }
+
+  body[data-screen="charge"] .charge-result .answer{border-radius:var(--radius)}
+  @media (max-width:767px) and (max-height:870px){
+    .ans-head{padding-bottom:5px;margin-bottom:6px}
+    #s-charge .answer{padding:9px 14px 8px}
+    #s-charge .soc .pct{font-size:40px}
+    #s-charge .presets button{min-height:35px}
+    #s-charge .big3{margin-top:5px}
+    #s-charge .glance{margin-top:6px;padding-top:6px}
+    #s-charge .fine{margin-top:5px;padding-top:5px;font-size:11.5px}
+    .carpick{padding:2px 0 3px}
+  }
+
+  /* The map is the console inset: dark in both themes, like the
+     reference, so hairlines and the dot field actually read. */
+  #planMap{background:#0a0c0b;margin:12px 16px 0;padding:12px 10px 6px;border:1px solid #222723}
+  .us-state{fill:#0f1210;stroke:#3a423c}
+  .us-state.has{fill:#181d1a}
+  .map-city{fill:#79827a}
+  .map-dot .ring{stroke:#35c79a}
+  @media (max-width:640px){
+    .scrub-row{grid-template-columns:1fr;gap:2px}
+    #curveRead{text-align:right}
+  }
+  #flow .node{border-radius:var(--radius)}
 </style>
 </head>
 <body data-screen="charge">
@@ -1072,6 +1368,7 @@
 
     <div class="charge-group charge-result">
     <div class="answer" aria-live="polite">
+      <div class="ans-head"><span class="ph-t" id="ansHeadT">Session</span><span class="prov">Live clock</span></div>
       <div class="verdict" id="verdict"></div>
       <div class="big2 big3">
         <div><div class="v" id="aRange">—</div><div class="k" id="aRangeK">Range</div></div>
@@ -1104,10 +1401,18 @@
     <p class="screen-sub" id="curvesSub">—</p>
     <div class="curve-card">
       <h2 id="curveTitle">DC fast charging</h2>
+      <p class="takeaway" id="curveTakeaway">—</p>
       <p class="sub" id="curveSub">—</p>
+      <div class="curve-chips" id="curveChips"></div>
       <div id="curveSvg"></div>
+      <div class="scrub-row" id="curveScrubRow">
+        <span class="sk">Scrub</span>
+        <input type="range" class="thin" id="curveScrub" min="0" max="100" step="1" value="50" aria-label="Read the curve at a battery percent">
+        <span id="curveRead">—</span>
+      </div>
       <div class="legend" id="curveLegend"></div>
       <button class="whatis" data-learn="learn-curve"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>What is this curve?</button>
+      <div class="kpi-strip" id="curveKpis"></div>
     </div>
     <div class="stats" id="curveStats"></div>
     <p class="label curves-label">The numbers behind it</p>
@@ -1119,6 +1424,7 @@
   <section class="screen" id="s-when">
     <h1 class="screen-title">When to plug in</h1>
     <p class="screen-sub" id="whenSub">—</p>
+    <div class="take-row"><p class="takeaway" id="whenTakeaway">—</p><button class="map-open" id="whenMapBtn">Utility map</button></div>
     <div class="chart" id="chart" role="group" aria-label="Start time"></div>
     <div class="chart-x" aria-hidden="true">
       <span style="left:2%">12a</span><span style="left:27%">6a</span><span style="left:52%">12p</span><span style="left:77%">6p</span><span style="left:98%">11p</span>
@@ -1145,6 +1451,7 @@
   <!-- COMPARE -->
   <section class="screen" id="s-compare">
     <h1 class="screen-title">Compare</h1>
+    <p class="takeaway" id="compareTakeaway">—</p>
     <div class="vs-cars">
       <button class="vs-car" id="openCarA" aria-haspopup="dialog" aria-label="Change the first vehicle">
         <span class="vs-logo" id="carALogo"></span>
@@ -1172,6 +1479,7 @@
     </div>
     <div class="card vs-bars" id="vsBars"></div>
     <div class="learn-links compare-learn"><button class="whatis" data-learn="learn-water"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>kWh vs. kW</button><button class="whatis" data-learn="learn-voltage"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>400 V vs. 800 V</button><button class="whatis" data-learn="learn-curve"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>Why 80%?</button><button class="whatis" data-learn="learn-power"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>Power &amp; torque</button></div>
+    <div class="panel" id="rankPanel"></div>
     <div class="card vs-table-card" style="padding-bottom:8px"><table class="vs-table" id="vsTable"></table></div>
     <p class="note vs-note">Bars are scaled to the larger of the two cars, so the gap you see is the real gap. ✓ marks the better number where one is clearly better; a bigger battery is not marked, it also takes longer to fill.</p>
 
@@ -1218,6 +1526,7 @@
       <button data-learn="learn-curve">Curve</button>
       <button data-learn="learn-power">Power</button>
       <button data-learn="learn-cost">Money</button>
+      <button data-learn="learn-lights">Lights</button>
     </div>
 
     <div class="learn-sec" id="learn-water">
@@ -1313,30 +1622,93 @@
       <h2>Plugs</h2>
       <div class="plug-grid">
         <div class="plug-card">
-          <div class="plug-face"><svg viewBox="0 0 120 142" role="img" aria-label="NACS plug face, simplified"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="27" y="8" width="66" height="126" rx="33"/><circle cx="45" cy="43" r="11"/><circle cx="75" cy="43" r="11"/><circle cx="60" cy="78" r="6"/><circle cx="42" cy="108" r="5"/><circle cx="78" cy="108" r="5"/></g><circle cx="45" cy="43" r="4" fill="currentColor"/><circle cx="75" cy="43" r="4" fill="currentColor"/></svg></div>
-          <h3>NACS</h3><p class="aka">The Tesla plug</p>
+          <div class="plug-face"><svg viewBox="0 0 340 200" role="img" aria-label="NACS plug face with each pin labeled: two power pins, ground, and two small pins that talk to the car">
+            <g fill="none" stroke="currentColor" stroke-width="3"><rect x="137" y="16" width="66" height="168" rx="33"/><circle cx="155" cy="56" r="12"/><circle cx="185" cy="56" r="12"/><circle cx="170" cy="104" r="7"/><circle cx="150" cy="148" r="6"/><circle cx="190" cy="148" r="6"/></g>
+            <circle cx="155" cy="56" r="4.5" fill="var(--green)"/><circle cx="185" cy="56" r="4.5" fill="var(--green)"/>
+            <g class="leader"><path d="M92 52H128l12 3"/><path d="M92 104h66"/><path d="M248 144h-38l-14 3"/></g>
+            <circle cx="143" cy="56" r="2" fill="var(--faint)"/><circle cx="161" cy="104" r="2" fill="var(--faint)"/><circle cx="198" cy="148" r="2" fill="var(--faint)"/>
+            <text class="pin-lab" x="4" y="48">POWER ×2</text><text class="pin-sub" x="4" y="63">home AC or</text><text class="pin-sub" x="4" y="76">fast DC</text>
+            <text class="pin-lab" x="4" y="100">GROUND</text><text class="pin-sub" x="4" y="115">the safety path</text>
+            <text class="pin-lab" x="252" y="140">TALKS +</text><text class="pin-lab" x="252" y="153">LATCH</text><text class="pin-sub" x="252" y="168">two small pins</text>
+          </svg></div>
+          <h3>NACS</h3><p class="aka">The Tesla plug · SAE J3400</p>
           <p class="learn-line">One slim plug. Home + fast.</p>
-          <details><summary>More</summary><p>The same two big pins carry slow home AC or fast DC, which is why it is small. <b>Now the US standard</b> (SAE J3400).</p><p><b>Who:</b> every Tesla; 2025+ Hyundai Ioniq 5 and Kia EV6; 2026 Rivian R1, Cadillac Optiq and Kia EV9, with more each year.</p></details>
+          <details><summary>More</summary><p>The same two big pins carry slow home AC or fast DC, which is why it is small. The little pins never carry power: one lets car and charger agree on speed, the other proves the plug is seated. <b>Now the US standard.</b></p><p><b>Who:</b> every Tesla; 2025+ Hyundai Ioniq 5 and Kia EV6; 2026 Rivian R1, Cadillac Optiq and Kia EV9, with more each year.</p></details>
         </div>
         <div class="plug-card">
-          <div class="plug-face"><svg viewBox="0 0 120 142" role="img" aria-label="J1772 plug face, simplified"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M48 18V8h24v10"/><circle cx="60" cy="76" r="54"/><circle cx="39" cy="52" r="10"/><circle cx="81" cy="52" r="10"/><circle cx="29" cy="82" r="6"/><circle cx="91" cy="82" r="6"/><circle cx="60" cy="104" r="9"/></g><circle cx="39" cy="52" r="3.5" fill="currentColor"/><circle cx="81" cy="52" r="3.5" fill="currentColor"/></svg></div>
-          <h3>J1772</h3><p class="aka">The “J-whatever”</p>
+          <div class="plug-face"><svg viewBox="0 0 340 200" role="img" aria-label="J1772 plug face with each pin labeled: two AC power pins, ground, and two small pins that talk to the car">
+            <g fill="none" stroke="currentColor" stroke-width="3"><path d="M154 34V18h32v16"/><circle cx="170" cy="108" r="74"/><circle cx="140" cy="76" r="11"/><circle cx="200" cy="76" r="11"/><circle cx="112" cy="116" r="6.5"/><circle cx="228" cy="116" r="6.5"/><circle cx="170" cy="150" r="10"/></g>
+            <circle cx="140" cy="76" r="4" fill="var(--green)"/><circle cx="200" cy="76" r="4" fill="var(--green)"/>
+            <g class="leader"><path d="M86 68h30l12 5"/><path d="M86 152h60l12-1"/><path d="M262 112h-20"/></g>
+            <circle cx="130" cy="74" r="2" fill="var(--faint)"/><circle cx="160" cy="150" r="2" fill="var(--faint)"/><circle cx="238" cy="114" r="2" fill="var(--faint)"/>
+            <text class="pin-lab" x="4" y="64">AC POWER</text><text class="pin-sub" x="4" y="79">the house hose</text>
+            <text class="pin-lab" x="4" y="148">GROUND</text><text class="pin-sub" x="4" y="163">the safety path</text>
+            <text class="pin-lab" x="266" y="108">TALKS +</text><text class="pin-lab" x="266" y="121">LATCH</text><text class="pin-sub" x="266" y="136">small pins,</text><text class="pin-sub" x="266" y="149">no power</text>
+          </svg></div>
+          <h3>J1772</h3><p class="aka">The “J-whatever” · AC</p>
           <p class="learn-line">Round, with a latch. AC only.</p>
-          <details><summary>More</summary><p>Level 1 and Level 2 at home, work and hotels. No DC pins, so no fast charging by itself.</p><p><b>Who:</b> the home plug on CCS cars — most non-Tesla EVs through 2024 and many 2026 Ford, GM, VW and Honda models.</p></details>
+          <details><summary>More</summary><p>Level 1 and Level 2 at home, work and hotels. No DC pins, so no fast charging by itself. The latch on top is why it clicks; the small pins check that click before power flows.</p><p><b>Who:</b> the home plug on CCS cars — most non-Tesla EVs through 2024 and many 2026 Ford, GM, VW and Honda models.</p></details>
         </div>
         <div class="plug-card">
-          <div class="plug-face"><svg viewBox="0 0 120 142" role="img" aria-label="CCS plug face, simplified"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M50 14V6h20v8"/><circle cx="60" cy="52" r="41"/><circle cx="43" cy="38" r="8"/><circle cx="77" cy="38" r="8"/><circle cx="35" cy="60" r="5"/><circle cx="85" cy="60" r="5"/><circle cx="60" cy="74" r="7"/><rect x="17" y="92" width="86" height="42" rx="21"/><circle cx="42" cy="113" r="11"/><circle cx="78" cy="113" r="11"/></g><circle cx="42" cy="113" r="4" fill="currentColor"/><circle cx="78" cy="113" r="4" fill="currentColor"/></svg></div>
+          <div class="plug-face"><svg viewBox="0 0 340 200" role="img" aria-label="CCS plug face with each pin labeled: AC power, ground and signal pins on top, two large DC fast charging pins below">
+            <g fill="none" stroke="currentColor" stroke-width="3"><path d="M156 26V12h28v14"/><circle cx="170" cy="78" r="57"/><circle cx="146" cy="58" r="9"/><circle cx="194" cy="58" r="9"/><circle cx="126" cy="88" r="6"/><circle cx="214" cy="88" r="6"/><circle cx="170" cy="106" r="8"/><rect x="102" y="134" width="136" height="56" rx="28"/><circle cx="140" cy="162" r="13"/><circle cx="200" cy="162" r="13"/></g>
+            <circle cx="140" cy="162" r="5" fill="var(--amber)"/><circle cx="200" cy="162" r="5" fill="var(--amber)"/>
+            <g class="leader"><path d="M86 52h36l14 4"/><path d="M86 108h62l12-1"/><path d="M262 84h-34"/><path d="M262 158h-36"/></g>
+            <circle cx="138" cy="57" r="2" fill="var(--faint)"/><circle cx="162" cy="106" r="2" fill="var(--faint)"/><circle cx="224" cy="87" r="2" fill="var(--faint)"/><circle cx="216" cy="160" r="2" fill="var(--faint)"/>
+            <text class="pin-lab" x="4" y="48">AC POWER</text><text class="pin-sub" x="4" y="63">home, on top</text>
+            <text class="pin-lab" x="4" y="104">GROUND</text>
+            <text class="pin-lab" x="266" y="80">TALKS</text><text class="pin-sub" x="266" y="95">agrees on</text><text class="pin-sub" x="266" y="108">speed first</text>
+            <text class="pin-lab" x="266" y="154">DC FAST</text><text class="pin-sub" x="266" y="169">two fat pins</text>
+          </svg></div>
           <h3>CCS1</h3><p class="aka">J1772 + two pins</p>
           <p class="learn-line">Two fat pins below = fast.</p>
-          <details><summary>More</summary><p>One port: home charging on top, the fire hose underneath.</p><p><b>Who:</b> most non-Tesla EVs from 2022–2024 and plenty of 2026 models. Older Nissan Leafs are the odd one out, with CHAdeMO DC.</p></details>
+          <details><summary>More</summary><p>One port: home charging on top, the fire hose underneath. On a fast charger the AC pins sit idle while the two big DC pins do the work, and the signal pin runs the whole conversation.</p><p><b>Who:</b> most non-Tesla EVs from 2022–2024 and plenty of 2026 models. Older Nissan Leafs are the odd one out, with CHAdeMO DC.</p></details>
         </div>
       </div>
+      <p class="note">Faces simplified; pin jobs are the real ones. Big pins move energy, small pins only talk.</p>
+
       <div class="adapter-rows">
-        <div class="adapter-row"><span><b>CCS car</b> · Supercharger</span><span class="arr">→</span><span><b>DC adapter</b></span></div>
-        <div class="adapter-row"><span><b>NACS car</b> · CCS station</span><span class="arr">→</span><span><b>DC adapter</b></span></div>
-        <div class="adapter-row"><span><b>Either</b> · other home plug</span><span class="arr">→</span><span><b>AC adapter</b></span></div>
+        <div class="chain">
+          <div class="chain-head"><span class="prov est">DC fast</span><span class="ck">Read it left to right: station, adapter, car</span></div>
+          <div class="chain-flow">
+            <div class="chain-box"><div class="cb-k">Charger end</div><div class="cb-t">Supercharger<br>NACS</div></div>
+            <span class="chain-arr">→</span>
+            <div class="chain-box mid"><div class="cb-k">Adapter</div><div class="cb-t">NACS → CCS<br>DC rated</div></div>
+            <span class="chain-arr">→</span>
+            <div class="chain-box"><div class="cb-k">Vehicle end</div><div class="cb-t">CCS car</div></div>
+          </div>
+        </div>
+        <div class="chain">
+          <div class="chain-head"><span class="prov est">DC fast</span><span class="ck">The other direction is a different adapter</span></div>
+          <div class="chain-flow">
+            <div class="chain-box"><div class="cb-k">Charger end</div><div class="cb-t">Fast station<br>CCS</div></div>
+            <span class="chain-arr">→</span>
+            <div class="chain-box mid"><div class="cb-k">Adapter</div><div class="cb-t">CCS → NACS<br>DC rated</div></div>
+            <span class="chain-arr">→</span>
+            <div class="chain-box"><div class="cb-k">Vehicle end</div><div class="cb-t">NACS car</div></div>
+          </div>
+        </div>
+        <div class="chain">
+          <div class="chain-head"><span class="prov">Home AC</span><span class="ck">Slow adapters only ever do slow</span></div>
+          <div class="chain-flow">
+            <div class="chain-box"><div class="cb-k">Charger end</div><div class="cb-t">Home plug<br>either kind</div></div>
+            <span class="chain-arr">→</span>
+            <div class="chain-box mid"><div class="cb-k">Adapter</div><div class="cb-t">AC adapter<br>Level 1 / 2</div></div>
+            <span class="chain-arr">→</span>
+            <div class="chain-box"><div class="cb-k">Vehicle end</div><div class="cb-t">The other<br>port</div></div>
+          </div>
+        </div>
       </div>
-      <p class="note">Never use a home adapter on a fast charger.</p>
+      <p class="note">Never use a home AC adapter on a fast charger, and only use a DC adapter your carmaker or the network approves.</p>
+
+      <div id="portLocator"></div>
+
+      <div class="steps" aria-label="Your first charge, four steps">
+        <div><div class="no">01</div><div class="t">Open</div><p>Port door, cap off. Park so the cable reaches without a stretch.</p></div>
+        <div><div class="no">02</div><div class="t">Inspect</div><p>Pins clean, nothing bent, cracked or wet inside. Damaged means stop.</p></div>
+        <div><div class="no">03</div><div class="t">Align</div><p>Straight on, latch up. The shape only fits one way.</p></div>
+        <div><div class="no">04</div><div class="t">Seat</div><p>Push until it clicks, then check the light before you walk away.</p></div>
+      </div>
     </div>
 
     <div class="learn-sec" id="learn-curve">
@@ -1445,12 +1817,27 @@
         </div>
       </div>
     </div>
+
+    <div class="learn-sec" id="learn-lights">
+      <h2>The lights</h2>
+      <p class="sub">What the blinking usually means. Colors vary by brand, so your manual wins.</p>
+      <div class="led-grid">
+        <div class="led-row"><span class="led green blink" aria-hidden="true"></span><div><div class="t">Blinking green</div><div class="d">Charging. Energy is moving; faster blinks often mean a fuller battery.</div></div></div>
+        <div class="led-row"><span class="led green" aria-hidden="true"></span><div><div class="t">Solid green</div><div class="d">Done, or plugged in and ready. The car has what it asked for.</div></div></div>
+        <div class="led-row"><span class="led blue pulse" aria-hidden="true"></span><div><div class="t">Blue, slow pulse</div><div class="d">Waiting on purpose: a schedule, a departure time, or cheap hours.</div></div></div>
+        <div class="led-row"><span class="led white" aria-hidden="true"></span><div><div class="t">White</div><div class="d">Awake and idle. Port open, nothing seated yet.</div></div></div>
+        <div class="led-row"><span class="led amber" aria-hidden="true"></span><div><div class="t">Amber</div><div class="d">Attention: not fully seated, too hot, or charging slower than asked. Reseat it first.</div></div></div>
+        <div class="led-row"><span class="led red" aria-hidden="true"></span><div><div class="t">Red</div><div class="d">Fault. Unplug, inspect the pins, and do not force it. Then check the manual or the app.</div></div></div>
+      </div>
+      <p class="note">A generic field guide across chargers and cars, not a diagnosis. Check your manual for your exact light.</p>
+    </div>
   </section>
 
   <!-- HOME -->
   <section class="screen" id="s-home">
     <h1 class="screen-title">Home system</h1>
     <p class="screen-sub" id="homeSub">Charges the car. In a blackout, the car powers the house.</p>
+    <p class="takeaway" id="homeTakeaway">—</p>
     <div id="flow"></div>
     <div id="backupSection">
       <p class="label" style="margin-top:28px">If the power goes out</p>
@@ -1702,12 +2089,17 @@
 </div>
 <div class="sheet" id="sheet-plans" role="dialog" aria-label="Choose a utility plan">
   <div class="grab"></div>
-  <button class="backbtn" id="plansBack">‹ Settings</button>
+  <button class="backbtn" id="plansBack">‹ Back</button>
   <h2>Utility plan</h2>
   <p class="sub">Published EV and time-of-use rates, December 2026. Not here? Custom plan at the bottom works anywhere.</p>
 <button class="whatis" data-learn="learn-rates"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>What is peak / off-peak?</button>
-  <input class="search" id="planSearch" type="search" placeholder="Search — PG&amp;E, Duke, Michigan…" aria-label="Search utility plans">
-  <div id="planList"></div>
+  <div class="plan-layout">
+    <div class="panel map-panel" id="planMapPanel"></div>
+    <div>
+      <input class="search" id="planSearch" type="search" placeholder="Search — PG&amp;E, Duke, Michigan…" aria-label="Search utility plans" style="margin-top:12px">
+      <div id="planList"></div>
+    </div>
+  </div>
 </div>
 
 <script>
@@ -2378,6 +2770,120 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).join("");
     $("planList").innerHTML=html||
       '<p class="plan-empty">No plan matches that. Clear the search and pick Custom plan — flat or peak/off-peak, your own cents, anywhere.</p>';
+    renderPlanMap(q?all.filter(hit).map(function(pl){return pl.id}):null);
+  }
+  /* Contiguous US state hairlines, projected from published
+     boundary geometry (Albers, simplified). */
+  var US_STATES={AL:"M499 331L497 333L492 334L495 333L492 327L491 332L487 332L484 309L485 262L484 260L516 258L525 288L529 298L528 305L531 318L497 321L500 327L499 331Z",AR:"M464 247L460 261L449 279L448 284L449 294L412 295L412 287L406 285L406 258L404 241L458 239L459 242L456 247L464 247Z",AZ:"M217 310L191 306L146 279L148 276L152 275L150 269L151 266L153 263L156 257L160 254L156 243L158 226L161 225L165 227L167 225L169 213L229 223L217 310Z",CA:"M156 242L158 250L160 254L156 257L153 263L151 266L151 276L117 273L116 260L110 252L106 251L105 246L98 243L93 237L83 233L82 231L83 223L74 201L77 194L72 186L72 181L73 177L76 183L76 175L85 177L76 172L73 177L69 172L68 173L70 170L64 157L66 143L63 133L71 119L72 109L118 122L106 167L156 242ZM89 241L93 243L89 243L89 241ZM86 243L84 241L86 241L86 243Z",CO:"M229 223L237 161L318 170L314 231L229 223Z",CT:"M658 121L660 132L648 135L641 142L640 140L642 138L639 125L658 121Z",DE:"M634 184L626 185L621 166L623 164L625 164L625 170L632 179L632 182L634 184Z",FL:"M499 331L500 327L497 321L531 318L533 322L568 320L570 323L571 316L577 316L585 334L595 348L595 351L597 357L595 353L594 348L593 350L593 347L590 345L592 350L606 372L607 387L605 395L600 398L595 400L594 397L597 397L595 396L590 390L585 388L580 381L582 378L579 380L579 374L575 376L568 367L571 361L567 360L569 363L567 364L565 362L566 346L550 332L545 330L541 331L541 334L529 339L528 336L523 332L524 330L522 332L513 329L517 329L515 328L503 331L506 329L505 327L503 328L502 331L499 332L499 331Z",GA:"M531 318L528 305L529 298L525 288L516 258L547 254L544 259L551 262L555 268L570 281L578 293L582 295L579 298L579 303L577 306L578 307L576 309L577 316L571 316L569 323L568 320L533 322L531 318Z",IA:"M440 180L436 176L390 178L386 159L380 145L382 139L380 133L439 132L442 143L446 145L453 154L450 161L443 165L445 170L440 180Z",ID:"M174 25L184 28L181 42L183 48L182 51L190 64L194 66L189 82L191 84L195 81L197 83L198 94L201 97L204 103L211 102L218 103L220 100L223 105L217 143L151 130L159 97L157 93L169 77L166 71L165 64L174 25Z",IL:"M440 180L445 170L443 165L450 161L453 156L453 153L447 147L487 144L486 155L483 156L486 192L485 196L487 202L482 210L482 221L477 224L478 229L471 228L470 231L467 229L465 221L454 212L456 203L451 202L441 190L440 180Z",IN:"M482 217L482 210L487 201L485 196L486 192L483 156L514 152L519 198L515 200L512 200L512 203L506 212L502 210L499 215L496 213L493 216L487 214L487 216L484 215L482 217Z",KS:"M314 231L317 185L394 187L399 189L398 195L403 201L404 234L314 231Z",KY:"M470 231L471 228L478 229L477 224L482 221L481 219L484 215L487 216L487 214L489 215L493 216L496 213L499 215L502 210L506 212L512 203L512 200L515 200L519 198L519 193L523 193L526 196L532 199L542 196L546 200L546 205L549 209L555 213L543 227L536 230L483 234L484 237L467 239L470 236L470 231Z",LA:"M412 295L449 294L449 300L452 305L447 313L444 325L469 324L468 330L473 336L463 334L461 337L464 339L470 336L471 337L469 339L471 340L474 338L475 341L470 345L480 351L479 353L477 353L476 354L475 351L465 346L466 349L464 353L462 350L457 353L454 352L450 351L452 351L450 347L447 347L441 343L438 345L439 347L437 348L424 345L415 345L419 325L412 311L412 295ZM443 348L440 347L442 346L443 348Z",MA:"M658 121L639 125L639 114L660 110L665 106L668 109L665 114L668 115L674 121L678 119L675 116L676 115L679 120L672 125L671 123L667 127L666 123L664 123L662 120L658 121Z",MD:"M610 182L610 183L611 182L609 180L608 181L604 180L598 173L595 173L591 176L587 175L580 183L579 175L621 166L626 185L634 184L632 191L626 193L625 187L623 189L619 186L619 185L622 184L620 182L618 183L620 181L618 179L619 177L618 174L621 172L620 172L621 170L620 169L617 174L616 173L616 176L614 175L616 177L615 178L619 188L615 187L620 193L613 189L613 191L611 189L609 190L610 182Z",ME:"M665 35L668 36L673 32L678 35L685 54L689 55L690 60L694 60L697 65L696 68L689 71L688 75L686 73L683 74L683 78L680 78L680 74L677 84L675 87L674 85L674 87L673 86L672 89L670 89L668 91L665 103L661 97L652 70L655 70L658 62L658 47L662 33L664 33L665 35ZM687 76L685 77L685 75L687 76Z",MI:"M454 62L465 56L504 74L508 80L512 79L515 85L518 84L520 86L519 89L531 94L540 121L537 136L532 142L532 147L529 151L486 155L487 144L485 131L485 119L487 107L492 101L486 98L482 99L479 105L477 104L476 100L474 100L475 96L471 92L449 88L446 85L454 62Z",MN:"M374 49L395 49L395 43L398 44L400 52L410 56L418 54L423 57L424 59L428 59L433 62L439 60L441 61L454 62L450 73L443 73L426 84L426 93L422 95L420 99L422 103L422 114L438 124L439 132L382 133L382 105L378 100L380 98L381 93L378 85L374 49Z",MO:"M464 247L456 247L459 242L458 239L404 241L403 201L398 195L399 189L394 187L390 178L436 176L440 180L441 190L451 202L456 203L454 212L465 221L466 228L470 231L470 236L466 239L465 238L464 247Z",MS:"M484 261L485 262L484 309L487 332L480 332L475 333L473 336L468 330L469 324L444 325L447 313L452 305L449 300L448 284L458 262L484 261Z",MT:"M204 32L254 40L305 46L300 106L224 97L223 105L220 100L218 103L211 102L203 103L201 97L198 94L197 83L195 81L191 84L189 82L194 66L190 64L183 51L183 48L181 42L184 28L204 32Z",NC:"M547 254L532 256L532 252L535 251L536 247L547 241L550 237L552 238L554 235L557 235L561 231L561 227L630 215L633 221L628 220L629 222L627 221L628 222L624 225L621 222L622 226L630 224L631 228L633 224L635 226L631 234L627 234L625 232L624 234L620 233L627 236L625 241L621 239L622 241L630 240L626 245L621 246L620 248L618 246L619 249L615 254L614 259L613 256L613 260L606 262L590 250L576 252L576 250L571 248L555 249L547 254ZM630 215L637 225L630 215Z",ND:"M332 48L374 49L381 96L301 92L305 46L332 48Z",NE:"M317 185L318 170L295 168L297 137L360 140L365 144L373 143L382 150L388 167L388 176L394 187L317 185Z",NH:"M649 76L650 71L652 70L661 97L665 105L660 110L648 113L646 110L646 99L646 88L650 84L649 76Z",NJ:"M629 161L632 157L625 152L625 146L628 139L638 142L636 150L640 152L641 161L640 158L638 168L634 176L633 173L625 169L625 165L629 161Z",NM:"M217 310L229 223L302 231L295 308L249 303L251 307L229 304L228 311L217 310Z",NV:"M169 213L167 225L165 227L161 225L158 226L156 242L106 167L118 122L184 137L169 213Z",NY:"M568 132L576 126L572 117L577 114L597 110L602 98L611 87L614 85L630 81L634 102L636 102L639 114L639 125L642 138L638 146L637 139L638 142L625 138L622 133L619 131L570 141L568 132ZM654 139L660 136L653 142L638 149L639 145L642 143L653 139L656 136L654 139Z",OH:"M532 147L538 151L540 150L552 140L560 137L565 163L563 164L564 167L563 178L555 186L554 191L551 191L550 197L547 200L542 196L532 199L526 196L523 193L518 194L514 153L529 151L532 147Z",OK:"M404 241L406 258L406 285L397 281L388 282L383 285L379 282L375 281L372 284L372 282L369 283L366 280L363 282L360 278L356 278L347 276L345 272L341 273L337 270L338 240L301 238L302 231L353 233L404 234L404 241Z",OR:"M118 122L72 109L71 107L72 96L80 84L93 48L103 52L104 60L109 62L115 62L121 65L129 66L144 65L166 70L169 75L167 79L157 93L159 97L151 130L118 122Z",PA:"M560 137L568 132L570 141L619 131L622 133L624 137L628 139L625 146L625 150L632 157L628 162L621 166L567 177L560 137Z",RI:"M660 132L658 121L662 120L665 124L663 123L664 129L660 132Z",SC:"M582 295L578 293L570 281L555 268L551 262L544 259L547 254L555 249L571 248L576 250L576 252L590 250L606 262L602 266L600 273L599 270L599 275L593 281L592 281L592 283L584 287L586 288L585 290L582 288L584 292L582 295Z",SD:"M382 133L380 133L382 139L380 145L381 148L373 143L365 144L360 140L297 137L301 92L381 96L378 100L382 105L382 133Z",TN:"M516 258L458 262L464 248L465 239L484 237L483 234L536 230L561 227L561 231L557 235L554 235L552 238L550 237L547 241L536 247L535 251L532 252L532 256L516 258Z",TX:"M406 285L412 287L412 311L419 325L417 333L417 340L414 344L415 346L403 351L406 349L403 349L404 345L400 346L402 351L397 358L389 363L384 365L387 363L381 363L378 361L381 365L378 367L376 366L375 369L371 370L373 371L372 372L367 375L369 377L367 382L363 380L364 383L366 384L365 388L367 395L371 402L368 405L344 395L339 386L339 378L329 366L323 353L314 343L304 341L299 342L295 350L291 353L278 347L274 342L269 327L255 312L249 303L295 308L301 238L338 240L337 270L341 273L345 272L347 276L356 278L360 278L363 282L366 280L369 283L372 282L372 284L375 281L379 282L383 285L388 282L397 281L406 285ZM371 400L367 390L368 384L371 400Z",UT:"M229 223L169 213L184 137L217 143L215 158L237 161L229 223Z",VA:"M608 181L610 184L608 190L611 190L622 195L621 199L620 199L611 193L622 200L623 203L622 203L621 205L617 202L624 208L623 209L619 206L612 206L619 207L622 211L628 210L631 215L537 230L543 227L555 213L557 216L560 217L574 211L580 193L585 193L587 188L591 184L593 176L600 180L600 177L603 178L604 180L608 181ZM629 193L632 191L628 206L627 202L629 193Z",VT:"M630 81L649 76L650 84L646 88L646 99L646 110L648 113L639 113L636 102L634 102L630 81Z",WA:"M117 11L174 25L165 64L166 70L144 65L129 66L121 65L115 62L109 62L104 60L103 52L93 47L95 42L95 45L96 42L95 38L98 37L96 35L95 37L96 26L94 20L96 14L102 19L114 23L114 27L107 33L109 34L108 32L115 27L113 31L112 36L110 37L110 35L107 37L110 39L115 36L116 30L119 27L117 24L118 22L116 19L118 19L119 16L117 11ZM116 24L117 28L115 22L116 20L117 21L115 22L116 24Z",WI:"M447 147L441 141L438 125L422 114L422 103L420 99L422 95L426 93L426 84L428 82L429 83L443 73L450 73L446 84L449 88L471 92L475 96L474 100L476 100L477 104L479 105L482 99L486 98L492 101L487 107L485 119L485 131L487 144L447 147Z",WV:"M555 213L551 211L547 205L546 200L549 199L551 191L554 191L555 186L563 178L563 164L565 163L567 177L579 175L580 183L587 175L590 176L594 173L598 173L600 177L600 180L593 176L591 184L587 188L585 193L580 193L574 211L560 217L557 216L555 213Z",WY:"M295 168L215 158L224 97L300 106L295 168Z"};
+  /* ---- Utility map ----
+     Thin state hairlines from published boundary geometry, a dot
+     field inside the country, and one mark per named plan at its
+     metro. Not service territory and not charger data: the plans in
+     the list, placed where they live. Same geography, three
+     encodings; shape carries the price class with the color. */
+  var PLAN_GEO={
+    "tod37":[532,141,"Detroit",0,0],"tod117":[532,141,"Detroit",17,-13],
+    "overnight":[532,141,"Detroit",19,11],"consumers-smart":[517,144,"Jackson",-4,10],
+    "pge-ev2a":[75,178,"Oakland",0,0],"sce-prime":[109,247,"Los Angeles",0,0],
+    "sdge-ev-tou-5":[118,270,"San Diego",4,4],"comed-tod":[482,154,"Chicago",0,0],
+    "xcel-mn":[416,110,"Minneapolis",0,0],"xcel-co":[282,186,"Denver",0,0],
+    "aps-tou-e":[183,271,"Phoenix",-6,-4],"srp-e28":[185,272,"Tempe",14,9],
+    "duke-carolinas-ev":[574,246,"Charlotte",0,0],"duke-progress-ev":[600,233,"Raleigh",6,-2],
+    "georgia-oa":[533,275,"Atlanta",0,0],"fpl-evolution":[605,371,"Juno Beach",0,0],
+    "dominion-1g":[609,203,"Richmond",4,0]
+  };
+  var mapState={mode:"plans"};
+  function renderPlanMap(hitIds){
+    var el=$("planMapPanel"); if(!el)return;
+    var now=planNow(),mode=mapState.mode;
+    var data=PLAN_LIST.map(function(pl){
+      var prices=planPrices(pl.id,now);
+      return {pl:pl,cheap:prices[0].cents,dear:prices[prices.length-1].cents,
+              cheapLab:prices[0].label,dearLab:prices[prices.length-1].label};
+    });
+    var vals=data.map(function(d){return mode==="peak"?d.dear:d.cheap});
+    var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);
+    var t1=lo+(hi-lo)/3,t2=lo+(hi-lo)*2/3;
+    function cls(v){return v<=t1?0:v<=t2?1:2}
+    var COLORS=["var(--green2)","var(--amber)","var(--red)"];
+    function mark(x,y,v,sel){
+      if(mode==="plans")
+        return '<circle cx="'+x+'" cy="'+y+'" r="'+(sel?7:5.5)+'" style="fill:'+(sel?"#35c79a":"#c9d0c9")+'"/>';
+      var r=5+7*Math.sqrt((v-lo)/((hi-lo)||1)),k=cls(v);
+      if(k===0)return '<circle cx="'+x+'" cy="'+y+'" r="'+r.toFixed(1)+'" style="fill:'+COLORS[0]+'"/>';
+      if(k===1)return '<rect x="'+(x-r*.78)+'" y="'+(y-r*.78)+'" width="'+(r*1.56)+'" height="'+(r*1.56)+'" transform="rotate(45 '+x+' '+y+')" style="fill:'+COLORS[1]+'"/>';
+      return '<rect x="'+(x-r*.85)+'" y="'+(y-r*.85)+'" width="'+(r*1.7)+'" height="'+(r*1.7)+'" style="fill:'+COLORS[2]+'"/>';
+    }
+    var has={};PLAN_LIST.forEach(function(pl){has[pl.state]=1});
+    var states=Object.keys(US_STATES).map(function(k){
+      return '<path class="us-state'+(has[k]?" has":"")+'" d="'+US_STATES[k]+'"/>';
+    }).join("");
+    var clip=Object.keys(US_STATES).map(function(k){return '<path d="'+US_STATES[k]+'"/>'}).join("");
+    var cities=[[532,124,"DETROIT"],[452,146,"CHICAGO"],[252,178,"DENVER"],
+                [140,262,"PHOENIX"],[496,292,"ATLANTA"],[52,238,"LOS ANGELES"]]
+      .map(function(c){return '<text class="map-city" x="'+c[0]+'" y="'+c[1]+'">'+c[2]+'</text>'}).join("");
+    var dots=data.map(function(d){
+      var geo=PLAN_GEO[d.pl.id]; if(!geo)return "";
+      var x=geo[0]+geo[3],y=geo[1]+geo[4],sel=d.pl.id===st.plan;
+      var v=mode==="peak"?d.dear:d.cheap;
+      var dim=hitIds&&hitIds.indexOf(d.pl.id)<0;
+      return '<g class="map-dot'+(dim?" dim":"")+'" data-map-plan="'+d.pl.id+'" tabindex="0" role="button" '+
+        'aria-label="'+esc(planTitle(d.pl)+", "+geo[2]+", "+d.pl.state+". Cheapest "+cents(d.cheap/100)+" per kilowatt hour, dearest "+cents(d.dear/100)+". Tap to use this plan.")+'">'+
+        '<title>'+esc(planTitle(d.pl))+'</title>'+
+        (geo[3]||geo[4]?'<line x1="'+geo[0]+'" y1="'+geo[1]+'" x2="'+x+'" y2="'+y+'" stroke="#5a635c" stroke-width="1"/>':"")+
+        '<circle class="hit" cx="'+x+'" cy="'+y+'" r="24"/>'+
+        (sel?'<circle class="ring" cx="'+x+'" cy="'+y+'" r="13"/>':"")+
+        mark(x,y,v,sel)+'</g>';
+    }).join("");
+    var selD=data.filter(function(d){return d.pl.id===st.plan})[0];
+    function swatch(k){
+      return k===0?'<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green2)"></i>'
+        :k===1?'<i style="display:inline-block;width:9px;height:9px;background:var(--amber);transform:rotate(45deg)"></i>'
+        :'<i style="display:inline-block;width:10px;height:10px;background:var(--red)"></i>';
+    }
+    var legend=mode==="plans"
+      ? '<span>'+swatch(0)+'Your plan</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--muted)"></i>Named plan · tap to use it</span><span>Shaded state · a plan lives there</span>'
+      : [0,1,2].map(function(k){
+          var a=k===0?lo:k===1?t1:t2,b=k===0?t1:k===1?t2:hi;
+          return '<span>'+swatch(k)+cents(a/100)+'–'+cents(b/100)+'/kWh</span>';
+        }).join("")+'<span>Bigger mark · dearer</span>';
+    el.innerHTML=
+      '<div class="panel-head"><span class="ph-t">Utility plans · '+PLAN_LIST.length+' named</span>'+
+      '<span class="ph-q">plan metros · approximate</span></div>'+
+      '<div class="map-seg" role="group" aria-label="What the map shows">'+
+      [["plans","Plans"],["peak","Peak price"],["off","Off-peak price"]].map(function(x){
+        return '<button data-map-mode="'+x[0]+'" class="'+(mode===x[0]?"on":"")+'" aria-pressed="'+(mode===x[0])+'">'+x[1]+'</button>';
+      }).join("")+'</div>'+
+      '<div id="planMap"><svg viewBox="0 0 760 425" role="group" aria-label="Map of the contiguous United States with one mark per named utility plan. The list beside it has the same plans.">'+
+      '<defs><pattern id="mapField" width="11" height="11" patternUnits="userSpaceOnUse">'+
+      '<circle cx="2" cy="2" r="1.1" style="fill:var(--faint)" opacity=".4"/></pattern>'+
+      '<clipPath id="usClip">'+clip+'</clipPath></defs>'+states+
+      '<rect x="0" y="0" width="760" height="425" fill="url(#mapField)" clip-path="url(#usClip)"/>'+
+      cities+dots+'</svg></div>'+
+      '<div class="map-legend">'+legend+'</div>'+
+      '<div class="kpi-strip">'+
+      (selD
+        ? '<div><div class="v">'+esc(planTitle(selD.pl))+'</div><div class="k">Your plan · '+esc(PLAN_GEO[selD.pl.id][2])+', '+selD.pl.state+'</div></div>'+
+          '<div><div class="v">'+cents(selD.cheap/100)+'</div><div class="k">Cheapest · '+esc(selD.cheapLab)+'</div></div>'+
+          '<div><div class="v">'+cents(selD.dear/100)+'</div><div class="k">Dearest · '+esc(selD.dearLab)+'</div></div>'
+        : '<div><div class="v">Custom plan</div><div class="k">Yours · not on the map</div></div>'+
+          '<div><div class="v">'+PLAN_LIST.length+'</div><div class="k">Named plans</div></div>'+
+          '<div><div class="v">Dec 2026</div><div class="k">Rate snapshot</div></div>')+
+      '</div>'+
+      '<p class="map-note">Marks sit at each plan\'s metro, not its service territory — Detroit\'s three DTE plans fan out so each stays tappable. '+
+      (mode==="plans"?"Switch to a price to re-read the same map."
+        :"Cents are this season\'s "+(mode==="peak"?"dearest":"cheapest")+" hour, as published; bases differ by plan, and each plan in the list says what its cents include.")+
+      ' <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>';
+    document.querySelectorAll("#planMapPanel [data-map-mode]").forEach(function(x){
+      x.addEventListener("click",function(){mapState.mode=x.dataset.mapMode;renderPlanList();});
+    });
+    document.querySelectorAll("#planMapPanel [data-map-plan]").forEach(function(x){
+      function pick(){setPlan(x.dataset.mapPlan,true);render();renderPlanList();}
+      x.addEventListener("click",pick);
+      x.addEventListener("keydown",function(e){
+        if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}
+      });
+    });
   }
   function savePlan(){
     try{localStorage.setItem("ev-charging-plan",
@@ -2529,6 +3035,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ? '<span class="added">+'+(rangeAt-rangeFrom)+' mi added</span>'
         : '<span>No miles added</span>')+
       "<span>· "+(f>=.995?"EPA rated":epaAt+" mi EPA")+" at "+to+"%</span>";
+    $("ansHeadT").textContent="Session · "+from+" → "+to+"%";
     var v=$("verdict");
     if(!needed){
       v.className="verdict";
@@ -2572,52 +3079,113 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("wNote").textContent=rangeAt+" mi range · "+fmtDur(s.hours)+", done "+fmtTime(s.end);
   }
 
+  /* Curves, console style: your car is the one thick green line,
+     the Compare car and modeled kW classes sit thin and grey behind
+     it, and a thumb scrubber reads any point. Class lines are the
+     normal taper shape at that peak, not a pretend model. */
+  var curveState={soc:50,b:true,c150:true,c350:true},lastCurve=null;
+  function classCar(kw){return {dc:kw,shape:"n",kwh:85,_g:1}}
   function renderCurves(car,from,to,temp,f,now){
+    lastCurve=[car,from,to,temp,f,now];
     $("curvesSub").textContent="Selected session, "+from+"% → "+to+"%, is shaded. Home AC on the same axes, to scale.";
-    var W=460,H=250,L=42,R=12,T=14,B=30;
+    var W=520,H=262,L=42,R=98,T=16,B=30;
     if(!car.dc){
       $("curveTitle").textContent="DC fast charging";
-      $("curveSub").textContent="No published DC peak in the sources used for this model yet.";
+      $("curveTakeaway").textContent="No published DC peak in the sources used for this model yet, so there is no honest curve to draw.";
+      $("curveSub").textContent="";
       $("curveSvg").innerHTML="";$("curveLegend").innerHTML="";$("curveStats").innerHTML="";
+      $("curveChips").innerHTML="";$("curveKpis").innerHTML="";$("curveScrubRow").hidden=true;
     }else{
-      var ymax=Math.ceil(car.dc*1.12/50)*50;
+      $("curveScrubRow").hidden=false;
+      var b=st.carB,showB=!!(b&&b.dc&&b!==car),
+          has150=Math.abs(car.dc-150)>20,has350=car.dc<320;
+      var series=[];
+      if(has350&&curveState.c350)series.push({c:classCar(350),lab:"350 kW class",cls:"ctx"});
+      if(has150&&curveState.c150)series.push({c:classCar(150),lab:"150 kW class",cls:"ctx"});
+      if(showB&&curveState.b)series.push({c:b,lab:b.base,cls:"cmp"});
+      var peakMax=Math.max.apply(null,[car.dc,homePower(car)].concat(series.map(function(x){return x.c.dc})));
+      var ymax=Math.ceil(peakMax*1.1/50)*50;
       function X(s){return L+(W-L-R)*s/100} function Y(p){return T+(H-T-B)*(1-p/ymax)}
+      function line(c){var d="";for(var s=0;s<=100;s+=2)d+=(s?"L":"M")+X(s).toFixed(1)+" "+Y(dcPower(c,s)).toFixed(1)+" ";return d}
       var g="",step=ymax>300?100:50;
       for(var p=0;p<=ymax;p+=step)
         g+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(p)+'" y2="'+Y(p)+'" stroke="var(--line)" stroke-width="1"/>'+
-           '<text x="'+(L-7)+'" y="'+(Y(p)+4)+'" text-anchor="end" font-size="11" fill="var(--faint)" font-weight="700">'+p+'</text>';
+           '<text x="'+(L-7)+'" y="'+(Y(p)+4)+'" text-anchor="end" font-size="11" fill="var(--faint)" font-family="var(--mono)">'+p+'</text>';
       [0,20,40,60,80,100].forEach(function(s){
-        g+='<text x="'+X(s)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--faint)" font-weight="700">'+s+'%</text>';});
-      var dc="",ac="";
-      for(var s2=0;s2<=100;s2+=2){
-        dc+=(s2?"L":"M")+X(s2).toFixed(1)+" "+Y(dcPower(car,s2)).toFixed(1)+" ";
+        g+='<text x="'+X(s)+'" y="'+(H-8)+'" text-anchor="middle" font-size="11" fill="var(--faint)" font-family="var(--mono)">'+s+'%</text>';});
+      var ac="";
+      for(var s2=0;s2<=100;s2+=2)
         ac+=(s2?"L":"M")+X(s2).toFixed(1)+" "+Y(homePower(car)*acFactor(s2)).toFixed(1)+" ";
-      }
-      var shade=to>from?'<rect x="'+X(from)+'" y="'+T+'" width="'+(X(to)-X(from))+'" height="'+(H-T-B)+'" fill="var(--green)" opacity="0.10"/>'+
+      var shade=to>from?'<rect x="'+X(from)+'" y="'+T+'" width="'+(X(to)-X(from))+'" height="'+(H-T-B)+'" fill="var(--green)" opacity="0.08"/>'+
         '<line x1="'+X(from)+'" x2="'+X(from)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--green)" stroke-dasharray="3 3"/>'+
         '<line x1="'+X(to)+'" x2="'+X(to)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--green)" stroke-dasharray="3 3"/>':"";
-      $("curveSvg").innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="DC charging power by state of charge, peak '+car.dc+' kilowatts">'+
+      /* End labels ride at 100%, nudged apart so grey lines that land
+         together stay readable. */
+      var ends=series.map(function(x){return {lab:x.lab,y:Y(dcPower(x.c,100)),cls:x.cls}})
+        .concat([{lab:car.base,y:Y(dcPower(car,100)),cls:"you"}])
+        .sort(function(a,b2){return a.y-b2.y});
+      for(var i=1;i<ends.length;i++)if(ends[i].y-ends[i-1].y<15)ends[i].y=ends[i-1].y+15;
+      if(ends.length)ends[ends.length-1].y=Math.min(ends[ends.length-1].y,H-B-2);
+      for(var i2=ends.length-2;i2>=0;i2--)if(ends[i2+1].y-ends[i2].y<15)ends[i2].y=ends[i2+1].y-15;
+      var soc=curveState.soc,pw=dcPower(car,soc);
+      $("curveSvg").innerHTML='<svg viewBox="0 '+0+' '+W+' '+H+'" role="img" aria-label="DC charging power by state of charge. '+esc(car.base)+' peaks at '+car.dc+' kilowatts and is at '+Math.round(dcPower(car,80))+' kilowatts by 80 percent. Grey lines are '+(series.length?esc(series.map(function(x){return x.lab}).join(", ")):"none")+'.">'+
         shade+g+
-        '<path d="'+dc+'" fill="none" stroke="var(--green)" stroke-width="3" stroke-linejoin="round"/>'+
-        '<path d="'+ac+'" fill="none" stroke="var(--blue)" stroke-width="2.5" stroke-linejoin="round"/>'+
-        '<text x="'+(L+2)+'" y="'+(T-2)+'" font-size="10.5" fill="var(--faint)" font-weight="800">kW</text></svg>';
-      $("curveTitle").innerHTML="DC fast charging"+(car.meas?'<span class="tag meas">EVKX measured</span>':'<span class="tag">Modeled</span>');
+        series.map(function(x){
+          return '<path d="'+line(x.c)+'" fill="none" stroke="var(--faint)" stroke-width="'+(x.cls==="cmp"?1.8:1.3)+'" '+(x.cls==="cmp"?'':'stroke-dasharray="5 4" ')+'opacity="'+(x.cls==="cmp"?.85:.65)+'" stroke-linejoin="round"/>';
+        }).join("")+
+        '<path d="'+ac+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="2 3" stroke-linejoin="round"/>'+
+        '<line x1="'+X(soc)+'" x2="'+X(soc)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-width="1"/>'+
+        '<path d="'+line(car)+'" fill="none" stroke="var(--green)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>'+
+        '<circle cx="'+X(soc)+'" cy="'+Y(pw)+'" r="6" fill="var(--panel)" stroke="var(--green)" stroke-width="3"/>'+
+        ends.map(function(x){
+          return '<text x="'+(W-R+7)+'" y="'+(x.y+4)+'" font-size="11.5" font-weight="'+(x.cls==="you"?800:600)+'" fill="'+(x.cls==="you"?"var(--green)":"var(--faint)")+'">'+esc(x.lab)+'</text>';
+        }).join("")+
+        '<text x="'+(L+2)+'" y="'+(T-4)+'" font-size="10" fill="var(--faint)" font-family="var(--mono)">kW</text></svg>';
+      $("curveTitle").innerHTML="DC fast charging"+(car.meas?'<span class="tag meas">EVKX measured</span>':'<span class="tag">Modeled curve</span>');
+      var p80=Math.round(dcPower(car,80));
+      $("curveTakeaway").innerHTML="Fast early, gentle late: <b>"+car.dc+" kW</b> at the peak, <b>"+p80+" kW</b> by 80%. On a trip, that bend is your cue to unplug.";
       $("curveSub").textContent=car.meas
         ? "Shape calibrated to EVKX's measured 10–80% time for this exact pack."
         : car.t1080 ? "Modeled from the "+car.dc+" kW peak, calibrated to the published "+Math.round(car.t1080)+" min 10–80%."
                     : "Modeled from the "+car.dc+" kW peak and this platform's taper. Not a measured session.";
-      $("curveLegend").innerHTML='<span><i style="background:var(--green)"></i>DC fast · peak '+car.dc+' kW</span>'+
-        '<span><i style="background:var(--blue)"></i>Home AC · '+fmtKW(homePower(car))+' kW</span>';
+      function chip(key,lab,on,cls){
+        return '<button data-curve="'+key+'" class="'+cls+(on?" on":"")+'" aria-pressed="'+!!on+'"><i></i>'+esc(lab)+'</button>';
+      }
+      $("curveChips").innerHTML=
+        '<button class="you on" disabled><i></i>'+esc(car.base)+'</button>'+
+        (showB?chip("b",b.base,curveState.b,""):"")+
+        (has150?chip("c150","150 kW class",curveState.c150,""):"")+
+        (has350?chip("c350","350 kW class",curveState.c350,""):"");
+      document.querySelectorAll("#curveChips [data-curve]").forEach(function(x){
+        x.addEventListener("click",function(){
+          curveState[x.dataset.curve]=!curveState[x.dataset.curve];
+          renderCurves.apply(null,lastCurve);
+        });
+      });
+      $("curveLegend").innerHTML='<span><i style="background:var(--green)"></i>'+esc(car.base)+' · peak '+car.dc+' kW</span>'+
+        '<span><i style="background:var(--faint)"></i>Grey · context, tap a chip to hide</span>'+
+        '<span><i style="background:var(--muted)"></i>Dotted · home AC '+fmtKW(homePower(car))+' kW</span>';
+      var scrub=$("curveScrub");
+      if(+scrub.value!==soc)scrub.value=soc;
+      paint(scrub);
+      $("curveRead").innerHTML=soc+"% · "+Math.round(pw)+' kW <small>· ~'+Math.round(pw*car.range/car.kwh)+" EPA mi/hr</small>";
+      var knee=100;
+      for(var s3=10;s3<=100;s3++)if(dcPower(car,s3)<=car.dc*.8){knee=s3;break}
       var t1080=dcTime(car,10,80,dcGamma(car)),avg=(.7*car.kwh)/t1080;
+      $("curveKpis").innerHTML=[
+        [car.dc+'<small> kW</small>',"Peak"],
+        [knee+'<small>%</small>',"Knee · below 80% of peak"],
+        [p80+'<small> kW</small>',"At 80%"],
+        [fmtDur(t1080),"10–80%"+(car.meas?" · EVKX":"")]
+      ].map(function(x){return '<div><div class="v">'+x[0]+'</div><div class="k">'+x[1]+'</div></div>'}).join("");
       var sess=to>from?dcTime(car,from,to,dcGamma(car)):0;
-      var mi10=0,soc=10,mins=0;
-      while(mins<10&&soc<100){var dt=(car.kwh/100)/dcPower(car,soc)*60;mins+=dt;soc++;}
-      mi10=(soc-10)/100*car.range;
+      var soc10=10,mins=0;
+      while(mins<10&&soc10<100){var dt=(car.kwh/100)/dcPower(car,soc10)*60;mins+=dt;soc10++;}
       $("curveStats").innerHTML=[
-        [fmtDur(t1080),"DC 10–80%"+(car.meas?" · EVKX":"")],
         [Math.round(avg)+" kW","Average 10–80%"],
         [to>from?fmtDur(sess):"—","DC "+from+"–"+to+"% (selected)"],
-        ["+"+Math.round(mi10)+" mi","EPA miles in 10 min from 10%"]
+        ["+"+Math.round((soc10-10)/100*car.range)+" mi","EPA miles in 10 min from 10%"],
+        [Math.round(homePower(car)/(car.combE/100))+" mi/hr","Home AC, for scale"]
       ].map(function(x){return '<div class="stat"><div class="v">'+x[0]+'</div><div class="k">'+x[1]+'</div></div>'}).join("");
     }
     var rows=[
@@ -2633,9 +3201,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ];
     $("specTable").innerHTML=rows.map(function(r){
       return "<tr><th>"+r[0]+"</th><td>"+esc(r[1])+"<small>"+esc(r[2])+"</small></td></tr>"}).join("");
-    $("curveNote").textContent="DC power is what the car accepts with a warm, preconditioned battery on a station that can deliver it. A cold pack, a 150 kW station or a shared cabinet will sit below this line — especially above 80%, where every car here is tapering hard.";
+    $("curveNote").textContent="DC power is what the car accepts with a warm, preconditioned battery on a station that can deliver it. A cold pack, a 150 kW station or a shared cabinet will sit below this line — especially above 80%, where every car here is tapering hard. The knee is the first point under 80% of peak.";
   }
-
   function renderWhen(car,from,to,now,needed){
     if(st.hour===null)st.hour=now.getUTCHours();
     var mid=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
@@ -2663,6 +3230,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("miniWhenText").innerHTML=needed
       ? "Cheapest start <b>"+fmtHour(cheap.h)+"</b> · <b>"+money(mn)+"</b> for "+from+"% → "+to+"% · starting now <b>"+money(runs[now.getUTCHours()].s.cost)+"</b>"
       : "Slide the target above the battery and the cheapest hours show up here.";
+    $("whenTakeaway").innerHTML=needed
+      ? (mx-mn>=.05
+        ? "Plug in at <b>"+fmtHour(cheap.h)+"</b> and this charge is <b>"+money(mn)+"</b> — "+money(mx-mn)+" less than the worst start today."
+        : "Every start today costs about <b>"+money(mn)+"</b>. Plug in whenever suits you.")
+      : "Slide the target up on the Charge tab and the cheapest hour shows up here.";
     var wv=$("whenVerdict");wv.className="verdict"+(isCheap?"":" wait");
     wv.innerHTML=BOLT+"Start "+fmtHour(st.hour)+(isCheap?' <span>· cheapest today</span>'
       :' <span>· '+money(r.s.cost-mn)+' more than '+fmtHour(cheap.h)+'</span>');
@@ -2689,6 +3261,65 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("planNote").textContent=pl.basis+". Fixed monthly charges left out; weekday holidays price as weekdays. "+pl.source;
   }
 
+  /* Ranked field: every model in your segment and year on one axis,
+     best trim per model, your exact car in green. The two-car bars
+     above answer "which of these"; this answers "where do I stand". */
+  var rankState={metric:"cost"};
+  function renderRanked(car,habitRate,habitLabel){
+    var M={
+      cost:{t:"Cost/mi",dir:-1,val:function(c){return c.combE/100*habitRate},
+        fmt:function(v){return cents(v)},q:habitLabel.toLowerCase()+" · EPA wall use"},
+      range:{t:"Range",dir:1,val:function(c){return c.range},
+        fmt:function(v){return Math.round(v)+" mi"},q:"EPA rated"},
+      speed:{t:"Charge speed",dir:1,val:function(c){return homePower(c)/(c.combE/100)},
+        fmt:function(v){return Math.round(v)+" mi/hr"},q:"home · your charger, each car's limit"},
+      dc:{t:"DC",dir:1,val:function(c){return c.dc||null},
+        fmt:function(v){return Math.round(v)+" kW"},q:"published peak"}
+    };
+    var m=M[rankState.metric]||M.cost,seg=segmentOf(car);
+    var byModel={};
+    CARS.filter(function(c){
+      return c.year===car.year&&segmentOf(c)===seg&&m.val(c)!==null&&isFinite(m.val(c));
+    }).forEach(function(c){
+      var k=c.make+"|"+c.base,old=byModel[k];
+      if(!old||(m.dir>0?m.val(c)>m.val(old):m.val(c)<m.val(old)))byModel[k]=c;
+    });
+    /* Your model races as your exact trim, not its best sibling. */
+    if(m.val(car)!==null)byModel[car.make+"|"+car.base]=car;
+    var pool=Object.keys(byModel).map(function(k){return byModel[k]})
+      .sort(function(a,b){return m.dir>0?m.val(b)-m.val(a):m.val(a)-m.val(b)});
+    var myRank=pool.indexOf(car),top=pool.slice(0,7);
+    var shown=myRank>=7?top.concat([car]):top;
+    var vals=shown.map(function(c){return m.val(c)});
+    var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals),pad=(hi-lo)*.07||1;
+    lo-=pad;hi+=pad;
+    function row(c){
+      var r=pool.indexOf(c),you=c===car;
+      return '<div class="rank-row'+(you?" you":"")+'"><span class="no">'+String(r+1).padStart(2,"0")+'</span>'+
+        '<span class="nm">'+esc(c.base)+'<small>'+esc(c.make)+(you?" · yours":"")+'</small></span>'+
+        '<span class="rank-track"><i style="left:'+((m.val(c)-lo)/(hi-lo)*100).toFixed(1)+'%"></i></span>'+
+        '<span class="val">'+m.fmt(m.val(c))+'</span></div>';
+    }
+    $("rankPanel").innerHTML=
+      '<div class="panel-head"><span class="ph-t">Ranked · '+esc(SEG[seg].short)+' · '+car.year+'</span>'+
+      '<span class="ph-q">'+esc(m.q)+'</span></div>'+
+      '<div class="rank-seg" role="group" aria-label="Rank by">'+
+      Object.keys(M).map(function(k){
+        return '<button data-rank="'+k+'" class="'+(k===rankState.metric?"on":"")+'" aria-pressed="'+(k===rankState.metric)+'">'+M[k].t+'</button>';
+      }).join("")+'</div>'+
+      '<div class="rank-rows">'+top.map(row).join("")+
+      (myRank>=7?(myRank>7?'<div class="rank-gap">'+(myRank-7)+' more model'+(myRank-7===1?"":"s")+' between</div>':"")+row(car):"")+
+      (myRank<0?'<div class="rank-gap">Your car has no published figure here</div>':"")+
+      '<div class="rank-axis"><span class="ax"><span>'+m.fmt(lo+pad)+'</span><span>'+m.fmt(hi-pad)+'</span></span></div></div>'+
+      '<div class="kpi-strip" style="grid-template-columns:1fr 1.4fr 1fr">'+
+      '<div><div class="v">'+(myRank>=0?"#"+(myRank+1):"—")+'</div><div class="k">Your rank of '+pool.length+'</div></div>'+
+      '<div><div class="v" style="font-size:16px;line-height:1.2">'+esc(pool[0].make+" "+pool[0].base)+'</div><div class="k">Leader · '+m.fmt(m.val(pool[0]))+'</div></div>'+
+      '<div><div class="v">'+pool.length+'</div><div class="k">Models · best trim each</div></div></div>';
+    document.querySelectorAll("#rankPanel [data-rank]").forEach(function(x){
+      x.addEventListener("click",function(){rankState.metric=x.dataset.rank;render();});
+    });
+  }
+
   function renderCompare(car,from,to,temp,f,now){
     var b=st.carB;
     $("carALogo").innerHTML=brandMark(car.make,"sm");$("carBLogo").innerHTML=brandMark(b.make,"sm");
@@ -2701,6 +3332,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(!prices.filter(function(x){return x.label===st.habit})[0])st.habit=prices[0].label;
     var habit=prices.filter(function(x){return x.label===st.habit})[0];
     var habitRate=habit.cents/100;
+    var cheaper=car.combE===b.combE?null:(car.combE<b.combE?car:b),
+        farther=car.range===b.range?null:(car.range>b.range?car:b);
+    $("compareTakeaway").innerHTML=
+      (cheaper?"<b>"+esc(cheaper.base)+"</b> is cheaper per mile":"Dead even per mile")+
+      (farther?"; <b>"+esc(farther.base)+"</b> goes farther on a charge.":". Same EPA range too.");
+    renderRanked(car,habitRate,st.habit);
     function sess(c){return session(st.plan,now,from,to,c)}
     function dct(c){return c.dc?dcTime(c,10,80,dcGamma(c)):null}
     function kwhTxt(c){return (c.kwh%1?c.kwh.toFixed(1):c.kwh)+(c.kwhEst?" est.":"")+" kWh"}
@@ -2791,6 +3428,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var ch=charger(),kw=chargerKW(ch,st.amps),nodes;
     if(ch.id==="gm-powershift"){
       $("homeSub").textContent="Charges the car. In a blackout, the car powers the house.";
+      var bSoc0=+$("backupSoc").value,bUse=Math.max(0,(bSoc0-20)/100*85*.90);
+      $("homeTakeaway").innerHTML="At <b>"+bSoc0+"%</b>, the Optiq carries the essentials for about <b>"+
+        (bUse>=48?(bUse/24).toFixed(1)+" days":Math.round(bUse)+" hours")+"</b> — and keeps 20% to drive.";
       $("backupSection").hidden=false; $("homeNote").innerHTML="";
       nodes=[
         [ic.grid,per.plan.id==="custom"?"Your utility":per.plan.utility+" grid",planTitle(per.plan),cents(per.cents/100)+"/kWh"],
@@ -2804,6 +3444,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ];
     }else{
       $("backupSection").hidden=true;
+      $("homeTakeaway").innerHTML="<b>"+fmtKW(kw)+" kW</b> on the wall, <b>"+fmtKW(homePower(car))+" kW</b> into the "+
+        esc(car.base)+" — "+(kw>car.ac?"the car sets the limit.":kw<car.ac?"the circuit sets the limit.":"wall and car agree.");
       $("homeSub").textContent=ch.id==="ford-pro"
         ? "Charges the car. Bidirectional-capable, with the right home hardware."
         : "Charges the car at home. One-way only.";
@@ -2917,9 +3559,49 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     learnSim.raf=requestAnimationFrame(step);
   });
+  /* Port locator. Only families whose port side is well documented
+     get a pin, and it is labeled approximate: trim and year can move
+     a door, and the profile cannot show which side you are on. */
+  var PORTS={
+    "Tesla":["rear","rear, driver side"],
+    "Rivian":["front","front, driver side"],
+    "Ford":["front","front, driver side"],
+    "Lucid":["front","front, driver side"],
+    "Cadillac|Optiq":["front","front, driver side"],
+    "Cadillac|Lyriq":["front","front, driver side"],
+    "Cadillac|Vistiq":["front","front, driver side"],
+    "Chevrolet|Equinox":["front","front, driver side"],
+    "Chevrolet|Blazer":["front","front, driver side"],
+    "Chevrolet|Bolt EV":["front","front, driver side"],
+    "Chevrolet|Bolt EUV":["front","front, driver side"],
+    "Honda|Prologue":["front","front, driver side"],
+    "Acura|ZDX":["front","front, driver side"],
+    "Hyundai|Ioniq 5":["rear","rear, passenger side"],
+    "Hyundai|Ioniq 6":["rear","rear, passenger side"],
+    "Kia|EV6":["rear","rear, passenger side"],
+    "Kia|EV9":["rear","rear, passenger side"],
+    "Volkswagen|ID.4":["rear","rear, passenger side"],
+    "BMW|i4":["rear","rear, passenger side"],
+    "BMW|iX":["rear","rear, passenger side"],
+    "Nissan|Leaf":["nose","in the nose, under a flap"]
+  };
+  function renderPort(car){
+    var p=PORTS[car.make+"|"+car.base]||PORTS[car.make];
+    if(car.base==="Leaf"&&car.year>=2026)p=null;
+    var x=p?(p[0]==="rear"?15:p[0]==="nose"?93:84):0;
+    $("portLocator").innerHTML=
+      '<div class="panel"><div class="panel-head"><span class="ph-t">Your port · '+esc(car.base)+'</span>'+
+      '<span class="ph-q">profile · front is right</span></div>'+
+      '<div class="panel-body"><div class="port-stage" style="margin-top:0">'+chiclet(segmentOf(car))+
+      (p?'<span class="port-pin" style="left:'+x+'%;top:52%" aria-hidden="true"></span>':"")+'</div>'+
+      '<p class="port-cap">'+(p
+        ? '<b>'+esc(p[1][0].toUpperCase()+p[1].slice(1))+'.</b><span>Back in or nose in to match the cable.</span><span class="prov est">Approximate</span>'
+        : '<b>Position varies on this one.</b><span>Look for the door flap, or check the manual before you park.</span>')+
+      '</p></div></div>';
+  }
   function renderLearn(car,now){
     if(!learnSim.tankTouched)$("simTank").value=Math.max(35,Math.min(210,Math.round(car.kwh)));
-    updateSim();
+    updateSim(); renderPort(car);
     var prices=planPrices(st.plan,now),cheap=prices[0],dear=prices[prices.length-1];
     var rate=cheap.cents/100,rival=st.rival;
     var mpg=rival.id==="custom"?+$("customMpg").value:rival.mpg;
@@ -3805,6 +4487,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("cpEnd").innerHTML=Array.from({length:24},function(_,h){
     return '<option value="'+(h+1)+'">'+fmtHour((h+1)%24)+'</option>'}).join("");
   $("openPlans").addEventListener("click",function(){navOpen("plans")});
+  $("whenMapBtn").addEventListener("click",function(){navOpen("plans")});
+  $("curveScrub").addEventListener("input",function(){
+    curveState.soc=+this.value;
+    if(lastCurve)renderCurves.apply(null,lastCurve);
+  });
   $("plansBack").addEventListener("click",function(){navCloseTop()});
   $("planSearch").addEventListener("input",function(){renderPlanList();navSyncSoon()});
   $("planList").addEventListener("click",function(e){
