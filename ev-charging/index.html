@@ -1254,6 +1254,455 @@
     #curveRead{text-align:right}
   }
   #flow .node{border-radius:var(--radius)}
+
+  /* ================================================================
+     Real-app pass: unmistakable surfaces, layered discovery, and
+     lessons as scenes. The page is cool grey-green, content is
+     white, sheets are raised, and filters are charcoal in both
+     themes. Muted text stays above 5:1 on the page and 6.4:1 on
+     panels in light mode; dark muted/faint are 10.2:1 / 6.8:1.
+     ================================================================ */
+  :root{
+    --bg:#d8dfd9; --panel:#ffffff; --panel2:#c7d1c8; --line:#8fa092;
+    --ink:#0d120f; --muted:#3d4940; --faint:#556258;
+    --green:#056b4f; --green2:#078463; --amber:#965500; --red:#b3261e; --blue:#175b96;
+    --nav:#eef2ee; --track:#b7c2b8; --thumb:#0d120f; --chart:#7d8b7f;
+    --sheet:#f4f7f3; --raised:#ffffff; --soft:#e4eae4; --radius:14px;
+    --shadow:0 18px 55px rgb(8 18 12 / .24),0 2px 10px rgb(8 18 12 / .12);
+    --card-shadow:0 2px 8px rgb(13 25 17 / .08);
+  }
+  html[data-theme="dark"]{
+    --bg:#070908; --panel:#171c19; --panel2:#28312b; --line:#4a574d;
+    --ink:#f2f5f2; --muted:#c1c9c2; --faint:#99a59b;
+    --green:#45d6a8; --green2:#35c79a; --amber:#ffc15c; --red:#ff8a7d; --blue:#8fc0f2;
+    --nav:#101411; --track:#333d36; --thumb:#f2f5f2; --chart:#68766b;
+    --sheet:#111613; --raised:#1b221d; --soft:#202823;
+    --shadow:0 22px 65px rgb(0 0 0 / .62),0 2px 12px rgb(0 0 0 / .4);
+    --card-shadow:0 2px 10px rgb(0 0 0 / .24);
+  }
+  .answer,.card,.curve-card,.stat,.vs-cars,.charger,.pickrow,.charge-when,
+  .home-note,.panel,#backupSection{box-shadow:var(--card-shadow)}
+  .presets button,.disclose,.search,select,.clearbtn,.ctl-actions button,
+  .mini-when-btn,.gasprice,.raterow,.share-row button{border-radius:12px}
+  .chips button,.quick button,.whatis{border-radius:999px}
+  .iconbtn,.step,.pick-back{border-radius:50%}
+  nav{box-shadow:0 -8px 28px rgb(8 18 12 / .08)}
+  nav button{color:var(--muted)}
+  nav button.on{color:var(--green)}
+  .scrim{background:rgb(4 10 7 / .72);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px)}
+  .sheet{background:var(--sheet);border:1px solid var(--line);border-bottom:0;
+    border-radius:28px 28px 0 0;box-shadow:var(--shadow)}
+  .grab{background:var(--line)}
+  .note{color:var(--muted)}
+  .label,.mini-label{color:var(--muted)}
+  @media (min-width:768px){
+    .sheet{border-bottom:1px solid var(--line);border-radius:24px}
+    nav{box-shadow:8px 0 28px rgb(8 18 12 / .07)}
+  }
+
+  /* ---- Picker: one decision at a time ---- */
+  #sheet-cars{padding-top:10px}
+  .picker-head{display:flex;align-items:flex-start;gap:14px;min-height:54px}
+  .picker-head>div{flex:1;min-width:0}
+  #pickerStep{margin:0 0 2px;font-family:var(--mono);font-size:10px;font-weight:600;
+    letter-spacing:.14em;text-transform:uppercase;color:var(--green)}
+  #sheet-cars h2{font-size:27px;line-height:1.05;letter-spacing:-.035em;margin:0}
+  .picker-close{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    background:var(--panel2);color:var(--ink);flex:none}
+  #pickerNav{display:flex;align-items:center;gap:5px;flex-wrap:wrap;min-height:38px;
+    margin:7px 0 8px;padding:5px;background:var(--soft);border:1px solid var(--line);border-radius:13px}
+  .crumb{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:5px 10px;
+    border-radius:9px;color:var(--muted);font-size:12.5px;font-weight:800;white-space:nowrap}
+  .crumb[aria-current="step"]{background:var(--ink);color:var(--sheet)}
+  .crumb-sep{color:var(--faint);font-weight:800;font-size:12px}
+  .picker-tools{display:grid;grid-template-columns:minmax(0,1fr) 150px;
+    gap:8px;align-items:stretch}
+  .picker-tools .search{margin:0!important;background:var(--raised);border:1.5px solid var(--line);
+    min-height:52px;border-radius:15px}
+  #filterToggle{margin:0;min-height:52px;border-radius:15px;background:var(--ink);
+    border:1.5px solid var(--ink);color:var(--sheet);padding:8px 12px}
+  #filterToggle svg{color:var(--sheet)}
+  #filterToggle .sum{font-size:12px;line-height:1.2}
+  #pickerPath{display:none}
+  #carList{padding:2px 2px 18px 0}
+  .level-head{display:flex;align-items:flex-end;gap:14px;margin:15px 2px 12px}
+  .level-head>div{flex:1;min-width:0}
+  .level-head h3{margin:0;font-size:25px;line-height:1.08;letter-spacing:-.035em}
+  .level-head p{margin:4px 0 0;color:var(--muted);font-size:13px;font-weight:700}
+  .level-count{flex:none;text-align:right}
+  .level-count b{display:block;font-size:28px;line-height:1;letter-spacing:-.04em}
+  .level-count span{font-family:var(--mono);font-size:8.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--muted)}
+  .pick-grid{display:grid;gap:10px}
+  .type-grid{grid-template-columns:1fr 1fr}
+  .pick-card{position:relative;overflow:hidden;text-align:left;background:var(--raised);
+    border:1.5px solid var(--line);border-radius:20px;box-shadow:var(--card-shadow);
+    padding:15px;min-width:0;color:var(--ink)}
+  .pick-card:active{transform:scale(.992)}
+  .pick-card.cur{border-color:var(--green);box-shadow:inset 0 0 0 1.5px var(--green),var(--card-shadow)}
+  .pick-card .card-arrow{position:absolute;right:13px;top:13px;width:30px;height:30px;
+    border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
+  .type-card{min-height:158px;display:flex;flex-direction:column}
+  .type-card:first-child{grid-column:1/-1;min-height:150px}
+  .type-art{height:66px;display:flex;align-items:center;color:var(--ink);margin:2px 24px 4px 0}
+  .type-art .chiclet{width:min(190px,100%);height:auto;background:transparent;border-radius:0}
+  .type-art .chiclet svg{width:100%;height:auto}
+  .type-art .chiclet .glass{fill:var(--raised)}
+  .type-card:first-child .type-art{height:72px}
+  .type-card:first-child .type-art .chiclet{width:min(270px,78%)}
+  .pick-card h4{margin:2px 0 3px;font-size:20px;line-height:1.1;letter-spacing:-.025em}
+  .pick-meta{color:var(--muted);font-size:12.5px;font-weight:750;line-height:1.35}
+  .pick-range{margin-top:auto;padding-top:10px;font-size:13px;font-weight:850;color:var(--green)}
+  .brand-cards{grid-template-columns:1fr 1fr}
+  .brand-card{min-height:178px;display:flex;flex-direction:column}
+  .brand-logo{height:58px;display:flex;align-items:center;margin-right:28px}
+  .brand-card h4{font-size:18px}
+  .card-bar{height:7px;background:var(--track);border-radius:99px;overflow:hidden;margin-top:9px;position:relative}
+  .card-bar b{position:absolute;inset:0 auto 0 0;background:var(--green2);opacity:.3;border-radius:99px}
+  .card-bar i{position:absolute;top:0;height:100%;min-width:9px;background:var(--green2);border-radius:99px}
+  .metric-chip{display:inline-flex;margin-top:8px;padding:4px 8px;border-radius:999px;
+    background:var(--soft);color:var(--ink);font-size:11px;font-weight:850}
+  .model-cards{grid-template-columns:1fr}
+  .model-card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:15px;align-items:center;
+    min-height:126px;padding:14px 48px 14px 14px}
+  .model-art{height:82px;border-radius:16px;background:linear-gradient(145deg,var(--soft),var(--panel2));
+    display:grid;place-items:center;color:var(--ink);overflow:hidden}
+  .model-art .chiclet{width:118px;height:auto;background:transparent}
+  .model-art .chiclet svg{width:100%;height:auto}
+  .model-art .chiclet .glass{fill:var(--soft)}
+  .model-card h4{font-size:22px}
+  .year-cards{grid-template-columns:1fr 1fr}
+  .year-card{min-height:148px;display:flex;flex-direction:column}
+  .year-card .year-num{font-size:38px;line-height:1;font-weight:850;letter-spacing:-.05em;margin:5px 0 8px}
+  .result-cards{grid-template-columns:1fr}
+  .quick-title{margin:20px 2px 8px;font-family:var(--mono);font-size:10px;font-weight:600;
+    letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0}
+  .quick button{background:var(--soft);border:1px solid var(--line);color:var(--ink)}
+  .trim-stack{display:grid;gap:9px}
+  .trim-stack .trim{background:var(--raised);border:1.5px solid var(--line);
+    border-radius:17px;box-shadow:var(--card-shadow);padding:3px 5px}
+  .trim-stack .opt.car{border-radius:14px}
+  .trim-stack .opt.car.on{background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--green)}
+  .trim-stack .trim-info{margin:0 12px 11px;color:var(--muted)}
+  .picker-empty{background:var(--raised);border:1.5px solid var(--line);border-radius:20px;
+    padding:28px 20px;text-align:center;color:var(--muted);font-weight:750}
+  .picker-empty b{display:block;color:var(--ink);font-size:20px;margin-bottom:5px}
+  @media (max-width:380px){
+    .picker-tools{grid-template-columns:minmax(0,1fr) 122px}
+    .model-card{grid-template-columns:108px minmax(0,1fr);gap:11px;padding-right:42px}
+    .model-art .chiclet{width:98px}
+    .brand-card{min-height:170px;padding:13px}
+    .type-card{min-height:150px;padding:13px}
+  }
+
+  /* Filters are a place, not a washed-out expansion. */
+  #filterScrim{position:fixed;inset:0;z-index:59;background:rgb(2 7 4 / .76);
+    backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+  #filterScrim[hidden],#filterPanel[hidden]{display:none!important}
+  #filterPanel{--bg:#101713;--panel:#1d2820;--panel2:#2a382e;--line:#526458;
+    --ink:#ffffff;--muted:#c7d2c9;--faint:#a9bbae;--green:#45d6a8;--green2:#35c79a;
+    --track:#35443a;--soft:#243129;--raised:#1d2820;
+    position:fixed;z-index:60;left:50%;bottom:0;transform:translateX(-50%);
+    width:min(620px,100%);max-height:calc(100dvh - env(safe-area-inset-top,0px) - 18px);
+    display:flex;flex-direction:column;overflow:hidden;padding:0;
+    background:#101713;color:#fff;border:1px solid #526458;border-bottom:0;
+    border-radius:28px 28px 0 0;box-shadow:0 -24px 80px rgb(0 0 0 / .55)}
+  .filter-head{display:flex;align-items:center;gap:14px;padding:19px 20px 14px;
+    border-bottom:1px solid var(--line);flex:none}
+  .filter-head>div{flex:1;min-width:0}
+  .filter-head p{margin:0 0 2px;font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--green)}
+  .filter-head h3{margin:0;font-size:26px;letter-spacing:-.035em}
+  .filter-close{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;
+    background:var(--panel2);color:#fff;flex:none}
+  .filter-scroll{overflow-y:auto;padding:4px 20px 18px;overscroll-behavior:contain;
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  #filterPanel .mini-label{color:var(--muted);margin:19px 0 9px}
+  #filterPanel .chips{gap:8px}
+  #filterPanel .chips button{min-height:46px;padding:8px 14px;background:var(--panel);
+    border:1.5px solid var(--line);color:var(--muted);font-size:13.5px}
+  #filterPanel .chips button.on{background:#fff;border-color:#fff;color:#101713;
+    box-shadow:0 0 0 2px var(--green2)}
+  #filterPanel select{background:var(--panel);border:1.5px solid var(--line);color:#fff;min-height:54px}
+  #filterPanel .detail-seg{background:#080d0a;border:1px solid var(--line);border-radius:15px;padding:5px}
+  #filterPanel .detail-seg button{color:var(--muted);border-radius:11px;min-height:54px}
+  #filterPanel .detail-seg button.on{background:#fff;color:#101713;box-shadow:0 0 0 2px var(--green2)}
+  #filterPanel .detail-seg button.on svg{color:#056b4f}
+  .filter-foot{display:grid;grid-template-columns:.8fr 1.2fr;gap:10px;flex:none;
+    padding:13px 20px calc(15px + var(--safe-b));border-top:1px solid var(--line);background:#0b110d}
+  .filter-foot button{min-height:56px;border-radius:15px;font-weight:850;font-size:15px}
+  #clearFilters{width:auto;margin:0;background:transparent;border:1.5px solid var(--line);color:#fff}
+  #applyFilters{background:var(--green2);color:#06130d;border:1.5px solid var(--green2)}
+  @media (min-width:768px){
+    #filterPanel{bottom:24px;width:min(780px,calc(100vw - 48px));border-bottom:1px solid #526458;border-radius:26px}
+    .filter-scroll .filter-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 28px}
+    .filter-scroll .type-block,.filter-scroll .sort-block{grid-column:1/-1}
+    .brand-cards{grid-template-columns:repeat(3,1fr)}
+    .type-grid{grid-template-columns:repeat(3,1fr)}
+    .type-card:first-child{grid-column:span 2}
+    .model-cards{grid-template-columns:1fr 1fr}
+    .model-card{grid-template-columns:112px minmax(0,1fr)}
+    .year-cards{grid-template-columns:repeat(3,1fr)}
+  }
+  @media (min-width:1024px){
+    #sheet-cars>.picker-body{grid-template-columns:188px minmax(0,1fr) 322px;gap:20px}
+    #pickerPath{display:flex;flex-direction:column;gap:7px;min-height:0;overflow-y:auto;
+      padding:14px 12px;background:var(--ink);color:var(--sheet);border-radius:20px}
+    .path-title{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;
+      opacity:.72;margin:2px 5px 7px}
+    .path-step{display:grid;grid-template-columns:30px minmax(0,1fr);gap:9px;align-items:center;
+      width:100%;text-align:left;padding:10px 8px;border-radius:13px;color:inherit;opacity:.48}
+    .path-step.reached{opacity:1}
+    .path-step.current{background:rgb(255 255 255 / .13);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .28)}
+    html[data-theme="dark"] .path-step.current{background:rgb(0 0 0 / .12);box-shadow:inset 0 0 0 1px rgb(0 0 0 / .25)}
+    .path-no{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+      border:1.5px solid currentColor;font-family:var(--mono);font-size:10px}
+    .path-step.current .path-no{background:var(--green2);border-color:var(--green2);color:#06130d}
+    .path-step small{display:block;font-family:var(--mono);font-size:8px;letter-spacing:.11em;
+      text-transform:uppercase;opacity:.7}
+    .path-step b{display:block;font-size:13px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    #pickerDetail{border-left:0;background:var(--raised);border:1.5px solid var(--line);
+      border-radius:20px;padding:18px;box-shadow:var(--card-shadow)}
+    .brand-cards{grid-template-columns:repeat(3,1fr)}
+    .model-cards{grid-template-columns:1fr 1fr}
+  }
+  @media (min-width:1280px){
+    #sheet-cars>.picker-body{grid-template-columns:202px minmax(0,1fr) 350px}
+    .brand-cards{grid-template-columns:repeat(4,1fr)}
+  }
+
+  /* ---- Learn: a course, not a document ---- */
+  body[data-screen="learn"] #appHeader{display:none}
+  #s-learn{padding:0;overflow:hidden;background:var(--bg)}
+  #s-learn.on{display:block}
+  #learnApp{height:100%;min-height:0}
+  .learn-home{height:100%;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top,0px)) var(--pad-r) 24px var(--pad-l);
+    scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .learn-kicker{font-family:var(--mono);font-size:10px;font-weight:600;letter-spacing:.15em;
+    text-transform:uppercase;color:var(--green);margin:0 0 7px}
+  .learn-home-head{display:flex;align-items:flex-end;gap:18px}
+  .learn-home-head>div:first-child{flex:1;min-width:0}
+  .learn-home h1{font-size:42px;line-height:.98;letter-spacing:-.05em;margin:0}
+  .learn-home-head p:last-child{margin:8px 0 0;color:var(--muted);font-size:15px;font-weight:700}
+  .learn-progress{flex:none;width:76px;height:76px;border-radius:50%;display:grid;place-items:center;
+    background:conic-gradient(var(--green2) calc(var(--done,0)*12.5%),var(--panel2) 0);position:relative}
+  .learn-progress::after{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--bg)}
+  .learn-progress b{position:relative;z-index:1;font-size:18px;letter-spacing:-.03em}
+  .lesson-path{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:11px;margin-top:22px}
+  .lesson-path::before{content:"";position:absolute;left:50%;top:24px;bottom:24px;width:2px;
+    background:repeating-linear-gradient(var(--line) 0 5px,transparent 5px 11px);transform:translateX(-50%)}
+  .lesson-tile{position:relative;z-index:1;min-height:154px;overflow:hidden;text-align:left;
+    border:1.5px solid var(--line);border-radius:22px;background:var(--raised);color:var(--ink);
+    box-shadow:var(--card-shadow);padding:0;display:flex;flex-direction:column}
+  .lesson-tile:active{transform:scale(.992)}
+  .tile-scene{height:82px;flex:none;position:relative;overflow:hidden;
+    background:radial-gradient(circle at 78% 12%,rgb(53 199 154 / .34),transparent 42%),
+      linear-gradient(145deg,#18241d,#070c09 72%);color:#dff8ec}
+  .tile-scene svg{width:100%;height:100%}
+  .tile-no{position:absolute;left:11px;top:10px;z-index:2;font-family:var(--mono);font-size:9px;
+    letter-spacing:.12em;color:#8ff0ca}
+  .tile-check{position:absolute;right:10px;top:9px;z-index:2;width:27px;height:27px;border-radius:50%;
+    display:grid;place-items:center;background:#35c79a;color:#06130d;font-weight:900}
+  .tile-copy{padding:11px 13px 13px}
+  .tile-copy b{display:block;font-size:16.5px;line-height:1.12;letter-spacing:-.02em}
+  .tile-copy span{display:block;margin-top:3px;color:var(--muted);font-size:11.5px;font-weight:750;line-height:1.3}
+  .learn-dots{display:flex;gap:6px;align-items:center}
+  .learn-dots i{width:7px;height:7px;border-radius:99px;background:var(--panel2);border:1px solid var(--line)}
+  .learn-dots i.done{background:var(--green2);border-color:var(--green2)}
+  .learn-dots i.current{width:22px;background:var(--ink);border-color:var(--ink)}
+
+  .lesson{height:100%;min-height:0;display:flex;flex-direction:column;position:relative;
+    padding:calc(12px + env(safe-area-inset-top,0px)) var(--pad-r) 14px var(--pad-l);overflow:hidden}
+  .lesson-top{display:flex;align-items:center;gap:12px;min-height:44px;flex:none}
+  .lesson-back{display:inline-flex;align-items:center;gap:5px;min-height:42px;padding:6px 11px 6px 7px;
+    border-radius:999px;background:var(--raised);border:1px solid var(--line);font-size:12.5px;font-weight:850}
+  .lesson-top .learn-dots{margin-left:auto}
+  .lesson-copy{flex:none;margin:8px 2px 11px}
+  .lesson-copy .learn-kicker{margin-bottom:4px}
+  .lesson-copy h1{margin:0;font-size:34px;line-height:1.02;letter-spacing:-.045em}
+  .lesson-copy p:last-child{margin:6px 0 0;color:var(--muted);font-size:15px;font-weight:720;line-height:1.35}
+  .scene{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;border-radius:26px;
+    border:1px solid #334139;color:#f2f7f3;box-shadow:0 18px 45px rgb(5 15 9 / .22);
+    background:
+      radial-gradient(circle at 82% 8%,rgb(53 199 154 / .24),transparent 34%),
+      radial-gradient(circle at 8% 92%,rgb(47 140 255 / .16),transparent 38%),
+      linear-gradient(155deg,#1a2820 0%,#0b120e 58%,#060907 100%)}
+  .scene::before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;
+    background-image:linear-gradient(rgb(255 255 255 / .045) 1px,transparent 1px),
+      linear-gradient(90deg,rgb(255 255 255 / .04) 1px,transparent 1px);background-size:34px 34px;
+    mask-image:linear-gradient(#000,transparent 78%)}
+  .scene>*{position:relative;z-index:1}
+  .scene-svg{width:100%;height:100%}
+  .scene-readout{position:absolute;left:18px;top:16px;z-index:3}
+  .scene-readout small{display:block;font-family:var(--mono);font-size:9px;letter-spacing:.14em;
+    text-transform:uppercase;color:#8ff0ca}
+  .scene-readout b{display:block;font-size:46px;line-height:1;letter-spacing:-.055em;margin-top:4px}
+  .scene-readout span{display:block;margin-top:5px;color:#c7d2c9;font-size:12.5px;font-weight:800}
+  .scene-badge{position:absolute;right:16px;top:16px;z-index:3;padding:7px 10px;border-radius:999px;
+    background:rgb(255 255 255 / .1);border:1px solid rgb(255 255 255 / .2);
+    font-family:var(--mono);font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+  .lesson-controls{flex:none;margin-top:11px}
+  .choice-row{display:grid;gap:8px}
+  .choice-row.c3{grid-template-columns:repeat(3,1fr)}
+  .choice-row.c2{grid-template-columns:1fr 1fr}
+  .choice{min-height:58px;border-radius:16px;background:var(--raised);border:1.5px solid var(--line);
+    color:var(--muted);font-weight:850;font-size:13.5px;padding:7px 6px;line-height:1.15}
+  .choice small{display:block;font-size:10.5px;color:var(--faint);font-weight:750;margin-top:2px}
+  .choice.on{background:var(--ink);border-color:var(--ink);color:var(--sheet);
+    box-shadow:0 0 0 2px var(--green2)}
+  .choice.on small{color:var(--green2)}
+  .lesson-slider{background:var(--raised);border:1.5px solid var(--line);border-radius:18px;
+    padding:10px 15px 8px}
+  .lesson-slider-head{display:flex;align-items:baseline;gap:12px}
+  .lesson-slider-head span{font-family:var(--mono);font-size:9px;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--muted)}
+  .lesson-slider-head b{margin-left:auto;font-size:18px;letter-spacing:-.02em}
+  .lesson-slider input{margin:8px 0 3px}
+  .lesson-foot{display:flex;align-items:center;gap:9px;flex:none;margin-top:11px}
+  .take-chip{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:50px;
+    padding:8px 12px;border-radius:15px;background:var(--soft);border:1px solid var(--line);
+    font-size:12.5px;font-weight:850;line-height:1.25}
+  .take-chip i{width:9px;height:9px;border-radius:50%;background:var(--green2);flex:none;
+    box-shadow:0 0 0 4px rgb(7 132 99 / .16)}
+  .more-btn{min-height:50px;padding:0 14px;border-radius:15px;background:var(--raised);
+    border:1.5px solid var(--line);font-weight:850;font-size:13px;flex:none}
+  .next-btn{min-height:54px;padding:0 20px;border-radius:16px;background:var(--green);
+    color:#fff;font-weight:900;font-size:15px;flex:none;box-shadow:0 8px 22px rgb(5 107 79 / .24)}
+  html[data-theme="dark"] .next-btn{color:#06130d;background:var(--green2)}
+  .more-sheet{position:absolute;z-index:20;left:12px;right:12px;bottom:12px;max-height:72%;
+    overflow-y:auto;background:#101713;color:#fff;border:1px solid #526458;border-radius:24px;
+    padding:20px;box-shadow:0 26px 80px rgb(0 0 0 / .5)}
+  .more-sheet h2{margin:0 42px 10px 0;font-size:22px;letter-spacing:-.03em}
+  .more-sheet p{color:#c7d2c9;font-size:14px;font-weight:650;line-height:1.58;margin:9px 0}
+  .more-sheet b{color:#fff}
+  .more-close{position:absolute;right:14px;top:14px;width:40px;height:40px;border-radius:50%;
+    display:grid;place-items:center;background:#2a382e;color:#fff}
+  .scene-action{position:absolute;z-index:4;right:16px;bottom:16px;min-height:48px;padding:0 17px;
+    border-radius:999px;background:#35c79a;color:#06130d;font-weight:900;box-shadow:0 10px 28px rgb(0 0 0 / .3)}
+
+  .race-scene{display:flex;flex-direction:column;justify-content:center;gap:18px;padding:24px 20px}
+  .race-lane{display:grid;grid-template-columns:92px minmax(0,1fr) 76px;gap:12px;align-items:center}
+  .race-name b{display:block;font-size:14px;line-height:1.15}
+  .race-name span{display:block;color:#a9bbae;font-size:10.5px;font-weight:800;margin-top:2px}
+  .race-track{height:48px;border-radius:15px;background:rgb(255 255 255 / .07);
+    border:1px solid rgb(255 255 255 / .13);position:relative;overflow:hidden}
+  .race-fill{position:absolute;inset:0 auto 0 0;width:0;border-radius:14px;
+    background:linear-gradient(90deg,#1677c8,#35c79a);box-shadow:0 0 24px rgb(53 199 154 / .35)}
+  .race-car{position:absolute;top:50%;left:4px;width:58px;transform:translateY(-50%);color:#fff;
+    filter:drop-shadow(0 4px 7px rgb(0 0 0 / .35))}
+  .race-car .chiclet{width:58px;height:auto;background:transparent;color:#eef4ef}
+  .race-car .chiclet svg{width:100%;height:auto}
+  .race-car .chiclet .glass{fill:#17352a}
+  .race-miles{text-align:right;font-size:24px;font-weight:900;letter-spacing:-.04em;white-space:nowrap}
+  .race-miles small{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:#a9bbae}
+  .race-clock{text-align:center;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:#8ff0ca}
+
+  .plug-scene{display:flex;flex-direction:column;justify-content:center;padding:17px;gap:12px}
+  #s-learn h1::before{content:none!important}
+  .plug-label{font-family:var(--mono);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#8ff0ca}
+  .plug-row{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+  .plug-choice{min-height:116px;border-radius:19px;background:rgb(255 255 255 / .065);
+    border:1.5px solid rgb(255 255 255 / .16);color:#fff;padding:9px 6px 8px}
+  .plug-choice svg{height:72px;width:100%}
+  .plug-choice b{display:block;font-size:13px;margin-top:3px}
+  .plug-choice.on{border-color:#35c79a;background:rgb(53 199 154 / .15);box-shadow:0 0 0 1.5px #35c79a}
+  .plug-choice.good{border-color:#35c79a;background:rgb(53 199 154 / .22)}
+  .plug-choice.bad{border-color:#ff8a7d;background:rgb(255 138 125 / .13)}
+  .plug-feedback{min-height:58px;display:flex;align-items:center;gap:10px;border-radius:16px;
+    background:rgb(255 255 255 / .08);border:1px solid rgb(255 255 255 / .14);padding:10px 13px;
+    font-size:13px;font-weight:800;line-height:1.35}
+  .plug-feedback .chain-mini{margin-left:auto;font-family:var(--mono);font-size:9px;
+    letter-spacing:.05em;color:#8ff0ca;text-align:right;white-space:nowrap}
+
+  .money-scene{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:22px 18px;align-items:stretch}
+  .money-side{border-radius:21px;background:rgb(255 255 255 / .065);border:1px solid rgb(255 255 255 / .14);
+    padding:16px;display:flex;flex-direction:column;min-width:0}
+  .money-side.ev{border-color:rgb(53 199 154 / .65);background:rgb(53 199 154 / .1)}
+  .money-side small{font-family:var(--mono);font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:#a9bbae}
+  .money-side b{font-size:38px;letter-spacing:-.05em;line-height:1;margin:7px 0 3px}
+  .money-side span{color:#c7d2c9;font-size:11.5px;font-weight:800}
+  .coin-field{margin-top:auto;padding-top:18px;display:flex;flex-wrap:wrap;gap:5px;align-content:flex-end;min-height:92px}
+  .coin{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 35% 30%,#ffe9a8,#d99a16 68%,#9a6500);
+    color:#5c3b00;font-size:11px;font-weight:900;box-shadow:inset 0 0 0 2px rgb(255 255 255 / .28),0 3px 7px rgb(0 0 0 / .25)}
+  .money-side.ev .coin{background:radial-gradient(circle at 35% 30%,#b9ffe4,#35c79a 68%,#087653);color:#063c2a}
+  .night-timeline{position:absolute;left:18px;right:18px;bottom:16px;z-index:4}
+  .night-bars{display:flex;gap:3px;height:42px;align-items:flex-end}
+  .night-bars i{flex:1;border-radius:5px 5px 2px 2px;background:#35c79a;min-height:12px;opacity:.9}
+  .night-bars i.peak{background:#f0a22e}.night-bars i.part{background:#5aa7e8}.night-bars i.super{background:#16a878}
+  .night-bars i.selected{outline:2.5px solid #fff;outline-offset:2px}
+  .night-labels{display:flex;justify-content:space-between;margin-top:6px;font-family:var(--mono);
+    font-size:8.5px;letter-spacing:.06em;color:#a9bbae}
+  .cold-meter{position:absolute;left:20px;right:20px;bottom:20px;z-index:4}
+  .cold-track{height:18px;border-radius:99px;background:rgb(255 255 255 / .13);overflow:hidden}
+  .cold-track i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#5aa7e8,#35c79a);
+    box-shadow:0 0 22px rgb(90 167 232 / .45);transition:width .18s ease}
+  .flow-dash{stroke-dasharray:3 10;animation:energyflow 1.1s linear infinite}
+  @keyframes energyflow{to{stroke-dashoffset:-26}}
+  .pulse-glow{animation:pulseglow 2.2s ease-in-out infinite}
+  @keyframes pulseglow{0%,100%{opacity:.55}50%{opacity:1}}
+  @media (prefers-reduced-motion:reduce){
+    .flow-dash,.pulse-glow{animation:none}
+    .pick-card:active,.lesson-tile:active{transform:none}
+  }
+  @media (max-height:760px) and (max-width:767px){
+    .lesson-copy h1{font-size:29px}
+    .lesson-copy p:last-child{font-size:13.5px}
+    .choice{min-height:52px}
+    .take-chip{min-height:46px;font-size:11.5px}
+    .next-btn{min-height:50px}
+    .scene-readout b{font-size:38px}
+    .plug-choice{min-height:102px}.plug-choice svg{height:61px}
+  }
+  @media (min-width:768px){
+    .learn-home{padding:30px 34px 36px}
+    .learn-home h1{font-size:56px}
+    .lesson-path{grid-template-columns:repeat(4,1fr);gap:14px}
+    .lesson-path::before{left:24px;right:24px;top:50%;bottom:auto;width:auto;height:2px;transform:none;
+      background:repeating-linear-gradient(90deg,var(--line) 0 5px,transparent 5px 11px)}
+    .lesson-tile{min-height:190px}.tile-scene{height:104px}
+    .lesson{padding:20px 34px 24px;max-width:1120px;margin:0 auto;width:100%}
+    .lesson-copy h1{font-size:44px}
+    .lesson-copy p:last-child{font-size:17px}
+    .scene{border-radius:30px}
+    .lesson-controls{max-width:760px;width:100%;margin-left:auto;margin-right:auto}
+    .plug-scene{padding:24px 34px}
+    .plug-choice{min-height:150px}.plug-choice svg{height:102px}
+  }
+  @media (min-width:1024px){
+    #s-learn{width:100%;max-width:none}
+    .learn-home{max-width:1240px;margin:0 auto;width:100%}
+    .lesson{max-width:1180px}
+  }
+  .scene-flex{display:flex;flex-direction:column;padding:18px}
+  .scene-main{flex:1 1 auto;min-height:0;display:grid;place-items:center;width:100%}
+  .scene-main>svg{width:100%;height:100%;max-height:430px}
+  .scene-top{display:flex;align-items:flex-start;gap:14px;flex:none;min-height:76px}
+  .scene-top .scene-readout{position:relative;left:auto;top:auto;flex:1}
+  .scene-top .scene-badge{position:relative;right:auto;top:auto;flex:none;margin-top:3px}
+  .telemetry{display:grid;grid-template-columns:repeat(3,1fr);flex:none;margin-top:8px;
+    border:1px solid rgb(255 255 255 / .15);border-radius:18px;background:rgb(4 10 7 / .42);
+    backdrop-filter:blur(8px);overflow:hidden}
+  .telemetry>div{padding:12px 13px;min-width:0}
+  .telemetry>div+div{border-left:1px solid rgb(255 255 255 / .12)}
+  .telemetry b{display:block;font-size:20px;letter-spacing:-.035em;white-space:nowrap}
+  .telemetry span{display:block;margin-top:2px;font-family:var(--mono);font-size:8px;
+    letter-spacing:.1em;text-transform:uppercase;color:#a9bbae;line-height:1.35}
+  .hose-meter{height:34px;display:flex;align-items:center;gap:12px;margin:2px 4px 8px}
+  .hose-meter span{font-family:var(--mono);font-size:8.5px;letter-spacing:.11em;text-transform:uppercase;color:#a9bbae}
+  .hose-line{flex:1;height:12px;border-radius:99px;background:linear-gradient(90deg,#1677c8,#35c79a);
+    box-shadow:0 0 20px rgb(53 199 154 / .45);transition:height .15s ease}
+  .coin{animation:coinpop .45s cubic-bezier(.2,.9,.25,1.25) both}
+  @keyframes coinpop{from{opacity:0;transform:translateY(12px) scale(.6)}to{opacity:1;transform:none}}
+  @media (prefers-reduced-motion:reduce){.coin{animation:none}.hose-line{transition:none}}
+  @media (max-width:480px){
+    .telemetry b{font-size:17px}
+    .telemetry>div{padding:10px}
+    .race-lane{grid-template-columns:78px minmax(0,1fr) 66px;gap:8px}
+    .race-miles{font-size:20px}
+    .money-side b{font-size:31px}
+  }
 </style>
 </head>
 <body data-screen="charge">
@@ -1381,7 +1830,7 @@
       <div class="fine" id="aFine"></div>
     </div>
     <div class="alt" id="altBox"></div>
-    <p class="note charge-note">Priced minute by minute, so peak hours cost peak only for those minutes.</p>
+    
     </div>
     <div class="charge-group charge-when">
       <div class="mini-when-head">
@@ -1471,7 +1920,7 @@
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span class="sum" id="compareCtlSummary">—</span><span class="chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
     </button>
     <div class="ctlpanel" id="compareCtl" hidden>
-      <p class="note">The home session below uses the Charge sliders, the selected utility plan and each car's own onboard charger limit — the slower of the charger and the car. Change any of it here:</p>
+      <p class="note">Same session, plan and charger for both cars.</p>
       <div class="ctl-actions">
         <button id="goCharge">Charge sliders</button>
         <button data-settings>Plan &amp; charger</button>
@@ -1481,7 +1930,7 @@
     <div class="learn-links compare-learn"><button class="whatis" data-learn="learn-water"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>kWh vs. kW</button><button class="whatis" data-learn="learn-voltage"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>400 V vs. 800 V</button><button class="whatis" data-learn="learn-curve"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>Why 80%?</button><button class="whatis" data-learn="learn-power"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>Power &amp; torque</button></div>
     <div class="panel" id="rankPanel"></div>
     <div class="card vs-table-card" style="padding-bottom:8px"><table class="vs-table" id="vsTable"></table></div>
-    <p class="note vs-note">Bars are scaled to the larger of the two cars, so the gap you see is the real gap. ✓ marks the better number where one is clearly better; a bigger battery is not marked, it also takes longer to fill.</p>
+    <p class="note vs-note">✓ = clearly better.</p>
 
     <p class="label gas-label" style="margin-top:28px">Electric vs. gas</p>
     <div class="save">
@@ -1516,321 +1965,7 @@
 
   <!-- LEARN -->
   <section class="screen" id="s-learn">
-    <h1 class="screen-title">Learn</h1>
-    <p class="screen-sub">A tank, a hose, a glass of water.</p>
-    <div class="learn-jump">
-      <button data-learn="learn-water">Tank</button>
-      <button data-learn="learn-sim">Try it</button>
-      <button data-learn="learn-levels">Speeds</button>
-      <button data-learn="learn-plugs">Plugs</button>
-      <button data-learn="learn-curve">Curve</button>
-      <button data-learn="learn-power">Power</button>
-      <button data-learn="learn-cost">Money</button>
-      <button data-learn="learn-lights">Lights</button>
-    </div>
-
-    <div class="learn-sec" id="learn-water">
-      <h2>Tank + hose</h2>
-      <div class="water-grid">
-        <div class="water-card"><div class="water-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3v15a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V3"/><path d="M5 13c3-2 6 2 9 0s4-1 5 0v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="currentColor" stroke="none" opacity=".35"/></svg></div>
-          <div class="plain">The tank</div><div class="term">Battery · kWh</div>
-          <p class="learn-line">kWh are gallons.</p>
-          <details><summary>More</summary><p>An 85 kWh battery is a bigger tank than a 60 kWh one. More miles — and longer to fill.</p></details></div>
-        <div class="water-card"><div class="water-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h9l3 3-2 3H8"/><path d="M13 11c2 2 2 5 0 8M17 10c3 3 3 7 0 11"/></svg></div>
-          <div class="plain">The hose</div><div class="term">Charger power · kW</div>
-          <p class="learn-line">Gallons per minute.</p>
-          <details><summary>More</summary><p>11.5 kW adds about 11.5 kWh in an hour. Tank ÷ hose = time.</p></details></div>
-        <div class="water-card"><div class="water-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19a9 9 0 1 1 16 0"/><path d="M12 15 16 8"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg></div>
-          <div class="plain">Pressure</div><div class="term">Volts · V</div>
-          <p class="learn-line">More pressure, more flow.</p>
-          <details><summary>More</summary><p>Home is 120 or 240 V. Car batteries are roughly 400 or 800 V.</p></details></div>
-        <div class="water-card"><div class="water-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18M3 16h18M7 8v8M17 8v8"/></svg></div>
-          <div class="plain">Pipe width</div><div class="term">Amps · A</div>
-          <p class="learn-line">How much is flowing.</p>
-          <details><summary>More</summary><p>The wire and breaker are the pipe. They must be wide enough for the flow, with room to spare — which is why a 48-amp charger sits on a 60-amp breaker.</p></details></div>
-        <div class="water-card"><div class="water-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v7l-4 2v-9z"/></svg></div>
-          <div class="plain">The funnel</div><div class="term">Onboard charger</div>
-          <p class="learn-line">The real charger, in the car.</p>
-          <details><summary>More</summary><p>The wall box is mostly a smart hose. The car turns house AC into battery DC, and its neck can be the limit.</p></details></div>
-        <div class="water-card"><div class="water-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20c6 0 7-3 9-7l3-6 4 2-3 6c-2 4-6 6-13 5z"/><path d="M15 4l5 3"/></svg></div>
-          <div class="plain">The fire hose</div><div class="term">DC fast</div>
-          <p class="learn-line">Straight into the tank.</p>
-          <details><summary>More</summary><p>A fast charger does the converting in its big cabinet and bypasses the funnel. Minutes, not hours.</p></details></div>
-      </div>
-      <div class="formula" aria-label="Kilowatts equals volts times amps divided by one thousand">
-        <span>240 V<small>pressure</small></span><span class="op">×</span>
-        <span>48 A<small>flow</small></span><span class="op">=</span>
-        <span>11.5 kW<small>hose size</small></span>
-      </div>
-    </div>
-
-    <div class="learn-sec" id="learn-sim">
-      <h2>Try it</h2>
-      <div class="learn-card">
-        <div class="sim">
-          <div class="sim-stage">
-            <div class="hose" aria-hidden="true"><div class="hose-head"></div><div class="stream" id="simStream"></div></div>
-            <div class="tank" id="simTankBox" role="img" aria-label="Battery tank filling">
-              <div class="tank-water" id="simWater"></div>
-              <div class="tank-line"><span>80%</span></div>
-              <div class="tank-pct" id="simPct">10%</div>
-            </div>
-            <div class="sim-clock" id="simClock">Ready at 10%</div>
-          </div>
-          <div class="sim-controls">
-            <div class="ctl-head"><p class="label">Tank size</p><output id="simTankOut">85 kWh</output></div>
-            <input type="range" class="thin" id="simTank" min="35" max="210" step="1" value="85" aria-label="Battery tank size in kilowatt hours">
-            <div class="ticks"><span style="left:0">35</span><span style="left:37%">100</span><span style="left:100%">210 kWh</span></div>
-            <div class="ctl-head"><p class="label">Hose size</p><output id="simHoseOut">11.5 kW</output></div>
-            <input type="range" class="thin" id="simHose" min="0" max="100" step="0.1" value="40.6" aria-label="Charger hose size in kilowatts">
-            <div class="ticks"><span style="left:0">Outlet</span><span style="left:41%">Home</span><span style="left:100%">Fire hose</span></div>
-            <div class="sim-presets" id="simPresets">
-              <button data-kw="1.4">Level 1<small>1.4 kW outlet</small></button>
-              <button data-kw="11.5">Level 2<small>11.5 kW home</small></button>
-              <button data-kw="150">DC fast<small>150 kW peak</small></button>
-            </div>
-            <div class="sim-result">
-              <div class="stat"><div class="v" id="simTime">—</div><div class="k">10% to 80%</div></div>
-              <div class="stat"><div class="v" id="simMiles">—</div><div class="k">Miles added</div></div>
-            </div>
-            <button class="sim-play" id="simPlay">Fill it</button>
-            <p class="note" id="simNote"></p>
-          </div>
-        </div>
-      </div>
-      <div class="race" aria-label="Same tank, three hoses">
-        <div class="race-card"><div class="t">Wall outlet</div><div class="mini-tank"><i></i></div><div class="time" id="raceL1">—</div><div class="d">1.4 kW · trickle</div></div>
-        <div class="race-card"><div class="t">Home charger</div><div class="mini-tank"><i></i></div><div class="time" id="raceL2">—</div><div class="d">11.5 kW · overnight</div></div>
-        <div class="race-card"><div class="t">Fire hose</div><div class="mini-tank"><i></i></div><div class="time" id="raceDC">—</div><div class="d">150 kW · coffee stop</div></div>
-      </div>
-      <p class="note">Same tank · 10–80%</p>
-    </div>
-
-    <div class="learn-sec" id="learn-levels">
-      <h2>Three speeds</h2>
-      <p class="sub">Miles in 30 minutes.</p>
-      <div class="learn-card">
-        <div class="level-row"><span class="t">Level 1<small>120 V outlet</small></span><span class="track"><i style="width:3%"></i></span><b>2 mi</b></div>
-        <div class="level-row l2"><span class="t">Level 2<small>240 V home</small></span><span class="track"><i style="width:15%"></i></span><b>17 mi</b></div>
-        <div class="level-row dc"><span class="t">DC fast<small>Road trips</small></span><span class="track"><i style="width:100%"></i></span><b>100+ mi</b></div>
-        <p class="learn-line" style="margin-top:13px">Level 2 is the everyday answer.</p>
-        <details><summary>More</summary><p><b>Level 1</b> is the outlet you already have: about 40 miles overnight, fine for short days.</p><p><b>Level 2</b> is a dryer-size 240 V circuit. Plug in at dinner, full by morning.</p><p><b>DC fast</b> is the gas-station stop — people call it Level 3, but that is not the name on the station. What matters is the kW, and what your car can accept.</p></details>
-      </div>
-    </div>
-
-    <div class="learn-sec" id="learn-plugs">
-      <h2>Plugs</h2>
-      <div class="plug-grid">
-        <div class="plug-card">
-          <div class="plug-face"><svg viewBox="0 0 340 200" role="img" aria-label="NACS plug face with each pin labeled: two power pins, ground, and two small pins that talk to the car">
-            <g fill="none" stroke="currentColor" stroke-width="3"><rect x="137" y="16" width="66" height="168" rx="33"/><circle cx="155" cy="56" r="12"/><circle cx="185" cy="56" r="12"/><circle cx="170" cy="104" r="7"/><circle cx="150" cy="148" r="6"/><circle cx="190" cy="148" r="6"/></g>
-            <circle cx="155" cy="56" r="4.5" fill="var(--green)"/><circle cx="185" cy="56" r="4.5" fill="var(--green)"/>
-            <g class="leader"><path d="M92 52H128l12 3"/><path d="M92 104h66"/><path d="M248 144h-38l-14 3"/></g>
-            <circle cx="143" cy="56" r="2" fill="var(--faint)"/><circle cx="161" cy="104" r="2" fill="var(--faint)"/><circle cx="198" cy="148" r="2" fill="var(--faint)"/>
-            <text class="pin-lab" x="4" y="48">POWER ×2</text><text class="pin-sub" x="4" y="63">home AC or</text><text class="pin-sub" x="4" y="76">fast DC</text>
-            <text class="pin-lab" x="4" y="100">GROUND</text><text class="pin-sub" x="4" y="115">the safety path</text>
-            <text class="pin-lab" x="252" y="140">TALKS +</text><text class="pin-lab" x="252" y="153">LATCH</text><text class="pin-sub" x="252" y="168">two small pins</text>
-          </svg></div>
-          <h3>NACS</h3><p class="aka">The Tesla plug · SAE J3400</p>
-          <p class="learn-line">One slim plug. Home + fast.</p>
-          <details><summary>More</summary><p>The same two big pins carry slow home AC or fast DC, which is why it is small. The little pins never carry power: one lets car and charger agree on speed, the other proves the plug is seated. <b>Now the US standard.</b></p><p><b>Who:</b> every Tesla; 2025+ Hyundai Ioniq 5 and Kia EV6; 2026 Rivian R1, Cadillac Optiq and Kia EV9, with more each year.</p></details>
-        </div>
-        <div class="plug-card">
-          <div class="plug-face"><svg viewBox="0 0 340 200" role="img" aria-label="J1772 plug face with each pin labeled: two AC power pins, ground, and two small pins that talk to the car">
-            <g fill="none" stroke="currentColor" stroke-width="3"><path d="M154 34V18h32v16"/><circle cx="170" cy="108" r="74"/><circle cx="140" cy="76" r="11"/><circle cx="200" cy="76" r="11"/><circle cx="112" cy="116" r="6.5"/><circle cx="228" cy="116" r="6.5"/><circle cx="170" cy="150" r="10"/></g>
-            <circle cx="140" cy="76" r="4" fill="var(--green)"/><circle cx="200" cy="76" r="4" fill="var(--green)"/>
-            <g class="leader"><path d="M86 68h30l12 5"/><path d="M86 152h60l12-1"/><path d="M262 112h-20"/></g>
-            <circle cx="130" cy="74" r="2" fill="var(--faint)"/><circle cx="160" cy="150" r="2" fill="var(--faint)"/><circle cx="238" cy="114" r="2" fill="var(--faint)"/>
-            <text class="pin-lab" x="4" y="64">AC POWER</text><text class="pin-sub" x="4" y="79">the house hose</text>
-            <text class="pin-lab" x="4" y="148">GROUND</text><text class="pin-sub" x="4" y="163">the safety path</text>
-            <text class="pin-lab" x="266" y="108">TALKS +</text><text class="pin-lab" x="266" y="121">LATCH</text><text class="pin-sub" x="266" y="136">small pins,</text><text class="pin-sub" x="266" y="149">no power</text>
-          </svg></div>
-          <h3>J1772</h3><p class="aka">The “J-whatever” · AC</p>
-          <p class="learn-line">Round, with a latch. AC only.</p>
-          <details><summary>More</summary><p>Level 1 and Level 2 at home, work and hotels. No DC pins, so no fast charging by itself. The latch on top is why it clicks; the small pins check that click before power flows.</p><p><b>Who:</b> the home plug on CCS cars — most non-Tesla EVs through 2024 and many 2026 Ford, GM, VW and Honda models.</p></details>
-        </div>
-        <div class="plug-card">
-          <div class="plug-face"><svg viewBox="0 0 340 200" role="img" aria-label="CCS plug face with each pin labeled: AC power, ground and signal pins on top, two large DC fast charging pins below">
-            <g fill="none" stroke="currentColor" stroke-width="3"><path d="M156 26V12h28v14"/><circle cx="170" cy="78" r="57"/><circle cx="146" cy="58" r="9"/><circle cx="194" cy="58" r="9"/><circle cx="126" cy="88" r="6"/><circle cx="214" cy="88" r="6"/><circle cx="170" cy="106" r="8"/><rect x="102" y="134" width="136" height="56" rx="28"/><circle cx="140" cy="162" r="13"/><circle cx="200" cy="162" r="13"/></g>
-            <circle cx="140" cy="162" r="5" fill="var(--amber)"/><circle cx="200" cy="162" r="5" fill="var(--amber)"/>
-            <g class="leader"><path d="M86 52h36l14 4"/><path d="M86 108h62l12-1"/><path d="M262 84h-34"/><path d="M262 158h-36"/></g>
-            <circle cx="138" cy="57" r="2" fill="var(--faint)"/><circle cx="162" cy="106" r="2" fill="var(--faint)"/><circle cx="224" cy="87" r="2" fill="var(--faint)"/><circle cx="216" cy="160" r="2" fill="var(--faint)"/>
-            <text class="pin-lab" x="4" y="48">AC POWER</text><text class="pin-sub" x="4" y="63">home, on top</text>
-            <text class="pin-lab" x="4" y="104">GROUND</text>
-            <text class="pin-lab" x="266" y="80">TALKS</text><text class="pin-sub" x="266" y="95">agrees on</text><text class="pin-sub" x="266" y="108">speed first</text>
-            <text class="pin-lab" x="266" y="154">DC FAST</text><text class="pin-sub" x="266" y="169">two fat pins</text>
-          </svg></div>
-          <h3>CCS1</h3><p class="aka">J1772 + two pins</p>
-          <p class="learn-line">Two fat pins below = fast.</p>
-          <details><summary>More</summary><p>One port: home charging on top, the fire hose underneath. On a fast charger the AC pins sit idle while the two big DC pins do the work, and the signal pin runs the whole conversation.</p><p><b>Who:</b> most non-Tesla EVs from 2022–2024 and plenty of 2026 models. Older Nissan Leafs are the odd one out, with CHAdeMO DC.</p></details>
-        </div>
-      </div>
-      <p class="note">Faces simplified; pin jobs are the real ones. Big pins move energy, small pins only talk.</p>
-
-      <div class="adapter-rows">
-        <div class="chain">
-          <div class="chain-head"><span class="prov est">DC fast</span><span class="ck">Read it left to right: station, adapter, car</span></div>
-          <div class="chain-flow">
-            <div class="chain-box"><div class="cb-k">Charger end</div><div class="cb-t">Supercharger<br>NACS</div></div>
-            <span class="chain-arr">→</span>
-            <div class="chain-box mid"><div class="cb-k">Adapter</div><div class="cb-t">NACS → CCS<br>DC rated</div></div>
-            <span class="chain-arr">→</span>
-            <div class="chain-box"><div class="cb-k">Vehicle end</div><div class="cb-t">CCS car</div></div>
-          </div>
-        </div>
-        <div class="chain">
-          <div class="chain-head"><span class="prov est">DC fast</span><span class="ck">The other direction is a different adapter</span></div>
-          <div class="chain-flow">
-            <div class="chain-box"><div class="cb-k">Charger end</div><div class="cb-t">Fast station<br>CCS</div></div>
-            <span class="chain-arr">→</span>
-            <div class="chain-box mid"><div class="cb-k">Adapter</div><div class="cb-t">CCS → NACS<br>DC rated</div></div>
-            <span class="chain-arr">→</span>
-            <div class="chain-box"><div class="cb-k">Vehicle end</div><div class="cb-t">NACS car</div></div>
-          </div>
-        </div>
-        <div class="chain">
-          <div class="chain-head"><span class="prov">Home AC</span><span class="ck">Slow adapters only ever do slow</span></div>
-          <div class="chain-flow">
-            <div class="chain-box"><div class="cb-k">Charger end</div><div class="cb-t">Home plug<br>either kind</div></div>
-            <span class="chain-arr">→</span>
-            <div class="chain-box mid"><div class="cb-k">Adapter</div><div class="cb-t">AC adapter<br>Level 1 / 2</div></div>
-            <span class="chain-arr">→</span>
-            <div class="chain-box"><div class="cb-k">Vehicle end</div><div class="cb-t">The other<br>port</div></div>
-          </div>
-        </div>
-      </div>
-      <p class="note">Never use a home AC adapter on a fast charger, and only use a DC adapter your carmaker or the network approves.</p>
-
-      <div id="portLocator"></div>
-
-      <div class="steps" aria-label="Your first charge, four steps">
-        <div><div class="no">01</div><div class="t">Open</div><p>Port door, cap off. Park so the cable reaches without a stretch.</p></div>
-        <div><div class="no">02</div><div class="t">Inspect</div><p>Pins clean, nothing bent, cracked or wet inside. Damaged means stop.</p></div>
-        <div><div class="no">03</div><div class="t">Align</div><p>Straight on, latch up. The shape only fits one way.</p></div>
-        <div><div class="no">04</div><div class="t">Seat</div><p>Push until it clicks, then check the light before you walk away.</p></div>
-      </div>
-    </div>
-
-    <div class="learn-sec" id="learn-curve">
-      <h2>The curve</h2>
-      <div class="learn-2">
-        <div class="learn-card">
-          <h3>Filling a glass</h3>
-          <svg class="curve-demo" viewBox="0 0 360 170" role="img" aria-label="Fast charging is quick early and slows after eighty percent">
-            <path d="M34 142H342M34 142V14" fill="none" stroke="var(--line)" stroke-width="2"/>
-            <path d="M42 58C70 24 96 20 128 28c48 12 76 34 110 62 28 24 58 38 96 44" fill="none" stroke="var(--amber)" stroke-width="5" stroke-linecap="round"/>
-            <path d="M280 14v128" stroke="var(--green2)" stroke-width="2" stroke-dasharray="5 5"/>
-            <circle cx="280" cy="108" r="6" fill="var(--green2)"/>
-            <g fill="var(--muted)" font-size="12" font-weight="700"><text x="38" y="163">10%</text><text x="262" y="163">80%</text><text x="318" y="163">100%</text><text x="48" y="22">fast</text><text x="286" y="92">easing off</text></g>
-          </svg>
-          <p class="learn-line">Fast to 80%. Then slow.</p>
-          <details><summary>More</summary><p>Full blast when the glass is empty; near the top you ease off, or it splashes. A battery does the same to protect itself.</p><p><b>The 80% rule:</b> on a road trip, unplug around 80% and drive. The last 20% can take as long as the first 70%.</p></details>
-        </div>
-        <div class="learn-card" id="learn-voltage">
-          <h3>400 V vs. 800 V</h3>
-          <div class="volt-bars">
-            <div class="volt-row"><span>400 V</span><span class="track"><i style="width:50%"></i></span><b>most EVs</b></div>
-            <div class="volt-row hi"><span>800 V</span><span class="track"><i style="width:100%"></i></span><b>faster DC</b></div>
-          </div>
-          <p class="learn-line" style="margin-top:14px">Double pressure ≈ double power.</p>
-          <details><summary>More</summary><p>Same pipe, about double the power, with less heat — if the station can supply it. 800 V-class cars like the Ioniq 5, EV6 and Taycan hold high fast-charge speeds longer.</p><p>At home it barely matters. The house hose is small either way.</p><p><b>Bigger battery?</b> More range, but more weight, more cost, longer fill. A smaller tank in a slippery car can go surprisingly far.</p></details>
-        </div>
-      </div>
-    </div>
-
-    <div class="learn-sec" id="learn-power">
-      <h2>Torque + power</h2>
-      <div class="learn-2">
-        <div class="learn-card">
-          <h3>Torque · the shove</h3>
-          <svg class="curve-demo" viewBox="0 0 360 180" role="img" aria-label="An electric motor gives full torque immediately, while a gas engine builds torque as revs rise">
-            <path d="M34 148H342M34 148V16" fill="none" stroke="var(--line)" stroke-width="2"/>
-            <path d="M40 42h150c42 0 66 18 92 48 20 24 38 38 56 44" fill="none" stroke="var(--green2)" stroke-width="5" stroke-linecap="round"/>
-            <path d="M40 132c44-4 70-22 96-48 28-28 58-38 94-34 42 5 76 30 108 72" fill="none" stroke="var(--amber)" stroke-width="5" stroke-linecap="round"/>
-            <g fill="var(--muted)" font-size="12" font-weight="700"><text x="44" y="30">EV · full shove now</text><text x="142" y="118">Gas · builds with revs</text><text x="36" y="170">stopped</text><text x="286" y="170">faster →</text></g>
-          </svg>
-          <p class="learn-line">Full shove, from a standstill.</p>
-          <details><summary>More</summary><p><b>Torque is twisting force</b> (lb-ft): the hand that breaks a jar lid loose.</p><p>No waiting for revs, no downshift. That instant push is why even a heavy EV feels awake in traffic.</p></details>
-        </div>
-        <div class="learn-card">
-          <h3>Power · staying power</h3>
-          <div class="formula" style="margin:14px 0">
-            <span>Torque<small>how hard</small></span><span class="op">×</span>
-            <span>Speed<small>how fast</small></span><span class="op">=</span>
-            <span>Power<small>hp / kW</small></span>
-          </div>
-          <p class="learn-line">1 kW ≈ 1.34 hp.</p>
-          <details><summary>More</summary><p>Torque launches the car. <b>Power</b> keeps it accelerating at highway speed and up a long grade.</p><p><b>One gear?</b> A gas engine works in a narrow rev range, so gears keep it there. A motor pulls hard from zero and spins very fast.</p><p><b>Motor kW vs. charger kW:</b> same unit, opposite direction — out to the wheels, or in from the wall.</p></details>
-        </div>
-      </div>
-    </div>
-
-    <div class="learn-sec" id="learn-cost">
-      <h2>Money</h2>
-      <div class="learn-2">
-        <div class="learn-card">
-          <h3>100 miles</h3>
-          <div class="math-grid">
-            <div class="math-card ev"><div class="k" id="learnEvName">Electric</div><div class="v" id="learnEv100">—</div><p id="learnEvCpm">—</p></div>
-            <div class="math-card"><div class="k" id="learnGasName">Gas</div><div class="v" id="learnGas100">—</div><p id="learnGasCpm">—</p></div>
-          </div>
-          <details><summary>More</summary><p>MPG becomes <b>cents per mile</b>. One number replaces tank size, gas price and fuel-economy arguments. Your selected car and plan, against the gas car in Compare.</p></details>
-        </div>
-        <div class="learn-card">
-          <h3>Overnight</h3>
-          <div class="learn-big">10 <small>seconds to plug in</small></div>
-          <p id="learnFillText">—</p>
-          <details><summary>More</summary><p>A gas fill is five minutes standing there. Home charging is dinner, sleep, and a full tank. Slow does not matter when the car was parked anyway.</p></details>
-        </div>
-      </div>
-    </div>
-
-    <div class="learn-sec" id="learn-rates">
-      <h2>Everyday</h2>
-      <div class="learn-2">
-        <div class="learn-card">
-          <h3>Peak vs. off-peak</h3>
-          <div class="day-strip" id="learnDayStrip" aria-hidden="true"></div>
-          <div class="chart-x" aria-hidden="true"><span style="left:2%">12a</span><span style="left:27%">6a</span><span style="left:52%">12p</span><span style="left:77%">6p</span><span style="left:98%">11p</span></div>
-          <p class="learn-line" id="learnRateText" style="margin-top:8px">—</p>
-          <details><summary>More</summary><p><b>Peak</b> is rush hour: everyone home, everything on. <b>Off-peak</b> is the empty road at night. Same electricity, different hour.</p></details>
-        </div>
-        <div class="learn-card">
-          <h3>Cold shrinks the tank</h3>
-          <div class="cold-row"><span>70°F</span><span class="track"><i style="width:100%"></i></span><b>100%</b></div>
-          <div class="cold-row"><span>32°F</span><span class="track"><i style="width:78%"></i></span><b>78%</b></div>
-          <div class="cold-row"><span>20°F</span><span class="track"><i style="width:69%"></i></span><b>69%</b></div>
-          <p class="learn-line" style="margin-top:13px">Preheat while plugged in.</p>
-          <details><summary>More</summary><p>Cold batteries give up energy reluctantly, and heating the cabin takes some too. The kWh are still there; the miles are not. Preheat on the plug and the house pays for the warm cabin, not the battery.</p></details>
-        </div>
-        <div class="learn-card">
-          <h3>The wall box</h3>
-          <div class="learn-big">19.2 <span class="arr">→</span> 11.5 <small>kW</small></div>
-          <p class="learn-line">The car sets the limit.</p>
-          <details><summary>More</summary><p>The wall box is a safe, smart hose. The car's <b>onboard charger</b> is the funnel, so a 19.2 kW box cannot push an 11.5 kW car any faster.</p><p><b>Buy bigger anyway?</b> Future cars, two EVs, or vehicle-to-home hardware. For one car overnight, enough is enough.</p></details>
-        </div>
-        <div class="learn-card" id="learn-v2h">
-          <h3>Blackouts · V2H</h3>
-          <div class="learn-big">Car <span class="arr">→</span> house</div>
-          <p class="learn-line">Days of careful use.</p>
-          <details><summary>More</summary><p><b>Vehicle-to-home</b> needs a bidirectional charger and transfer hardware that safely disconnects from the grid — never a normal extension cord.</p><p>Not unlimited air conditioning. The Home tab shows the honest version.</p></details>
-        </div>
-      </div>
-    </div>
-
-    <div class="learn-sec" id="learn-lights">
-      <h2>The lights</h2>
-      <p class="sub">What the blinking usually means. Colors vary by brand, so your manual wins.</p>
-      <div class="led-grid">
-        <div class="led-row"><span class="led green blink" aria-hidden="true"></span><div><div class="t">Blinking green</div><div class="d">Charging. Energy is moving; faster blinks often mean a fuller battery.</div></div></div>
-        <div class="led-row"><span class="led green" aria-hidden="true"></span><div><div class="t">Solid green</div><div class="d">Done, or plugged in and ready. The car has what it asked for.</div></div></div>
-        <div class="led-row"><span class="led blue pulse" aria-hidden="true"></span><div><div class="t">Blue, slow pulse</div><div class="d">Waiting on purpose: a schedule, a departure time, or cheap hours.</div></div></div>
-        <div class="led-row"><span class="led white" aria-hidden="true"></span><div><div class="t">White</div><div class="d">Awake and idle. Port open, nothing seated yet.</div></div></div>
-        <div class="led-row"><span class="led amber" aria-hidden="true"></span><div><div class="t">Amber</div><div class="d">Attention: not fully seated, too hot, or charging slower than asked. Reseat it first.</div></div></div>
-        <div class="led-row"><span class="led red" aria-hidden="true"></span><div><div class="t">Red</div><div class="d">Fault. Unplug, inspect the pins, and do not force it. Then check the manual or the app.</div></div></div>
-      </div>
-      <p class="note">A generic field guide across chargers and cars, not a diagnosis. Check your manual for your exact light.</p>
-    </div>
+    <div id="learnApp"></div>
   </section>
 
   <!-- HOME -->
@@ -1929,24 +2064,38 @@
 
 <div class="sheet" id="sheet-cars" role="dialog" aria-label="Choose a vehicle">
   <div class="grab"></div>
-  <h2 id="pickerTitle">Choose a vehicle</h2>
-  <div id="pickerNav" hidden></div>
+  <div class="picker-head">
+    <div><p id="pickerStep">Step 1 of 5</p><h2 id="pickerTitle">Choose a vehicle</h2></div>
+    <button class="picker-close" id="pickerClose" aria-label="Close vehicle picker">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div id="pickerNav" aria-label="Vehicle path"></div>
   <div class="picker-tools">
-  <input class="search" id="carSearch" type="search" placeholder="Search" aria-label="Search vehicles" style="margin-top:10px">
-  <button class="disclose" id="filterToggle" data-disclose="filterPanel" aria-expanded="false" aria-controls="filterPanel">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span class="sum" id="filterSummary">Filters</span><span class="chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
-  </button>
-  <div class="ctlpanel" id="filterPanel" hidden>
+    <input class="search" id="carSearch" type="search" placeholder="Search EVs" aria-label="Search vehicles">
+    <button class="disclose" id="filterToggle" aria-haspopup="dialog" aria-expanded="false" aria-controls="filterPanel">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span class="sum" id="filterSummary">Filters</span>
+    </button>
+  </div>
+  <div class="picker-body">
+    <aside id="pickerPath" aria-label="Picker steps"></aside>
+    <div id="carList"></div>
+    <aside id="pickerDetail" aria-label="Vehicle preview"></aside>
+  </div>
+</div>
+<div id="filterScrim" hidden></div>
+<div id="filterPanel" role="dialog" aria-modal="true" aria-label="Vehicle filters" hidden>
+  <div class="filter-head">
+    <div><p>Vehicle picker</p><h3>Filters &amp; sort</h3></div>
+    <button class="filter-close" id="filterClose" aria-label="Close filters">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </div>
+  <div class="filter-scroll">
     <div class="filter-grid">
-      <div class="filter-block detail-block">
-        <p class="mini-label">Text detail</p>
-        <div class="detail-seg" id="detailSeg" role="group" aria-label="How much text on vehicle rows"></div>
-        <p class="note" id="detailNote"></p>
-      </div>
-      <div class="filter-block sort-block">
-        <p class="mini-label">Sort by</p>
-        <div class="chips sort-chips" id="sortChips" role="group" aria-label="Sort vehicles"></div>
-        <p class="note" id="sortNote"></p>
+      <div class="filter-block type-block">
+        <p class="mini-label">Type</p>
+        <div class="chips" id="segChips"></div>
       </div>
       <div class="filter-block find-block">
         <p class="mini-label">Brand &amp; year</p>
@@ -1961,16 +2110,20 @@
             <option value="2022">2022</option>
           </select>
         </div>
-        <p class="mini-label">Type</p>
-        <div class="chips" id="segChips"></div>
-        <button class="clearbtn" id="clearFilters">Clear filters &amp; sort</button>
+      </div>
+      <div class="filter-block detail-block">
+        <p class="mini-label">Trim text</p>
+        <div class="detail-seg" id="detailSeg" role="group" aria-label="How much text on trim rows"></div>
+      </div>
+      <div class="filter-block sort-block">
+        <p class="mini-label" id="sortLabel">Sort types</p>
+        <div class="chips sort-chips" id="sortChips" role="group" aria-label="Sort current level"></div>
       </div>
     </div>
   </div>
-  </div>
-  <div class="picker-body">
-    <div id="carList"></div>
-    <aside id="pickerDetail" aria-label="Vehicle preview"></aside>
+  <div class="filter-foot">
+    <button id="clearFilters">Clear</button>
+    <button id="applyFilters">Apply</button>
   </div>
 </div>
 <div class="sheet" id="sheet-rivals" role="dialog" aria-label="Choose a gas car">
@@ -3478,151 +3631,647 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).join("");
   }
 
-  /* ---- Learn: the water picture, with a tank you can fill ---- */
-  var learnSim={soc:10,raf:null,tankTouched:false};
-  function simKW(){
-    var v=+$("simHose").value;
-    return 1.4*Math.pow(250/1.4,v/100);
+  /* ---- Learn: eight scenes, one idea each ----
+     Journey first, like the automaker apps that do this well: the car
+     at home, the road-trip stop, the plug in your hand, then money,
+     weather and the house. Every lesson is one screen with one thing
+     to touch; the engineering sits behind More. */
+  var learnLesson=0,learnRaf=null,learnSignature="";
+  var learnDone={};
+  try{learnDone=JSON.parse(localStorage.getItem("ev-charging-lessons")||"{}")||{}}catch(e){}
+  var learnState={hose:"l2",tankSoc:20,tankTime:0,race:0,plug:"nacs",port:"",
+    curveSoc:50,nightHour:18,money:"cheap",coldTemp:31,preheat:true,load:1,more:false};
+  var LESSONS=[
+    {title:"Tank and hose",sub:"Battery size is the tank. Charging power is the hose.",
+     tile:"kWh vs. kW",take:"kWh fill the tank. kW set the flow."},
+    {title:"Thirty minutes",sub:"The same stop, three very different hoses.",
+     tile:"Three speeds",take:"Home is daily. DC is for the road."},
+    {title:"Plugs that match",sub:"Tap a plug, then tap the car port.",
+     tile:"NACS · J1772 · CCS",take:"Shape first. Adapter second."},
+    {title:"Ease off at 80",sub:"Scrub the battery and watch the hose narrow.",
+     tile:"The charge curve",take:"Road trip? Unplug near 80%."},
+    {title:"Sleep on it",sub:"Choose when you plug in tonight.",
+     tile:"Peak and off-peak",take:"Parked time is charging time."},
+    {title:"100 miles",sub:"Your plan against the gas car in Compare.",
+     tile:"Electric vs. gas",take:"Cents per mile ends the argument."},
+    {title:"Cold shrinks range",sub:"Move the temperature. The kWh stay put.",
+     tile:"Winter, honestly",take:"Preheat while plugged in."},
+    {title:"Car powers house",sub:"A compatible EV, carefully used.",
+     tile:"Blackout backup",take:"Essentials last. Air conditioning does not."}
+  ];
+  function reducedMotion(){
+    return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches);
   }
-  function simHours(kwh,kw,from,to){
-    if(kw<=20)return (to-from)/100*kwh/kw;
-    var h=0;
-    for(var s=from;s<to;s+=1)h+=(kwh/100)/(kw*Math.max(.08,shapeAt(SHAPES.n,s+.5)));
-    return h;
+  function stopLearnAnimation(){
+    if(learnRaf)cancelAnimationFrame(learnRaf);
+    learnRaf=null;
   }
-  function simTimeText(h){
+  function learnCarDC(car){return car.dc?car:Object.assign({},car,{dc:150,_g:1})}
+  function learnTime(h){
     if(h<1)return Math.round(h*60)+" min";
     if(h<24)return fmtDur(h);
     return (h/24).toFixed(1)+" days";
   }
-  function paintSim(){
-    $("simWater").style.height=learnSim.soc+"%";
-    $("simPct").textContent=Math.round(learnSim.soc)+"%";
+  function svgDefs(id){
+    return '<defs>'+
+      '<linearGradient id="'+id+'-body" x1="0" y1="0" x2="0" y2="1">'+
+        '<stop offset="0" stop-color="#f2f5f1"/><stop offset=".34" stop-color="#c4d0c7"/>'+
+        '<stop offset=".68" stop-color="#7e8d83"/><stop offset="1" stop-color="#46534b"/></linearGradient>'+
+      '<linearGradient id="'+id+'-glass" x1="0" y1="0" x2="1" y2="1">'+
+        '<stop offset="0" stop-color="#4d7b86"/><stop offset=".45" stop-color="#142c34"/>'+
+        '<stop offset="1" stop-color="#07151b"/></linearGradient>'+
+      '<linearGradient id="'+id+'-energy" x1="0" y1="0" x2="1" y2="0">'+
+        '<stop offset="0" stop-color="#1677c8"/><stop offset=".55" stop-color="#18b7a0"/>'+
+        '<stop offset="1" stop-color="#55e6b2"/></linearGradient>'+
+      '<radialGradient id="'+id+'-rim"><stop offset="0" stop-color="#eef3ef"/>'+
+        '<stop offset=".55" stop-color="#8b978e"/><stop offset="1" stop-color="#39443c"/></radialGradient>'+
+      '<filter id="'+id+'-glow" x="-40%" y="-40%" width="180%" height="180%">'+
+        '<feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>'+
+      '</defs>';
   }
-  function updateSim(){
-    var kwh=+$("simTank").value,kw=simKW(),h=simHours(kwh,kw,10,80);
-    $("simTankOut").textContent=kwh+" kWh";
-    $("simHoseOut").textContent=(kw<20?kw.toFixed(1):Math.round(kw))+" kW";
-    $("simTankBox").style.width=(52+48*(kwh-35)/175)+"%";
-    $("simStream").style.width=(3+15*(+$("simHose").value/100))+"px";
-    $("simTime").textContent=simTimeText(h);
-    $("simMiles").textContent="+"+Math.round(.7*kwh*st.car.range/st.car.kwh)+" mi";
-    $("simNote").textContent=kw<=2?"Outlet · ~40 mi overnight"
-      :kw<=20?"Home · full by morning"
-      :"Fire hose · eases off near the top";
-    $("raceL1").textContent=simTimeText(simHours(kwh,1.4,10,80));
-    $("raceL2").textContent=simTimeText(simHours(kwh,11.5,10,80));
-    $("raceDC").textContent=simTimeText(simHours(kwh,150,10,80));
-    document.querySelectorAll("#simPresets button").forEach(function(b){
-      b.classList.toggle("on",Math.abs(Math.log(kw/+b.dataset.kw))<.09);});
-    paint($("simTank")); paint($("simHose"),getComputedStyle(document.documentElement).getPropertyValue("--blue").trim());
-    paintSim();
-  }
-  function stopSim(){
-    if(learnSim.raf)cancelAnimationFrame(learnSim.raf);
-    learnSim.raf=null; $("simPlay").textContent="Fill it";
-  }
-  $("simTank").addEventListener("input",function(){
-    learnSim.tankTouched=true; stopSim(); learnSim.soc=10;
-    $("simClock").textContent="Ready at 10%"; updateSim();
-  });
-  $("simHose").addEventListener("input",function(){
-    stopSim(); learnSim.soc=10; $("simClock").textContent="Ready at 10%"; updateSim();
-  });
-  document.querySelectorAll("#simPresets button").forEach(function(b){
-    b.addEventListener("click",function(){
-      stopSim(); learnSim.soc=10; $("simClock").textContent="Ready at 10%";
-      $("simHose").value=Math.round(100*Math.log(+b.dataset.kw/1.4)/Math.log(250/1.4));
-      updateSim();
-    });
-  });
-  $("simPlay").addEventListener("click",function(){
-    if(learnSim.raf){stopSim();return;}
-    var kwh=+$("simTank").value,kw=simKW(),total=simHours(kwh,kw,10,80);
-    if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){
-      learnSim.soc=80; $("simClock").textContent="80% in "+simTimeText(total)+" · time compressed";
-      paintSim(); return;
+  function wheelSVG(id,x){
+    var spokes="";
+    for(var i=0;i<5;i++){
+      var a=(-90+i*72)*Math.PI/180;
+      spokes+='<path d="M'+x+' 184 L'+(x+Math.cos(a)*24).toFixed(1)+' '+(184+Math.sin(a)*24).toFixed(1)+'"/>';
     }
-    var t0=null,dur=2800;
-    $("simPlay").textContent="Stop";
+    return '<g><circle cx="'+x+'" cy="184" r="47" fill="#090c0a" stroke="#3a453d" stroke-width="3"/>'+
+      '<circle cx="'+x+'" cy="184" r="34" fill="none" stroke="#222a25" stroke-width="5"/>'+
+      '<circle cx="'+x+'" cy="184" r="28" fill="url(#'+id+'-rim)"/>'+
+      '<g stroke="#202823" stroke-width="7" stroke-linecap="round">'+spokes+'</g>'+
+      '<circle cx="'+x+'" cy="184" r="8" fill="#d9e2db" stroke="#39443c" stroke-width="2"/></g>';
+  }
+  function energyCar(id,soc,opts){
+    opts=opts||{};
+    var cells="";
+    for(var i=1;i<10;i++)cells+='<path d="M'+(178+i*21.2)+' 179v24"/>';
+    return '<g transform="'+(opts.transform||"")+'">'+
+      '<ellipse cx="286" cy="226" rx="272" ry="13" fill="#000" opacity=".42"/>'+
+      '<path d="M24 184 L30 142 C32 126 44 116 66 112 L104 106 C128 72 164 50 214 44 L330 40 C390 40 432 60 468 96 L516 108 C536 114 546 130 546 154 L544 184 L500 184 A54 54 0 0 0 392 184 L176 184 A54 54 0 0 0 68 184 Z" '+
+        'fill="url(#'+id+'-body)" stroke="#e6eee8" stroke-width="1.5"/>'+
+      '<path d="M104 106 C180 92 360 90 468 96 L516 108 C410 100 220 102 104 106Z" fill="#fff" opacity=".28"/>'+
+      '<path d="M122 104 C144 76 174 60 214 56 L268 54 L268 104 Z" fill="url(#'+id+'-glass)"/>'+
+      '<path d="M282 54 L330 54 C378 54 412 72 442 104 L282 104 Z" fill="url(#'+id+'-glass)"/>'+
+      '<path d="M150 98 C178 72 205 62 238 58 L205 104 L168 104Z" fill="#bde6ea" opacity=".18"/>'+
+      '<path d="M310 58 L350 58 L318 104 L292 104Z" fill="#bde6ea" opacity=".13"/>'+
+      (opts.warm?'<path d="M122 104 C144 76 174 60 214 56 L330 54 C378 54 412 72 442 104 Z" fill="#ffb84d" opacity=".22"/>':"")+
+      '<g fill="none" stroke="#39443c" stroke-width="2" opacity=".55">'+
+        '<path d="M275 108v68M392 108c4 24 4 46 0 68M104 112c-5 22-5 44 0 64"/>'+
+        '<path d="M66 146 C180 132 390 132 530 146" opacity=".45"/></g>'+
+      '<g stroke="#2c362f" stroke-width="5" stroke-linecap="round"><path d="M232 122h24M350 122h24"/></g>'+
+      '<path d="M30 128 C48 122 68 121 86 124 L82 136 C62 138 44 137 29 140Z" fill="#ff6b5e" filter="url(#'+id+'-glow)"/>'+
+      '<path d="M478 122 C505 118 528 124 543 138 L540 148 C516 140 496 136 474 136Z" fill="#dff8ff" filter="url(#'+id+'-glow)"/>'+
+      '<path d="M470 136h68" stroke="#55e6b2" stroke-width="3" stroke-linecap="round"/>'+
+      '<rect x="178" y="176" width="212" height="30" rx="10" fill="#0a1510" stroke="#55e6b2" stroke-width="1.6"/>'+
+      '<clipPath id="'+id+'-batt"><rect x="181" y="179" width="206" height="24" rx="7"/></clipPath>'+
+      '<g clip-path="url(#'+id+'-batt)"><rect '+(opts.fillId?'id="'+opts.fillId+'" ':"")+
+        'x="181" y="179" width="'+(206*Math.max(0,Math.min(100,soc))/100).toFixed(1)+'" height="24" fill="url(#'+id+'-energy)"/></g>'+
+      '<g stroke="#07110c" stroke-width="2" opacity=".55">'+cells+'</g>'+
+      wheelSVG(id,122)+wheelSVG(id,446)+
+      (opts.port?'<circle cx="492" cy="116" r="10" fill="#0a1510" stroke="#55e6b2" stroke-width="3"/><circle cx="492" cy="116" r="3.5" fill="#55e6b2"/>':"")+
+      '</g>';
+  }
+  function chargerSVG(id,x,y,scale,label){
+    return '<g transform="translate('+x+' '+y+') scale('+(scale||1)+')">'+
+      '<ellipse cx="34" cy="222" rx="48" ry="8" fill="#000" opacity=".4"/>'+
+      '<rect x="4" y="8" width="62" height="206" rx="18" fill="#202b24" stroke="#5b6d60" stroke-width="2"/>'+
+      '<rect x="14" y="22" width="42" height="58" rx="10" fill="#07110c" stroke="#35c79a" stroke-width="1.5"/>'+
+      '<path d="M39 30 L25 54h10L30 74 L48 46H37Z" fill="#55e6b2" filter="url(#'+id+'-glow)"/>'+
+      '<circle cx="35" cy="98" r="6" fill="#35c79a" class="pulse-glow"/>'+
+      '<rect x="17" y="122" width="36" height="7" rx="3.5" fill="#435248"/>'+
+      '<rect x="17" y="139" width="26" height="7" rx="3.5" fill="#334139"/>'+
+      '<text x="35" y="196" text-anchor="middle" fill="#a9bbae" font-family="IBM Plex Mono" font-size="9" letter-spacing="1.5">'+esc(label||"EV")+'</text></g>';
+  }
+  function cableSVG(path,width,speed,reverse){
+    var particles="";
+    if(!reducedMotion()){
+      for(var i=0;i<5;i++)
+        particles+='<circle r="'+Math.max(2.5,width*.32)+'" fill="#8ff0ca">'+
+          '<animateMotion dur="'+speed+'s" begin="-'+(speed*i/5).toFixed(2)+'s" repeatCount="indefinite" '+
+          (reverse?'keyPoints="1;0" keyTimes="0;1" ':"")+'path="'+path+'"/></circle>';
+    }
+    return '<path d="'+path+'" fill="none" stroke="#35c79a" stroke-width="'+(width+9)+'" stroke-linecap="round" opacity=".14"/>'+
+      '<path d="'+path+'" fill="none" stroke="#111713" stroke-width="'+(width+4)+'" stroke-linecap="round"/>'+
+      '<path d="'+path+'" fill="none" stroke="url(#cable-energy)" stroke-width="'+width+'" stroke-linecap="round"/>'+particles;
+  }
+  function cableDefs(){
+    return '<linearGradient id="cable-energy" x1="0" y1="0" x2="1" y2="0">'+
+      '<stop offset="0" stop-color="#1677c8"/><stop offset="1" stop-color="#55e6b2"/></linearGradient>';
+  }
+  function telemetry(items){
+    return '<div class="telemetry">'+items.map(function(x){
+      return '<div><b'+(x[2]?' id="'+x[2]+'"':"")+'>'+x[0]+'</b><span>'+x[1]+'</span></div>';
+    }).join("")+'</div>';
+  }
+  function lessonDots(current){
+    return '<div class="learn-dots" aria-label="Lesson '+current+' of 8">'+LESSONS.map(function(_,i){
+      return '<i class="'+(i+1===current?"current":learnDone[i+1]?"done":"")+'"></i>';
+    }).join("")+'</div>';
+  }
+  function tileScene(n){
+    var common='<rect width="240" height="120" fill="transparent"/>';
+    var art=[
+      '<path d="M28 82 C38 58 66 48 104 48 C142 48 166 60 184 78 L208 84v14H24Z" fill="#c4d0c7"/><rect x="78" y="88" width="76" height="12" rx="6" fill="#35c79a"/><circle cx="62" cy="98" r="15" fill="#090c0a" stroke="#8b978e" stroke-width="5"/><circle cx="176" cy="98" r="15" fill="#090c0a" stroke="#8b978e" stroke-width="5"/><path d="M214 22v62M214 42 C196 42 198 66 184 70" fill="none" stroke="#55e6b2" stroke-width="5" stroke-linecap="round"/>',
+      '<g stroke-linecap="round"><path d="M22 32h42" stroke="#5aa7e8" stroke-width="10"/><path d="M22 62h104" stroke="#35c79a" stroke-width="10"/><path d="M22 92h194" stroke="#f0a22e" stroke-width="10"/></g><g fill="#fff"><circle cx="70" cy="32" r="8"/><circle cx="132" cy="62" r="8"/><circle cx="220" cy="92" r="8"/></g>',
+      '<rect x="88" y="12" width="64" height="96" rx="32" fill="#101713" stroke="#55e6b2" stroke-width="4"/><circle cx="108" cy="42" r="10" fill="#35c79a"/><circle cx="132" cy="42" r="10" fill="#35c79a"/><circle cx="120" cy="72" r="6" fill="#c7d2c9"/><circle cx="104" cy="94" r="5" fill="#5aa7e8"/><circle cx="136" cy="94" r="5" fill="#5aa7e8"/>',
+      '<path d="M18 102H222M18 102V16" stroke="#435248" stroke-width="3"/><path d="M24 76 C48 28 78 20 112 28 C150 37 172 66 218 88" fill="none" stroke="#55e6b2" stroke-width="7" stroke-linecap="round"/><path d="M182 14v88" stroke="#f0a22e" stroke-width="3" stroke-dasharray="6 6"/><circle cx="182" cy="78" r="9" fill="#fff"/>',
+      '<circle cx="198" cy="28" r="17" fill="#ffe9a8"/><circle cx="188" cy="23" r="16" fill="#142019"/><path d="M28 92V52L78 20l50 32v40Z" fill="#202b24" stroke="#5b6d60" stroke-width="3"/><rect x="58" y="62" width="28" height="30" fill="#f0a22e"/><path d="M128 92 C140 72 166 66 194 72 L218 82v12h-94Z" fill="#c4d0c7"/><rect x="158" y="88" width="42" height="8" rx="4" fill="#35c79a"/>',
+      '<g font-family="Manrope" font-weight="900" font-size="20" text-anchor="middle"><circle cx="62" cy="72" r="34" fill="#35c79a"/><text x="62" y="79" fill="#063c2a">$</text><circle cx="132" cy="48" r="28" fill="#d99a16"/><text x="132" y="55" fill="#5c3b00">$</text><circle cx="184" cy="78" r="34" fill="#d99a16"/><text x="184" y="85" fill="#5c3b00">$</text></g>',
+      '<path d="M24 88 C38 62 70 52 112 52 C152 52 180 64 202 82 L220 88v12H20Z" fill="#c4d0c7"/><rect x="82" y="92" width="58" height="10" rx="5" fill="#5aa7e8"/><g stroke="#bde6ff" stroke-width="4" stroke-linecap="round"><path d="M48 18v28M34 32h28M38 22l20 20M58 22L38 42M188 12v24M176 24h24M180 16l16 16M196 16l-16 16"/></g>',
+      '<path d="M22 98V54L72 22l50 32v44Z" fill="#202b24" stroke="#5b6d60" stroke-width="3"/><rect x="52" y="64" width="28" height="34" fill="#ffe9a8"/><path d="M132 92 C144 72 170 66 198 72 L220 82v14h-92Z" fill="#c4d0c7"/><path d="M142 58 C122 42 104 44 88 56" fill="none" stroke="#55e6b2" stroke-width="6" stroke-linecap="round"/><path d="M126 18 L104 48h16L112 74 L142 38h-18Z" fill="#55e6b2"/>'
+    ][n-1];
+    if(n===1)art=svgDefs("tile1")+energyCar("tile1",68,{transform:"translate(4 16) scale(.36)",port:true})+
+      '<path d="M224 18v76M224 38 C205 38 207 58 188 58" fill="none" stroke="#55e6b2" stroke-width="5" stroke-linecap="round"/>';
+    if(n===7)art=svgDefs("tile7")+energyCar("tile7",55,{transform:"translate(14 28) scale(.37)",warm:true})+
+      '<g stroke="#bde6ff" stroke-width="4" stroke-linecap="round"><path d="M42 8v26M29 21h26M33 12l18 18M51 12L33 30M198 6v22M187 17h22M190 9l16 16M206 9l-16 16"/></g>';
+    return '<svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+common+art+'</svg>';
+  }
+  function renderLearnHome(){
+    var done=LESSONS.filter(function(_,i){return learnDone[i+1]}).length;
+    $("learnApp").innerHTML='<div class="learn-home">'+
+      '<div class="learn-home-head"><div><p class="learn-kicker">EV basics · 8 scenes</p>'+
+      '<h1>Charging,<br>without jargon.</h1><p>Touch each scene. Keep the idea.</p></div>'+
+      '<div class="learn-progress" style="--done:'+done+'" aria-label="'+done+' of 8 lessons complete"><b>'+done+'/8</b></div></div>'+
+      '<div class="lesson-path">'+LESSONS.map(function(l,i){
+        return '<button class="lesson-tile" data-lesson="'+(i+1)+'">'+
+          '<span class="tile-scene"><span class="tile-no">0'+(i+1)+'</span>'+
+          (learnDone[i+1]?'<span class="tile-check" aria-label="Complete">✓</span>':"")+tileScene(i+1)+'</span>'+
+          '<span class="tile-copy"><b>'+l.title+'</b><span>'+l.tile+'</span></span></button>';
+      }).join("")+'</div></div>';
+    document.querySelectorAll("[data-lesson]").forEach(function(b){
+      b.addEventListener("click",function(){navLesson(+b.dataset.lesson)});
+    });
+  }
+
+  function hoseMode(car){
+    var dc=learnCarDC(car);
+    return {
+      l1:{name:"Level 1",kw:1.4,width:3,speed:2.4,dur:5200,label:"Wall outlet"},
+      l2:{name:"Level 2",kw:homePower(car),width:7,speed:1.35,dur:3600,label:"Your home charger"},
+      dc:{name:"DC fast",kw:dc.dc,width:13,speed:.65,dur:2300,label:"Road-trip fire hose"}
+    }[learnState.hose];
+  }
+  function tankHours(car,mode){
+    if(learnState.hose==="dc")return dcTime(learnCarDC(car),20,80,dcGamma(learnCarDC(car)));
+    return .6*car.kwh/mode.kw;
+  }
+  function lessonTank(car){
+    var m=hoseMode(car),total=tankHours(car,m),soc=learnState.tankSoc;
+    var miles=Math.round((soc-20)/100*car.range);
+    var path="M674 132 C628 132 642 192 548 182";
+    return {
+      scene:'<div class="scene scene-flex"><div class="scene-top">'+
+        '<div class="scene-readout"><small>'+esc(car.base)+' · '+esc(m.label)+'</small>'+
+        '<b id="tankPct">'+Math.round(soc)+'%</b><span id="tankMiles">+'+miles+' miles</span></div>'+
+        '<span class="scene-badge">'+(m.kw<20?m.kw.toFixed(1):Math.round(m.kw))+' kW hose</span></div>'+
+        '<div class="scene-main"><svg viewBox="0 0 760 330" role="img" aria-label="Your car battery filling through a '+esc(m.name)+' hose">'+
+        svgDefs("tank")+'<defs>'+cableDefs()+'</defs>'+
+        '<path d="M18 298H742" stroke="#435248" stroke-width="2"/><path d="M18 306H742" stroke="#222a25" stroke-width="8"/>'+
+        energyCar("tank",soc,{transform:"translate(42 62) scale(1.02)",port:true,fillId:"tankFill"})+
+        chargerSVG("tank",668,76,1.02,m.name.toUpperCase())+cableSVG(path,m.width,m.speed,false)+
+        '</svg></div>'+
+        telemetry([[car.kwh+" kWh","Tank"],[(m.kw<20?m.kw.toFixed(1):Math.round(m.kw))+" kW","Hose"],
+          [learnTime(total),"20 to 80%","tankTotal"]])+
+        '<button class="scene-action" id="tankPlay" style="bottom:104px">'+(soc>=80?"Replay":"Fill it")+'</button></div>',
+      controls:'<div class="choice-row c3" role="group" aria-label="Charging speed">'+
+        [["l1","Level 1","1.4 kW"],["l2","Level 2",fmtKW(homePower(car))+" kW"],
+         ["dc","DC fast",(car.dc||150)+" kW peak"]].map(function(x){
+          return '<button class="choice'+(learnState.hose===x[0]?" on":"")+'" data-hose="'+x[0]+'">'+x[1]+'<small>'+x[2]+'</small></button>';
+        }).join("")+'</div>',
+      bind:function(){
+        document.querySelectorAll("[data-hose]").forEach(function(b){
+          b.addEventListener("click",function(){
+            learnState.hose=b.dataset.hose; learnState.tankSoc=20; learnState.tankTime=0;
+            renderLearn(car,planNow(),true); playTank(car);
+          });
+        });
+        $("tankPlay").addEventListener("click",function(){
+          if(learnRaf){stopLearnAnimation();this.textContent="Fill it";return;}
+          if(learnState.tankSoc>=80)learnState.tankSoc=20;
+          playTank(car);
+        });
+      }
+    };
+  }
+  function playTank(car){
+    var m=hoseMode(car),total=tankHours(car,m),startSoc=learnState.tankSoc;
+    function paint(soc,elapsed){
+      learnState.tankSoc=soc;
+      if($("tankFill"))$("tankFill").setAttribute("width",(206*soc/100).toFixed(1));
+      if($("tankPct"))$("tankPct").textContent=Math.round(soc)+"%";
+      if($("tankMiles"))$("tankMiles").textContent="+"+Math.round((soc-20)/100*car.range)+
+        " miles · "+learnTime(elapsed);
+    }
+    if(reducedMotion()){paint(80,total);if($("tankPlay"))$("tankPlay").textContent="Replay";return;}
+    var t0=null,from=(startSoc-20)/60;
+    if($("tankPlay"))$("tankPlay").textContent="Pause";
     function step(t){
       if(t0===null)t0=t;
-      var x=Math.min(1,(t-t0)/dur);
-      /* DC visibly eases off near the top; home AC is a steady hose. */
-      var y=kw>20?1-Math.pow(1-x,2.1):x;
-      learnSim.soc=10+70*y;
-      $("simClock").textContent=(x>=1?"80% in ":"Filling · ")+
-        simTimeText(total*x)+(x>=1?" · time compressed":" of "+simTimeText(total));
-      paintSim();
-      if(x<1)learnSim.raf=requestAnimationFrame(step);
-      else{learnSim.raf=null;$("simPlay").textContent="Fill it again";}
+      var x=Math.min(1,from+(t-t0)/m.dur);
+      var y=learnState.hose==="dc"?1-Math.pow(1-x,1.65):x;
+      paint(20+60*y,total*x);
+      if(x<1)learnRaf=requestAnimationFrame(step);
+      else{learnRaf=null;if($("tankPlay"))$("tankPlay").textContent="Replay";}
     }
-    learnSim.raf=requestAnimationFrame(step);
-  });
-  /* Port locator. Only families whose port side is well documented
-     get a pin, and it is labeled approximate: trim and year can move
-     a door, and the profile cannot show which side you are on. */
-  var PORTS={
-    "Tesla":["rear","rear, driver side"],
-    "Rivian":["front","front, driver side"],
-    "Ford":["front","front, driver side"],
-    "Lucid":["front","front, driver side"],
-    "Cadillac|Optiq":["front","front, driver side"],
-    "Cadillac|Lyriq":["front","front, driver side"],
-    "Cadillac|Vistiq":["front","front, driver side"],
-    "Chevrolet|Equinox":["front","front, driver side"],
-    "Chevrolet|Blazer":["front","front, driver side"],
-    "Chevrolet|Bolt EV":["front","front, driver side"],
-    "Chevrolet|Bolt EUV":["front","front, driver side"],
-    "Honda|Prologue":["front","front, driver side"],
-    "Acura|ZDX":["front","front, driver side"],
-    "Hyundai|Ioniq 5":["rear","rear, passenger side"],
-    "Hyundai|Ioniq 6":["rear","rear, passenger side"],
-    "Kia|EV6":["rear","rear, passenger side"],
-    "Kia|EV9":["rear","rear, passenger side"],
-    "Volkswagen|ID.4":["rear","rear, passenger side"],
-    "BMW|i4":["rear","rear, passenger side"],
-    "BMW|iX":["rear","rear, passenger side"],
-    "Nissan|Leaf":["nose","in the nose, under a flap"]
-  };
-  function renderPort(car){
-    var p=PORTS[car.make+"|"+car.base]||PORTS[car.make];
-    if(car.base==="Leaf"&&car.year>=2026)p=null;
-    var x=p?(p[0]==="rear"?15:p[0]==="nose"?93:84):0;
-    $("portLocator").innerHTML=
-      '<div class="panel"><div class="panel-head"><span class="ph-t">Your port · '+esc(car.base)+'</span>'+
-      '<span class="ph-q">profile · front is right</span></div>'+
-      '<div class="panel-body"><div class="port-stage" style="margin-top:0">'+chiclet(segmentOf(car))+
-      (p?'<span class="port-pin" style="left:'+x+'%;top:52%" aria-hidden="true"></span>':"")+'</div>'+
-      '<p class="port-cap">'+(p
-        ? '<b>'+esc(p[1][0].toUpperCase()+p[1].slice(1))+'.</b><span>Back in or nose in to match the cable.</span><span class="prov est">Approximate</span>'
-        : '<b>Position varies on this one.</b><span>Look for the door flap, or check the manual before you park.</span>')+
-      '</p></div></div>';
+    learnRaf=requestAnimationFrame(step);
   }
-  function renderLearn(car,now){
-    if(!learnSim.tankTouched)$("simTank").value=Math.max(35,Math.min(210,Math.round(car.kwh)));
-    updateSim(); renderPort(car);
-    var prices=planPrices(st.plan,now),cheap=prices[0],dear=prices[prices.length-1];
-    var rate=cheap.cents/100,rival=st.rival;
-    var mpg=rival.id==="custom"?+$("customMpg").value:rival.mpg;
-    var gas=Math.max(.5,+$("gasPrice").value||GAS[rival.fuel]);
-    $("learnEvName").textContent=car.base+" · "+cheap.label.toLowerCase();
-    $("learnEv100").textContent=money(car.combE*rate);
-    $("learnEvCpm").textContent=cents(car.combE/100*rate)+"/mi";
-    $("learnGasName").textContent=rival.short+" · "+mpg+" mpg";
-    $("learnGas100").textContent=money(100/mpg*gas);
-    $("learnGasCpm").textContent=cents(gas/mpg)+"/mi · "+money(gas)+"/gal";
-    var homeH=.7*car.wall/homePower(car);
-    $("learnFillText").innerHTML="<b>"+esc(car.base)+" 10–80%:</b> "+fmtDur(homeH)+
-      " · <b>"+money(.7*car.wall*rate)+"</b> home · <b>"+money(.7*car.range/mpg*gas)+"</b> gas";
-    var mid=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
-    $("learnDayStrip").innerHTML=Array.from({length:24},function(_,h){
-      var per=periodAt(st.plan,new Date(mid.getTime()+h*3600000));
-      return '<span class="'+per.kind+'" title="'+fmtHour(h)+' · '+esc(per.label)+'"></span>';
+
+  function dcMilesIn(car,minutes){
+    var c=learnCarDC(car),soc=20,left=minutes/60;
+    while(left>0&&soc<100){
+      var dt=Math.min(left,(c.kwh/100)/dcPower(c,soc+.5));
+      soc+=dt*dcPower(c,soc+.5)/c.kwh*100; left-=dt;
+    }
+    return Math.max(0,(Math.min(100,soc)-20)/100*car.range);
+  }
+  function lessonRace(car){
+    var rows=[
+      {id:"l1",name:"Level 1",where:"Any outlet",miles:1.4*.5/(car.combE/100)},
+      {id:"l2",name:"Level 2",where:"Home · work",miles:homePower(car)*.5/(car.combE/100)},
+      {id:"dc",name:"DC fast",where:"Road trip",miles:dcMilesIn(car,30)}
+    ],max=Math.max.apply(null,rows.map(function(r){return r.miles}));
+    return {
+      scene:'<div class="scene race-scene"><div class="race-clock" id="raceClock">SAME CAR · SAME 30 MINUTES</div>'+
+        rows.map(function(r){
+          return '<div class="race-lane"><div class="race-name"><b>'+r.name+'</b><span>'+r.where+'</span></div>'+
+            '<div class="race-track"><i class="race-fill" data-race-fill="'+r.id+'"></i>'+
+            '<span class="race-car" data-race-car="'+r.id+'">'+chiclet(segmentOf(car))+'</span></div>'+
+            '<div class="race-miles"><span data-race-miles="'+r.id+'">0</span><small>miles</small></div></div>';
+        }).join("")+
+        '<button class="scene-action" id="racePlay">Start race</button></div>',
+      controls:"",
+      bind:function(){
+        function paint(x){
+          learnState.race=x;
+          rows.forEach(function(r){
+            var pct=r.miles/max*100*x;
+            document.querySelector('[data-race-fill="'+r.id+'"]').style.width=pct+"%";
+            document.querySelector('[data-race-car="'+r.id+'"]').style.left=
+              "calc("+pct+"% - "+(4+pct*.54)+"px)";
+            document.querySelector('[data-race-miles="'+r.id+'"]').textContent=Math.round(r.miles*x);
+          });
+          $("raceClock").textContent=Math.round(30*x)+" OF 30 MINUTES · FROM 20%";
+        }
+        paint(learnState.race||0);
+        $("racePlay").addEventListener("click",function(){
+          stopLearnAnimation();
+          if(reducedMotion()){paint(1);this.textContent="Race again";return;}
+          var t0=null,btn=this; btn.textContent="Racing…";
+          function step(t){
+            if(t0===null)t0=t;
+            var x=Math.min(1,(t-t0)/2700);
+            paint(1-Math.pow(1-x,1.35));
+            if(x<1)learnRaf=requestAnimationFrame(step);
+            else{learnRaf=null;btn.textContent="Race again";}
+          }
+          learnRaf=requestAnimationFrame(step);
+        });
+      }
+    };
+  }
+
+  function plugFace(type){
+    if(type==="nacs")return '<svg viewBox="0 0 160 130" aria-hidden="true">'+
+      '<rect x="52" y="8" width="56" height="114" rx="28" fill="#0a100c" stroke="#c7d2c9" stroke-width="4"/>'+
+      '<circle cx="68" cy="38" r="10" fill="#35c79a"/><circle cx="92" cy="38" r="10" fill="#35c79a"/>'+
+      '<circle cx="80" cy="70" r="6" fill="#c7d2c9"/><circle cx="64" cy="100" r="5" fill="#5aa7e8"/><circle cx="96" cy="100" r="5" fill="#5aa7e8"/></svg>';
+    if(type==="j1772")return '<svg viewBox="0 0 160 130" aria-hidden="true">'+
+      '<path d="M68 24V8h24v16" fill="none" stroke="#c7d2c9" stroke-width="5"/>'+
+      '<circle cx="80" cy="72" r="50" fill="#0a100c" stroke="#c7d2c9" stroke-width="4"/>'+
+      '<circle cx="58" cy="52" r="9" fill="#35c79a"/><circle cx="102" cy="52" r="9" fill="#35c79a"/>'+
+      '<circle cx="42" cy="78" r="5" fill="#5aa7e8"/><circle cx="118" cy="78" r="5" fill="#5aa7e8"/><circle cx="80" cy="98" r="8" fill="#c7d2c9"/></svg>';
+    return '<svg viewBox="0 0 160 130" aria-hidden="true">'+
+      '<circle cx="80" cy="48" r="40" fill="#0a100c" stroke="#c7d2c9" stroke-width="4"/>'+
+      '<circle cx="63" cy="36" r="7" fill="#35c79a"/><circle cx="97" cy="36" r="7" fill="#35c79a"/>'+
+      '<circle cx="50" cy="58" r="4" fill="#5aa7e8"/><circle cx="110" cy="58" r="4" fill="#5aa7e8"/><circle cx="80" cy="68" r="6" fill="#c7d2c9"/>'+
+      '<rect x="34" y="86" width="92" height="38" rx="19" fill="#0a100c" stroke="#c7d2c9" stroke-width="4"/>'+
+      '<circle cx="60" cy="105" r="10" fill="#f0a22e"/><circle cx="100" cy="105" r="10" fill="#f0a22e"/></svg>';
+  }
+  function plugResult(){
+    var a=learnState.plug,b=learnState.port;
+    if(!b)return {cls:"",text:"Now tap the port on the car.",chain:""};
+    if(a===b)return {cls:"good",text:"Direct fit. Click, check the light, walk away.",chain:a.toUpperCase()+" → CAR"};
+    if(a==="j1772"&&b==="ccs")return {cls:"good",text:"Direct fit for home AC. The two DC pins rest.",chain:"J1772 → CCS"};
+    if(a==="ccs"&&b==="j1772")return {cls:"bad",text:"No. A CCS fast plug cannot shrink into J1772.",chain:"STOP"};
+    if((a==="nacs"&&b==="ccs")||(a==="ccs"&&b==="nacs"))
+      return {cls:"good",text:"Works with an approved DC-rated adapter.",chain:a.toUpperCase()+" → ADAPTER → "+b.toUpperCase()};
+    return {cls:"good",text:"Works at home with an AC adapter. Never on DC fast.",chain:a.toUpperCase()+" → AC → "+b.toUpperCase()};
+  }
+  function lessonPlugs(car){
+    var types=[["nacs","NACS"],["j1772","J1772"],["ccs","CCS"]],r=plugResult();
+    function row(kind,selected){
+      return '<div class="plug-row">'+types.map(function(x){
+        var cls=selected===x[0]?(kind==="port"&&r.cls?r.cls:"on"):"";
+        return '<button class="plug-choice '+cls+'" data-'+kind+'="'+x[0]+'" aria-pressed="'+(selected===x[0])+'">'+
+          plugFace(x[0])+'<b>'+x[1]+'</b></button>';
+      }).join("")+'</div>';
+    }
+    return {
+      scene:'<div class="scene plug-scene"><div class="plug-label">1 · Charger plug</div>'+row("plug",learnState.plug)+
+        '<div class="plug-label">2 · Car port</div>'+row("port",learnState.port)+
+        '<div class="plug-feedback" aria-live="polite"><span>'+r.text+'</span>'+
+        (r.chain?'<span class="chain-mini">'+r.chain+'</span>':"")+'</div></div>',
+      controls:"",
+      bind:function(){
+        document.querySelectorAll("[data-plug]").forEach(function(b){
+          b.addEventListener("click",function(){
+            learnState.plug=b.dataset.plug; learnState.port=""; renderLearn(car,planNow(),true);
+          });
+        });
+        document.querySelectorAll("[data-port]").forEach(function(b){
+          b.addEventListener("click",function(){
+            learnState.port=b.dataset.port; renderLearn(car,planNow(),true);
+          });
+        });
+      }
+    };
+  }
+
+  function lessonCurve(car){
+    var c=learnCarDC(car),soc=learnState.curveSoc;
+    var W=760,H=340,L=58,R=28,T=28,B=48,ymax=Math.ceil(c.dc/50)*50;
+    function X(s){return L+(W-L-R)*s/100}
+    function Y(p){return T+(H-T-B)*(1-p/ymax)}
+    var d="",area="";
+    for(var s=0;s<=100;s+=2){
+      d+=(s?"L":"M")+X(s).toFixed(1)+" "+Y(dcPower(c,s)).toFixed(1)+" ";
+    }
+    area=d+"L"+X(100)+" "+Y(0)+" L"+X(0)+" "+Y(0)+" Z";
+    var grid=[0,20,40,60,80,100].map(function(s){
+      return '<path d="M'+X(s)+' '+T+'V'+Y(0)+'" stroke="rgb(255 255 255 / .09)"/>'+
+        '<text x="'+X(s)+'" y="'+(H-16)+'" text-anchor="middle" fill="#a9bbae" font-size="13" font-weight="700">'+s+'%</text>';
     }).join("");
-    $("learnRateText").innerHTML=dear.cents>cheap.cents+.05
-      ? cents(cheap.cents/100)+"/kWh cheap · "+cents(dear.cents/100)+" peak"
-      : "Flat today · "+cents(cheap.cents/100)+"/kWh";
+    return {
+      scene:'<div class="scene scene-flex"><div class="scene-top">'+
+        '<div class="scene-readout"><small>'+esc(car.base)+' DC fast</small><b id="curveLessonKw">—</b>'+
+        '<span id="curveLessonState">—</span></div><span class="scene-badge" id="curveLessonSoc">'+soc+'%</span></div>'+
+        '<div class="scene-main"><svg viewBox="0 0 760 340" role="img" aria-label="DC charging curve with a movable battery point">'+
+        '<defs><linearGradient id="curve-fill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#35c79a" stop-opacity=".42"/><stop offset="1" stop-color="#35c79a" stop-opacity="0"/></linearGradient></defs>'+
+        grid+'<path d="'+area+'" fill="url(#curve-fill)"/>'+
+        '<path d="M'+X(80)+' '+T+'V'+Y(0)+'" stroke="#f0a22e" stroke-width="3" stroke-dasharray="7 7"/>'+
+        '<text x="'+(X(80)-8)+'" y="24" text-anchor="end" fill="#ffc15c" font-family="IBM Plex Mono" font-size="11" letter-spacing="1.5">UNPLUG</text>'+
+        '<path d="'+d+'" fill="none" stroke="#55e6b2" stroke-width="7" stroke-linecap="round"/>'+
+        '<circle id="curveLessonPoint" r="13" fill="#fff" stroke="#35c79a" stroke-width="6"/></svg></div>'+
+        '<div class="hose-meter"><span>Hose</span><i class="hose-line" id="curveHose"></i><span id="curveHoseLabel">Wide</span></div>'+
+        telemetry([["—","To 80%","curveTo80"],["—","80 to 100%","curveLast"],[c.dc+" kW","Peak"]])+'</div>',
+      controls:'<div class="lesson-slider"><div class="lesson-slider-head"><span>Battery</span><b id="curveSliderOut">'+soc+'%</b></div>'+
+        '<input type="range" id="curveLessonSlider" min="10" max="100" step="1" value="'+soc+'" aria-label="Battery percent"></div>',
+      bind:function(){
+        function update(){
+          var s=learnState.curveSoc,p=dcPower(c,s),pt=$("curveLessonPoint");
+          pt.setAttribute("cx",X(s)); pt.setAttribute("cy",Y(p));
+          $("curveLessonKw").textContent=Math.round(p)+" kW";
+          $("curveLessonSoc").textContent=s+"%";
+          $("curveSliderOut").textContent=s+"%";
+          $("curveLessonState").textContent=s<35?"Empty glass. Full blast.":s<70?"Still flowing fast.":
+            s<80?"Filling up. Easing off.":s===80?"The road-trip moment.":"Near the top. A trickle.";
+          $("curveHose").style.height=(3+13*p/c.dc).toFixed(1)+"px";
+          $("curveHoseLabel").textContent=p/c.dc>.65?"Wide":p/c.dc>.32?"Narrowing":"Trickle";
+          $("curveTo80").textContent=s>=80?"Done":Math.round(dcTime(c,s,80,dcGamma(c))*60)+" min";
+          $("curveLast").textContent=Math.round(dcTime(c,80,100,dcGamma(c))*60)+" min";
+          paint($("curveLessonSlider"));
+        }
+        $("curveLessonSlider").addEventListener("input",function(){
+          learnState.curveSoc=+this.value; update();
+        });
+        update();
+      }
+    };
+  }
+
+  function houseSVG(id,opts){
+    opts=opts||{};
+    return '<g transform="'+(opts.transform||"")+'">'+
+      '<ellipse cx="150" cy="252" rx="150" ry="10" fill="#000" opacity=".38"/>'+
+      '<path d="M34 248V126L150 48l116 78v122Z" fill="#202b24" stroke="#5b6d60" stroke-width="3"/>'+
+      '<path d="M18 132L150 38l132 94" fill="none" stroke="#c4d0c7" stroke-width="12" stroke-linecap="round"/>'+
+      '<rect x="126" y="166" width="50" height="82" rx="6" fill="#111713" stroke="#435248" stroke-width="2"/>'+
+      '<circle cx="166" cy="208" r="4" fill="#ffe9a8"/>'+
+      '<g fill="'+(opts.lights===false?"#26312a":"#ffe9a8")+'" '+(opts.lights===false?"":'filter="url(#'+id+'-glow)"')+'>'+
+      '<rect x="58" y="140" width="42" height="42" rx="5"/><rect x="202" y="140" width="42" height="42" rx="5"/>'+
+      '<rect x="128" y="88" width="44" height="36" rx="5"/></g>'+
+      '<g stroke="#202b24" stroke-width="4"><path d="M79 140v42M58 161h42M223 140v42M202 161h42M150 88v36M128 106h44"/></g>'+
+      '</g>';
+  }
+  function lessonNight(car,now){
+    var base=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate(),17));
+    var hours=[]; for(var h=17;h<=30;h++)hours.push(h);
+    var prices=hours.map(function(h){return periodAt(st.plan,new Date(base.getTime()+(h-17)*3600000))});
+    var max=Math.max.apply(null,prices.map(function(p){return p.cents}));
+    var path="M300 214 C336 214 344 184 382 178";
+    return {
+      scene:'<div class="scene scene-flex"><div class="scene-top">'+
+        '<div class="scene-readout"><small>'+esc(planTitle(planOf(st.plan)))+'</small><b id="nightCost">—</b>'+
+        '<span id="nightDone">—</span></div><span class="scene-badge" id="nightRate">—</span></div>'+
+        '<div class="scene-main"><svg viewBox="0 0 760 330" role="img" aria-label="Car charging beside a house overnight">'+
+        svgDefs("night")+'<defs>'+cableDefs()+'</defs>'+
+        '<circle cx="682" cy="48" r="30" fill="#ffe9a8"/><circle cx="664" cy="40" r="29" fill="#142019"/>'+
+        '<g fill="#dff8ec"><circle cx="70" cy="34" r="2.5"/><circle cx="190" cy="22" r="2"/><circle cx="330" cy="42" r="2.5"/><circle cx="520" cy="24" r="2"/><circle cx="610" cy="72" r="2"/></g>'+
+        houseSVG("night",{transform:"translate(8 34) scale(.96)"})+
+        energyCar("night",80,{transform:"translate(740 92) scale(-.72 .72)",port:true})+
+        cableSVG(path,6,1.5,false)+
+        '<path d="M14 300H746" stroke="#435248" stroke-width="2"/></svg></div>'+
+        '<div class="night-timeline" style="position:relative;left:auto;right:auto;bottom:auto">'+
+        '<div class="night-bars">'+prices.map(function(p,i){
+          return '<i data-night-bar="'+hours[i]+'" class="'+p.kind+'" style="height:'+(14+28*p.cents/max).toFixed(0)+'px" title="'+fmtHour(hours[i]%24)+' · '+esc(p.label)+'"></i>';
+        }).join("")+'</div><div class="night-labels"><span>5 PM</span><span>9 PM</span><span>1 AM</span><span>6 AM</span></div></div></div>',
+      controls:'<div class="lesson-slider"><div class="lesson-slider-head"><span>Plug in</span><b id="nightOut">—</b></div>'+
+        '<input type="range" id="nightSlider" min="17" max="30" step="1" value="'+learnState.nightHour+'" aria-label="Plug-in hour"></div>',
+      bind:function(){
+        function update(){
+          var h=learnState.nightHour,start=new Date(base.getTime()+(h-17)*3600000);
+          var s=session(st.plan,start,30,80,car),p=periodAt(st.plan,start);
+          $("nightCost").textContent=money(s.cost);
+          $("nightDone").textContent="30–80% · done "+fmtTime(s.end);
+          $("nightRate").textContent=p.label+" · "+cents(p.cents/100);
+          $("nightOut").textContent=fmtHour(h%24);
+          document.querySelectorAll("[data-night-bar]").forEach(function(b){
+            b.classList.toggle("selected",+b.dataset.nightBar===h);
+          });
+          paint($("nightSlider"));
+        }
+        $("nightSlider").addEventListener("input",function(){
+          learnState.nightHour=+this.value; update();
+        });
+        update();
+      }
+    };
+  }
+
+  function lessonMoney(car,now){
+    var prices=planPrices(st.plan,now),cheap=prices[0],dear=prices[prices.length-1];
+    var p=learnState.money==="peak"?dear:cheap,rate=p.cents/100;
+    var rival=st.rival,mpg=rival.id==="custom"?+$("customMpg").value:rival.mpg;
+    var gas=Math.max(.5,+$("gasPrice").value||GAS[rival.fuel]);
+    var ev=car.combE*rate,ice=100/mpg*gas;
+    function coins(v){
+      var n=Math.max(1,Math.min(30,Math.round(v))),h="";
+      for(var i=0;i<n;i++)h+='<i class="coin" style="animation-delay:'+(i*28)+'ms">$</i>';
+      return h;
+    }
+    return {
+      scene:'<div class="scene money-scene">'+
+        '<div class="money-side ev"><small>'+esc(car.base)+' · '+esc(p.label)+'</small><b>'+money(ev)+'</b>'+
+        '<span>'+cents(car.combE/100*rate)+' per mile</span><div class="coin-field">'+coins(ev)+'</div></div>'+
+        '<div class="money-side"><small>'+esc(rival.short)+' · '+mpg+' mpg</small><b>'+money(ice)+'</b>'+
+        '<span>'+cents(gas/mpg)+' per mile</span><div class="coin-field">'+coins(ice)+'</div></div></div>',
+      controls:'<div class="choice-row c2">'+
+        '<button class="choice'+(learnState.money==="cheap"?" on":"")+'" data-money="cheap">Cheap hour<small>'+cents(cheap.cents/100)+'/kWh</small></button>'+
+        '<button class="choice'+(learnState.money==="peak"?" on":"")+'" data-money="peak">Expensive hour<small>'+cents(dear.cents/100)+'/kWh</small></button></div>',
+      bind:function(){
+        document.querySelectorAll("[data-money]").forEach(function(b){
+          b.addEventListener("click",function(){
+            learnState.money=b.dataset.money; renderLearn(car,planNow(),true);
+          });
+        });
+      }
+    };
+  }
+
+  function lessonCold(car){
+    var temp=learnState.coldTemp;
+    var snow="";
+    for(var i=0;i<34;i++)snow+='<circle cx="'+((i*83)%740+10)+'" cy="'+((i*47)%250+12)+'" r="'+(2+i%3)+'" fill="#dff3ff" opacity="'+(.45+(i%4)*.13)+'"/>';
+    return {
+      scene:'<div class="scene scene-flex"><div class="scene-top">'+
+        '<div class="scene-readout"><small>'+esc(car.base)+' full battery</small><b id="coldRange">—</b>'+
+        '<span id="coldState">—</span></div><span class="scene-badge" id="coldBadge">'+temp+'°F</span></div>'+
+        '<div class="scene-main"><svg viewBox="0 0 760 330" role="img" aria-label="Car range changing with outside temperature">'+
+        svgDefs("cold")+'<defs>'+cableDefs()+'</defs>'+
+        '<g id="coldSun"><circle cx="680" cy="54" r="34" fill="#ffd36b" filter="url(#cold-glow)"/></g>'+
+        '<g id="coldSnow">'+snow+'</g>'+
+        '<path d="M14 298H746" stroke="#5b6d60" stroke-width="3"/><path d="M14 306H746" stroke="#dff3ff" stroke-width="7" opacity=".55"/>'+
+        energyCar("cold",100,{transform:"translate(72 62) scale(1.04)",port:true,warm:learnState.preheat})+
+        chargerSVG("cold",678,82,.94,"HOME")+
+        cableSVG("M682 138 C650 138 646 190 588 184",6,1.5,false)+'</svg></div>'+
+        '<div class="cold-meter" style="position:relative;left:auto;right:auto;bottom:auto"><div class="cold-track"><i id="coldFill"></i></div></div>'+
+        telemetry([[car.range+" mi","EPA"],["—","Today","coldToday"],[learnState.preheat?"Warm":"Cold","Cabin"]])+'</div>',
+      controls:'<div class="lesson-slider"><div class="lesson-slider-head"><span>Outside</span><b id="coldOut">'+temp+'°F</b></div>'+
+        '<input type="range" id="coldSlider" min="0" max="80" step="1" value="'+temp+'" aria-label="Outside temperature"></div>'+
+        '<div class="choice-row c2" style="margin-top:8px">'+
+        '<button class="choice'+(learnState.preheat?" on":"")+'" data-preheat="1">Preheat plugged in</button>'+
+        '<button class="choice'+(!learnState.preheat?" on":"")+'" data-preheat="0">Heat from battery</button></div>',
+      bind:function(){
+        function update(){
+          var t=learnState.coldTemp,f=rangeFactor(t),miles=Math.round(car.range*f);
+          $("coldRange").textContent=miles+" mi";
+          $("coldToday").textContent=miles+" mi";
+          $("coldBadge").textContent=t+"°F";
+          $("coldOut").textContent=t+"°F";
+          $("coldFill").style.width=(f*100)+"%";
+          $("coldSnow").style.opacity=t<45?String(Math.min(1,(45-t)/30)):"0";
+          $("coldSun").style.opacity=t>42?String(Math.min(1,(t-42)/24)):"0";
+          $("coldState").textContent=learnState.preheat?
+            "House pays for the warm cabin.":"Battery pays for heat too.";
+          paint($("coldSlider"),"#5aa7e8");
+        }
+        $("coldSlider").addEventListener("input",function(){
+          learnState.coldTemp=+this.value; update();
+        });
+        document.querySelectorAll("[data-preheat]").forEach(function(b){
+          b.addEventListener("click",function(){
+            learnState.preheat=b.dataset.preheat==="1"; renderLearn(car,planNow(),true);
+          });
+        });
+        update();
+      }
+    };
+  }
+
+  function lessonBlackout(car){
+    var usable=.6*car.kwh*.9,load=learnState.load,hours=usable/load;
+    var path="M382 178 C344 184 336 214 300 214";
+    return {
+      scene:'<div class="scene scene-flex"><div class="scene-top">'+
+        '<div class="scene-readout"><small>Compatible EV · 80 to 20%</small><b>'+learnTime(hours)+'</b>'+
+        '<span>'+usable.toFixed(0)+' kWh for the house</span></div><span class="scene-badge">'+load+' kW load</span></div>'+
+        '<div class="scene-main"><svg viewBox="0 0 760 330" role="img" aria-label="Energy flowing from a car into a lit house">'+
+        svgDefs("v2h")+'<defs>'+cableDefs()+'</defs>'+
+        '<g fill="#dff8ec"><circle cx="80" cy="30" r="2.5"/><circle cx="260" cy="20" r="2"/><circle cx="520" cy="34" r="2.5"/><circle cx="700" cy="24" r="2"/></g>'+
+        houseSVG("v2h",{transform:"translate(8 34) scale(.96)"})+
+        energyCar("v2h",80,{transform:"translate(740 92) scale(-.72 .72)",port:true})+
+        cableSVG(path,8,.9,false)+
+        '<path d="M382 72 L356 112h20L364 148 L404 98h-22Z" fill="#55e6b2" filter="url(#v2h-glow)"/>'+
+        '<path d="M14 300H746" stroke="#435248" stroke-width="2"/></svg></div>'+
+        telemetry([[car.kwh+" kWh","Car battery"],["20%","Kept to drive"],[load+" kW","House load"]])+'</div>',
+      controls:'<div class="choice-row c3">'+
+        [[1,"Essentials","1 kW"],[2,"Normal","2 kW"],[4,"Heavy","4 kW"]].map(function(x){
+          return '<button class="choice'+(load===x[0]?" on":"")+'" data-load="'+x[0]+'">'+x[1]+'<small>'+x[2]+'</small></button>';
+        }).join("")+'</div>',
+      bind:function(){
+        document.querySelectorAll("[data-load]").forEach(function(b){
+          b.addEventListener("click",function(){
+            learnState.load=+b.dataset.load; renderLearn(car,planNow(),true);
+          });
+        });
+      }
+    };
+  }
+
+  var PORTS={
+    "Tesla":"rear, driver side","Rivian":"front, driver side","Ford":"front, driver side",
+    "Lucid":"front, driver side","Cadillac|Optiq":"front, driver side",
+    "Cadillac|Lyriq":"front, driver side","Cadillac|Vistiq":"front, driver side",
+    "Chevrolet|Equinox":"front, driver side","Chevrolet|Blazer":"front, driver side",
+    "Honda|Prologue":"front, driver side","Hyundai|Ioniq 5":"rear, passenger side",
+    "Kia|EV6":"rear, passenger side","Kia|EV9":"rear, passenger side",
+    "Volkswagen|ID.4":"rear, passenger side"
+  };
+  function lessonMore(n,car){
+    var port=PORTS[car.make+"|"+car.base]||PORTS[car.make];
+    return [
+      '<p><b>kWh are gallons. kW are gallons per minute.</b> Volts are pressure, amps are flow, and volts × amps ÷ 1,000 = kW.</p><p>The wall box is a smart hose. The car’s onboard charger is the funnel, so a 19.2 kW box cannot push an 11.5 kW car faster. DC fast bypasses that funnel.</p><p><b>Torque</b> is the instant shove. <b>Power</b> is torque kept up at speed; 1 kW is about 1.34 hp.</p>',
+      '<p><b>Level 1</b> is the outlet already in the wall. <b>Level 2</b> is the everyday answer. <b>DC fast</b> is the road-trip stop, whatever people call it.</p><p>The station number is a ceiling. Your car, battery temperature and state of charge decide the real speed.</p>',
+      '<p><b>Big pins move energy. Small pins talk</b> and prove the plug is seated. NACS uses one slim face for AC and DC; CCS adds two fat DC pins under J1772.</p><p>'+(port?'Your '+esc(car.base)+' port is approximately <b>'+port+'</b>.':'Port position varies on this car; check before parking.')+' Open, inspect, align, seat until it clicks.</p><p>Blinking green usually means charging, solid green done, amber waiting or reduced, red fault. Your manual wins. Only use approved DC adapters.</p>',
+      '<p>A battery protects itself near full, just as you ease off near the top of a glass.</p><p><b>800 V cars</b> can move roughly double the power of 400 V cars at the same current, if the station can supply it. At home, the house hose is small either way.</p><p>Daily 20–90% is plenty for most people; follow your car’s own limit.</p>',
+      '<p><b>Peak</b> is electrical rush hour. Off-peak is the empty road. Scheduling in the car or charger app beats remembering at midnight.</p><p>Set a departure time when the car offers one: it can finish late, warm the cabin and still avoid the expensive hours.</p>',
+      '<p>Electric cost uses EPA wall consumption, losses included, at your selected plan. Gas uses the Compare car and price.</p><p>Fuel only. A bigger battery does not make a mile cheaper; efficiency and the hour you charge do.</p>',
+      '<p>Cold batteries release energy reluctantly and cabin heat takes real kWh. The range factors here come from Recurrent’s large U.S. EV study.</p><p>Precondition on the plug, keep tires inflated, and plan winter road trips around shorter legs.</p>',
+      '<p>Vehicle-to-home needs a compatible car, bidirectional charger and transfer hardware that safely islands the house. Never backfeed with an extension cord.</p><p>This estimate keeps 20% in the car and allows 10% conversion loss. Furnace fans, fridge and lights are one story; central air is another.</p>'
+    ][n-1];
+  }
+  function renderLesson(car,now){
+    var n=learnLesson,l=LESSONS[n-1];
+    var view=[lessonTank,lessonRace,lessonPlugs,lessonCurve,
+      function(c){return lessonNight(c,now)},function(c){return lessonMoney(c,now)},
+      lessonCold,lessonBlackout][n-1](car);
+    $("learnApp").innerHTML='<div class="lesson">'+
+      '<div class="lesson-top"><button class="lesson-back" id="lessonHome" aria-label="All lessons">'+
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>Lessons</button>'+
+      lessonDots(n)+'</div>'+
+      '<div class="lesson-copy"><p class="learn-kicker">Lesson '+n+' of 8</p><h1>'+l.title+'</h1><p>'+l.sub+'</p></div>'+
+      view.scene+
+      (view.controls?'<div class="lesson-controls">'+view.controls+'</div>':"")+
+      '<div class="lesson-foot"><div class="take-chip"><i></i><span>'+l.take+'</span></div>'+
+      '<button class="more-btn" id="lessonMore">More</button>'+
+      '<button class="next-btn" id="lessonNext">'+(n===8?"Finish":"Next")+' ›</button></div>'+
+      (learnState.more?'<div class="more-sheet" role="dialog" aria-label="More about '+esc(l.title)+'">'+
+        '<button class="more-close" id="moreClose" aria-label="Close more">✕</button><h2>'+l.title+'</h2>'+
+        lessonMore(n,car)+'</div>':"")+
+      '</div>';
+    view.bind();
+    $("lessonHome").addEventListener("click",function(){navLesson(0)});
+    $("lessonMore").addEventListener("click",function(){
+      learnState.more=true; renderLearn(car,planNow(),true);
+    });
+    if($("moreClose"))$("moreClose").addEventListener("click",function(){
+      learnState.more=false; renderLearn(car,planNow(),true);
+    });
+    $("lessonNext").addEventListener("click",function(){
+      learnDone[n]=true;
+      try{localStorage.setItem("ev-charging-lessons",JSON.stringify(learnDone))}catch(e){}
+      learnState.more=false;
+      navLesson(n===8?0:n+1);
+    });
+  }
+  function renderLearn(car,now,force){
+    var sig=[learnLesson,car.i,st.plan,st.charger,st.amps,st.rival.id,
+      $("gasPrice").value,$("customMpg").value,now.getUTCFullYear(),now.getUTCMonth(),
+      now.getUTCDate(),Object.keys(learnDone).sort().join(",")].join("|");
+    if(!force&&sig===learnSignature&&$("learnApp").innerHTML)return;
+    learnSignature=sig;
+    stopLearnAnimation();
+    if(learnLesson)renderLesson(car,now); else renderLearnHome();
   }
   document.querySelectorAll("[data-learn]").forEach(function(b){
     b.addEventListener("click",function(){navLearn(b.dataset.learn)});
@@ -3633,9 +4282,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      which sheets are open, so Android Back, the scrim and Escape all
      walk the same stack instead of disagreeing with history. */
   function openSheet(id){$("scrim").classList.add("on");$(id).classList.add("on")}
-  function closeSheets(){$("scrim").classList.remove("on");document.querySelectorAll(".sheet").forEach(function(x){x.classList.remove("on")})}
+  function closeSheets(){
+    $("scrim").classList.remove("on");
+    document.querySelectorAll(".sheet").forEach(function(x){x.classList.remove("on")});
+    $("filterPanel").hidden=true; $("filterScrim").hidden=true;
+    $("filterToggle").setAttribute("aria-expanded","false"); filterDraft=null;
+  }
   $("scrim").addEventListener("click",function(){navCloseTop()});
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")navCloseTop()});
+  document.addEventListener("keydown",function(e){
+    if(e.key!=="Escape")return;
+    if(!$("filterPanel").hidden)navBack(); else navCloseTop();
+  });
 
   var brands=[];CARS.forEach(function(c){if(brands.indexOf(c.make)<0)brands.push(c.make)});
   brands.sort();
@@ -3661,7 +4318,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
   /* No sticker prices exist in the EPA data, so none are invented:
      cost per mile is the price sort, at the rate in effect now. */
-  var SORTS=[["brand","Brand"],["range","Range"],["cost","Cost/mi"],["battery","Battery"],
+  var SORTS=[["brand","Default"],["range","Range"],["cost","Cost/mi"],["battery","Battery"],
              ["dc","DC speed"],["speed","Charge speed"],["name","Name"]];
   var DETAIL_ICONS={
     clean:'<svg width="22" height="15" viewBox="0 0 22 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 4h9M2 11h18"/></svg>',
@@ -3673,6 +4330,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* What the user opened stays open across detail and sort changes,
      and the last group opened is the one Selected shows text for. */
   var pickOpen={groups:{},models:{},segs:{}},pickFocus={kind:"",key:""},pickQuery=null;
+  var PICK_LEVELS=["types","brands","models","years","trims"];
+  var PICK_LABELS={types:"Type",brands:"Brand",models:"Model",years:"Year",trims:"Trim"};
+  var pickLevel="types",pickBrand="",pickModel="",pickYear=0,pickYearFilter="",filterDraft=null;
   function groupKey(g){return g.make+"|"+g.seg+"|"+g.name+"|"+g.year}
   function modelKeyOf(g){return g.make+"|"+g.seg+"|"+g.name}
   function inPickFocus(g){
@@ -3688,14 +4348,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       (st.detail==="selected"&&(c===st[st.pickFor]||inPickFocus(g)));
   }
   function widePicker(){return !!(window.matchMedia&&matchMedia("(min-width:768px)").matches)}
+  function committedFilters(){
+    return {seg:st.seg,brand:pickBrand,year:pickYearFilter,sort:st.sort,
+      sortDir:st.sortDir,detail:st.detail};
+  }
   function renderDetailControls(){
-    ["detailSeg","detailSegSettings"].forEach(function(id){
-      $(id).innerHTML=DETAILS.map(function(d){
-        return '<button data-detail="'+d[0]+'" class="'+(st.detail===d[0]?"on":"")+
-          '" aria-pressed="'+(st.detail===d[0])+'">'+DETAIL_ICONS[d[0]]+d[1]+'</button>';
+    [["detailSeg",filterDraft?filterDraft.detail:st.detail],["detailSegSettings",st.detail]]
+    .forEach(function(x){
+      $(x[0]).innerHTML=DETAILS.map(function(d){
+        return '<button data-detail="'+d[0]+'" class="'+(x[1]===d[0]?"on":"")+
+          '" aria-pressed="'+(x[1]===d[0])+'">'+DETAIL_ICONS[d[0]]+d[1]+'</button>';
       }).join("");
     });
-    $("detailNote").textContent=DETAILS.filter(function(d){return d[0]===st.detail})[0][2];
   }
   function setDetail(d){
     if(!DETAILS.filter(function(x){return x[0]===d})[0])return;
@@ -3703,50 +4367,97 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try{localStorage.setItem("ev-charging-detail",d);}catch(e){}
     renderDetailControls(); renderPicker(); navSyncSoon();
   }
-  ["detailSeg","detailSegSettings"].forEach(function(id){
-    $(id).addEventListener("click",function(e){
-      var b=e.target.closest("[data-detail]"); if(b)setDetail(b.dataset.detail);
-    });
+  $("detailSeg").addEventListener("click",function(e){
+    var b=e.target.closest("[data-detail]"); if(!b)return;
+    if(filterDraft){filterDraft.detail=b.dataset.detail;renderDetailControls();}
+    else setDetail(b.dataset.detail);
   });
-  function sortArrow(sort){
-    if(sort!=="brand"&&sort===st.sort){
-      if(sort==="name")return st.sortDir>0?" A–Z":" Z–A";
-      return (sort==="cost"?st.sortDir>0:st.sortDir<0)?" ↑":" ↓";
+  $("detailSegSettings").addEventListener("click",function(e){
+    var b=e.target.closest("[data-detail]"); if(b)setDetail(b.dataset.detail);
+  });
+  function sortArrow(sort,state){
+    state=state||st;
+    if(sort!=="brand"&&sort===state.sort){
+      if(sort==="name")return state.sortDir>0?" A–Z":" Z–A";
+      return (sort==="cost"?state.sortDir>0:state.sortDir<0)?" ↑":" ↓";
     }
     return "";
   }
   function sortShort(){
-    if(st.sort==="brand")return "Brand & type";
+    if(st.sort==="brand")return "Default";
     var x=SORTS.filter(function(a){return a[0]===st.sort})[0];
     return x[1]+sortArrow(st.sort);
   }
-  function sortNoteText(){
-    var r=st.sortDir<0;
-    return {
-      brand:"The tree: brand, type, model, then year.",
-      range:(r?"Shortest":"Longest")+" EPA range first. Tap Range again to reverse.",
-      cost:(r?"Priciest":"Cheapest")+" per mile first, at the price in effect now. The EPA data has no sticker prices, so none are made up.",
-      battery:(r?"Smallest":"Biggest")+" battery first. Tap again to reverse.",
-      dc:(r?"Slowest":"Fastest")+" DC fast-charge peak first. Tap again to reverse.",
-      speed:(r?"Slowest":"Fastest")+" home charging first, miles per hour on the charger in Settings.",
-      name:r?"Name, Z to A.":"Name, A to Z."
-    }[st.sort];
-  }
   function renderSortChips(){
+    var d=filterDraft||committedFilters();
+    $("sortLabel").textContent="Sort "+( $("carSearch").value.trim()?"results":pickLevel);
     $("sortChips").innerHTML=SORTS.map(function(x){
-      return '<button data-sort="'+x[0]+'" class="'+(st.sort===x[0]?"on":"")+
-        '" aria-pressed="'+(st.sort===x[0])+'">'+x[1]+
-        (sortArrow(x[0])?'<span class="sort-arrow">'+sortArrow(x[0]).trim()+'</span>':"")+'</button>';
+      return '<button data-sort="'+x[0]+'" class="'+(d.sort===x[0]?"on":"")+
+        '" aria-pressed="'+(d.sort===x[0])+'">'+x[1]+
+        (sortArrow(x[0],d)?'<span class="sort-arrow">'+sortArrow(x[0],d).trim()+'</span>':"")+'</button>';
     }).join("");
-    $("sortNote").textContent=sortNoteText();
     document.querySelectorAll("#sortChips button").forEach(function(b){
       b.addEventListener("click",function(){
-        if(st.sort===b.dataset.sort&&st.sort!=="brand")st.sortDir*=-1;
-        else{st.sort=b.dataset.sort;st.sortDir=1;}
-        renderPicker(); navSyncSoon();
+        if(!filterDraft)filterDraft=committedFilters();
+        if(filterDraft.sort===b.dataset.sort&&filterDraft.sort!=="brand")filterDraft.sortDir*=-1;
+        else{filterDraft.sort=b.dataset.sort;filterDraft.sortDir=1;}
+        renderSortChips();
       });
     });
   }
+  function renderFilterControls(){
+    var d=filterDraft||committedFilters();
+    $("segChips").innerHTML='<button data-seg="" class="'+(d.seg?"":"on")+'">All types</button>'+
+      SEGMENTS.map(function(s){
+        return '<button data-seg="'+s[0]+'" class="'+(d.seg===s[0]?"on":"")+'">'+segIcon(s[0])+s[2]+'</button>';
+      }).join("");
+    document.querySelectorAll("#segChips button").forEach(function(b){
+      b.addEventListener("click",function(){
+        if(!filterDraft)filterDraft=committedFilters();
+        filterDraft.seg=b.dataset.seg;
+        if(filterDraft.brand&&!CARS.some(function(c){
+          return c.make===filterDraft.brand&&(!filterDraft.seg||segmentOf(c)===filterDraft.seg)&&
+            (!filterDraft.year||c.year===+filterDraft.year);
+        }))filterDraft.brand="";
+        renderFilterControls();
+      });
+    });
+    var available=brands.filter(function(b){
+      return CARS.some(function(c){
+        return c.make===b&&(!d.seg||segmentOf(c)===d.seg)&&(!d.year||c.year===+d.year);
+      });
+    });
+    $("brandSel").innerHTML='<option value="">All '+available.length+' brands</option>'+
+      available.map(function(b){return '<option'+(b===d.brand?" selected":"")+'>'+esc(b)+'</option>'}).join("");
+    $("brandSel").value=d.brand;
+    $("yearSel").value=d.year;
+    renderDetailControls(); renderSortChips();
+  }
+  $("brandSel").addEventListener("change",function(){
+    if(!filterDraft)filterDraft=committedFilters();
+    filterDraft.brand=this.value;
+  });
+  $("yearSel").addEventListener("change",function(){
+    if(!filterDraft)filterDraft=committedFilters();
+    filterDraft.year=this.value;
+    if(filterDraft.brand&&!CARS.some(function(c){
+      return c.make===filterDraft.brand&&(!filterDraft.seg||segmentOf(c)===filterDraft.seg)&&
+        (!filterDraft.year||c.year===+filterDraft.year);
+    }))filterDraft.brand="";
+    renderFilterControls();
+  });
+  $("filterToggle").addEventListener("click",function(){navPickerFilter()});
+  $("filterClose").addEventListener("click",function(){navBack()});
+  $("filterScrim").addEventListener("click",function(){navBack()});
+  $("clearFilters").addEventListener("click",function(){
+    if(!filterDraft)filterDraft=committedFilters();
+    filterDraft.seg=""; filterDraft.brand=""; filterDraft.year="";
+    filterDraft.sort="brand"; filterDraft.sortDir=1;
+    renderFilterControls();
+  });
+  $("applyFilters").addEventListener("click",function(){
+    navPickerApplyFilters(filterDraft||committedFilters());
+  });
   /* Picker hierarchy: segment, then one header per model year, then
      trims. EPA names repeat the year and model on every configuration
      and bury the difference in wheel and charger suffixes, so the model
@@ -4076,150 +4787,260 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       st[st.pickFor]=c; render(); navCloseTop();
     });
   }
+  function modelKeyCar(c){return c.make+"|"+segmentOf(c)+"|"+modelNameOf(c)}
+  function carsFor(seg,brand,model,year){
+    return CARS.filter(function(c){
+      return (!seg||segmentOf(c)===seg)&&(!brand||c.make===brand)&&
+        (!model||modelKeyCar(c)===model)&&(!year||c.year===+year)&&
+        (!pickYearFilter||c.year===+pickYearFilter);
+    });
+  }
+  function uniqueCount(cars,fn){
+    var seen={}; cars.forEach(function(c){seen[fn(c)]=1});
+    return Object.keys(seen).length;
+  }
+  function rangeInfo(cars){
+    return {min:Math.min.apply(null,cars.map(function(c){return c.range})),
+      max:Math.max.apply(null,cars.map(function(c){return c.range}))};
+  }
+  function rangeText(cars){
+    var r=rangeInfo(cars);
+    return r.min===r.max?r.max+" mi":r.min+"–"+r.max+" mi";
+  }
+  function cardBar(cars){
+    var r=rangeInfo(cars);
+    return '<span class="card-bar" aria-hidden="true"><b style="width:'+(r.max/BAR_MAX.range*100).toFixed(1)+'%"></b>'+
+      '<i style="left:'+(r.min/BAR_MAX.range*100).toFixed(1)+'%;width:'+Math.max(0,(r.max-r.min)/BAR_MAX.range*100).toFixed(1)+'%"></i></span>';
+  }
+  function aggregateMetric(cars,sort){
+    if(sort==="cost")return Math.min.apply(null,cars.map(function(c){return c.combE}));
+    if(sort==="battery")return Math.max.apply(null,cars.map(function(c){return c.kwh}));
+    if(sort==="dc")return Math.max.apply(null,cars.map(function(c){return c.dc||0}));
+    if(sort==="speed")return Math.max.apply(null,cars.map(function(c){return homePower(c)/(c.combE/100)}));
+    return Math.max.apply(null,cars.map(function(c){return c.range}));
+  }
+  function metricChip(cars){
+    if(["brand","range","name"].indexOf(st.sort)>=0)return "";
+    var v=aggregateMetric(cars,st.sort),rate=periodAt(st.plan,planNow()).cents/100;
+    var text=st.sort==="cost"?cents(v/100*rate)+"/mi best":
+      st.sort==="battery"?(v%1?v.toFixed(1):v)+" kWh max":
+      st.sort==="dc"?v+" kW DC max":Math.round(v)+" mi/hr home";
+    return '<span class="metric-chip">'+text+'</span>';
+  }
+  function sortPickCards(cards,level){
+    return cards.sort(function(a,b){
+      if(st.sort==="brand"){
+        if(level==="types")return a.ord-b.ord;
+        if(level==="years")return b.year-a.year;
+        return a.name.localeCompare(b.name);
+      }
+      if(st.sort==="name")return a.name.localeCompare(b.name)*st.sortDir;
+      var av=aggregateMetric(a.cars,st.sort),bv=aggregateMetric(b.cars,st.sort);
+      return ((st.sort==="cost"?av-bv:bv-av)*st.sortDir)||a.name.localeCompare(b.name);
+    });
+  }
+  function levelHead(title,sub,count,label){
+    var sorted=st.sort==="brand"?"":" · Sorted by "+sortShort();
+    return '<div class="level-head"><div><h3>'+esc(title)+'</h3><p>'+esc(sub+sorted)+'</p></div>'+
+      '<div class="level-count"><b>'+count+'</b><span>'+esc(label)+'</span></div></div>';
+  }
+  function cardArrow(){
+    return '<span class="card-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg></span>';
+  }
+  function ensurePickerPreview(cars){
+    if(widePicker()&&cars.length&&cars.indexOf(st.pickPreview)<0)
+      st.pickPreview=cars.slice().sort(function(a,b){return b.range-a.range||b.year-a.year})[0];
+  }
+  function modelNameFromKey(key){return key?key.split("|").slice(2).join("|"):""}
+  function renderPickerChrome(q){
+    var idx=PICK_LEVELS.indexOf(pickLevel);
+    $("pickerStep").textContent=q?"Search shortcut":"Step "+(idx+1)+" of 5 · "+PICK_LABELS[pickLevel];
+    var crumbs=[{level:"types",label:pickBrand&&!st.seg?pickBrand:"All EVs"}];
+    if(st.seg)crumbs.push({level:"brands",label:SEG[st.seg].short});
+    if(st.seg&&pickBrand)crumbs.push({level:"models",label:pickBrand});
+    if(pickModel)crumbs.push({level:"years",label:modelNameFromKey(pickModel)});
+    if(pickYear)crumbs.push({level:"trims",label:String(pickYear)});
+    if(q)crumbs=[{level:"types",label:"All EVs"},{level:"search",label:"“"+q+"”"}];
+    $("pickerNav").innerHTML=crumbs.map(function(c,i){
+      var current=q?c.level==="search":c.level===pickLevel;
+      return (i?'<span class="crumb-sep" aria-hidden="true">›</span>':"")+
+        '<button class="crumb" data-crumb="'+c.level+'"'+(current?' aria-current="step"':"")+'>'+esc(c.label)+'</button>';
+    }).join("");
+    var values={
+      types:st.seg?SEG[st.seg].short:"Choose",
+      brands:pickBrand||"—",
+      models:pickModel?modelNameFromKey(pickModel):"—",
+      years:pickYear?String(pickYear):"—",
+      trims:pickLevel==="trims"?"Choose":"—"
+    };
+    $("pickerPath").innerHTML='<div class="path-title">Your path</div>'+PICK_LEVELS.map(function(level,i){
+      var reached=!q&&i<=idx;
+      return '<button class="path-step'+(reached?" reached":"")+(level===pickLevel&&!q?" current":"")+
+        '" data-crumb="'+level+'"'+(reached?"":" disabled")+'>'+
+        '<span class="path-no">'+(i+1)+'</span><span><small>'+PICK_LABELS[level]+'</small><b>'+esc(values[level])+'</b></span></button>';
+    }).join("");
+    var active=[];
+    if(pickYearFilter)active.push(pickYearFilter);
+    if(st.sort!=="brand")active.push(sortShort());
+    if(st.detail!=="clean")active.push(st.detail.charAt(0).toUpperCase()+st.detail.slice(1));
+    $("filterSummary").textContent=active.length?active.join(" · "):"Filters & sort";
+  }
+  function trimCount(cars){
+    return modelGroups(cars).reduce(function(n,g){return n+g.blocks.length},0);
+  }
   function renderPicker(){
     $("pickerTitle").textContent=st.pickFor==="carB"?"Compare against":"Choose a vehicle";
-    $("segChips").innerHTML='<button data-seg="" class="'+(st.seg?"":"on")+'">All types</button>'+
-      SEGMENTS.map(function(s){
-        return '<button data-seg="'+s[0]+'" class="'+(st.seg===s[0]?"on":"")+'">'+segIcon(s[0])+s[2]+'</button>';
-      }).join("");
-    document.querySelectorAll("#segChips button").forEach(function(b){
-      b.addEventListener("click",function(){
-        st.seg=b.dataset.seg;
-        pickFocus=st.seg?{kind:"segFilter",key:st.seg}:{kind:"",key:""};
-        renderPicker(); navSyncSoon();
-      });
-    });
-    renderDetailControls(); renderSortChips();
+    renderFilterControls();
+    var q=$("carSearch").value.trim();
+    renderPickerChrome(q);
+    PICK={groups:[],metric:metricKey(st.sort),sort:st.sort,showBrand:false,showSeg:false,
+      rate:periodAt(st.plan,planNow()).cents/100,tree:null,results:[]};
 
-    var q=$("carSearch").value.trim().toLowerCase(),brand=$("brandSel").value,
-        year=$("yearSel").value,sort=st.sort;
-    if(q!==pickQuery){pickQuery=q; if(q)pickOpen.groups={};}
-    /* A brand replaces the title with its own mark and a way back;
-       the filter row speaks only when a filter is actually on. */
-    $("pickerTitle").hidden=!!brand;
-    var nav=$("pickerNav"); nav.hidden=!brand;
-    if(brand)nav.innerHTML='<button class="pick-back" data-back aria-label="All brands">'+
-      '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>'+
-      '<span class="pick-brand">'+brandMark(brand)+'<b>'+esc(brand)+'</b></span>';
-    var active=[];
-    if(year)active.push(year);
-    if(st.seg)active.push(SEG[st.seg].short);
-    if(!active.length)active.push("Filters");
-    active.push(sortShort());
-    active.push(st.detail.charAt(0).toUpperCase()+st.detail.slice(1));
-    $("filterSummary").textContent=active.join(" · ");
-    /* Nothing searched or filtered: brands as marks, not a car list. */
-    if(!q&&!brand&&!year&&!st.seg&&sort==="brand"){
-      PICK={groups:[],metric:"range",sort:sort,showBrand:false,showSeg:false,
-        rate:periodAt(st.plan,planNow()).cents/100,tree:null};
-      $("carList").innerHTML=
-        '<div class="quick">'+QUICK.map(function(x,i){
-          return '<button data-q="'+i+'">'+brandMark(x[2],"xs")+esc(x[0])+'</button>'}).join("")+'</div>'+
-        '<div class="brandgrid">'+brands.map(function(b){
-          return '<button class="brandtile'+(st[st.pickFor]&&st[st.pickFor].make===b?" cur":"")+'" data-brand="'+esc(b)+'" aria-label="'+esc(b)+'">'+
-            '<span class="tile-logo">'+brandMark(b,"lg")+'</span><span>'+esc(b)+'</span></button>';
-        }).join("")+'</div>';
+    if(q){
+      var needle=q.toLowerCase();
+      var matching=CARS.filter(function(c){
+        return (c.year+" "+c.make+" "+c.model+" "+modelNameOf(c)+" "+
+          SEG[segmentOf(c)].label+" "+SEG[segmentOf(c)].short).toLowerCase().indexOf(needle)>=0;
+      });
+      var groups=modelGroups(matching);
+      var cards=groups.map(function(g){
+        return {name:g.year+" "+g.make+" "+g.name,cars:g.cars,group:g,year:g.year};
+      });
+      if(st.sort==="brand")cards.sort(function(a,b){
+        var ae=a.group.name.toLowerCase().indexOf(needle)===0?0:1,
+            be=b.group.name.toLowerCase().indexOf(needle)===0?0:1;
+        return ae-be||b.year-a.year||a.name.localeCompare(b.name);
+      }); else sortPickCards(cards,"models");
+      PICK.results=cards.slice(0,80);
+      ensurePickerPreview(matching);
+      $("carList").innerHTML=levelHead("Search results",
+        cards.length>80?"First 80 model years. Add a year or trim.":"Tap a model year for trims.",
+        cards.length,"model years")+
+        (cards.length?'<div class="pick-grid result-cards">'+PICK.results.map(function(x,i){
+          var g=x.group;
+          return '<button class="pick-card model-card" data-result="'+i+'">'+cardArrow()+
+            '<span class="model-art">'+chiclet(g.seg)+'</span><span>'+
+            '<span class="pick-meta">'+esc(g.make)+' · '+esc(SEG[g.seg].short)+'</span>'+
+            '<h4>'+g.year+' '+esc(g.name)+'</h4>'+
+            '<span class="pick-meta">'+g.blocks.length+(g.blocks.length===1?" trim":" trims")+'</span>'+
+            '<span class="pick-range" style="display:block">'+rangeText(g.cars)+'</span>'+metricChip(g.cars)+
+            '</span></button>';
+        }).join("")+'</div>':'<div class="picker-empty"><b>No EV found</b>Try a brand, model or year.</div>');
       renderPickerDetail();
       return;
     }
-    var list=CARS.filter(function(c){
-      return (!brand||c.make===brand)&&(!year||c.year===+year)&&(!st.seg||segmentOf(c)===st.seg)&&
-        (!q||(c.year+" "+c.make+" "+c.model+" "+modelNameOf(c)+" "+SEG[segmentOf(c)].label+" "+SEG[segmentOf(c)].short).toLowerCase().indexOf(q)>=0);
-    });
 
-    /* The bar follows the sort: sorting by cost, battery, DC or home
-       speed draws that metric, on one fixed database-wide scale, not
-       range in disguise. Groups order by the trim you see first. */
-    var metric=metricKey(sort),groups=modelGroups(list);
-    function cmpCars(a,b){
-      if(sort==="name")return trimLabel(a).localeCompare(trimLabel(b))*st.sortDir||
-        b.range-a.range;
-      var av=metricVal(a,metric),bv=metricVal(b,metric);
-      var d=(metric==="cost"?av-bv:bv-av)*(sort==="brand"?1:st.sortDir);
-      return d||b.range-a.range||trimLabel(a).localeCompare(trimLabel(b));
-    }
-    groups.forEach(function(g){
-      g.blocks.sort(function(a,b){return cmpCars(a.cars[0],b.cars[0])});
+    if(pickLevel==="types"){
+      var base=carsFor("",pickBrand,"","");
+      var typeCards=SEGMENTS.map(function(s,i){
+        return {id:s[0],name:SEG_PLURAL[s[0]],ord:i,
+          cars:base.filter(function(c){return segmentOf(c)===s[0]})};
+      }).filter(function(x){return x.cars.length});
+      sortPickCards(typeCards,"types");
+      ensurePickerPreview(base);
+      $("carList").innerHTML=levelHead(pickBrand?"What does "+pickBrand+" make?":"What are you looking for?",
+        "Start with the shape.",typeCards.length,"types")+
+        '<div class="pick-grid type-grid">'+typeCards.map(function(x){
+          var models=uniqueCount(x.cars,modelKeyCar),makes=uniqueCount(x.cars,function(c){return c.make});
+          return '<button class="pick-card type-card'+(st[st.pickFor]&&segmentOf(st[st.pickFor])===x.id?" cur":"")+
+            '" data-pick-type="'+x.id+'">'+cardArrow()+
+            '<span class="type-art">'+chiclet(x.id)+'</span><h4>'+x.name+'</h4>'+
+            '<span class="pick-meta">'+models+(models===1?" model":" models")+' · '+makes+(makes===1?" brand":" brands")+'</span>'+
+            '<span class="pick-range">Up to '+rangeInfo(x.cars).max+' mi</span>'+metricChip(x.cars)+'</button>';
+        }).join("")+'</div>'+
+        (!pickBrand&&!pickYearFilter?'<p class="quick-title">Quick picks</p><div class="quick">'+
+          QUICK.map(function(x,i){
+            return '<button data-q="'+i+'">'+brandMark(x[2],"xs")+esc(x[0])+'</button>';
+          }).join("")+'</div>':"");
+    }else if(pickLevel==="brands"){
+      var segCars=carsFor(st.seg,"","","");
+      var brandCards=brands.map(function(b){
+        return {name:b,cars:segCars.filter(function(c){return c.make===b})};
+      }).filter(function(x){return x.cars.length});
+      sortPickCards(brandCards,"brands");
+      ensurePickerPreview(segCars);
+      var noun={suv:"EV SUVs",truck:"EV trucks",sedan:"EV sedans",hatch:"EV hatchbacks",
+        wagon:"EV wagons",van:"EV vans",sports:"EV sports cars"}[st.seg];
+      $("carList").innerHTML=levelHead("Who sells "+noun+"?",
+        uniqueCount(segCars,modelKeyCar)+" models in the database.",brandCards.length,"brands")+
+        '<div class="pick-grid brand-cards">'+brandCards.map(function(x){
+          var models=uniqueCount(x.cars,modelKeyCar);
+          return '<button class="pick-card brand-card'+(st[st.pickFor]&&st[st.pickFor].make===x.name?" cur":"")+
+            '" data-pick-brand="'+esc(x.name)+'">'+cardArrow()+
+            '<span class="brand-logo">'+brandMark(x.name,"lg")+'</span><h4>'+esc(x.name)+'</h4>'+
+            '<span class="pick-meta">'+models+(models===1?" model":" models")+'</span>'+
+            '<span class="pick-range">'+rangeText(x.cars)+'</span>'+cardBar(x.cars)+metricChip(x.cars)+'</button>';
+        }).join("")+'</div>';
+    }else if(pickLevel==="models"){
+      var brandCars=carsFor(st.seg,pickBrand,"","");
+      var keys=[]; brandCars.forEach(function(c){if(keys.indexOf(modelKeyCar(c))<0)keys.push(modelKeyCar(c))});
+      var modelCards=keys.map(function(k){
+        return {key:k,name:modelNameFromKey(k),cars:brandCars.filter(function(c){return modelKeyCar(c)===k})};
+      });
+      sortPickCards(modelCards,"models");
+      ensurePickerPreview(brandCars);
+      $("carList").innerHTML=levelHead(pickBrand+" "+SEG_PLURAL[st.seg].toLowerCase(),
+        "Pick the nameplate.",modelCards.length,"models")+
+        '<div class="pick-grid model-cards">'+modelCards.map(function(x){
+          var years=x.cars.map(function(c){return c.year});
+          var yr=Math.min.apply(null,years)===Math.max.apply(null,years)?years[0]:
+            Math.min.apply(null,years)+"–"+Math.max.apply(null,years);
+          return '<button class="pick-card model-card" data-pick-model="'+esc(x.key)+'">'+cardArrow()+
+            '<span class="model-art">'+chiclet(st.seg)+'</span><span><h4>'+esc(x.name)+'</h4>'+
+            '<span class="pick-meta">'+yr+' · '+trimCount(x.cars)+' trims</span>'+
+            '<span class="pick-range" style="display:block">'+rangeText(x.cars)+'</span>'+
+            cardBar(x.cars)+metricChip(x.cars)+'</span></button>';
+        }).join("")+'</div>';
+    }else if(pickLevel==="years"){
+      var modelCars=carsFor(st.seg,pickBrand,pickModel,"");
+      var yearList=[]; modelCars.forEach(function(c){if(yearList.indexOf(c.year)<0)yearList.push(c.year)});
+      var yearCards=yearList.map(function(y){
+        return {name:String(y),year:y,cars:modelCars.filter(function(c){return c.year===y})};
+      });
+      sortPickCards(yearCards,"years");
+      ensurePickerPreview(modelCars);
+      $("carList").innerHTML=levelHead(modelNameFromKey(pickModel),
+        pickBrand+" · "+SEG[st.seg].short,yearCards.length,"years")+
+        '<div class="pick-grid year-cards">'+yearCards.map(function(x){
+          var n=trimCount(x.cars);
+          return '<button class="pick-card year-card" data-pick-year="'+x.year+'">'+cardArrow()+
+            '<span class="year-num">'+x.year+'</span><span class="pick-meta">'+n+(n===1?" trim":" trims")+'</span>'+
+            '<span class="pick-range">'+rangeText(x.cars)+'</span>'+cardBar(x.cars)+metricChip(x.cars)+'</button>';
+        }).join("")+'</div>';
+    }else{
+      var trimCars=carsFor(st.seg,pickBrand,pickModel,pickYear);
+      var g=modelGroups(trimCars)[0];
+      if(!g){
+        $("carList").innerHTML='<div class="picker-empty"><b>That year is filtered out</b>Clear the year filter to see it.</div>';
+        renderPickerDetail(); return;
+      }
+      var metric=PICK.metric;
+      g.blocks.sort(function(a,b){
+        var x=a.cars[0],y=b.cars[0];
+        if(st.sort==="name")return trimLabel(x).localeCompare(trimLabel(y))*st.sortDir||y.range-x.range;
+        var av=metricVal(x,metric),bv=metricVal(y,metric);
+        return ((metric==="cost"?av-bv:bv-av)*(st.sort==="brand"?1:st.sortDir))||
+          y.range-x.range||trimLabel(x).localeCompare(trimLabel(y));
+      });
       var vals=g.blocks.map(function(b){return metricVal(b.cars[0],metric)});
       g.mBest=metric==="cost"?Math.min.apply(null,vals):Math.max.apply(null,vals);
-    });
-    if(sort==="brand")groups.sort(function(a,b){
-      return a.make.localeCompare(b.make)||SEG[a.seg].ord-SEG[b.seg].ord||
-        a.name.localeCompare(b.name)||b.year-a.year;
-    });
-    else if(sort==="name")groups.sort(function(a,b){
-      return (a.name.localeCompare(b.name)||a.make.localeCompare(b.make))*st.sortDir||
-        SEG[a.seg].ord-SEG[b.seg].ord||b.year-a.year;
-    });
-    else groups.sort(function(a,b){
-      return cmpCars(a.blocks[0].cars[0],b.blocks[0].cars[0])||
-        b.year-a.year||a.name.localeCompare(b.name);
-    });
-
-    /* Newest year of each model open, older years one line each, so a
-       brand reads as a short list of models first. Search opens every
-       group with a match, the selected car is never hidden, and a
-       group the user opened or closed by hand stays that way. */
-    var newest={};
-    groups.forEach(function(g){
-      var k=g.make+"|"+g.seg+"|"+g.name; newest[k]=Math.max(newest[k]||0,g.year);
-    });
-    groups.forEach(function(g,i){
-      g.idx=i;
-      var kept=pickOpen.groups[groupKey(g)];
-      g.open=kept!==undefined?kept:
-        (!!q||g.year===newest[g.make+"|"+g.seg+"|"+g.name]||
-         g.cars.indexOf(st[st.pickFor])>=0);
-    });
-    PICK={groups:groups,metric:metric,sort:sort,showBrand:sort!=="brand"&&!brand,showSeg:sort!=="brand",
-      rate:periodAt(st.plan,planNow()).cents/100,tree:null};
-    /* A brand is a tree: segment, model, year, trims, expanding in
-       place. Models start closed (the selected car\'s model open) so
-       the whole brand fits a glance; search is the shortcut past it. */
-    if(brand&&!q&&sort==="brand"){
-      var tree=[];
-      groups.forEach(function(g){
-        g.treeYear=true;
-        var sg=tree.filter(function(x){return x.seg===g.seg})[0];
-        if(!sg){sg={make:g.make,seg:g.seg,models:[]};
-          sg.open=pickOpen.segs[g.make+"|"+g.seg]!==undefined?pickOpen.segs[g.make+"|"+g.seg]:true;
-          tree.push(sg);}
-        var m=sg.models.filter(function(x){return x.name===g.name})[0];
-        if(!m){m={make:g.make,name:g.name,seg:g.seg,years:[],open:false};sg.models.push(m);}
-        m.years.push(g);
-      });
-      tree.forEach(function(sg){sg.models.forEach(function(m){
-        m.min=Math.min.apply(null,m.years.map(function(g){return g.min}));
-        m.max=Math.max.apply(null,m.years.map(function(g){return g.max}));
-        var kept=pickOpen.models[m.make+"|"+m.seg+"|"+m.name];
-        m.open=kept!==undefined?kept:
-          m.years.some(function(g){return g.cars.indexOf(st[st.pickFor])>=0});
-      })});
-      PICK.tree=tree;
-      $("carList").innerHTML=tree.length?treeHTML():'<p class="note">No matches.</p>';
-      renderPickerDetail();
-      return;
+      g.idx=0; g.open=true; PICK.groups=[g];
+      pickFocus={kind:"group",key:groupKey(g)};
+      ensurePickerPreview(trimCars);
+      $("carList").innerHTML=levelHead(pickYear+" "+g.name,
+        rangeText(trimCars)+" · tap a trim",g.blocks.length,"trims")+
+        '<div class="trim-stack">'+g.blocks.map(function(b){return trimHTML(g,b)}).join("")+'</div>';
     }
-
-    var html="";
-    if(sort==="brand"){
-      var last="";
-      groups.forEach(function(g){
-        var k=g.make+"|"+g.seg;
-        if(k!==last){
-          last=k;
-          html+='<p class="grouphead">'+(brand?"":brandMark(g.make,"sm"))+segIcon(g.seg)+
-            '<span>'+esc(brand?SEG[g.seg].short:g.make+" · "+SEG[g.seg].short)+'</span></p>';
-        }
-        html+=groupHTML(g);
-      });
-    }else html=groups.map(function(g){return groupHTML(g)}).join("");
-    $("carList").innerHTML=html||'<p class="note">No matches.</p>';
     renderPickerDetail();
   }
-  $("pickerNav").addEventListener("click",function(e){
-    if(e.target.closest("[data-back]"))navPickerBrands();
-  });
+  function pickerCrumbClick(e){
+    var b=e.target.closest("[data-crumb]"); if(!b||b.disabled)return;
+    if(b.dataset.crumb==="search")return;
+    navPickerCrumb(b.dataset.crumb);
+  }
+  $("pickerNav").addEventListener("click",pickerCrumbClick);
+  $("pickerPath").addEventListener("click",pickerCrumbClick);
+  $("pickerClose").addEventListener("click",function(){navCloseTop()});
   function previewCar(c){
     st.pickPreview=c;
     document.querySelectorAll("#carList [data-i]").forEach(function(r){
@@ -4227,8 +5048,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderPickerDetail(); navSyncSoon();
   }
   $("carList").addEventListener("click",function(e){
-    var tile=e.target.closest("[data-brand]");
-    if(tile){navPickerBrand(tile.dataset.brand);return;}
+    var type=e.target.closest("[data-pick-type]");
+    if(type){
+      navPickerGo({level:pickBrand?"models":"brands",seg:type.dataset.pickType,
+        model:"",pickYear:0});
+      return;
+    }
+    var brand=e.target.closest("[data-pick-brand]");
+    if(brand){navPickerGo({level:"models",brand:brand.dataset.pickBrand,model:"",pickYear:0});return;}
+    var model=e.target.closest("[data-pick-model]");
+    if(model){navPickerGo({level:"years",model:model.dataset.pickModel,pickYear:0});return;}
+    var year=e.target.closest("[data-pick-year]");
+    if(year){navPickerGo({level:"trims",pickYear:+year.dataset.pickYear});return;}
+    var result=e.target.closest("[data-result]");
+    if(result){
+      var g=PICK.results[+result.dataset.result].group;
+      navPickerGo({level:"trims",seg:g.seg,brand:g.make,
+        model:g.make+"|"+g.seg+"|"+g.name,pickYear:g.year,search:"",year:""});
+      return;
+    }
     var quick=e.target.closest("[data-q]");
     if(quick){
       var x=QUICK[+quick.dataset.q],c=findCar(x[1],x[2],x[3]);
@@ -4244,52 +5082,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(main&&widePicker())previewCar(CARS[+main.dataset.i]);
       return;
     }
-    var segNode=e.target.closest("[data-seg-node]"),modelNode=e.target.closest("[data-model-node]");
-    if(segNode||modelNode){
-      var top=$("carList").scrollTop;
-      if(segNode){
-        var sg=PICK.tree[+segNode.dataset.segNode];
-        sg.open=!sg.open; pickOpen.segs[sg.make+"|"+sg.seg]=sg.open;
-        if(sg.open)pickFocus={kind:"seg",key:sg.make+"|"+sg.seg};
-      }else{
-        var a=modelNode.dataset.modelNode.split("."),m=PICK.tree[+a[0]].models[+a[1]];
-        var modelKey=m.make+"|"+m.seg+"|"+m.name;
-        /* Opening a model is a drill-in, so it earns a history entry;
-           tapping that same model closed is simply Back. A model that
-           started open, or one under a later model, just toggles in
-           place and updates the current entry. */
-        if(!m.open){
-          navPickerModel(modelKey,
-            widePicker()&&m.years[0]&&m.years[0].blocks[0]?m.years[0].blocks[0].cars[0]:null,top);
-          return;
-        }
-        if(navPickerIsTopModel(modelKey)){navBack();return;}
-        m.open=false; pickOpen.models[modelKey]=false;
-      }
-      $("carList").innerHTML=treeHTML();$("carList").scrollTop=top;renderPickerDetail();navSyncSoon();
-      return;
-    }
-    var head=e.target.closest("[data-group]");
-    if(head){
-      var g=PICK.groups[+head.dataset.group]; if(!g)return;
-      g.open=!g.open; pickOpen.groups[groupKey(g)]=g.open;
-      if(g.open){
-        pickFocus={kind:"group",key:groupKey(g)};
-        if(widePicker()&&g.blocks[0])st.pickPreview=g.blocks[0].cars[0];
-        /* Selected text moves to this group, so the whole list redraws. */
-        if(st.detail==="selected"){var keep=$("carList").scrollTop;renderPicker();$("carList").scrollTop=keep;navSyncSoon();return;}
-      }
-      head.closest(".mgroup").outerHTML=groupHTML(g);
-      var again=$("carList").querySelector('[data-group="'+g.idx+'"]');
-      if(again)again.focus({preventScroll:true});
-      renderPickerDetail(); navSyncSoon();
-      return;
-    }
     var vt=e.target.closest("[data-vars]");
     if(vt){
-      var box=vt.nextElementSibling,open=box.hidden;
-      box.hidden=!open; vt.classList.toggle("open",open);
-      vt.setAttribute("aria-expanded",open?"true":"false");
+      var box=vt.nextElementSibling,open2=box.hidden;
+      box.hidden=!open2; vt.classList.toggle("open",open2);
+      vt.setAttribute("aria-expanded",open2?"true":"false");
       return;
     }
     var row=e.target.closest("[data-i]");
@@ -4323,19 +5120,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       navSyncSoon();
     },60);
   });
-  $("clearFilters").addEventListener("click",function(){navPickerClear()});
-  ["carSearch","yearSel"].forEach(function(id){
-    $(id).addEventListener("input",function(){renderPicker();navSyncSoon()});
-    $(id).addEventListener("change",function(){renderPicker();navSyncSoon()});
-  });
-  $("brandSel").addEventListener("change",function(){
-    var brand=this.value,layer=navCurrent&&navLayerOf(navCurrent,"cars");
-    if(!layer){renderPicker();return;}
-    /* The select has already changed in the DOM. Put the old brand
-       back long enough for history to snapshot the view being left;
-       navigation then paints the new one. */
-    this.value=layer.brand||"";
-    if(brand)navPickerBrand(brand); else navPickerBrands();
+  $("carSearch").addEventListener("input",function(){
+    renderPicker(); $("carList").scrollTop=0; navSyncSoon();
   });
 
   function rivalList(){
@@ -4382,6 +5168,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       /* The current tab is a scroll-to-top tap, never a second
          identical history entry for Back to chew through. */
       if(navCurrent&&navCurrent.tab===b.dataset.s&&!navCurrent.layers.length){
+        if(b.dataset.s==="learn"&&navCurrent.lesson){navLesson(0);return;}
         navScrollEl(b.dataset.s).scrollTo({top:0,behavior:"smooth"});return;
       }
       navTab(b.dataset.s);
@@ -4577,14 +5364,32 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     layer.root=navInt(x.root,layer.base+1);
     layer.pickFor=x.pickFor==="carB"?"carB":"car";
     layer.brand=brands.indexOf(x.brand)>=0?x.brand:"";
-    layer.level=["brands","brand","model"].indexOf(x.level)>=0?x.level:(layer.brand?"brand":"brands");
+    layer.seg=Object.prototype.hasOwnProperty.call(SEG,x.seg)?x.seg:"";
     layer.model=navText(x.model,240);
-    if(!layer.brand){layer.level="brands";layer.model="";}
-    if(layer.level==="model"&&!layer.model)layer.level="brand";
-    if(layer.level!=="model")layer.model="";
+    layer.pickYear=[2022,2023,2024,2025,2026].indexOf(+x.pickYear)>=0?+x.pickYear:0;
+    /* Entries written by the old expanding tree land in the nearest
+       new layer instead of breaking Back after an update. */
+    layer.level={brand:layer.seg?"models":"types",model:"years"}[x.level]||
+      (PICK_LEVELS.indexOf(x.level)>=0?x.level:"types");
+    if(layer.model){
+      var mp=layer.model.split("|");
+      if(brands.indexOf(mp[0])>=0&&SEG[mp[1]]){layer.brand=mp[0];layer.seg=mp[1];}
+      else layer.model="";
+    }
+    if(layer.level==="brands"&&!layer.seg)layer.level="types";
+    if(layer.level==="models"&&(!layer.seg||!layer.brand))layer.level=layer.seg?"brands":"types";
+    if(layer.level==="years"&&!layer.model)layer.level=layer.brand&&layer.seg?"models":layer.seg?"brands":"types";
+    if(layer.level==="trims"&&(!layer.model||!layer.pickYear))layer.level=layer.model?"years":"types";
+    if(layer.level==="types"){layer.seg="";layer.model="";layer.pickYear=0;}
+    if(layer.level==="brands"){layer.brand="";layer.model="";layer.pickYear=0;}
+    if(layer.level==="models"){layer.model="";layer.pickYear=0;}
+    if(layer.level==="years")layer.pickYear=0;
+    layer.trail={};
+    if(x.trail&&typeof x.trail==="object")PICK_LEVELS.forEach(function(level){
+      if(isFinite(+x.trail[level]))layer.trail[level]=navInt(x.trail[level],0);
+    });
     layer.search=navText(x.search,200);
     layer.year=["","2022","2023","2024","2025","2026"].indexOf(String(x.year||""))>=0?String(x.year||""):"";
-    layer.seg=Object.prototype.hasOwnProperty.call(SEG,x.seg)?x.seg:"";
     layer.sort=SORTS.filter(function(s){return s[0]===x.sort})[0]?x.sort:"brand";
     layer.sortDir=+x.sortDir<0?-1:1;
     var focus=x.focus&&typeof x.focus==="object"?x.focus:{};
@@ -4604,8 +5409,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(layers.length&&layers[0].type!=="settings")layers=layers.slice(0,1);
     else if(layers.length>1)
       layers=(layers[1].type==="chargers"||layers[1].type==="plans")?layers.slice(0,2):layers.slice(0,1);
-    return {ev:1,n:navInt(x.n,0),
-      tab:NAV_TABS.indexOf(x.tab)>=0?x.tab:"charge",
+    var tab=NAV_TABS.indexOf(x.tab)>=0?x.tab:"charge";
+    return {ev:1,n:navInt(x.n,0),tab:tab,
+      lesson:tab==="learn"?Math.round(navNum(x.lesson,0,0,8)):0,
       scroll:navNum(x.scroll,0,0,1000000),layers:layers};
   }
   function navLayerOf(state,type){
@@ -4637,14 +5443,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function navApplyPicker(layer){
     st.pickFor=layer.pickFor;
     $("carSearch").value=layer.search;
-    $("brandSel").value=layer.brand;
-    $("yearSel").value=layer.year;
     st.seg=layer.seg; st.sort=layer.sort; st.sortDir=layer.sortDir;
+    pickLevel=layer.level; pickBrand=layer.brand; pickModel=layer.model;
+    pickYear=layer.pickYear; pickYearFilter=layer.year;
     pickOpen=navClone(layer.open); pickFocus=navClone(layer.focus);
     pickQuery=layer.search.trim().toLowerCase();
     st.pickPreview=navCarFromKey(layer.preview)||st[layer.pickFor];
-    setDisclose($("filterToggle"),layer.filterOpen);
+    filterDraft=layer.filterOpen?committedFilters():null;
+    $("filterPanel").hidden=!layer.filterOpen;
+    $("filterScrim").hidden=!layer.filterOpen;
+    $("filterToggle").setAttribute("aria-expanded",layer.filterOpen?"true":"false");
     renderPicker(); openSheet("sheet-cars"); $("carList").scrollTop=layer.scroll||0;
+    if(layer.filterOpen)setTimeout(function(){$("filterClose").focus({preventScroll:true})},30);
   }
   function navApply(state){
     state=navState(state)||{ev:1,n:0,tab:"charge",scroll:0,layers:[]};
@@ -4652,7 +5462,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     navApplying=true;
     navCurrent=navClone(state);
     navStack[state.n]=navClone(state);
+    learnLesson=state.lesson||0;
+    learnState.more=false;
     navShowTab(state.tab);
+    if(state.tab==="learn")renderLearn(st.car,planNow(),true);
     closeSheets();
     state.layers.forEach(function(layer){
       if(layer.type==="cars"){navApplyPicker(layer);return;}
@@ -4667,13 +5480,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function navSnapshot(){
     var state=navClone(navCurrent),el=navScrollEl(state.tab);
+    state.lesson=state.tab==="learn"?learnLesson:0;
     if(el)state.scroll=el.scrollTop||0;
     state.layers=state.layers.map(function(layer){
       if(layer.type==="cars"){
         layer.pickFor=st.pickFor;
-        layer.brand=$("brandSel").value||"";
+        layer.level=pickLevel; layer.brand=pickBrand; layer.model=pickModel;
+        layer.pickYear=pickYear;
         layer.search=$("carSearch").value||"";
-        layer.year=$("yearSel").value||"";
+        layer.year=pickYearFilter;
         layer.seg=st.seg; layer.sort=st.sort; layer.sortDir=st.sortDir;
         layer.focus=navClone(pickFocus); layer.open=navClone(pickOpen);
         layer.preview=navCarKey(st.pickPreview);
@@ -4709,7 +5524,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function navKey(state){
     var x=navClone(state); delete x.n; delete x.scroll;
-    x.layers.forEach(function(l){delete l.scroll;delete l.base;delete l.root;});
+    x.layers.forEach(function(l){delete l.scroll;delete l.base;delete l.root;delete l.trail;});
     return JSON.stringify(x);
   }
   function navPush(next){
@@ -4720,6 +5535,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     navStack.length=navCurrent.n+1;   /* a new branch drops old Forward */
     navWrite("push",next);
     navApply(next);
+    return true;
+  }
+  function navReplace(next){
+    if(!navReady||!navCurrent)return false;
+    next=navClone(next); next.ev=1; next.n=navCurrent.n;
+    next=navState(next); if(!next)return false;
+    clearTimeout(navSyncTimer);
+    navWrite("replace",next); navApply(next);
     return true;
   }
   function navGo(delta){
@@ -4740,15 +5563,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(tab===navCurrent.tab&&!navCurrent.layers.length)return false;
     navSync();
     var el=navScrollEl(tab);
-    return navPush({ev:1,n:navCurrent.n+1,tab:tab,
-      scroll:el?el.scrollTop||0:0,layers:[]});
+    return navPush({ev:1,n:navCurrent.n+1,tab:tab,lesson:0,
+      scroll:tab==="learn"?0:el?el.scrollTop||0:0,layers:[]});
+  }
+  function navLesson(n){
+    if(!navReady||n<0||n>8)return false;
+    if(navCurrent.tab==="learn"&&navCurrent.lesson===n&&!navCurrent.layers.length)return false;
+    navSync();
+    return navPush({ev:1,n:navCurrent.n+1,tab:"learn",lesson:n,scroll:0,layers:[]});
   }
   function navLearn(id){
-    if(!navCurrent||navCurrent.tab!=="learn"||navCurrent.layers.length)navTab("learn");
-    setTimeout(function(){
-      var el=$(id),scr=$("s-learn");
-      if(el&&scr)scr.scrollTo({top:Math.max(0,scr.scrollTop+el.getBoundingClientRect().top-scr.getBoundingClientRect().top-12),behavior:"smooth"});
-    },40);
+    var map={"learn-water":1,"learn-sim":1,"learn-power":1,"learn-levels":2,
+      "learn-plugs":3,"learn-lights":3,"learn-curve":4,"learn-voltage":4,
+      "learn-rates":5,"learn-cost":6,"learn-v2h":8};
+    return navLesson(map[id]||0);
   }
   function navOpen(type){
     if(!navReady||!NAV_SHEETS[type]||type==="cars"||navLayerOf(navCurrent,type))return false;
@@ -4775,66 +5603,91 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function navOpenPicker(which){
     if(!navReady||navCurrent.layers.length)return false;
     navSync();
-    var next=navClone(navCurrent);
-    /* Always start at the brand marks, not wherever the last visit
-       ended; cars first, filters on tap. */
-    next.layers.push({type:"cars",base:navCurrent.n,root:navCurrent.n+1,
-      level:"brands",model:"",pickFor:which,brand:"",search:"",year:"",seg:"",
+    var next=navClone(navCurrent),root=navCurrent.n+1;
+    /* Always start with the shape of the car, not wherever the last
+       visit ended and never with a thousand trims. */
+    next.layers.push({type:"cars",base:navCurrent.n,root:root,
+      level:"types",model:"",pickYear:0,trail:{types:root},
+      pickFor:which,brand:"",search:"",year:"",seg:"",
       sort:"brand",sortDir:1,focus:{kind:"",key:""},
       open:{groups:{},models:{},segs:{}},preview:navCarKey(st[which]),
       filterOpen:false,scroll:0});
     return navPush(next);
   }
-  function navPickerBrand(brand){
-    if(!navReady||brands.indexOf(brand)<0)return false;
-    navSync();
-    var next=navClone(navCurrent),layer=navLayerOf(next,"cars");
-    if(!layer||layer.brand===brand)return false;
-    layer.brand=brand; layer.level="brand"; layer.model="";
-    layer.focus={kind:"",key:""}; layer.scroll=0;
-    return navPush(next);
+  function navPickerTrail(layer,level,n){
+    layer.trail=layer.trail||{};
+    PICK_LEVELS.slice(PICK_LEVELS.indexOf(level)+1).forEach(function(l){delete layer.trail[l]});
+    layer.trail[level]=n;
   }
-  function navPickerModel(key,preview,scroll){
-    if(!navReady)return false;
-    navSync();
-    var next=navClone(navCurrent),layer=navLayerOf(next,"cars");
-    if(!layer||(layer.level==="model"&&layer.model===key))return false;
-    layer.level="model"; layer.model=key; layer.open.models[key]=true;
-    layer.focus={kind:"model",key:key}; layer.scroll=scroll||0;
-    if(preview)layer.preview=navCarKey(preview);
-    return navPush(next);
-  }
-  function navPickerIsTopModel(key){
-    var layer=navCurrent&&navLayerOf(navCurrent,"cars");
-    return !!layer&&layer.level==="model"&&layer.model===key;
-  }
-  function navPickerBrands(){
-    if(!navReady)return false;
-    var layer=navLayerOf(navCurrent,"cars");
-    if(!layer||!layer.brand)return false;
-    if(layer.root<navCurrent.n)return navGo(layer.root-navCurrent.n);
-    navSync();
-    var next=navClone(navCurrent); layer=navLayerOf(next,"cars");
-    layer.brand=""; layer.level="brands"; layer.model="";
-    layer.focus={kind:"",key:""}; layer.scroll=0;
-    navCurrent=navState(next); navWrite("replace",navCurrent); navApply(navCurrent);
-    return true;
-  }
-  function navPickerClear(){
+  function navPickerGo(changes){
     if(!navReady)return false;
     navSync();
     var next=navClone(navCurrent),layer=navLayerOf(next,"cars");
     if(!layer)return false;
-    var wasBrand=!!layer.brand||layer.level!=="brands";
-    layer.level="brands"; layer.model=""; layer.brand=""; layer.search="";
-    layer.year=""; layer.seg=""; layer.sort="brand"; layer.sortDir=1;
-    layer.focus={kind:"",key:""}; layer.open={groups:{},models:{},segs:{}};
-    layer.scroll=0;
-    /* Clearing a brand away is a new view, so Back can return to it.
-       Clearing filters at the brand marks only updates this entry. */
-    if(wasBrand)return navPush(next);
-    navCurrent=navState(next); navWrite("replace",navCurrent); navApply(navCurrent);
-    return true;
+    Object.keys(changes).forEach(function(k){layer[k]=changes[k]});
+    layer.filterOpen=false; layer.scroll=0; layer.focus={kind:"",key:""};
+    navPickerTrail(layer,layer.level,navCurrent.n+1);
+    return navPush(next);
+  }
+  function navPickerCrumb(level){
+    if(!navReady||PICK_LEVELS.indexOf(level)<0)return false;
+    var layer=navLayerOf(navCurrent,"cars");
+    if(!layer)return false;
+    var searching=!!$("carSearch").value.trim();
+    if(!searching&&level===layer.level)return false;
+    if(!searching&&layer.trail&&layer.trail[level]<navCurrent.n)
+      return navGo(layer.trail[level]-navCurrent.n);
+    var changes={level:level,search:""};
+    if(level==="types"){changes.seg="";changes.brand="";changes.model="";changes.pickYear=0;}
+    if(level==="brands"){changes.brand="";changes.model="";changes.pickYear=0;}
+    if(level==="models"){changes.model="";changes.pickYear=0;}
+    if(level==="years")changes.pickYear=0;
+    return navPickerGo(changes);
+  }
+  function navPickerFilter(){
+    if(!navReady)return false;
+    navSync();
+    var next=navClone(navCurrent),layer=navLayerOf(next,"cars");
+    if(!layer||layer.filterOpen)return false;
+    layer.filterOpen=true;
+    return navPush(next);
+  }
+  function navPickerApplyFilters(draft){
+    if(!navReady||!draft)return false;
+    var current=navLayerOf(navCurrent,"cars");
+    if(!current)return false;
+    var old=committedFilters(),searching=!!$("carSearch").value.trim();
+    var same=!searching&&["seg","brand","year","sort","sortDir","detail"]
+      .every(function(k){return draft[k]===old[k]});
+    if(same)return navBack();
+
+    st.detail=draft.detail;
+    try{localStorage.setItem("ev-charging-detail",draft.detail);}catch(e){}
+    var next=navClone(navCurrent),layer=navLayerOf(next,"cars");
+    var pathChanged=draft.seg!==old.seg||draft.brand!==old.brand||searching;
+    layer.seg=draft.seg; layer.brand=draft.brand; layer.year=draft.year;
+    layer.sort=draft.sort; layer.sortDir=draft.sortDir;
+    layer.search=""; layer.filterOpen=false; layer.scroll=0;
+    if(pathChanged){
+      layer.model=""; layer.pickYear=0;
+      layer.level=draft.seg&&draft.brand?"models":draft.seg?"brands":"types";
+    }else if(draft.year!==old.year){
+      if(layer.level==="trims"&&draft.year&&+draft.year!==layer.pickYear){
+        layer.level="years"; layer.pickYear=0;
+      }
+      if(layer.model&&!CARS.some(function(c){
+        return modelKeyCar(c)===layer.model&&(!draft.year||c.year===+draft.year);
+      })){layer.level="models";layer.model="";layer.pickYear=0;}
+    }
+    if(pathChanged||draft.year!==old.year){
+      var typesAt=layer.trail&&layer.trail.types;
+      layer.trail={};
+      if(typesAt!==undefined)layer.trail.types=typesAt;
+      layer.trail[layer.level]=navCurrent.n;
+    }
+    /* Apply replaces the filter-sheet entry: Back returns to the
+       layer you were on, not to a half-edited sheet. */
+    return navReplace(next);
   }
   window.addEventListener("popstate",function(e){
     if(!navReady)return;
