@@ -2943,21 +2943,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       : "Flat today · "+cents(cheap.cents/100)+"/kWh";
   }
   document.querySelectorAll("[data-learn]").forEach(function(b){
-    b.addEventListener("click",function(){
-      closeSheets();
-      document.querySelector('nav button[data-s="learn"]').click();
-      setTimeout(function(){
-        var el=$(b.dataset.learn),scr=$("s-learn");
-        if(el&&scr)scr.scrollTo({top:Math.max(0,scr.scrollTop+el.getBoundingClientRect().top-scr.getBoundingClientRect().top-12),behavior:"smooth"});
-      },40);
-    });
+    b.addEventListener("click",function(){navLearn(b.dataset.learn)});
   });
 
   /* ---- Picker ---- */
+  /* Low-level sheet paint only. The navigation section below owns
+     which sheets are open, so Android Back, the scrim and Escape all
+     walk the same stack instead of disagreeing with history. */
   function openSheet(id){$("scrim").classList.add("on");$(id).classList.add("on")}
   function closeSheets(){$("scrim").classList.remove("on");document.querySelectorAll(".sheet").forEach(function(x){x.classList.remove("on")})}
-  $("scrim").addEventListener("click",closeSheets);
-  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheets()});
+  $("scrim").addEventListener("click",function(){navCloseTop()});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")navCloseTop()});
 
   var brands=[];CARS.forEach(function(c){if(brands.indexOf(c.make)<0)brands.push(c.make)});
   brands.sort();
@@ -3023,7 +3019,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(!DETAILS.filter(function(x){return x[0]===d})[0])return;
     st.detail=d;
     try{localStorage.setItem("ev-charging-detail",d);}catch(e){}
-    renderDetailControls(); renderPicker();
+    renderDetailControls(); renderPicker(); navSyncSoon();
   }
   ["detailSeg","detailSegSettings"].forEach(function(id){
     $(id).addEventListener("click",function(e){
@@ -3065,7 +3061,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       b.addEventListener("click",function(){
         if(st.sort===b.dataset.sort&&st.sort!=="brand")st.sortDir*=-1;
         else{st.sort=b.dataset.sort;st.sortDir=1;}
-        renderPicker();
+        renderPicker(); navSyncSoon();
       });
     });
   }
@@ -3395,7 +3391,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (c===st[st.pickFor]?"Selected ✓":st.pickFor==="carB"?"Compare against this":"Select this vehicle")+'</button>'+
       '<p class="pd-hint">Tap another trim to preview it. Nothing changes until you select.</p></div>';
     $("pickerSelect").addEventListener("click",function(){
-      st[st.pickFor]=c; closeSheets(); render();
+      st[st.pickFor]=c; render(); navCloseTop();
     });
   }
   function renderPicker(){
@@ -3408,7 +3404,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       b.addEventListener("click",function(){
         st.seg=b.dataset.seg;
         pickFocus=st.seg?{kind:"segFilter",key:st.seg}:{kind:"",key:""};
-        renderPicker();
+        renderPicker(); navSyncSoon();
       });
     });
     renderDetailControls(); renderSortChips();
@@ -3540,26 +3536,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderPickerDetail();
   }
   $("pickerNav").addEventListener("click",function(e){
-    if(e.target.closest("[data-back]")){
-      $("brandSel").value="";$("carSearch").value="";pickFocus={kind:"",key:""};
-      renderPicker();$("carList").scrollTop=0;
-    }
+    if(e.target.closest("[data-back]"))navPickerBrands();
   });
   function previewCar(c){
     st.pickPreview=c;
     document.querySelectorAll("#carList [data-i]").forEach(function(r){
       r.classList.toggle("preview",+r.dataset.i===c.i);});
-    renderPickerDetail();
+    renderPickerDetail(); navSyncSoon();
   }
   $("carList").addEventListener("click",function(e){
     var tile=e.target.closest("[data-brand]");
-    if(tile){$("brandSel").value=tile.dataset.brand;pickFocus={kind:"",key:""};
-      renderPicker();$("carList").scrollTop=0;return;}
+    if(tile){navPickerBrand(tile.dataset.brand);return;}
     var quick=e.target.closest("[data-q]");
     if(quick){
       var x=QUICK[+quick.dataset.q],c=findCar(x[1],x[2],x[3]);
       if(c&&widePicker())previewCar(c);
-      else if(c){st[st.pickFor]=c;closeSheets();render();}
+      else if(c){st[st.pickFor]=c;render();navCloseTop();}
       return;
     }
     var info=e.target.closest("[data-info]");
@@ -3579,14 +3571,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if(sg.open)pickFocus={kind:"seg",key:sg.make+"|"+sg.seg};
       }else{
         var a=modelNode.dataset.modelNode.split("."),m=PICK.tree[+a[0]].models[+a[1]];
-        m.open=!m.open; pickOpen.models[m.make+"|"+m.seg+"|"+m.name]=m.open;
-        if(m.open){
-          pickFocus={kind:"model",key:m.make+"|"+m.seg+"|"+m.name};
-          if(widePicker()&&m.years[0]&&m.years[0].blocks[0])
-            st.pickPreview=m.years[0].blocks[0].cars[0];
+        var modelKey=m.make+"|"+m.seg+"|"+m.name;
+        /* Opening a model is a drill-in, so it earns a history entry;
+           tapping that same model closed is simply Back. A model that
+           started open, or one under a later model, just toggles in
+           place and updates the current entry. */
+        if(!m.open){
+          navPickerModel(modelKey,
+            widePicker()&&m.years[0]&&m.years[0].blocks[0]?m.years[0].blocks[0].cars[0]:null,top);
+          return;
         }
+        if(navPickerIsTopModel(modelKey)){navBack();return;}
+        m.open=false; pickOpen.models[modelKey]=false;
       }
-      $("carList").innerHTML=treeHTML();$("carList").scrollTop=top;renderPickerDetail();
+      $("carList").innerHTML=treeHTML();$("carList").scrollTop=top;renderPickerDetail();navSyncSoon();
       return;
     }
     var head=e.target.closest("[data-group]");
@@ -3597,12 +3595,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         pickFocus={kind:"group",key:groupKey(g)};
         if(widePicker()&&g.blocks[0])st.pickPreview=g.blocks[0].cars[0];
         /* Selected text moves to this group, so the whole list redraws. */
-        if(st.detail==="selected"){var keep=$("carList").scrollTop;renderPicker();$("carList").scrollTop=keep;return;}
+        if(st.detail==="selected"){var keep=$("carList").scrollTop;renderPicker();$("carList").scrollTop=keep;navSyncSoon();return;}
       }
       head.closest(".mgroup").outerHTML=groupHTML(g);
       var again=$("carList").querySelector('[data-group="'+g.idx+'"]');
       if(again)again.focus({preventScroll:true});
-      renderPickerDetail();
+      renderPickerDetail(); navSyncSoon();
       return;
     }
     var vt=e.target.closest("[data-vars]");
@@ -3615,7 +3613,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var row=e.target.closest("[data-i]");
     if(row){
       if(widePicker())previewCar(CARS[+row.dataset.i]);
-      else{st[st.pickFor]=CARS[+row.dataset.i];closeSheets();render();}
+      else{st[st.pickFor]=CARS[+row.dataset.i];render();navCloseTop();}
     }
   });
   function setDisclose(b,open){
@@ -3624,17 +3622,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     b.classList.toggle("open",open);
   }
   document.querySelectorAll("[data-disclose]").forEach(function(b){
-    b.addEventListener("click",function(){setDisclose(b,$(b.dataset.disclose).hidden)});
+    b.addEventListener("click",function(){setDisclose(b,$(b.dataset.disclose).hidden);navSyncSoon()});
   });
-  function openPicker(which){
-    st.pickFor=which;
-    /* Always start at the brand marks, not wherever the last visit ended. */
-    $("carSearch").value="";$("brandSel").value="";$("yearSel").value="";
-    st.sort="brand";st.sortDir=1;st.seg="";st.pickPreview=st[which];
-    pickOpen={groups:{},models:{},segs:{}};pickFocus={kind:"",key:""};pickQuery=null;
-    setDisclose($("filterToggle"),false);   /* cars first, filters on tap */
-    renderPicker();openSheet("sheet-cars");$("carList").scrollTop=0;
-  }
+  function openPicker(which){navOpenPicker(which)}
   $("openCars").addEventListener("click",function(){openPicker("car")});
   $("openCarA").addEventListener("click",function(){openPicker("car")});
   $("openCarB").addEventListener("click",function(){openPicker("carB")});
@@ -3645,18 +3635,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     document.querySelector('nav button[data-s="when"]').click();
   });
   $("sideShare").addEventListener("click",function(){
-    openSheet("sheet-settings");
+    navOpen("settings");
     setTimeout(function(){
       var sh=$("sheet-settings"); sh.scrollTop=Math.max(0,$("shareLabel").offsetTop-18);
+      navSyncSoon();
     },60);
   });
-  $("clearFilters").addEventListener("click",function(){
-    $("carSearch").value="";$("brandSel").value="";$("yearSel").value="";
-    st.sort="brand";st.sortDir=1;st.seg="";pickFocus={kind:"",key:""};
-    pickOpen={groups:{},models:{},segs:{}};pickQuery=null;renderPicker();
+  $("clearFilters").addEventListener("click",function(){navPickerClear()});
+  ["carSearch","yearSel"].forEach(function(id){
+    $(id).addEventListener("input",function(){renderPicker();navSyncSoon()});
+    $(id).addEventListener("change",function(){renderPicker();navSyncSoon()});
   });
-  ["carSearch","brandSel","yearSel"].forEach(function(id){
-    $(id).addEventListener("input",renderPicker);$(id).addEventListener("change",renderPicker);
+  $("brandSel").addEventListener("change",function(){
+    var brand=this.value,layer=navCurrent&&navLayerOf(navCurrent,"cars");
+    if(!layer){renderPicker();return;}
+    /* The select has already changed in the DOM. Put the old brand
+       back long enough for history to snapshot the view being left;
+       navigation then paints the new one. */
+    this.value=layer.brand||"";
+    if(brand)navPickerBrand(brand); else navPickerBrands();
   });
 
   function rivalList(){
@@ -3672,13 +3669,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if(st.rival.id!=="custom")$("customMpg").value=st.rival.mpg;   /* custom starts from the car you were comparing */
         $("gasPrice").value=GAS[st.rival.fuel].toFixed(2);
         $("gasHint").textContent="Gas · "+st.rival.fuel+" $/gal";
-        rivalList();render();closeSheets();
+        rivalList();render();navCloseTop();
       });
     });
   }
-  $("openRivals").addEventListener("click",function(){openSheet("sheet-rivals")});
+  $("openRivals").addEventListener("click",function(){navOpen("rivals")});
   document.querySelectorAll("[data-settings]").forEach(function(b){
-    b.addEventListener("click",function(){openSheet("sheet-settings")});
+    b.addEventListener("click",function(){navOpen("settings")});
   });
 
   /* Theme */
@@ -3700,13 +3697,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   document.querySelectorAll("nav button[data-s]").forEach(function(b){
     b.addEventListener("click",function(){
-      var scr=$("s-"+b.dataset.s);
-      if(scr.classList.contains("on")){scr.scrollTo({top:0,behavior:"smooth"});return;}
-      document.body.dataset.screen=b.dataset.s;
-      document.querySelectorAll("nav button[data-s]").forEach(function(x){
-        x.classList.toggle("on",x===b);
-        if(x===b)x.setAttribute("aria-current","page");else x.removeAttribute("aria-current");});
-      document.querySelectorAll(".screen").forEach(function(x){x.classList.toggle("on",x===scr)});
+      /* The current tab is a scroll-to-top tap, never a second
+         identical history entry for Back to chew through. */
+      if(navCurrent&&navCurrent.tab===b.dataset.s&&!navCurrent.layers.length){
+        navScrollEl(b.dataset.s).scrollTo({top:0,behavior:"smooth"});return;
+      }
+      navTab(b.dataset.s);
     });
   });
 
@@ -3732,18 +3728,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     b.addEventListener("click",function(){$("socTarget").value=b.dataset.t;render();});
   });
   /* Charger picker, stacked over Settings; picking returns there. */
-  $("openChargers").addEventListener("click",function(){
-    renderChargerList(); openSheet("sheet-chargers"); $("sheet-chargers").scrollTop=0;
-  });
-  $("chargersBack").addEventListener("click",function(){
-    $("sheet-chargers").classList.remove("on");
-  });
+  $("openChargers").addEventListener("click",function(){navOpen("chargers")});
+  $("chargersBack").addEventListener("click",function(){navCloseTop()});
   $("chargerList").addEventListener("click",function(e){
     var row=e.target.closest("[data-ch]"); if(!row)return;
     var id=row.dataset.ch;
     setCharger(id,id===st.charger?st.amps:(id==="custom"?48:undefined),true);
-    $("sheet-chargers").classList.remove("on");
-    render();
+    render(); navCloseTop();
   });
   $("ampsChips").addEventListener("click",function(e){
     var b=e.target.closest("[data-a]"); if(!b)return;
@@ -3813,18 +3804,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return '<option value="'+h+'">'+fmtHour(h)+'</option>'}).join("");
   $("cpEnd").innerHTML=Array.from({length:24},function(_,h){
     return '<option value="'+(h+1)+'">'+fmtHour((h+1)%24)+'</option>'}).join("");
-  $("openPlans").addEventListener("click",function(){
-    renderPlanList(); openSheet("sheet-plans"); $("sheet-plans").scrollTop=0;
-  });
-  $("plansBack").addEventListener("click",function(){
-    $("sheet-plans").classList.remove("on");
-  });
-  $("planSearch").addEventListener("input",renderPlanList);
+  $("openPlans").addEventListener("click",function(){navOpen("plans")});
+  $("plansBack").addEventListener("click",function(){navCloseTop()});
+  $("planSearch").addEventListener("input",function(){renderPlanList();navSyncSoon()});
   $("planList").addEventListener("click",function(e){
     var row=e.target.closest("[data-plan]"); if(!row)return;
     setPlan(row.dataset.plan,true);
-    $("sheet-plans").classList.remove("on");
-    render();
+    render(); navCloseTop();
   });
   function customChanged(){ st.habit=null; savePlan(); render(); }
   document.querySelectorAll("#customMode button").forEach(function(b){
@@ -3856,6 +3842,338 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   ["socStart","temp","annualMiles","customMpg","backupSoc","gasPrice"].forEach(function(id){
     $(id).addEventListener("input",render);
   });
+
+  /* ---- In-app navigation ----
+     One History entry per meaningful view: a tab, a sheet, a picker
+     brand, a picker model. The entry is a small logical snapshot
+     ({tab, layers}), never DOM or styling, so a restyle only has to
+     keep painting those views. Android Back and desktop Back/Forward
+     therefore walk the same stack: top sheet first, then model, brand,
+     picker, previous tab, and only the root Charge entry leaves.
+
+     Filters, search, sorting, previews, inline info, Learn "More"
+     cards and scroll are not pages. They replace the current entry's
+     snapshot instead of making Back chew through keystrokes.
+
+     No URL is passed to pushState/replaceState. That preserves the
+     address exactly as opened, including a shared setup hash and any
+     host parameters. A setup link is parsed before navInit(), then
+     replaceState turns that first entry into root Charge: the setup
+     stays in the hash for reloads, but Back is never trapped by it. */
+  var NAV_TABS=["charge","curves","when","compare","learn","home"];
+  var NAV_SHEETS={cars:"sheet-cars",rivals:"sheet-rivals",settings:"sheet-settings",
+    chargers:"sheet-chargers",plans:"sheet-plans"};
+  var navCurrent=null,navStack=[],navReady=false,navApplying=false,
+      navHistoryOK=true,navSyncTimer=null;
+
+  function navClone(x){return JSON.parse(JSON.stringify(x))}
+  function navText(v,max){return typeof v==="string"?v.slice(0,max):""}
+  function navNum(v,fallback,min,max){
+    v=+v; return isFinite(v)?Math.max(min,Math.min(max,v)):fallback;
+  }
+  function navInt(v,fallback){return Math.round(navNum(v,fallback,0,1000000))}
+  function navBoolMap(x){
+    var out={};
+    if(x&&typeof x==="object"&&!Array.isArray(x))
+      Object.keys(x).slice(0,500).forEach(function(k){
+        if(k!=="__proto__"&&k!=="constructor"&&k!=="prototype"&&typeof x[k]==="boolean")
+          out[k.slice(0,240)]=x[k];
+      });
+    return out;
+  }
+  function navLayer(x){
+    if(!x||typeof x!=="object"||!NAV_SHEETS[x.type])return null;
+    var layer={type:x.type,base:navInt(x.base,0),scroll:navNum(x.scroll,0,0,1000000)};
+    if(x.type==="plans")layer.search=navText(x.search,200);
+    if(x.type!=="cars")return layer;
+
+    layer.root=navInt(x.root,layer.base+1);
+    layer.pickFor=x.pickFor==="carB"?"carB":"car";
+    layer.brand=brands.indexOf(x.brand)>=0?x.brand:"";
+    layer.level=["brands","brand","model"].indexOf(x.level)>=0?x.level:(layer.brand?"brand":"brands");
+    layer.model=navText(x.model,240);
+    if(!layer.brand){layer.level="brands";layer.model="";}
+    if(layer.level==="model"&&!layer.model)layer.level="brand";
+    if(layer.level!=="model")layer.model="";
+    layer.search=navText(x.search,200);
+    layer.year=["","2022","2023","2024","2025","2026"].indexOf(String(x.year||""))>=0?String(x.year||""):"";
+    layer.seg=Object.prototype.hasOwnProperty.call(SEG,x.seg)?x.seg:"";
+    layer.sort=SORTS.filter(function(s){return s[0]===x.sort})[0]?x.sort:"brand";
+    layer.sortDir=+x.sortDir<0?-1:1;
+    var focus=x.focus&&typeof x.focus==="object"?x.focus:{};
+    layer.focus={kind:["","group","model","seg","segFilter"].indexOf(focus.kind)>=0?focus.kind:"",
+      key:navText(focus.key,240)};
+    var open=x.open&&typeof x.open==="object"?x.open:{};
+    layer.open={groups:navBoolMap(open.groups),models:navBoolMap(open.models),segs:navBoolMap(open.segs)};
+    layer.preview=navText(x.preview,300);
+    layer.filterOpen=x.filterOpen===true;
+    return layer;
+  }
+  function navState(x){
+    if(!x||typeof x!=="object"||x.ev!==1)return null;
+    var layers=(Array.isArray(x.layers)?x.layers:[]).map(navLayer).filter(Boolean);
+    /* The only real stacks are one picker/rival sheet, Settings, or
+       Settings with one of its two pickers over it. */
+    if(layers.length&&layers[0].type!=="settings")layers=layers.slice(0,1);
+    else if(layers.length>1)
+      layers=(layers[1].type==="chargers"||layers[1].type==="plans")?layers.slice(0,2):layers.slice(0,1);
+    return {ev:1,n:navInt(x.n,0),
+      tab:NAV_TABS.indexOf(x.tab)>=0?x.tab:"charge",
+      scroll:navNum(x.scroll,0,0,1000000),layers:layers};
+  }
+  function navLayerOf(state,type){
+    return state&&state.layers.filter(function(l){return l.type===type})[0]||null;
+  }
+  function navCarKey(c){return c?[c.year,c.make,c.model,c.range].join("|"):""}
+  function navCarFromKey(key){
+    var a=String(key||"").split("|"); if(a.length<3)return null;
+    var hits=CARS.filter(function(c){return c.year===+a[0]&&c.make===a[1]&&c.model===a[2]});
+    return hits.filter(function(c){return c.range===+a[3]})[0]||hits[0]||null;
+  }
+  function navScrollEl(tab){
+    /* Desktop Charge scrolls the app grid; every other view scrolls
+       its own screen. */
+    if(tab==="charge"&&window.matchMedia&&matchMedia("(min-width:1024px)").matches)
+      return $("app");
+    return $("s-"+tab);
+  }
+  function navShowTab(tab){
+    document.body.dataset.screen=tab;
+    document.querySelectorAll("nav button[data-s]").forEach(function(x){
+      var on=x.dataset.s===tab;
+      x.classList.toggle("on",on);
+      if(on)x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current");
+    });
+    document.querySelectorAll(".screen").forEach(function(x){
+      x.classList.toggle("on",x.id==="s-"+tab);});
+  }
+  function navApplyPicker(layer){
+    st.pickFor=layer.pickFor;
+    $("carSearch").value=layer.search;
+    $("brandSel").value=layer.brand;
+    $("yearSel").value=layer.year;
+    st.seg=layer.seg; st.sort=layer.sort; st.sortDir=layer.sortDir;
+    pickOpen=navClone(layer.open); pickFocus=navClone(layer.focus);
+    pickQuery=layer.search.trim().toLowerCase();
+    st.pickPreview=navCarFromKey(layer.preview)||st[layer.pickFor];
+    setDisclose($("filterToggle"),layer.filterOpen);
+    renderPicker(); openSheet("sheet-cars"); $("carList").scrollTop=layer.scroll||0;
+  }
+  function navApply(state){
+    state=navState(state)||{ev:1,n:0,tab:"charge",scroll:0,layers:[]};
+    clearTimeout(navSyncTimer);
+    navApplying=true;
+    navCurrent=navClone(state);
+    navStack[state.n]=navClone(state);
+    navShowTab(state.tab);
+    closeSheets();
+    state.layers.forEach(function(layer){
+      if(layer.type==="cars"){navApplyPicker(layer);return;}
+      if(layer.type==="chargers")renderChargerList();
+      if(layer.type==="plans"){$("planSearch").value=layer.search||"";renderPlanList();}
+      if(layer.type==="rivals")rivalList();
+      openSheet(NAV_SHEETS[layer.type]);
+      $(NAV_SHEETS[layer.type]).scrollTop=layer.scroll||0;
+    });
+    var el=navScrollEl(state.tab); if(el)el.scrollTop=state.scroll||0;
+    navApplying=false;
+  }
+  function navSnapshot(){
+    var state=navClone(navCurrent),el=navScrollEl(state.tab);
+    if(el)state.scroll=el.scrollTop||0;
+    state.layers=state.layers.map(function(layer){
+      if(layer.type==="cars"){
+        layer.pickFor=st.pickFor;
+        layer.brand=$("brandSel").value||"";
+        layer.search=$("carSearch").value||"";
+        layer.year=$("yearSel").value||"";
+        layer.seg=st.seg; layer.sort=st.sort; layer.sortDir=st.sortDir;
+        layer.focus=navClone(pickFocus); layer.open=navClone(pickOpen);
+        layer.preview=navCarKey(st.pickPreview);
+        layer.filterOpen=!$("filterPanel").hidden;
+        layer.scroll=$("carList").scrollTop||0;
+      }else{
+        layer.scroll=$(NAV_SHEETS[layer.type]).scrollTop||0;
+        if(layer.type==="plans")layer.search=$("planSearch").value||"";
+      }
+      return layer;
+    });
+    return navState(state)||state;
+  }
+  function navWrite(kind,state){
+    if(!navHistoryOK)return false;
+    try{
+      if(kind==="push")history.pushState(state,"");
+      else history.replaceState(state,"");
+      return true;
+    }catch(e){navHistoryOK=false;return false;}
+  }
+  function navSync(){
+    if(!navReady||navApplying||!navCurrent)return;
+    clearTimeout(navSyncTimer);
+    navCurrent=navSnapshot();
+    navStack[navCurrent.n]=navClone(navCurrent);
+    navWrite("replace",navCurrent);
+  }
+  function navSyncSoon(){
+    if(!navReady||navApplying||!navCurrent)return;
+    clearTimeout(navSyncTimer);
+    navSyncTimer=setTimeout(navSync,250);
+  }
+  function navKey(state){
+    var x=navClone(state); delete x.n; delete x.scroll;
+    x.layers.forEach(function(l){delete l.scroll;delete l.base;delete l.root;});
+    return JSON.stringify(x);
+  }
+  function navPush(next){
+    if(!navReady||!navCurrent)return false;
+    next=navClone(next); next.ev=1; next.n=navCurrent.n+1;
+    next=navState(next); if(!next||navKey(next)===navKey(navCurrent))return false;
+    clearTimeout(navSyncTimer);
+    navStack.length=navCurrent.n+1;   /* a new branch drops old Forward */
+    navWrite("push",next);
+    navApply(next);
+    return true;
+  }
+  function navGo(delta){
+    if(!navReady||!navCurrent||!delta)return false;
+    navSync();   /* the view being left keeps its scroll and filters */
+    if(navHistoryOK){
+      try{history.go(delta);return true;}catch(e){navHistoryOK=false;}
+    }
+    /* A host that refuses History still gets working in-app back
+       buttons from the mirror stack; only the system button is lost. */
+    var target=navStack[navCurrent.n+delta];
+    if(!target)return false;
+    navApply(target); return true;
+  }
+  function navBack(){return navGo(-1)}
+  function navTab(tab){
+    if(!navReady||NAV_TABS.indexOf(tab)<0)return false;
+    if(tab===navCurrent.tab&&!navCurrent.layers.length)return false;
+    navSync();
+    var el=navScrollEl(tab);
+    return navPush({ev:1,n:navCurrent.n+1,tab:tab,
+      scroll:el?el.scrollTop||0:0,layers:[]});
+  }
+  function navLearn(id){
+    if(!navCurrent||navCurrent.tab!=="learn"||navCurrent.layers.length)navTab("learn");
+    setTimeout(function(){
+      var el=$(id),scr=$("s-learn");
+      if(el&&scr)scr.scrollTo({top:Math.max(0,scr.scrollTop+el.getBoundingClientRect().top-scr.getBoundingClientRect().top-12),behavior:"smooth"});
+    },40);
+  }
+  function navOpen(type){
+    if(!navReady||!NAV_SHEETS[type]||type==="cars"||navLayerOf(navCurrent,type))return false;
+    navSync();
+    var next=navClone(navCurrent),
+        layer={type:type,base:navCurrent.n,scroll:0};
+    if(type==="settings"||type==="rivals")layer.scroll=$(NAV_SHEETS[type]).scrollTop||0;
+    if(type==="plans")layer.search=$("planSearch").value||"";
+    next.layers.push(layer);
+    return navPush(next);
+  }
+  function navCloseTop(){
+    if(!navReady||!navCurrent||!navCurrent.layers.length)return false;
+    var layer=navCurrent.layers[navCurrent.layers.length-1];
+    /* base is the entry under this sheet, however many brand/model
+       entries the picker stacked over it. Scrim, Escape, an in-sheet
+       back button and choosing something all land there in one move;
+       system Back still steps through each entry. */
+    if(layer.base<navCurrent.n)return navGo(layer.base-navCurrent.n);
+    var next=navClone(navCurrent); next.layers.pop();
+    navCurrent=navState(next); navWrite("replace",navCurrent); navApply(navCurrent);
+    return true;
+  }
+  function navOpenPicker(which){
+    if(!navReady||navCurrent.layers.length)return false;
+    navSync();
+    var next=navClone(navCurrent);
+    /* Always start at the brand marks, not wherever the last visit
+       ended; cars first, filters on tap. */
+    next.layers.push({type:"cars",base:navCurrent.n,root:navCurrent.n+1,
+      level:"brands",model:"",pickFor:which,brand:"",search:"",year:"",seg:"",
+      sort:"brand",sortDir:1,focus:{kind:"",key:""},
+      open:{groups:{},models:{},segs:{}},preview:navCarKey(st[which]),
+      filterOpen:false,scroll:0});
+    return navPush(next);
+  }
+  function navPickerBrand(brand){
+    if(!navReady||brands.indexOf(brand)<0)return false;
+    navSync();
+    var next=navClone(navCurrent),layer=navLayerOf(next,"cars");
+    if(!layer||layer.brand===brand)return false;
+    layer.brand=brand; layer.level="brand"; layer.model="";
+    layer.focus={kind:"",key:""}; layer.scroll=0;
+    return navPush(next);
+  }
+  function navPickerModel(key,preview,scroll){
+    if(!navReady)return false;
+    navSync();
+    var next=navClone(navCurrent),layer=navLayerOf(next,"cars");
+    if(!layer||(layer.level==="model"&&layer.model===key))return false;
+    layer.level="model"; layer.model=key; layer.open.models[key]=true;
+    layer.focus={kind:"model",key:key}; layer.scroll=scroll||0;
+    if(preview)layer.preview=navCarKey(preview);
+    return navPush(next);
+  }
+  function navPickerIsTopModel(key){
+    var layer=navCurrent&&navLayerOf(navCurrent,"cars");
+    return !!layer&&layer.level==="model"&&layer.model===key;
+  }
+  function navPickerBrands(){
+    if(!navReady)return false;
+    var layer=navLayerOf(navCurrent,"cars");
+    if(!layer||!layer.brand)return false;
+    if(layer.root<navCurrent.n)return navGo(layer.root-navCurrent.n);
+    navSync();
+    var next=navClone(navCurrent); layer=navLayerOf(next,"cars");
+    layer.brand=""; layer.level="brands"; layer.model="";
+    layer.focus={kind:"",key:""}; layer.scroll=0;
+    navCurrent=navState(next); navWrite("replace",navCurrent); navApply(navCurrent);
+    return true;
+  }
+  function navPickerClear(){
+    if(!navReady)return false;
+    navSync();
+    var next=navClone(navCurrent),layer=navLayerOf(next,"cars");
+    if(!layer)return false;
+    var wasBrand=!!layer.brand||layer.level!=="brands";
+    layer.level="brands"; layer.model=""; layer.brand=""; layer.search="";
+    layer.year=""; layer.seg=""; layer.sort="brand"; layer.sortDir=1;
+    layer.focus={kind:"",key:""}; layer.open={groups:{},models:{},segs:{}};
+    layer.scroll=0;
+    /* Clearing a brand away is a new view, so Back can return to it.
+       Clearing filters at the brand marks only updates this entry. */
+    if(wasBrand)return navPush(next);
+    navCurrent=navState(next); navWrite("replace",navCurrent); navApply(navCurrent);
+    return true;
+  }
+  window.addEventListener("popstate",function(e){
+    if(!navReady)return;
+    var state=navState(e.state);
+    /* Entries this app did not write (a bare hash change, say) are
+       left alone rather than guessed at. */
+    if(state)navApply(state);
+  });
+  [$("app"),$("carList")].concat(Array.from(document.querySelectorAll(".screen,.sheet")))
+    .forEach(function(el){if(el)el.addEventListener("scroll",navSyncSoon,{passive:true})});
+  function navInit(){
+    if(document.documentElement.dataset.hatchView==="widget")return;
+    try{history.scrollRestoration="manual";}catch(e){}
+    var existing=null;
+    try{existing=navState(history.state);}catch(e){navHistoryOK=false;}
+    navReady=true;
+    if(existing){
+      /* Reload, including the update toast's Refresh, lands back on
+         the view that was open. */
+      navApply(existing);
+    }else{
+      navCurrent={ev:1,n:0,tab:"charge",scroll:0,layers:[]};
+      navWrite("replace",navCurrent);
+      navApply(navCurrent);
+    }
+  }
 
   /* Install as an app: Chrome hands us the prompt when the page is
      installable; iPhone has no prompt, so Settings shows the two taps. */
@@ -4026,6 +4344,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   renderDetailControls();
   rivalList();
   setTheme("light");
+  navInit();   /* after the setup hash above, so it becomes the root entry */
   setInterval(render,60000);
 })();
 </script>
