@@ -533,6 +533,7 @@ body.vwait .card .acts:has(.act.hot)::before{content:"🔊 Listen first. Your bu
   <p>Point your phone camera here</p>
   <div class="qrcode" id="qrCode"></div>
   <div class="qrurl">marcinfracz.ai/scouts/bridge</div>
+  <button class="act sm" id="qrNative" type="button"><svg width="18" height="18" style="vertical-align:-3px;margin-right:6px" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2.5v10M6.5 6 10 2.5 13.5 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 9H5a1.5 1.5 0 0 0-1.5 1.5v5A1.5 1.5 0 0 0 5 17h10a1.5 1.5 0 0 0 1.5-1.5v-5A1.5 1.5 0 0 0 15 9h-1" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><b>Share</b></button>
 </div></div>
 
 <div class="sheet" id="boardSheet" hidden><div class="pad">
@@ -1404,9 +1405,10 @@ showTip('glue');
 function openSheet(id){$(id).hidden=false;$(id).querySelector('.x').focus()}
 
 /* share: big QR code that opens the website */
-const SHARE_URL='https://marcinfracz.ai/scouts/bridge/?ref=qr';
+const SHARE_URL='https://marcinfracz.ai/scouts/bridge/?ref=qr-bridge-app';
 function openShare(){const el=$('#qrCode');if(!el.firstChild){try{const q=qrcode(0,'M');q.addData(SHARE_URL);q.make();el.innerHTML=q.createSvgTag({cellSize:8,margin:0,scalable:true})}catch(e){el.textContent=SHARE_URL}}openSheet('#qrSheet')}
 $('#openShare').onclick=openShare;
+{const nb=$('#qrNative'),nl=nb.querySelector('b'),NU='https://marcinfracz.ai/scouts/bridge/?ref=share-bridge-app';if(!navigator.share)nl.textContent='Copy link';nb.onclick=()=>{if(navigator.share){navigator.share({title:'Bridge Lab',url:NU}).catch(()=>{});return}(navigator.clipboard?navigator.clipboard.writeText(NU):Promise.reject()).then(()=>{nl.textContent='Link copied'},()=>{nl.textContent=NU}).then(()=>setTimeout(()=>{nl.textContent='Copy link'},2200))}}
 document.addEventListener('click',e=>{if(e.target.closest('[data-share]'))openShare()});
 $('#openDad').onclick=()=>{dadSheet();openSheet('#dadSheet')};$('#openTips').onclick=()=>openSheet('#tipsSheet');
 document.querySelectorAll('.sheet').forEach(sh=>{sh.onclick=e=>{if(e.target===sh||e.target.closest('[data-close]'))sh.hidden=true}});
