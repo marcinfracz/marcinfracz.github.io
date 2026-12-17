@@ -2165,6 +2165,142 @@
     #tourPrompt{animation:promptIn .2s ease}
     @keyframes promptIn{from{opacity:0}to{opacity:1}}
   }
+  /* ================================================================
+     Theme discipline: light mode is light everywhere. No black
+     panels, sheets, maps or selected controls in light mode;
+     contrast comes from borders, tinted surfaces and green fills.
+     Dark mode gets the matching dark surfaces. The only dark layer
+     in light mode is a translucent scrim behind a sheet or tour.
+     ================================================================ */
+  :root{
+    --bg:#e4eae5; --panel2:#d2dcd3; --line:#98aa9d; --track:#c3d0c5;
+    --nav:#f1f5f0; --sheet:#f7f9f6; --soft:#e8efe9; --chart:#7e8f82;
+    --sel:#056b4f; --sel-ink:#ffffff; --tint:#d9eadf;
+    --map-bg:#dde7de; --map-land:#fbfcfa; --map-line:#a3b5a6; --map-label:#5a6c5f;
+  }
+  html[data-theme="dark"]{
+    --sel:#35c79a; --sel-ink:#06130d; --tint:#223128;
+    --map-bg:#0e130f; --map-land:#1e2620; --map-line:#47544b; --map-label:#9aa79d;
+  }
+  .scrim{background:rgb(38 52 43 / .44)}
+  #filterScrim{background:rgb(38 52 43 / .48)}
+  html[data-theme="dark"] .scrim{background:rgb(0 0 0 / .68)}
+  html[data-theme="dark"] #filterScrim{background:rgb(0 0 0 / .72)}
+  /* Selected means green, never a black block */
+  .map-seg button.on,.rank-seg button.on,.home-seg button.on,
+  #ampsChips button.on,.sort-chips button.on,.crumb[aria-current="step"],
+  .choice.on,.scene-action{
+    background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
+  .choice.on small,.home-seg button.on small{color:var(--sel-ink);opacity:.82}
+  .learn-dots i.current{background:var(--sel);border-color:var(--sel)}
+  .range-bar .had{background:var(--muted)}
+  .night-bars i.peak{background:var(--amber)}
+  #filterToggle{background:var(--raised);border:1.5px solid var(--line);color:var(--ink)}
+  #filterToggle svg{color:var(--green)}
+  #tourPrompt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+  #tourPromptSkip{color:var(--muted)}
+  @media (min-width:1024px){
+    #pickerPath{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+    .path-step.current{background:var(--raised);
+      box-shadow:inset 0 0 0 1.5px var(--green)}
+    html[data-theme="dark"] .path-step.current{background:var(--raised);
+      box-shadow:inset 0 0 0 1.5px var(--green)}
+    .path-step.current .path-no{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
+  }
+
+  /* ---- Filters: a light sheet in light mode, dark in dark ---- */
+  #filterPanel{--bg:#e4eae5;--panel:#ffffff;--panel2:#d2dcd3;--line:#98aa9d;
+    --ink:#0d120f;--muted:#3d4940;--faint:#556258;--green:#056b4f;--green2:#078463;
+    --track:#c3d0c5;--soft:#e8efe9;--raised:#ffffff;
+    background:var(--sheet);color:var(--ink);border:1px solid var(--line);border-bottom:0;
+    box-shadow:var(--shadow)}
+  html[data-theme="dark"] #filterPanel{--bg:#070908;--panel:#1b221d;--panel2:#28312b;
+    --line:#4a574d;--ink:#f2f5f2;--muted:#c1c9c2;--faint:#99a59b;--green:#45d6a8;
+    --green2:#35c79a;--track:#333d36;--soft:#202823;--raised:#1b221d;
+    background:var(--sheet);color:var(--ink)}
+  .filter-head{padding:17px 20px 12px}
+  .filter-close{background:var(--soft);color:var(--ink);border:1px solid var(--line)}
+  #filterPanel .mini-label{margin:20px 0 9px;color:var(--muted)}
+  #filterPanel .filter-block:first-child .mini-label{margin-top:12px}
+  #filterPanel .chips button{background:var(--raised);border:1.5px solid var(--line);
+    color:var(--ink);font-weight:800}
+  #filterPanel .chips button svg{color:var(--muted)}
+  #filterPanel .chips button.on{background:var(--sel);border-color:var(--sel);
+    color:var(--sel-ink);box-shadow:none}
+  #filterPanel .chips button.on svg{color:var(--sel-ink)}
+  #filterPanel select{background:var(--raised);border:1.5px solid var(--line);color:var(--ink)}
+  #filterPanel .detail-seg{background:var(--soft);border:1px solid var(--line)}
+  #filterPanel .detail-seg button{color:var(--muted)}
+  #filterPanel .detail-seg button.on{background:var(--sel);color:var(--sel-ink);box-shadow:none}
+  #filterPanel .detail-seg button.on svg{color:var(--sel-ink)}
+  .filter-foot{background:var(--sheet)}
+  #clearFilters{background:var(--raised);border:1.5px solid var(--line);color:var(--ink)}
+  #applyFilters{background:var(--sel);border:1.5px solid var(--sel);color:var(--sel-ink)}
+  @media (min-width:768px){#filterPanel{border-bottom:1px solid var(--line)}}
+
+  /* ---- Utility coverage map ---- */
+  .map-regions{display:flex;gap:6px;margin:12px 16px 0}
+  .map-regions button{flex:1 1 auto;min-height:40px;padding:5px 7px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--panel);color:var(--muted);
+    font-size:12px;font-weight:850;white-space:nowrap}
+  .map-regions button.on{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
+  .map-seg{margin-top:9px;border-radius:12px}
+  .map-tools{display:flex;align-items:center;gap:10px;margin:10px 16px 0}
+  .map-locate{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:6px 14px;
+    border-radius:999px;background:var(--tint);border:1.5px solid var(--green);
+    color:var(--green);font-size:13px;font-weight:850;flex:none}
+  html[data-theme="dark"] .map-locate{color:var(--green)}
+  .map-locate[disabled]{opacity:.6}
+  .map-hint{color:var(--faint);font-size:11.5px;font-weight:700;line-height:1.3}
+  #planMap{position:relative;background:var(--map-bg);margin:10px 16px 0;padding:0;
+    border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  #planMap svg{width:100%;height:auto;touch-action:none;cursor:grab;
+    -webkit-user-select:none;user-select:none}
+  #planMap svg:active{cursor:grabbing}
+  .us-state{fill:var(--map-land);stroke:var(--map-line);stroke-width:1;
+    vector-effect:non-scaling-stroke}
+  .us-state.has{fill:var(--map-land)}
+  .cov{stroke-width:1.4;vector-effect:non-scaling-stroke;cursor:pointer;
+    fill-opacity:.34;stroke-linejoin:round}
+  html[data-theme="dark"] .cov{fill-opacity:.42}
+  .cov.sel{fill-opacity:.58;stroke:var(--green);stroke-width:2.6}
+  .cov.dim{opacity:.13}
+  .cov:focus{outline:none;stroke:var(--green);stroke-width:2.6}
+  .cov.price0{fill:#078463;stroke:#056b4f}
+  .cov.price1{fill:#d99a16;stroke:#965500}
+  .cov.price2{fill:#d95d4e;stroke:#b3261e}
+  html[data-theme="dark"] .cov.price0{fill:#35c79a;stroke:#45d6a8}
+  html[data-theme="dark"] .cov.price1{fill:#f0ae3c;stroke:#ffc15c}
+  html[data-theme="dark"] .cov.price2{fill:#ff7a6b;stroke:#ff8a7d}
+  .cov.sel.price0,.cov.sel.price1,.cov.sel.price2{stroke:var(--green)}
+  .map-state-lab{font-family:var(--mono);font-weight:600;fill:var(--map-label);
+    text-anchor:middle;pointer-events:none;letter-spacing:.06em}
+  .map-util-lab{font-family:"Manrope",system-ui,sans-serif;font-weight:850;fill:var(--ink);
+    text-anchor:middle;pointer-events:none;paint-order:stroke;
+    stroke:var(--map-land);stroke-width:3;stroke-linejoin:round}
+  .map-zoom{position:absolute;right:10px;top:10px;display:flex;flex-direction:column;
+    border:1px solid var(--line);border-radius:12px;overflow:hidden;
+    background:var(--panel);box-shadow:var(--card-shadow)}
+  .map-zoom button{width:42px;height:42px;display:grid;place-items:center;
+    color:var(--ink);font-size:19px;font-weight:800;line-height:1;background:var(--panel)}
+  .map-zoom button+button{border-top:1px solid var(--line)}
+  .map-zoom .map-reset{font-size:15px;color:var(--green)}
+  .map-choice{margin:10px 16px 0;padding:12px 14px;border:1.5px solid var(--green);
+    border-radius:14px;background:var(--tint)}
+  .map-choice b{display:block;font-size:15px;letter-spacing:-.01em}
+  .map-choice p{margin:2px 0 0;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.4}
+  .map-choice-list{display:grid;gap:7px;margin-top:10px}
+  .map-choice-list button{display:flex;align-items:center;gap:10px;min-height:48px;
+    padding:8px 12px;border-radius:12px;background:var(--panel);
+    border:1.5px solid var(--line);color:var(--ink);text-align:left}
+  .map-choice-list button.on{border-color:var(--green);
+    box-shadow:inset 0 0 0 1.5px var(--green)}
+  .map-choice-list .ct{flex:1;min-width:0;font-size:13.5px;font-weight:850;line-height:1.25}
+  .map-choice-list .cc{flex:none;font-size:13px;font-weight:850;color:var(--green);white-space:nowrap}
+  .map-choice-list .cc small{display:block;font-family:var(--mono);font-size:8px;
+    letter-spacing:.08em;text-transform:uppercase;color:var(--faint);text-align:right}
+  .map-legend i{display:inline-block;width:13px;height:13px;border-radius:3px;flex:none}
+
 </style>
 </head>
 <body data-screen="charge">
@@ -2568,7 +2704,7 @@
 <div id="filterScrim" hidden></div>
 <div id="filterPanel" role="dialog" aria-modal="true" aria-label="Vehicle filters" hidden>
   <div class="filter-head">
-    <div><p>Vehicle picker</p><h3>Filters &amp; sort</h3></div>
+    <div><h3>Filters &amp; sort</h3></div>
     <button class="filter-close" id="filterClose" aria-label="Close filters">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
@@ -2594,11 +2730,11 @@
         </div>
       </div>
       <div class="filter-block detail-block">
-        <p class="mini-label">Trim text</p>
+        <p class="mini-label">Text on rows</p>
         <div class="detail-seg" id="detailSeg" role="group" aria-label="How much text on trim rows"></div>
       </div>
       <div class="filter-block sort-block">
-        <p class="mini-label" id="sortLabel">Sort types</p>
+        <p class="mini-label" id="sortLabel">Sort by</p>
         <div class="chips sort-chips" id="sortChips" role="group" aria-label="Sort current level"></div>
       </div>
     </div>
@@ -3430,91 +3566,293 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* Contiguous US state hairlines, projected from published
      boundary geometry (Albers, simplified). */
   var US_STATES={AL:"M499 331L497 333L492 334L495 333L492 327L491 332L487 332L484 309L485 262L484 260L516 258L525 288L529 298L528 305L531 318L497 321L500 327L499 331Z",AR:"M464 247L460 261L449 279L448 284L449 294L412 295L412 287L406 285L406 258L404 241L458 239L459 242L456 247L464 247Z",AZ:"M217 310L191 306L146 279L148 276L152 275L150 269L151 266L153 263L156 257L160 254L156 243L158 226L161 225L165 227L167 225L169 213L229 223L217 310Z",CA:"M156 242L158 250L160 254L156 257L153 263L151 266L151 276L117 273L116 260L110 252L106 251L105 246L98 243L93 237L83 233L82 231L83 223L74 201L77 194L72 186L72 181L73 177L76 183L76 175L85 177L76 172L73 177L69 172L68 173L70 170L64 157L66 143L63 133L71 119L72 109L118 122L106 167L156 242ZM89 241L93 243L89 243L89 241ZM86 243L84 241L86 241L86 243Z",CO:"M229 223L237 161L318 170L314 231L229 223Z",CT:"M658 121L660 132L648 135L641 142L640 140L642 138L639 125L658 121Z",DE:"M634 184L626 185L621 166L623 164L625 164L625 170L632 179L632 182L634 184Z",FL:"M499 331L500 327L497 321L531 318L533 322L568 320L570 323L571 316L577 316L585 334L595 348L595 351L597 357L595 353L594 348L593 350L593 347L590 345L592 350L606 372L607 387L605 395L600 398L595 400L594 397L597 397L595 396L590 390L585 388L580 381L582 378L579 380L579 374L575 376L568 367L571 361L567 360L569 363L567 364L565 362L566 346L550 332L545 330L541 331L541 334L529 339L528 336L523 332L524 330L522 332L513 329L517 329L515 328L503 331L506 329L505 327L503 328L502 331L499 332L499 331Z",GA:"M531 318L528 305L529 298L525 288L516 258L547 254L544 259L551 262L555 268L570 281L578 293L582 295L579 298L579 303L577 306L578 307L576 309L577 316L571 316L569 323L568 320L533 322L531 318Z",IA:"M440 180L436 176L390 178L386 159L380 145L382 139L380 133L439 132L442 143L446 145L453 154L450 161L443 165L445 170L440 180Z",ID:"M174 25L184 28L181 42L183 48L182 51L190 64L194 66L189 82L191 84L195 81L197 83L198 94L201 97L204 103L211 102L218 103L220 100L223 105L217 143L151 130L159 97L157 93L169 77L166 71L165 64L174 25Z",IL:"M440 180L445 170L443 165L450 161L453 156L453 153L447 147L487 144L486 155L483 156L486 192L485 196L487 202L482 210L482 221L477 224L478 229L471 228L470 231L467 229L465 221L454 212L456 203L451 202L441 190L440 180Z",IN:"M482 217L482 210L487 201L485 196L486 192L483 156L514 152L519 198L515 200L512 200L512 203L506 212L502 210L499 215L496 213L493 216L487 214L487 216L484 215L482 217Z",KS:"M314 231L317 185L394 187L399 189L398 195L403 201L404 234L314 231Z",KY:"M470 231L471 228L478 229L477 224L482 221L481 219L484 215L487 216L487 214L489 215L493 216L496 213L499 215L502 210L506 212L512 203L512 200L515 200L519 198L519 193L523 193L526 196L532 199L542 196L546 200L546 205L549 209L555 213L543 227L536 230L483 234L484 237L467 239L470 236L470 231Z",LA:"M412 295L449 294L449 300L452 305L447 313L444 325L469 324L468 330L473 336L463 334L461 337L464 339L470 336L471 337L469 339L471 340L474 338L475 341L470 345L480 351L479 353L477 353L476 354L475 351L465 346L466 349L464 353L462 350L457 353L454 352L450 351L452 351L450 347L447 347L441 343L438 345L439 347L437 348L424 345L415 345L419 325L412 311L412 295ZM443 348L440 347L442 346L443 348Z",MA:"M658 121L639 125L639 114L660 110L665 106L668 109L665 114L668 115L674 121L678 119L675 116L676 115L679 120L672 125L671 123L667 127L666 123L664 123L662 120L658 121Z",MD:"M610 182L610 183L611 182L609 180L608 181L604 180L598 173L595 173L591 176L587 175L580 183L579 175L621 166L626 185L634 184L632 191L626 193L625 187L623 189L619 186L619 185L622 184L620 182L618 183L620 181L618 179L619 177L618 174L621 172L620 172L621 170L620 169L617 174L616 173L616 176L614 175L616 177L615 178L619 188L615 187L620 193L613 189L613 191L611 189L609 190L610 182Z",ME:"M665 35L668 36L673 32L678 35L685 54L689 55L690 60L694 60L697 65L696 68L689 71L688 75L686 73L683 74L683 78L680 78L680 74L677 84L675 87L674 85L674 87L673 86L672 89L670 89L668 91L665 103L661 97L652 70L655 70L658 62L658 47L662 33L664 33L665 35ZM687 76L685 77L685 75L687 76Z",MI:"M454 62L465 56L504 74L508 80L512 79L515 85L518 84L520 86L519 89L531 94L540 121L537 136L532 142L532 147L529 151L486 155L487 144L485 131L485 119L487 107L492 101L486 98L482 99L479 105L477 104L476 100L474 100L475 96L471 92L449 88L446 85L454 62Z",MN:"M374 49L395 49L395 43L398 44L400 52L410 56L418 54L423 57L424 59L428 59L433 62L439 60L441 61L454 62L450 73L443 73L426 84L426 93L422 95L420 99L422 103L422 114L438 124L439 132L382 133L382 105L378 100L380 98L381 93L378 85L374 49Z",MO:"M464 247L456 247L459 242L458 239L404 241L403 201L398 195L399 189L394 187L390 178L436 176L440 180L441 190L451 202L456 203L454 212L465 221L466 228L470 231L470 236L466 239L465 238L464 247Z",MS:"M484 261L485 262L484 309L487 332L480 332L475 333L473 336L468 330L469 324L444 325L447 313L452 305L449 300L448 284L458 262L484 261Z",MT:"M204 32L254 40L305 46L300 106L224 97L223 105L220 100L218 103L211 102L203 103L201 97L198 94L197 83L195 81L191 84L189 82L194 66L190 64L183 51L183 48L181 42L184 28L204 32Z",NC:"M547 254L532 256L532 252L535 251L536 247L547 241L550 237L552 238L554 235L557 235L561 231L561 227L630 215L633 221L628 220L629 222L627 221L628 222L624 225L621 222L622 226L630 224L631 228L633 224L635 226L631 234L627 234L625 232L624 234L620 233L627 236L625 241L621 239L622 241L630 240L626 245L621 246L620 248L618 246L619 249L615 254L614 259L613 256L613 260L606 262L590 250L576 252L576 250L571 248L555 249L547 254ZM630 215L637 225L630 215Z",ND:"M332 48L374 49L381 96L301 92L305 46L332 48Z",NE:"M317 185L318 170L295 168L297 137L360 140L365 144L373 143L382 150L388 167L388 176L394 187L317 185Z",NH:"M649 76L650 71L652 70L661 97L665 105L660 110L648 113L646 110L646 99L646 88L650 84L649 76Z",NJ:"M629 161L632 157L625 152L625 146L628 139L638 142L636 150L640 152L641 161L640 158L638 168L634 176L633 173L625 169L625 165L629 161Z",NM:"M217 310L229 223L302 231L295 308L249 303L251 307L229 304L228 311L217 310Z",NV:"M169 213L167 225L165 227L161 225L158 226L156 242L106 167L118 122L184 137L169 213Z",NY:"M568 132L576 126L572 117L577 114L597 110L602 98L611 87L614 85L630 81L634 102L636 102L639 114L639 125L642 138L638 146L637 139L638 142L625 138L622 133L619 131L570 141L568 132ZM654 139L660 136L653 142L638 149L639 145L642 143L653 139L656 136L654 139Z",OH:"M532 147L538 151L540 150L552 140L560 137L565 163L563 164L564 167L563 178L555 186L554 191L551 191L550 197L547 200L542 196L532 199L526 196L523 193L518 194L514 153L529 151L532 147Z",OK:"M404 241L406 258L406 285L397 281L388 282L383 285L379 282L375 281L372 284L372 282L369 283L366 280L363 282L360 278L356 278L347 276L345 272L341 273L337 270L338 240L301 238L302 231L353 233L404 234L404 241Z",OR:"M118 122L72 109L71 107L72 96L80 84L93 48L103 52L104 60L109 62L115 62L121 65L129 66L144 65L166 70L169 75L167 79L157 93L159 97L151 130L118 122Z",PA:"M560 137L568 132L570 141L619 131L622 133L624 137L628 139L625 146L625 150L632 157L628 162L621 166L567 177L560 137Z",RI:"M660 132L658 121L662 120L665 124L663 123L664 129L660 132Z",SC:"M582 295L578 293L570 281L555 268L551 262L544 259L547 254L555 249L571 248L576 250L576 252L590 250L606 262L602 266L600 273L599 270L599 275L593 281L592 281L592 283L584 287L586 288L585 290L582 288L584 292L582 295Z",SD:"M382 133L380 133L382 139L380 145L381 148L373 143L365 144L360 140L297 137L301 92L381 96L378 100L382 105L382 133Z",TN:"M516 258L458 262L464 248L465 239L484 237L483 234L536 230L561 227L561 231L557 235L554 235L552 238L550 237L547 241L536 247L535 251L532 252L532 256L516 258Z",TX:"M406 285L412 287L412 311L419 325L417 333L417 340L414 344L415 346L403 351L406 349L403 349L404 345L400 346L402 351L397 358L389 363L384 365L387 363L381 363L378 361L381 365L378 367L376 366L375 369L371 370L373 371L372 372L367 375L369 377L367 382L363 380L364 383L366 384L365 388L367 395L371 402L368 405L344 395L339 386L339 378L329 366L323 353L314 343L304 341L299 342L295 350L291 353L278 347L274 342L269 327L255 312L249 303L295 308L301 238L338 240L337 270L341 273L345 272L347 276L356 278L360 278L363 282L366 280L369 283L372 282L372 284L375 281L379 282L383 285L388 282L397 281L406 285ZM371 400L367 390L368 384L371 400Z",UT:"M229 223L169 213L184 137L217 143L215 158L237 161L229 223Z",VA:"M608 181L610 184L608 190L611 190L622 195L621 199L620 199L611 193L622 200L623 203L622 203L621 205L617 202L624 208L623 209L619 206L612 206L619 207L622 211L628 210L631 215L537 230L543 227L555 213L557 216L560 217L574 211L580 193L585 193L587 188L591 184L593 176L600 180L600 177L603 178L604 180L608 181ZM629 193L632 191L628 206L627 202L629 193Z",VT:"M630 81L649 76L650 84L646 88L646 99L646 110L648 113L639 113L636 102L634 102L630 81Z",WA:"M117 11L174 25L165 64L166 70L144 65L129 66L121 65L115 62L109 62L104 60L103 52L93 47L95 42L95 45L96 42L95 38L98 37L96 35L95 37L96 26L94 20L96 14L102 19L114 23L114 27L107 33L109 34L108 32L115 27L113 31L112 36L110 37L110 35L107 37L110 39L115 36L116 30L119 27L117 24L118 22L116 19L118 19L119 16L117 11ZM116 24L117 28L115 22L116 20L117 21L115 22L116 24Z",WI:"M447 147L441 141L438 125L422 114L422 103L420 99L422 95L426 93L426 84L428 82L429 83L443 73L450 73L446 84L449 88L471 92L475 96L474 100L476 100L477 104L479 105L482 99L486 98L492 101L487 107L485 119L485 131L487 144L447 147Z",WV:"M555 213L551 211L547 205L546 200L549 199L551 191L554 191L555 186L563 178L563 164L565 163L567 177L579 175L580 183L587 175L590 176L594 173L598 173L600 177L600 180L593 176L591 184L587 188L585 193L580 193L574 211L560 217L557 216L555 213Z",WY:"M295 168L215 158L224 97L300 106L295 168Z"};
-  /* ---- Utility map ----
-     Thin state hairlines from published boundary geometry, a dot
-     field inside the country, and one mark per named plan at its
-     metro. Not service territory and not charger data: the plans in
-     the list, placed where they live. Same geography, three
-     encodings; shape carries the price class with the color. */
+  /* ---- Utility coverage map ----
+     Shaded service areas, not dots: public HIFLD electric retail
+     service territories (Oak Ridge National Laboratory), clipped to
+     each plan's state, gaps between retail patches closed and the
+     outline simplified for this scale. Approximate by construction,
+     and the note under the map says so. Pinch, drag, double-tap,
+     wheel and the +/- buttons all move the same viewBox; region
+     chips animate it. Location is asked for only on a tap, used in
+     this tab, and never stored or sent anywhere. */
   var PLAN_GEO={
-    "tod37":[532,141,"Detroit",0,0],"tod117":[532,141,"Detroit",17,-13],
-    "overnight":[532,141,"Detroit",19,11],"consumers-smart":[517,144,"Jackson",-4,10],
-    "pge-ev2a":[75,178,"Oakland",0,0],"sce-prime":[109,247,"Los Angeles",0,0],
-    "sdge-ev-tou-5":[118,270,"San Diego",4,4],"comed-tod":[482,154,"Chicago",0,0],
-    "xcel-mn":[416,110,"Minneapolis",0,0],"xcel-co":[282,186,"Denver",0,0],
-    "aps-tou-e":[183,271,"Phoenix",-6,-4],"srp-e28":[185,272,"Tempe",14,9],
-    "duke-carolinas-ev":[574,246,"Charlotte",0,0],"duke-progress-ev":[600,233,"Raleigh",6,-2],
-    "georgia-oa":[533,275,"Atlanta",0,0],"fpl-evolution":[605,371,"Juno Beach",0,0],
-    "dominion-1g":[609,203,"Richmond",4,0]
+    "tod37":[532,141,"Detroit"],"tod117":[532,141,"Detroit"],
+    "overnight":[532,141,"Detroit"],"consumers-smart":[517,144,"Jackson"],
+    "pge-ev2a":[75,178,"Oakland"],"sce-prime":[109,247,"Los Angeles"],
+    "sdge-ev-tou-5":[118,270,"San Diego"],"comed-tod":[482,154,"Chicago"],
+    "xcel-mn":[416,110,"Minneapolis"],"xcel-co":[282,186,"Denver"],
+    "aps-tou-e":[183,271,"Phoenix"],"srp-e28":[185,272,"Tempe"],
+    "duke-carolinas-ev":[574,246,"Charlotte"],"duke-progress-ev":[600,233,"Raleigh"],
+    "georgia-oa":[533,275,"Atlanta"],"fpl-evolution":[605,371,"Juno Beach"],
+    "dominion-1g":[609,203,"Richmond"]
   };
-  var mapState={mode:"plans"};
+  var TERRITORIES=[
+    {id:"consumers",name:"Consumers",state:"MI",color:"#2563a8",lab:[503,124],plans:["consumers-smart"],d:"M496.0 99.9L493.0 104.4L494.0 107.3L492.3 109.2L492.7 114.3L490.5 119.2L491.7 122.7L490.8 125.7L495.3 135.1L495.9 143.3L497.9 148.9L502.5 147.9L504.5 152.5L506.3 153.1L529.0 151.0L530.1 148.1L522.5 145.9L521.2 139.3L521.7 137.6L524.6 136.7L526.9 133.4L526.1 128.0L523.7 127.1L522.8 122.7L519.9 120.2L520.6 117.5L524.8 115.7L523.8 113.8L525.2 110.9L524.3 102.8L513.5 102.9L512.7 98.2L518.1 96.3L518.3 94.9L507.2 90.4L502.8 91.4L505.3 93.0L505.0 96.2L499.1 100.2L497.1 99.7L496.6 97.8L501.4 91.4L498.6 90.7L495.3 93.0Z"},
+    {id:"dte",name:"DTE",state:"MI",color:"#078463",lab:[530,133],plans:["tod37", "tod117", "overnight"],d:"M517.0 138.6L520.5 140.5L521.9 147.5L524.2 148.6L525.1 150.5L529.0 150.0L530.9 147.7L532.0 142.0L537.0 136.0L538.2 130.2L532.2 114.9L529.9 114.1L524.8 117.2L524.6 119.6L522.1 122.8L522.9 128.5L525.5 129.5L525.9 132.4L523.1 136.2L516.5 136.0Z"},
+    {id:"pge",name:"PG&E",state:"CA",color:"#078463",lab:[84,150],plans:["pge-ev2a"],d:"M66.0 143.0L64.0 157.0L70.0 170.0L68.0 173.0L69.0 172.0L73.0 177.0L72.0 186.0L77.0 194.0L74.0 201.0L83.0 223.0L82.0 231.0L83.0 233.0L90.5 234.8L98.5 231.4L104.3 233.6L106.6 232.9L107.8 230.6L107.8 220.6L103.7 219.4L102.2 217.7L101.3 209.1L103.3 207.7L106.7 208.7L111.2 206.1L114.2 207.9L117.0 207.1L117.7 203.5L117.3 200.6L115.0 197.8L110.1 196.6L109.0 195.2L109.3 193.5L112.5 190.4L108.5 185.1L109.1 181.3L108.1 178.9L109.8 175.9L106.7 174.0L104.3 166.2L105.2 157.4L103.3 156.1L103.1 153.6L105.4 146.5L100.9 144.2L97.8 139.9L99.7 137.5L106.0 139.0L107.0 135.1L103.2 133.6L102.3 130.7L93.2 128.2L90.9 132.1L84.1 130.6L81.1 135.0L76.9 137.2L76.2 141.6L72.2 141.5L71.2 139.0L74.1 129.0L76.6 126.2L77.4 120.9L74.4 118.2L71.2 117.2L63.0 133.0ZM76.0 172.0L85.0 177.0L76.0 175.0L76.0 183.0L73.0 177.0Z"},
+    {id:"sce",name:"SCE",state:"CA",color:"#d97706",lab:[128,214],plans:["sce-prime"],d:"M93.4 237.4L98.0 243.0L105.0 246.0L106.0 251.0L110.0 252.0L113.3 256.4L118.7 259.0L124.0 260.3L124.7 257.3L127.0 256.7L129.2 258.6L129.1 261.3L130.2 261.6L131.9 253.4L133.8 252.9L137.1 254.4L141.8 260.7L143.2 264.3L147.7 265.5L149.8 269.9L154.7 258.3L160.0 254.0L157.6 248.8L151.6 247.0L152.2 242.0L153.9 241.1L156.0 242.0L112.3 176.5L109.6 175.7L107.2 178.7L108.2 182.3L107.5 185.6L110.8 190.9L107.4 193.8L105.5 197.5L109.4 199.1L111.7 197.7L115.5 199.6L120.3 199.9L121.4 201.4L121.3 206.7L119.2 208.4L116.5 206.2L113.9 206.5L111.9 205.3L106.2 206.9L99.0 207.1L98.6 208.8L100.7 211.6L101.0 218.0L102.5 219.9L106.3 221.2L107.1 226.2L106.2 231.0L104.9 232.3L97.1 229.9L95.4 231.7L92.4 231.4L90.6 233.9L84.9 233.8ZM118.8 212.4L122.3 211.7L123.2 214.5L119.5 215.7L118.4 214.3Z"},
+    {id:"sdge",name:"SDG&E",state:"CA",color:"#c43d2e",lab:[122,267],plans:["sdge-ev-tou-5"],d:"M112.9 255.2L116.0 260.0L117.0 272.9L130.5 274.2L131.2 269.4L130.1 267.0L131.8 261.4L119.7 258.6L116.7 255.4Z"},
+    {id:"comed",name:"ComEd",state:"IL",color:"#7c5cbf",lab:[467,162],plans:["comed-tod"],d:"M449.9 147.4L453.1 153.5L453.0 156.0L450.8 159.7L451.6 162.9L456.9 164.2L458.7 162.0L463.8 162.1L464.8 164.2L463.2 169.5L465.1 170.7L466.3 174.2L470.0 172.4L472.3 174.5L474.6 174.3L478.6 168.6L484.0 168.6L483.2 155.9L479.2 148.0L479.0 144.6Z"},
+    {id:"xcelmn",name:"Xcel",state:"MN",color:"#0e7490",lab:[410,100],plans:["xcel-mn"],d:"M379.1 86.2L381.3 83.9L382.5 78.7L381.7 74.5L378.3 73.5L375.5 62.1ZM389.9 116.3L395.8 116.6L396.7 119.6L399.3 121.3L403.9 120.8L405.0 124.3L407.8 125.7L408.6 128.0L412.2 127.6L414.9 129.6L416.5 129.3L415.9 125.7L417.9 124.2L420.1 125.5L420.0 128.0L421.1 128.6L425.0 122.4L428.0 121.3L438.5 128.2L437.9 124.9L422.0 114.0L422.0 103.0L420.7 100.3L418.5 102.9L418.0 105.6L416.0 106.5L412.3 105.3L409.2 102.7L409.5 99.0L402.1 98.0L398.6 99.2L395.6 96.2L394.1 98.3L391.6 98.7L391.3 100.8L394.1 101.3L397.2 103.7L397.4 107.9L392.9 110.2L387.4 108.5L388.0 112.9ZM389.2 127.1L391.2 123.8L391.3 120.8L382.0 122.1L382.0 129.9L383.3 128.2Z"},
+    {id:"xcelco",name:"Xcel",state:"CO",color:"#2563a8",lab:[267,205],plans:["xcel-co"],d:"M241.2 195.8L246.0 192.9L253.5 192.7L255.3 194.3L260.5 195.0L264.4 197.5L266.1 194.7L269.5 193.4L269.9 190.2L271.6 188.8L275.9 188.5L279.3 190.3L282.5 190.5L287.5 189.3L287.9 184.4L284.2 182.8L283.5 180.6L284.9 179.2L289.5 178.9L290.1 176.5L292.1 174.9L292.2 172.1L284.3 170.2L283.3 166.5L279.0 166.9L274.8 165.7L274.0 169.1L271.5 170.3L274.0 177.3L273.9 180.1L272.9 182.6L269.4 184.3L259.8 181.7L258.1 175.9L252.7 175.2L251.4 175.9L250.7 179.1L247.9 179.7L246.3 181.9L240.2 181.2L234.6 182.4L231.9 200.5L239.6 202.6ZM277.2 168.5L280.1 170.1L278.1 173.4L276.3 173.0L275.5 171.2ZM262.3 202.1L262.1 205.1L259.4 208.5L250.0 211.8L248.7 213.0L248.6 215.5L254.8 217.6L256.8 219.4L257.7 225.7L276.1 227.4L276.7 218.2L274.8 216.7L274.7 213.4L272.6 212.2L269.4 205.9L269.9 202.6L264.2 201.1Z"},
+    {id:"aps",name:"APS",state:"AZ",color:"#d97706",lab:[170,243],plans:["aps-tou-e"],d:"M166.6 267.7L166.5 270.9L161.8 274.1L160.5 283.9L168.0 284.2L169.7 288.4L169.1 292.9L172.1 294.7L173.7 286.1L175.2 285.1L179.3 285.6L181.4 280.8L184.3 282.4L184.0 286.5L187.6 285.9L191.2 287.4L192.4 280.9L191.3 277.9L189.2 277.3L187.0 278.9L182.3 278.1L181.2 276.7L181.3 273.0L187.1 270.1L188.0 265.5L189.3 264.2L191.4 264.7L192.8 267.6L195.4 267.9L197.3 265.6L200.6 265.9L203.6 259.1L207.5 259.7L209.5 263.7L212.7 262.9L213.4 258.8L214.9 257.3L216.0 249.0L199.1 246.5L198.1 245.0L198.0 237.4L193.8 235.4L194.0 230.1L190.7 231.1L188.2 230.1L185.4 226.8L182.8 228.1L180.4 227.5L179.0 233.2L172.8 238.0L169.6 253.9L165.7 255.4L159.8 253.4L155.6 260.8L153.6 261.8L151.0 266.0L150.1 268.8L153.6 269.2L154.0 272.8L159.4 266.1ZM148.0 276.0L146.0 279.0L153.9 283.8L151.9 275.0ZM201.2 292.1L202.3 284.9L198.7 284.2L197.7 285.7L199.6 291.8ZM209.8 306.0L203.0 304.5L202.8 307.8L213.8 309.4L214.4 305.7Z"},
+    {id:"srp",name:"SRP",state:"AZ",color:"#7c5cbf",lab:[189,274],plans:["srp-e28"],d:"M179.0 272.0L179.4 274.9L192.4 278.4L193.7 274.0L198.0 272.2L198.6 267.9L194.3 267.1L192.8 264.2L188.0 263.1L186.4 269.1L184.2 269.6L181.6 267.8Z"},
+    {id:"dukep",name:"Duke Progress",state:"NC",color:"#078463",lab:[606,230],plans:["duke-progress-ev"],d:"M627.0 231.1L624.3 229.1L619.5 230.4L616.0 229.2L614.9 226.7L616.0 224.5L609.8 219.8L606.3 219.4L586.9 223.0L586.5 227.3L581.2 228.6L582.5 238.6L580.0 240.6L578.2 245.9L580.8 247.4L581.3 249.6L578.5 251.6L590.0 250.0L606.0 262.0L613.0 260.0L613.0 256.0L614.0 259.0L615.0 254.0L619.0 249.0L618.0 246.0L620.0 248.0L621.0 246.0L626.0 245.0L630.0 240.0L625.2 240.6L627.0 236.0L620.0 233.0L624.0 234.0L625.0 232.0L627.3 234.0ZM546.9 254.0L548.4 253.1L548.7 250.3L550.1 248.9L552.8 250.4L558.1 246.8L560.2 248.7L563.3 248.5L563.3 242.2L560.0 238.9L561.6 234.7L559.5 232.5L557.0 235.0L554.0 235.0L552.0 238.0L550.0 237.0L547.0 241.0L543.3 243.0L543.9 245.0L542.6 247.5Z"},
+    {id:"dukec",name:"Duke Carolinas",state:"NC",color:"#2563a8",lab:[562,248],plans:["duke-carolinas-ev"],d:"M587.0 250.4L586.8 246.7L583.9 244.2L584.5 240.6L594.4 237.5L599.7 237.4L604.5 231.7L600.7 228.3L599.9 220.7L570.1 225.5L569.1 227.3L565.4 229.2L563.0 233.3L560.1 234.2L556.4 239.6L552.3 240.1L546.7 243.7L543.6 243.0L536.0 247.0L535.0 251.0L532.0 252.0L532.0 256.0L547.0 254.0L555.0 249.0L571.0 248.0L576.0 250.0L576.0 252.0Z"},
+    {id:"georgia",name:"Georgia Power",state:"GA",color:"#d97706",lab:[549,296],plans:["georgia-oa"],d:"M532.5 258.9L530.3 259.6L525.6 256.8L516.0 258.0L529.0 298.0L528.0 305.0L531.0 318.0L533.0 322.0L568.0 320.0L569.0 323.0L571.0 316.0L577.0 316.0L576.0 309.0L578.0 307.0L577.0 306.0L579.0 303.0L579.0 298.0L582.0 295.0L578.0 293.0L570.0 281.0L555.0 268.0L551.0 262.0L544.0 259.0L547.0 254.0L535.3 255.5Z"},
+    {id:"fpl",name:"FPL",state:"FL",color:"#0e7490",lab:[588,360],plans:["fpl-evolution"],d:"M556.8 323.0L555.4 324.5L562.4 331.9L566.0 330.7L570.1 331.4L571.5 332.7L572.2 336.4L574.8 335.7L577.5 337.9L580.0 337.5L583.0 339.7L583.8 342.0L582.2 345.4L583.8 348.0L587.3 348.3L588.4 351.3L590.9 353.0L591.4 357.2L589.3 359.0L587.6 367.8L585.6 368.0L584.1 366.5L578.3 367.1L576.5 363.5L569.5 364.6L568.0 367.0L575.0 376.0L579.0 374.0L579.0 380.0L582.0 378.0L580.0 381.0L585.0 388.0L590.0 390.0L597.0 397.0L594.0 397.0L595.0 399.9L605.0 395.0L607.0 387.0L606.0 372.0L592.0 350.0L590.0 345.0L593.0 347.0L593.0 350.0L594.0 348.0L595.0 353.0L597.0 357.0L594.7 350.4L595.0 348.0L584.2 332.9L579.7 322.8L578.8 322.4L576.5 324.4L572.9 323.2L574.1 319.8L578.0 319.8L577.0 316.0L571.0 316.0L570.0 323.0L568.0 320.0L561.1 320.4L559.9 322.9Z"},
+    {id:"dominion",name:"Dominion",state:"VA",color:"#7c5cbf",lab:[596,198],plans:["dominion-1g"],d:"M578.2 206.6L583.7 209.9L586.3 207.5L586.9 204.4L591.5 199.9L593.3 199.7L596.1 201.7L596.7 203.8L594.5 207.1L587.7 211.7L586.7 213.7L586.6 218.4L588.0 221.2L631.0 215.0L628.0 210.0L622.0 211.0L619.0 207.0L612.0 206.0L619.0 206.0L623.0 209.0L624.0 208.0L617.0 202.0L621.0 205.0L623.0 203.0L622.0 200.0L620.4 199.0L622.0 195.0L611.0 190.0L608.0 190.0L610.0 184.0L608.0 181.0L604.0 180.0L603.0 178.0L600.0 177.0L600.0 180.0L596.0 184.4L598.7 187.3L596.6 191.6L594.7 192.3L592.4 190.9L592.7 186.0L594.6 184.3L592.2 183.1L588.8 186.4L588.5 190.2L586.0 191.5L586.7 193.7L585.8 196.7L581.6 202.2L576.5 203.5L575.0 208.0ZM602.6 195.4L604.1 194.6L606.9 195.0L608.1 197.3L604.4 201.0L602.2 199.7ZM564.2 219.1L565.0 215.9L558.5 216.7L556.6 218.8L558.9 221.6Z"}
+  ];
+  var MAP_REGIONS=[
+    ["us","US",[42,0,680,418]],
+    ["midwest","Midwest",[350,22,268,196]],
+    ["west","West",[12,42,336,292]],
+    ["south","South",[438,160,248,258]],
+    ["northeast","Northeast",[462,12,292,206]]
+  ];
+  var STATE_LABS=[["WA",47.4,-120.5],["OR",43.9,-120.6],["CA",37.2,-119.6],
+    ["ID",44.4,-114.6],["NV",39.5,-116.6],["UT",39.3,-111.7],["AZ",34.4,-111.9],
+    ["MT",47,-110],["WY",43,-107.5],["CO",39,-105.5],["NM",34.4,-106.1],
+    ["ND",47.5,-100.5],["SD",44.4,-100.2],["NE",41.5,-99.8],["KS",38.5,-98.4],
+    ["OK",35.6,-97.5],["TX",31.5,-99],["MN",46.3,-94.3],["IA",42.1,-93.5],
+    ["MO",38.4,-92.4],["AR",34.9,-92.4],["LA",31,-92],["WI",44.6,-89.8],
+    ["IL",40,-89.2],["MI",44.2,-85.6],["IN",39.9,-86.3],["OH",40.3,-82.8],
+    ["KY",37.8,-84.9],["TN",35.9,-86.3],["MS",32.7,-89.7],["AL",32.8,-86.8],
+    ["GA",32.7,-83.4],["FL",27.8,-81.7],["SC",33.9,-80.9],["NC",35.6,-79.2],
+    ["VA",37.6,-78.7],["WV",38.6,-80.6],["PA",40.8,-77.8],["NY",43,-75.5],
+    ["ME",45.4,-69],["VT",44.1,-72.7],["NH",43.7,-71.6],["MA",42.2,-71.8],
+    ["CT",41.6,-72.7],["NJ",40.2,-74.7],["MD",39,-76.8],["DE",39,-75.5]];
+  var mapState={mode:"plans",view:[42,0,680,418],region:"us",loc:null,
+                choice:null,hitIds:null,locating:false};
+  /* The Albers the state hairlines were projected with, so a real
+     latitude/longitude lands where it should on them. */
+  function mapProj(lat,lon){
+    var r=Math.PI/180,p1=29.5*r,p2=45.5*r,lat0=37.5*r,phi=lat*r,lam=(lon+96)*r;
+    var n=(Math.sin(p1)+Math.sin(p2))/2,
+        C=Math.pow(Math.cos(p1),2)+2*n*Math.sin(p1);
+    var rho=Math.sqrt(Math.max(C-2*n*Math.sin(phi),0))/n,
+        rho0=Math.sqrt(C-2*n*Math.sin(lat0))/n,th=n*lam;
+    return [386.7+879.3*rho*Math.sin(th),225.84-879.3*(rho0-rho*Math.cos(th))];
+  }
+  function mapRings(t){
+    if(t._rings)return t._rings;
+    t._rings=t.d.split("Z").filter(Boolean).map(function(sub){
+      return (sub.match(/[ML](-?[\d.]+) (-?[\d.]+)/g)||[]).map(function(p){
+        var a=p.slice(1).split(" ");return [+a[0],+a[1]];});
+    }).filter(function(r){return r.length>=3});
+    return t._rings;
+  }
+  function mapContains(t,x,y){
+    var inside=false;
+    mapRings(t).forEach(function(ring){
+      for(var i=0,j=ring.length-1;i<ring.length;j=i++){
+        var xi=ring[i][0],yi=ring[i][1],xj=ring[j][0],yj=ring[j][1];
+        if(((yi>y)!==(yj>y))&&(x<(xj-xi)*(y-yi)/(yj-yi)+xi))inside=!inside;
+      }
+    });
+    return inside;
+  }
+  function mapDistance(t,x,y){
+    var best=1e9;
+    mapRings(t).forEach(function(ring){ring.forEach(function(p){
+      var d=(p[0]-x)*(p[0]-x)+(p[1]-y)*(p[1]-y);if(d<best)best=d;});});
+    return Math.sqrt(best);
+  }
+  function mapClamp(v){
+    var ratio=v[3]/v[2];
+    v[2]=Math.max(92,Math.min(680,v[2])); v[3]=v[2]*ratio;
+    if(v[3]>460){v[3]=460;v[2]=v[3]/ratio;}
+    v[0]=Math.max(-45,Math.min(805-v[2],v[0]));
+    v[1]=Math.max(-35,Math.min(460-v[3],v[1]));
+    return v;
+  }
+  var mapAnim=0;
+  function mapSetView(v,animate){
+    v=mapClamp(v.slice());
+    var svg=document.querySelector("#planMap svg");
+    cancelAnimationFrame(mapAnim);
+    var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(!animate||reduced||!svg){mapState.view=v;renderPlanMap(mapState.hitIds);return;}
+    var from=mapState.view.slice(),t0=null;
+    function step(ts){
+      if(!t0)t0=ts;
+      var k=Math.min(1,(ts-t0)/340),e=1-Math.pow(1-k,3);
+      mapState.view=from.map(function(a,i){return a+(v[i]-a)*e});
+      var el=document.querySelector("#planMap svg");
+      if(el)el.setAttribute("viewBox",mapState.view.join(" "));
+      if(k<1)mapAnim=requestAnimationFrame(step);
+      else{mapState.view=v;renderPlanMap(mapState.hitIds);}
+    }
+    mapAnim=requestAnimationFrame(step);
+  }
+  function mapZoom(factor,cx,cy){
+    var v=mapState.view.slice();
+    if(cx===undefined){cx=v[0]+v[2]/2;cy=v[1]+v[3]/2;}
+    var w=Math.max(92,Math.min(680,v[2]/factor)),k=w/v[2];
+    mapState.region=w>=679?"us":"";
+    mapSetView([cx-(cx-v[0])*k,cy-(cy-v[1])*k,w,v[3]*k],true);
+  }
+  function mapChoiceFor(territories,title,body){
+    var ids=[];
+    territories.forEach(function(t){t.plans.forEach(function(id){
+      if(ids.indexOf(id)<0)ids.push(id);});});
+    mapState.choice={title:title,body:body||"",plans:ids};
+  }
+  function mapTapAt(x,y){
+    mapPickTerritories(TERRITORIES.filter(function(t){return mapContains(t,x,y)}));
+  }
+  function mapPickTerritories(hits){
+    if(!hits.length){
+      mapState.choice={title:"No named coverage there",
+        body:"The custom plan at the bottom of the list works anywhere.",plans:[]};
+    }else if(hits.length===1&&hits[0].plans.length===1){
+      setPlan(hits[0].plans[0],true);
+      mapChoiceFor(hits,hits[0].name+" · "+hits[0].state,"Now your plan.");
+      render(); renderPlanList(); return;
+    }else{
+      mapChoiceFor(hits,
+        hits.map(function(t){return t.name}).join(" + "),
+        hits.length>1?"Both show coverage here. Pick the one on your bill."
+                     :"Pick a plan.");
+    }
+    renderPlanMap(mapState.hitIds);
+  }
+  function mapLocate(){
+    if(mapState.locating)return;
+    if(!navigator.geolocation){
+      mapState.choice={title:"Location is not available here",
+        body:"Pick a region, then tap your area.",plans:[]};
+      renderPlanMap(mapState.hitIds);return;
+    }
+    mapState.locating=true; renderPlanMap(mapState.hitIds);
+    navigator.geolocation.getCurrentPosition(function(pos){
+      mapState.locating=false;
+      var p=mapProj(pos.coords.latitude,pos.coords.longitude);
+      mapState.loc=p;
+      var hits=TERRITORIES.filter(function(t){return mapContains(t,p[0],p[1])});
+      if(hits.length){
+        mapChoiceFor(hits,"Available here",
+          hits.length>1?"Both show coverage here. Pick the one on your bill."
+                       :hits[0].name+" covers this area, approximately.");
+      }else{
+        var near=TERRITORIES.slice().sort(function(a,b){
+          return mapDistance(a,p[0],p[1])-mapDistance(b,p[0],p[1]);})[0];
+        mapChoiceFor([near],"No named plan here",
+          "Nearest coverage is "+near.name+" in "+near.state+
+          ". A custom plan fits your own rates.");
+        mapState.choice.plans.push("custom");
+      }
+      mapState.region="";
+      mapSetView([p[0]-125,p[1]-92,250,184],true);
+    },function(){
+      mapState.locating=false;
+      mapState.choice={title:"Location is off",
+        body:"No problem. Pick a region, then tap your area.",plans:[]};
+      renderPlanMap(mapState.hitIds);
+    },{timeout:9000,maximumAge:300000});
+  }
   function renderPlanMap(hitIds){
     var el=$("planMapPanel"); if(!el)return;
-    var now=planNow(),mode=mapState.mode;
-    var data=PLAN_LIST.map(function(pl){
+    mapState.hitIds=hitIds||null;
+    var now=planNow(),mode=mapState.mode,v=mapState.view;
+    var data={};
+    PLAN_LIST.forEach(function(pl){
       var prices=planPrices(pl.id,now);
-      return {pl:pl,cheap:prices[0].cents,dear:prices[prices.length-1].cents,
+      data[pl.id]={pl:pl,cheap:prices[0].cents,dear:prices[prices.length-1].cents,
               cheapLab:prices[0].label,dearLab:prices[prices.length-1].label};
     });
-    var vals=data.map(function(d){return mode==="peak"?d.dear:d.cheap});
+    /* One color per territory in a price view: the selected plan
+       there, or its first plan (DTE is the only one with three). */
+    function terrPlan(t){
+      return t.plans.indexOf(st.plan)>=0?st.plan:t.plans[0];}
+    var vals=TERRITORIES.map(function(t){
+      var d=data[terrPlan(t)];return mode==="peak"?d.dear:d.cheap;});
     var lo=Math.min.apply(null,vals),hi=Math.max.apply(null,vals);
     var t1=lo+(hi-lo)/3,t2=lo+(hi-lo)*2/3;
-    function cls(v){return v<=t1?0:v<=t2?1:2}
-    var COLORS=["var(--green2)","var(--amber)","var(--red)"];
-    function mark(x,y,v,sel){
-      if(mode==="plans")
-        return '<circle cx="'+x+'" cy="'+y+'" r="'+(sel?7:5.5)+'" style="fill:'+(sel?"var(--green2)":"#c9d0c9")+'"/>';
-      var r=5+7*Math.sqrt((v-lo)/((hi-lo)||1)),k=cls(v);
-      if(k===0)return '<circle cx="'+x+'" cy="'+y+'" r="'+r.toFixed(1)+'" style="fill:'+COLORS[0]+'"/>';
-      if(k===1)return '<rect x="'+(x-r*.78)+'" y="'+(y-r*.78)+'" width="'+(r*1.56)+'" height="'+(r*1.56)+'" transform="rotate(45 '+x+' '+y+')" style="fill:'+COLORS[1]+'"/>';
-      return '<rect x="'+(x-r*.85)+'" y="'+(y-r*.85)+'" width="'+(r*1.7)+'" height="'+(r*1.7)+'" style="fill:'+COLORS[2]+'"/>';
-    }
     var has={};PLAN_LIST.forEach(function(pl){has[pl.state]=1});
     var states=Object.keys(US_STATES).map(function(k){
       return '<path class="us-state'+(has[k]?" has":"")+'" d="'+US_STATES[k]+'"/>';
     }).join("");
-    var clip=Object.keys(US_STATES).map(function(k){return '<path d="'+US_STATES[k]+'"/>'}).join("");
-    var cities=[[532,124,"DETROIT"],[452,146,"CHICAGO"],[252,178,"DENVER"],
-                [140,262,"PHOENIX"],[496,292,"ATLANTA"],[52,238,"LOS ANGELES"]]
-      .map(function(c){return '<text class="map-city" x="'+c[0]+'" y="'+c[1]+'">'+c[2]+'</text>'}).join("");
-    var dots=data.map(function(d){
-      var geo=PLAN_GEO[d.pl.id]; if(!geo)return "";
-      var x=geo[0]+geo[3],y=geo[1]+geo[4],sel=d.pl.id===st.plan;
-      var v=mode==="peak"?d.dear:d.cheap;
-      var dim=hitIds&&hitIds.indexOf(d.pl.id)<0;
-      return '<g class="map-dot'+(dim?" dim":"")+'" data-map-plan="'+d.pl.id+'" tabindex="0" role="button" '+
-        'aria-label="'+esc(planTitle(d.pl)+", "+geo[2]+", "+d.pl.state+". Cheapest "+cents(d.cheap/100)+" per kilowatt hour, dearest "+cents(d.dear/100)+". Tap to use this plan.")+'">'+
-        '<title>'+esc(planTitle(d.pl))+'</title>'+
-        (geo[3]||geo[4]?'<line x1="'+geo[0]+'" y1="'+geo[1]+'" x2="'+x+'" y2="'+y+'" stroke="#5a635c" stroke-width="1"/>':"")+
-        '<circle class="hit" cx="'+x+'" cy="'+y+'" r="24"/>'+
-        (sel?'<circle class="ring" cx="'+x+'" cy="'+y+'" r="13"/>':"")+
-        mark(x,y,v,sel)+'</g>';
+    var cov=TERRITORIES.map(function(t){
+      var sel=t.plans.indexOf(st.plan)>=0;
+      var dim=hitIds&&!t.plans.some(function(id){return hitIds.indexOf(id)>=0});
+      var d=data[terrPlan(t)],val=mode==="peak"?d.dear:d.cheap;
+      var cls="cov"+(sel?" sel":"")+(dim?" dim":"")+
+        (mode==="plans"?"":" price"+(val<=t1?0:val<=t2?1:2));
+      var style=mode==="plans"?' style="fill:'+t.color+';stroke:'+(sel?"var(--green)":t.color)+'"':"";
+      return '<path class="'+cls+'" data-cov="'+t.id+'" tabindex="0" role="button"'+style+
+        ' aria-label="'+esc(t.name+" approximate coverage, "+t.state+". "+
+          t.plans.map(function(id){return planTitle(PLANS[id])}).join(", ")+
+          ". Activate to choose.")+'" d="'+t.d+'"><title>'+
+        esc(t.name+" · "+t.state)+'</title></path>';
     }).join("");
-    var selD=data.filter(function(d){return d.pl.id===st.plan})[0];
-    function swatch(k){
-      return k===0?'<i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--green2)"></i>'
-        :k===1?'<i style="display:inline-block;width:9px;height:9px;background:var(--amber);transform:rotate(45deg)"></i>'
-        :'<i style="display:inline-block;width:10px;height:10px;background:var(--red)"></i>';
+    var stateLabs=v[2]<580?STATE_LABS.map(function(a){
+      var p=mapProj(a[1],a[2]);
+      return '<text class="map-state-lab" font-size="'+(v[2]*.03).toFixed(1)+
+        '" x="'+p[0].toFixed(1)+'" y="'+p[1].toFixed(1)+'">'+a[0]+'</text>';
+    }).join(""):"";
+    var utilLabs=v[2]<580?TERRITORIES.map(function(t){
+      var dim=hitIds&&!t.plans.some(function(id){return hitIds.indexOf(id)>=0});
+      return '<text class="map-util-lab"'+(dim?' opacity=".15"':"")+
+        ' font-size="'+(v[2]*.036).toFixed(1)+'" x="'+t.lab[0]+'" y="'+t.lab[1]+'">'+
+        esc(t.name)+'</text>';
+    }).join(""):"";
+    var pin="";
+    if(mapState.loc){
+      var u=v[2]/100,x=mapState.loc[0],y=mapState.loc[1];
+      pin='<g pointer-events="none" aria-hidden="true">'+
+        '<circle cx="'+x+'" cy="'+y+'" r="'+(4.4*u)+'" style="fill:var(--blue)" opacity=".22"/>'+
+        '<path d="M'+x+' '+y+' c'+(-2.6*u)+' '+(-3.4*u)+' '+(-2.6*u)+' '+(-8*u)+' 0 '+(-8*u)+
+        ' c'+(2.6*u)+' 0 '+(2.6*u)+' '+(4.6*u)+' 0 '+(8*u)+'Z" style="fill:var(--blue);stroke:var(--panel)" stroke-width="'+(.55*u)+'"/>'+
+        '<circle cx="'+x+'" cy="'+(y-6.2*u)+'" r="'+(1.15*u)+'" style="fill:var(--panel)"/></g>';
     }
+    var selD=data[st.plan];
+    function swatch(color){
+      return '<i style="background:'+color+';opacity:.55;border:1.5px solid '+color+'"></i>';}
     var legend=mode==="plans"
-      ? '<span>'+swatch(0)+'Your plan</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--muted)"></i>Named plan · tap to use it</span><span>Shaded state · a plan lives there</span>'
-      : [0,1,2].map(function(k){
+      ? '<span>'+swatch("var(--green2)")+'Your utility</span><span>Shaded · approximate coverage</span><span>Tap an area</span>'
+      : ["var(--green2)","var(--amber)","var(--red)"].map(function(c,k){
           var a=k===0?lo:k===1?t1:t2,b=k===0?t1:k===1?t2:hi;
-          return '<span>'+swatch(k)+cents(a/100)+'–'+cents(b/100)+'/kWh</span>';
-        }).join("")+'<span>Bigger mark · dearer</span>';
+          return '<span>'+swatch(c)+cents(a/100)+'–'+cents(b/100)+'/kWh</span>';
+        }).join("");
+    var choice="";
+    if(mapState.choice){
+      var ch=mapState.choice;
+      choice='<div class="map-choice" role="status"><b>'+esc(ch.title)+'</b>'+
+        (ch.body?'<p>'+esc(ch.body)+'</p>':"")+
+        (ch.plans.length?'<div class="map-choice-list">'+ch.plans.map(function(id){
+          if(id==="custom")return '<button data-map-pick="custom" class="'+
+            (st.plan==="custom"?"on":"")+'"><span class="ct">Custom plan</span>'+
+            '<span class="cc">Your rates</span></button>';
+          var d=data[id];
+          return '<button data-map-pick="'+id+'" class="'+(st.plan===id?"on":"")+'">'+
+            '<span class="ct">'+esc(planTitle(d.pl))+(st.plan===id?" ✓":"")+'</span>'+
+            '<span class="cc">'+cents(d.cheap/100)+'<small>cheapest</small></span></button>';
+        }).join("")+'</div>':"")+'</div>';
+    }
     el.innerHTML=
-      '<div class="panel-head"><span class="ph-t">Utility plans · '+PLAN_LIST.length+' named</span>'+
-      '<span class="ph-q">plan metros · approximate</span></div>'+
+      '<div class="panel-head"><span class="ph-t">Utility coverage · '+PLAN_LIST.length+' plans</span>'+
+      '<span class="ph-q">approximate</span></div>'+
+      '<div class="map-regions" role="group" aria-label="Map region">'+
+      MAP_REGIONS.map(function(r){
+        return '<button data-map-region="'+r[0]+'" class="'+(mapState.region===r[0]?"on":"")+
+          '" aria-pressed="'+(mapState.region===r[0])+'">'+r[1]+'</button>';
+      }).join("")+'</div>'+
       '<div class="map-seg" role="group" aria-label="What the map shows">'+
       [["plans","Plans"],["peak","Peak price"],["off","Off-peak price"]].map(function(x){
         return '<button data-map-mode="'+x[0]+'" class="'+(mode===x[0]?"on":"")+'" aria-pressed="'+(mode===x[0])+'">'+x[1]+'</button>';
       }).join("")+'</div>'+
-      '<div id="planMap"><svg viewBox="0 0 760 425" role="group" aria-label="Map of the contiguous United States with one mark per named utility plan. The list beside it has the same plans.">'+
-      '<defs><pattern id="mapField" width="11" height="11" patternUnits="userSpaceOnUse">'+
-      '<circle cx="2" cy="2" r="1.1" style="fill:var(--faint)" opacity=".4"/></pattern>'+
-      '<clipPath id="usClip">'+clip+'</clipPath></defs>'+states+
-      '<rect x="0" y="0" width="760" height="425" fill="url(#mapField)" clip-path="url(#usClip)"/>'+
-      cities+dots+'</svg></div>'+
+      '<div class="map-tools"><button class="map-locate" id="mapLocate"'+
+      (mapState.locating?" disabled":"")+'>'+
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>'+
+      (mapState.locating?"Locating…":mapState.loc?"Update my location":"Use my location")+'</button>'+
+      '<span class="map-hint">Pinch, drag or double-tap to zoom. Location stays on this device.</span></div>'+
+      '<div id="planMap"><svg viewBox="'+v.join(" ")+'" role="group" aria-label="Map of the contiguous United States with shaded approximate coverage for each named utility. The list beside it has the same plans.">'+
+      states+cov+stateLabs+utilLabs+pin+'</svg>'+
+      '<div class="map-zoom"><button id="mapIn" aria-label="Zoom in">+</button>'+
+      '<button id="mapOut" aria-label="Zoom out">−</button>'+
+      '<button id="mapReset" class="map-reset" aria-label="Reset map to the whole United States">US</button></div></div>'+
+      choice+
       '<div class="map-legend">'+legend+'</div>'+
       '<div class="kpi-strip">'+
       (selD
@@ -3525,20 +3863,114 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<div><div class="v">'+PLAN_LIST.length+'</div><div class="k">Named plans</div></div>'+
           '<div><div class="v">Dec 2026</div><div class="k">Rate snapshot</div></div>')+
       '</div>'+
-      '<p class="map-note">Marks sit at each plan\'s metro, not its service territory — Detroit\'s three DTE plans fan out so each stays tappable. '+
-      (mode==="plans"?"Switch to a price to re-read the same map."
-        :"Cents are this season\'s "+(mode==="peak"?"dearest":"cheapest")+" hour, as published; bases differ by plan, and each plan in the list says what its cents include.")+
-      ' <a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>';
-    document.querySelectorAll("#planMapPanel [data-map-mode]").forEach(function(x){
-      x.addEventListener("click",function(){mapState.mode=x.dataset.mapMode;renderPlanList();});
+      '<p class="map-note">Approximate coverage from public HIFLD utility territories, simplified for this scale. Borders overlap — your bill wins. '+
+      (mode==="plans"?"":("Cents are this season's "+(mode==="peak"?"dearest":"cheapest")+" hour, as published; bases differ by plan. "))+
+      '<a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>';
+    el.querySelectorAll("[data-map-mode]").forEach(function(x){
+      x.addEventListener("click",function(){mapState.mode=x.dataset.mapMode;renderPlanMap(mapState.hitIds);});
     });
-    document.querySelectorAll("#planMapPanel [data-map-plan]").forEach(function(x){
-      function pick(){setPlan(x.dataset.mapPlan,true);render();renderPlanList();}
-      x.addEventListener("click",pick);
-      x.addEventListener("keydown",function(e){
-        if(e.key==="Enter"||e.key===" "){e.preventDefault();pick();}
+    el.querySelectorAll("[data-map-region]").forEach(function(x){
+      x.addEventListener("click",function(){
+        var r=MAP_REGIONS.filter(function(a){return a[0]===x.dataset.mapRegion})[0];
+        mapState.region=r[0]; mapSetView(r[2],true);
       });
     });
+    el.querySelectorAll("[data-map-pick]").forEach(function(x){
+      x.addEventListener("click",function(){
+        setPlan(x.dataset.mapPick,true); render(); renderPlanList();
+      });
+    });
+    $("mapLocate").addEventListener("click",mapLocate);
+    $("mapIn").addEventListener("click",function(){mapZoom(1.55)});
+    $("mapOut").addEventListener("click",function(){mapZoom(1/1.55)});
+    $("mapReset").addEventListener("click",function(){
+      mapState.region="us"; mapSetView(MAP_REGIONS[0][2],true);});
+    el.querySelectorAll("[data-cov]").forEach(function(x){
+      x.addEventListener("keydown",function(e){
+        if(e.key!=="Enter"&&e.key!==" ")return;
+        e.preventDefault();
+        var t=TERRITORIES.filter(function(a){return a.id===x.dataset.cov})[0];
+        mapPickTerritories([t]);
+      });
+    });
+    mapGestures(el.querySelector("#planMap svg"));
+  }
+  function mapGestures(svg){
+    if(!svg)return;
+    var pointers={},start=null,moved=0,downAt=0,lastTap=null,tapTimer=0;
+    function rect(){return svg.getBoundingClientRect()}
+    function toMap(cx,cy,view,r){
+      return [view[0]+(cx-r.left)/r.width*view[2],
+              view[1]+(cy-r.top)/r.height*view[3]];}
+    function snapshot(){
+      var ids=Object.keys(pointers);
+      start={view:mapState.view.slice(),rect:rect(),
+             pts:ids.map(function(id){return pointers[id].slice()})};
+    }
+    function paint(){svg.setAttribute("viewBox",mapState.view.join(" "))}
+    svg.addEventListener("pointerdown",function(e){
+      cancelAnimationFrame(mapAnim);
+      try{svg.setPointerCapture(e.pointerId)}catch(err){}
+      pointers[e.pointerId]=[e.clientX,e.clientY];
+      if(Object.keys(pointers).length===1){moved=0;downAt=Date.now();}
+      snapshot();
+    });
+    svg.addEventListener("pointermove",function(e){
+      if(!pointers[e.pointerId]||!start)return;
+      pointers[e.pointerId]=[e.clientX,e.clientY];
+      var pts=Object.keys(pointers).map(function(id){return pointers[id]});
+      var v=start.view,r=start.rect;
+      if(pts.length===1&&start.pts.length===1){
+        var dx=pts[0][0]-start.pts[0][0],dy=pts[0][1]-start.pts[0][1];
+        moved=Math.max(moved,Math.hypot(dx,dy));
+        if(moved<4)return;
+        mapState.region="";
+        mapState.view=mapClamp([v[0]-dx/r.width*v[2],v[1]-dy/r.height*v[3],v[2],v[3]]);
+        paint();
+      }else if(pts.length>=2&&start.pts.length>=2){
+        moved=99; mapState.region="";
+        function dist(a){return Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])||1}
+        function mid(a){return [(a[0][0]+a[1][0])/2,(a[0][1]+a[1][1])/2]}
+        var m0=mid(start.pts),m1=mid(pts),anchor=toMap(m0[0],m0[1],v,r);
+        var w=Math.max(92,Math.min(680,v[2]*dist(start.pts)/dist(pts))),k=w/v[2];
+        mapState.view=mapClamp([
+          anchor[0]-(m1[0]-r.left)/r.width*w,
+          anchor[1]-(m1[1]-r.top)/r.height*v[3]*k,w,v[3]*k]);
+        paint();
+      }
+    });
+    function up(e){
+      var was=pointers[e.pointerId];
+      delete pointers[e.pointerId];
+      if(Object.keys(pointers).length){snapshot();return;}
+      if(!was)return;
+      if(moved>=4){renderPlanMap(mapState.hitIds);return;}
+      if(Date.now()-downAt>650)return;
+      var p=toMap(e.clientX,e.clientY,mapState.view,rect()),now=Date.now();
+      if(lastTap&&now-lastTap.at<320&&
+         Math.hypot(e.clientX-lastTap.x,e.clientY-lastTap.y)<34){
+        clearTimeout(tapTimer); lastTap=null;
+        mapZoom(1.9,p[0],p[1]); return;
+      }
+      lastTap={at:now,x:e.clientX,y:e.clientY};
+      tapTimer=setTimeout(function(){lastTap=null;mapTapAt(p[0],p[1]);},330);
+    }
+    svg.addEventListener("pointerup",up);
+    svg.addEventListener("pointercancel",function(e){
+      delete pointers[e.pointerId];
+      if(!Object.keys(pointers).length&&moved>=4)renderPlanMap(mapState.hitIds);
+    });
+    var wheelTimer=0;
+    svg.addEventListener("wheel",function(e){
+      e.preventDefault(); cancelAnimationFrame(mapAnim);
+      var v=mapState.view,p=toMap(e.clientX,e.clientY,v,rect());
+      var w=Math.max(92,Math.min(680,v[2]*Math.exp(e.deltaY*.0016))),k=w/v[2];
+      mapState.region=w>=679?"us":"";
+      mapState.view=mapClamp([p[0]-(p[0]-v[0])*k,p[1]-(p[1]-v[1])*k,w,v[3]*k]);
+      paint();
+      clearTimeout(wheelTimer);
+      wheelTimer=setTimeout(function(){renderPlanMap(mapState.hitIds)},180);
+    },{passive:false});
   }
   function savePlan(){
     try{localStorage.setItem("ev-charging-plan",
@@ -4892,7 +5324,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function renderSortChips(){
     var d=filterDraft||committedFilters();
-    $("sortLabel").textContent="Sort "+( $("carSearch").value.trim()?"results":pickLevel);
+    $("sortLabel").textContent="Sort by";
     $("sortChips").innerHTML=SORTS.map(function(x){
       return '<button data-sort="'+x[0]+'" class="'+(d.sort===x[0]?"on":"")+
         '" aria-pressed="'+(d.sort===x[0])+'">'+x[1]+
@@ -4906,6 +5338,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         renderSortChips();
       });
     });
+  }
+  function filterModelCount(d){
+    var seen={};
+    CARS.forEach(function(c){
+      if((!d.seg||segmentOf(c)===d.seg)&&(!d.brand||c.make===d.brand)&&
+         (!d.year||c.year===+d.year))seen[modelKeyCar(c)]=1;
+    });
+    return Object.keys(seen).length;
   }
   function renderFilterControls(){
     var d=filterDraft||committedFilters();
@@ -4933,11 +5373,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       available.map(function(b){return '<option'+(b===d.brand?" selected":"")+'>'+esc(b)+'</option>'}).join("");
     $("brandSel").value=d.brand;
     $("yearSel").value=d.year;
+    var n=filterModelCount(d);
+    $("applyFilters").textContent="Apply · "+n+(n===1?" model":" models");
     renderDetailControls(); renderSortChips();
   }
   $("brandSel").addEventListener("change",function(){
     if(!filterDraft)filterDraft=committedFilters();
     filterDraft.brand=this.value;
+    renderFilterControls();
   });
   $("yearSel").addEventListener("change",function(){
     if(!filterDraft)filterDraft=committedFilters();
@@ -6356,7 +6799,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ["#chart","Every start hour","Tap an hour. Green is cheapest, amber is the expensive start."],
       [".when-answer","That start","What the charge costs from there, and when it is done."],
       ["#windows","Your plan today","The peak and off-peak windows of the utility plan you picked."],
-      ["#whenMapBtn","Utility map","Every plan in the app on one map. Tap a dot to switch."]];
+      ["#whenMapBtn","Utility map","Utility coverage on one map. Zoom in, or use your location, then tap your area."]];
     if(id==="compare")return [
       [".vs-cars","Two cars","Tap either car to change it. Same charge, same plan, same charger."],
       [".compare-disclose","The session","Change the charge, plan or charger behind these numbers."],
