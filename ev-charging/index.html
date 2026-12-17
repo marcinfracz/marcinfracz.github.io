@@ -868,6 +868,81 @@
     .plug-face{height:176px}.plug-face svg{height:148px}
   }
 
+  /* Range is a headline, not fine print: what you can drive when it
+     unplugs, beside what it costs and how long it takes. The slim bar
+     is the battery itself — ink is what was already there, green is
+     what this session adds. */
+  #s-charge .big3{grid-template-columns:1.05fr .95fr 1fr}
+  #s-charge .big3>div{min-width:0}
+  #s-charge .big3>div+div{padding-left:12px}
+  #s-charge .big3 .v{font-size:24.5px}
+  #s-charge .big3 .v small{font-size:13px;color:var(--muted);font-weight:700;letter-spacing:0}
+  #s-charge .big3 .k{font-size:9.5px;letter-spacing:.045em;white-space:nowrap}
+  .range-bar{display:flex;height:6px;border-radius:99px;background:var(--track);overflow:hidden;margin-top:11px}
+  .range-bar i{display:block;height:100%}
+  .range-bar .had{background:var(--ink)}
+  .range-bar .adds{background:var(--green2)}
+  .range-sub{display:flex;flex-wrap:wrap;gap:2px 8px;margin:6px 0 0;font-size:13px;font-weight:700;color:var(--muted)}
+  .range-sub .added{color:var(--green);font-weight:800}
+  #s-charge .glance{margin-top:9px;padding-top:8px}
+  @media (min-width:768px){
+    #s-charge .big3 .v{font-size:30px}
+    #s-charge .big3 .k{font-size:10.5px}
+    .range-sub{font-size:14px}
+  }
+  @media (min-width:1024px){
+    body[data-screen="charge"] #s-charge .big3 .v{font-size:37px}
+    body[data-screen="charge"] #s-charge .big3>div+div{padding-left:16px}
+    .range-bar{height:7px;margin-top:14px}
+    .range-sub{font-size:14.5px;margin-top:7px}
+  }
+  @media (max-height:700px) and (max-width:767px){
+    #s-charge .big3 .v{font-size:21px}
+    .range-bar{margin-top:8px}
+  }
+  @media (max-width:370px){
+    #s-charge .big3 .v{font-size:21.5px}
+    #s-charge .big3>div+div{padding-left:9px}
+  }
+
+  /* Learn, visual first: a diagram or a number, one line, depth on tap. */
+  #s-learn details{margin-top:6px}
+  #s-learn details summary{list-style:none;display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:4px 0;color:var(--green);font-size:12.5px;font-weight:800;cursor:pointer}
+  #s-learn details summary::-webkit-details-marker{display:none}
+  #s-learn details summary:after{content:"+";font-size:15px;line-height:1}
+  #s-learn details[open] summary:after{content:"\2212"}
+  #s-learn details p{margin-top:4px}
+  #s-learn details p+p{margin-top:8px}
+  .learn-line{font-size:15.5px!important;font-weight:700!important;color:var(--ink)!important;line-height:1.4!important}
+  .learn-big{font-size:34px;font-weight:800;letter-spacing:-.035em;line-height:1.05;margin:10px 0 4px;white-space:nowrap}
+  .learn-big small{font-size:14px;color:var(--muted);font-weight:700;letter-spacing:0}
+  .learn-big .arr{color:var(--green)}
+  .water-card p.learn-line{font-size:14.5px!important;margin-top:7px}
+  .plug-card p.learn-line{margin-top:2px}
+  .learn-sec>.sub{margin-bottom:12px}
+
+  /* Range earned its row; the spacing pays for it on a phone, so
+     Charge still fits one screen with nothing clipped. */
+  @media (max-width:767px) and (max-height:870px){
+    #s-charge.on{padding-top:6px;padding-bottom:8px}
+    .specstrip div{padding-top:4px;padding-bottom:4px}
+    .soc{margin-top:2px}.soc .pct{font-size:42px}.soc .pct small{font-size:22px}
+    #s-charge input[type=range]{margin:8px 0 3px}
+    #s-charge .ticks{height:12px;margin-top:3px}
+    #s-charge .step{width:31px;height:31px}
+    #s-charge .presets{margin-top:5px}
+    #s-charge .presets button{min-height:37px}
+    #s-charge .answer{padding:10px 14px 9px}
+    #s-charge .verdict .bolt{width:25px;height:25px}
+    #s-charge .big3{margin-top:6px}
+    #s-charge .big3 .v{font-size:23px}
+    .range-bar{margin-top:8px}
+    .range-sub{margin-top:4px;font-size:12.5px}
+    #s-charge .glance{margin-top:7px;padding-top:7px}
+    #s-charge .glance .v{font-size:18.5px}
+    #s-charge .fine{margin-top:6px;padding-top:6px}
+  }
+
   #widget{display:none}
   html[data-hatch-view="widget"] #app,html[data-hatch-view="widget"] nav,html[data-hatch-view="widget"] .sheet,html[data-hatch-view="widget"] #sheet-cars,html[data-hatch-view="widget"] .scrim,html[data-hatch-view="widget"] #updateToast{display:none}
   html[data-hatch-view="widget"] #widget{display:flex;flex-direction:column;justify-content:center;height:100dvh;padding:16px 24px 12px;overflow:hidden;color:#171a18}
@@ -998,15 +1073,18 @@
     <div class="charge-group charge-result">
     <div class="answer" aria-live="polite">
       <div class="verdict" id="verdict"></div>
-      <div class="big2">
+      <div class="big2 big3">
+        <div><div class="v" id="aRange">—</div><div class="k" id="aRangeK">Range</div></div>
         <div><div class="v" id="aCost">—</div><div class="k">Cost now</div></div>
         <div><div class="v" id="aTime">—</div><div class="k">Charge time</div></div>
       </div>
+      <div class="range-bar" id="aRangeBar" aria-hidden="true"></div>
+      <p class="range-sub" id="aRangeSub"></p>
       <div class="glance" id="aGlance"></div>
       <div class="fine" id="aFine"></div>
     </div>
     <div class="alt" id="altBox"></div>
-    <p class="note charge-note">Cost is priced minute by minute across the real session, so a charge that runs through peak hours pays peak for those minutes only. kWh from the wall includes charging losses; kWh into the battery is what the pack keeps.</p>
+    <p class="note charge-note">Priced minute by minute, so peak hours cost peak only for those minutes.</p>
     </div>
     <div class="charge-group charge-when">
       <div class="mini-when-head">
@@ -1130,52 +1208,55 @@
 
   <!-- LEARN -->
   <section class="screen" id="s-learn">
-    <h1 class="screen-title">EV charging, in plain words</h1>
-    <p class="screen-sub">Forget electricity for a minute. Think of a gas tank, a garden hose, and filling a glass of water. Every number in this app falls out of that picture.</p>
+    <h1 class="screen-title">Learn</h1>
+    <p class="screen-sub">A tank, a hose, a glass of water.</p>
     <div class="learn-jump">
-      <button data-learn="learn-water">The water picture</button>
+      <button data-learn="learn-water">Tank</button>
       <button data-learn="learn-sim">Try it</button>
-      <button data-learn="learn-levels">Charging speeds</button>
+      <button data-learn="learn-levels">Speeds</button>
       <button data-learn="learn-plugs">Plugs</button>
-      <button data-learn="learn-curve">The curve</button>
-      <button data-learn="learn-power">Power &amp; torque</button>
+      <button data-learn="learn-curve">Curve</button>
+      <button data-learn="learn-power">Power</button>
       <button data-learn="learn-cost">Money</button>
     </div>
 
     <div class="learn-sec" id="learn-water">
-      <h2>A tank and a hose</h2>
-      <p class="sub">Gas people already know this system. Only the labels changed.</p>
+      <h2>Tank + hose</h2>
       <div class="water-grid">
         <div class="water-card"><div class="water-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 3v15a3 3 0 0 0 3 3h8a3 3 0 0 0 3-3V3"/><path d="M5 13c3-2 6 2 9 0s4-1 5 0v5a3 3 0 0 1-3 3H8a3 3 0 0 1-3-3z" fill="currentColor" stroke="none" opacity=".35"/></svg></div>
           <div class="plain">The tank</div><div class="term">Battery · kWh</div>
-          <p><b>kWh are gallons.</b> An 85 kWh battery is a bigger tank than a 60 kWh one. Bigger tank, more miles — and longer to fill.</p></div>
+          <p class="learn-line">kWh are gallons.</p>
+          <details><summary>More</summary><p>An 85 kWh battery is a bigger tank than a 60 kWh one. More miles — and longer to fill.</p></details></div>
         <div class="water-card"><div class="water-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 5h9l3 3-2 3H8"/><path d="M13 11c2 2 2 5 0 8M17 10c3 3 3 7 0 11"/></svg></div>
           <div class="plain">The hose</div><div class="term">Charger power · kW</div>
-          <p><b>kW is flow rate</b> — gallons per minute. 11.5 kW adds about 11.5 kWh in an hour. Tank ÷ hose = time.</p></div>
+          <p class="learn-line">Gallons per minute.</p>
+          <details><summary>More</summary><p>11.5 kW adds about 11.5 kWh in an hour. Tank ÷ hose = time.</p></details></div>
         <div class="water-card"><div class="water-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 19a9 9 0 1 1 16 0"/><path d="M12 15 16 8"/><circle cx="12" cy="15" r="1.6" fill="currentColor"/></svg></div>
-          <div class="plain">Water pressure</div><div class="term">Volts · V</div>
-          <p>More pressure pushes more through the same pipe. Home is 120 or 240 V. Car batteries are roughly 400 or 800 V.</p></div>
+          <div class="plain">Pressure</div><div class="term">Volts · V</div>
+          <p class="learn-line">More pressure, more flow.</p>
+          <details><summary>More</summary><p>Home is 120 or 240 V. Car batteries are roughly 400 or 800 V.</p></details></div>
         <div class="water-card"><div class="water-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 8h18M3 16h18M7 8v8M17 8v8"/></svg></div>
-          <div class="plain">Pipe width &amp; flow</div><div class="term">Amps · A</div>
-          <p>Amps are how much is flowing. The wire and breaker are the pipe — they must be wide enough for the flow, with room to spare.</p></div>
+          <div class="plain">Pipe width</div><div class="term">Amps · A</div>
+          <p class="learn-line">How much is flowing.</p>
+          <details><summary>More</summary><p>The wire and breaker are the pipe. They must be wide enough for the flow, with room to spare — which is why a 48-amp charger sits on a 60-amp breaker.</p></details></div>
         <div class="water-card"><div class="water-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18l-7 8v7l-4 2v-9z"/></svg></div>
           <div class="plain">The funnel</div><div class="term">Onboard charger</div>
-          <p>The box on the wall is mostly a smart hose. <b>The real charger is in the car</b> — it turns house AC into battery DC, and its neck can be the limit.</p></div>
+          <p class="learn-line">The real charger, in the car.</p>
+          <details><summary>More</summary><p>The wall box is mostly a smart hose. The car turns house AC into battery DC, and its neck can be the limit.</p></details></div>
         <div class="water-card"><div class="water-ic"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 20c6 0 7-3 9-7l3-6 4 2-3 6c-2 4-6 6-13 5z"/><path d="M15 4l5 3"/></svg></div>
-          <div class="plain">The fire hose</div><div class="term">DC fast charging</div>
-          <p>A fast charger does the converting in its big cabinet and <b>bypasses the funnel</b>, straight into the tank. Minutes, not hours.</p></div>
+          <div class="plain">The fire hose</div><div class="term">DC fast</div>
+          <p class="learn-line">Straight into the tank.</p>
+          <details><summary>More</summary><p>A fast charger does the converting in its big cabinet and bypasses the funnel. Minutes, not hours.</p></details></div>
       </div>
       <div class="formula" aria-label="Kilowatts equals volts times amps divided by one thousand">
         <span>240 V<small>pressure</small></span><span class="op">×</span>
         <span>48 A<small>flow</small></span><span class="op">=</span>
         <span>11.5 kW<small>hose size</small></span>
       </div>
-      <p class="note">That is the whole formula: kW = volts × amps ÷ 1,000. A 48-amp home charger on a 60-amp breaker is not marketing — it is pipe sizing.</p>
     </div>
 
     <div class="learn-sec" id="learn-sim">
-      <h2>Try the tank and hose</h2>
-      <p class="sub">Move the sliders. A bigger tank takes longer; a bigger hose fills faster — until the top, where a fire hose has to ease off.</p>
+      <h2>Try it</h2>
       <div class="learn-card">
         <div class="sim">
           <div class="sim-stage">
@@ -1209,63 +1290,60 @@
         </div>
       </div>
       <div class="race" aria-label="Same tank, three hoses">
-        <div class="race-card"><div class="t">Wall outlet</div><div class="mini-tank"><i></i></div><div class="time" id="raceL1">—</div><div class="d">Level 1 · 1.4 kW<br>a trickle</div></div>
-        <div class="race-card"><div class="t">Home charger</div><div class="mini-tank"><i></i></div><div class="time" id="raceL2">—</div><div class="d">Level 2 · 11.5 kW<br>overnight</div></div>
-        <div class="race-card"><div class="t">Fire hose</div><div class="mini-tank"><i></i></div><div class="time" id="raceDC">—</div><div class="d">DC · 150 kW peak<br>a coffee stop</div></div>
+        <div class="race-card"><div class="t">Wall outlet</div><div class="mini-tank"><i></i></div><div class="time" id="raceL1">—</div><div class="d">1.4 kW · trickle</div></div>
+        <div class="race-card"><div class="t">Home charger</div><div class="mini-tank"><i></i></div><div class="time" id="raceL2">—</div><div class="d">11.5 kW · overnight</div></div>
+        <div class="race-card"><div class="t">Fire hose</div><div class="mini-tank"><i></i></div><div class="time" id="raceDC">—</div><div class="d">150 kW · coffee stop</div></div>
       </div>
-      <p class="note">Same tank, 10% to 80%. DC time includes easing off near the top; it does not hold its peak the whole way.</p>
+      <p class="note">Same tank · 10–80%</p>
     </div>
 
     <div class="learn-sec" id="learn-levels">
-      <h2>Three speeds, that is it</h2>
-      <p class="sub">Miles added in 30 minutes, for a typical EV. Your exact car is on the Charge tab.</p>
+      <h2>Three speeds</h2>
+      <p class="sub">Miles in 30 minutes.</p>
       <div class="learn-card">
-        <div class="level-row"><span class="t">Level 1<small>120 V wall outlet</small></span><span class="track"><i style="width:3%"></i></span><b>2 mi<small>30 min</small></b></div>
-        <div class="level-row l2"><span class="t">Level 2<small>240 V home / work</small></span><span class="track"><i style="width:15%"></i></span><b>17 mi<small>30 min</small></b></div>
-        <div class="level-row dc"><span class="t">DC fast<small>Road-trip station</small></span><span class="track"><i style="width:100%"></i></span><b>100+ mi<small>30 min</small></b></div>
-        <p style="margin-top:13px"><b>Level 1</b> is the outlet you already have: about 40 miles overnight, fine for short days. <b>Level 2</b> is a dryer-size 240 V circuit and the everyday answer: plug in at dinner, full by morning. <b>DC fast</b> is the gas-station stop, only needed when the trip is longer than the tank.</p>
-        <details><summary>Why do people say Level 3?</summary><p>They mean DC fast charging. It is common shorthand, not the name on the station. What matters is the kW and what your car can accept.</p></details>
+        <div class="level-row"><span class="t">Level 1<small>120 V outlet</small></span><span class="track"><i style="width:3%"></i></span><b>2 mi</b></div>
+        <div class="level-row l2"><span class="t">Level 2<small>240 V home</small></span><span class="track"><i style="width:15%"></i></span><b>17 mi</b></div>
+        <div class="level-row dc"><span class="t">DC fast<small>Road trips</small></span><span class="track"><i style="width:100%"></i></span><b>100+ mi</b></div>
+        <p class="learn-line" style="margin-top:13px">Level 2 is the everyday answer.</p>
+        <details><summary>More</summary><p><b>Level 1</b> is the outlet you already have: about 40 miles overnight, fine for short days.</p><p><b>Level 2</b> is a dryer-size 240 V circuit. Plug in at dinner, full by morning.</p><p><b>DC fast</b> is the gas-station stop — people call it Level 3, but that is not the name on the station. What matters is the kW, and what your car can accept.</p></details>
       </div>
     </div>
 
     <div class="learn-sec" id="learn-plugs">
-      <h2>The plugs, without the alphabet soup</h2>
-      <p class="sub">Three faces cover almost every EV in the US. The small pins talk; the big pins carry power.</p>
+      <h2>Plugs</h2>
       <div class="plug-grid">
         <div class="plug-card">
           <div class="plug-face"><svg viewBox="0 0 120 142" role="img" aria-label="NACS plug face, simplified"><g fill="none" stroke="currentColor" stroke-width="3"><rect x="27" y="8" width="66" height="126" rx="33"/><circle cx="45" cy="43" r="11"/><circle cx="75" cy="43" r="11"/><circle cx="60" cy="78" r="6"/><circle cx="42" cy="108" r="5"/><circle cx="78" cy="108" r="5"/></g><circle cx="45" cy="43" r="4" fill="currentColor"/><circle cx="75" cy="43" r="4" fill="currentColor"/></svg></div>
-          <h3>NACS</h3><p class="aka">The Tesla plug · SAE J3400</p>
-          <p>One slim plug for everything. The same two big pins carry slow home AC or fast DC, which is why it is small. <b>Now the US standard</b> new cars are switching to.</p>
-          <p class="plug-fits"><b>Who:</b> every Tesla; 2025+ Hyundai Ioniq 5 and Kia EV6; 2026 Rivian R1, Cadillac Optiq and Kia EV9, with more each year.</p>
+          <h3>NACS</h3><p class="aka">The Tesla plug</p>
+          <p class="learn-line">One slim plug. Home + fast.</p>
+          <details><summary>More</summary><p>The same two big pins carry slow home AC or fast DC, which is why it is small. <b>Now the US standard</b> (SAE J3400).</p><p><b>Who:</b> every Tesla; 2025+ Hyundai Ioniq 5 and Kia EV6; 2026 Rivian R1, Cadillac Optiq and Kia EV9, with more each year.</p></details>
         </div>
         <div class="plug-card">
           <div class="plug-face"><svg viewBox="0 0 120 142" role="img" aria-label="J1772 plug face, simplified"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M48 18V8h24v10"/><circle cx="60" cy="76" r="54"/><circle cx="39" cy="52" r="10"/><circle cx="81" cy="52" r="10"/><circle cx="29" cy="82" r="6"/><circle cx="91" cy="82" r="6"/><circle cx="60" cy="104" r="9"/></g><circle cx="39" cy="52" r="3.5" fill="currentColor"/><circle cx="81" cy="52" r="3.5" fill="currentColor"/></svg></div>
-          <h3>J1772</h3><p class="aka">The “J-whatever” · home AC</p>
-          <p>The round plug with a latch. <b>AC only:</b> Level 1 and Level 2 at home, work and hotels. No DC pins, so no fast charging by itself.</p>
-          <p class="plug-fits"><b>Who:</b> the home plug on CCS cars — most non-Tesla EVs through 2024 and many 2026 Ford, GM, VW and Honda models.</p>
+          <h3>J1772</h3><p class="aka">The “J-whatever”</p>
+          <p class="learn-line">Round, with a latch. AC only.</p>
+          <details><summary>More</summary><p>Level 1 and Level 2 at home, work and hotels. No DC pins, so no fast charging by itself.</p><p><b>Who:</b> the home plug on CCS cars — most non-Tesla EVs through 2024 and many 2026 Ford, GM, VW and Honda models.</p></details>
         </div>
         <div class="plug-card">
           <div class="plug-face"><svg viewBox="0 0 120 142" role="img" aria-label="CCS plug face, simplified"><g fill="none" stroke="currentColor" stroke-width="3"><path d="M50 14V6h20v8"/><circle cx="60" cy="52" r="41"/><circle cx="43" cy="38" r="8"/><circle cx="77" cy="38" r="8"/><circle cx="35" cy="60" r="5"/><circle cx="85" cy="60" r="5"/><circle cx="60" cy="74" r="7"/><rect x="17" y="92" width="86" height="42" rx="21"/><circle cx="42" cy="113" r="11"/><circle cx="78" cy="113" r="11"/></g><circle cx="42" cy="113" r="4" fill="currentColor"/><circle cx="78" cy="113" r="4" fill="currentColor"/></svg></div>
-          <h3>CCS1</h3><p class="aka">J1772 plus two big pins</p>
-          <p>Look underneath the round J1772 top: <b>two fat DC pins</b> are the fire-hose connection. One port, home charging on top, fast charging below.</p>
-          <p class="plug-fits"><b>Who:</b> most non-Tesla EVs from 2022–2024 and plenty of 2026 models. Older Nissan Leafs are the odd one out, with CHAdeMO DC.</p>
+          <h3>CCS1</h3><p class="aka">J1772 + two pins</p>
+          <p class="learn-line">Two fat pins below = fast.</p>
+          <details><summary>More</summary><p>One port: home charging on top, the fire hose underneath.</p><p><b>Who:</b> most non-Tesla EVs from 2022–2024 and plenty of 2026 models. Older Nissan Leafs are the odd one out, with CHAdeMO DC.</p></details>
         </div>
       </div>
       <div class="adapter-rows">
-        <div class="adapter-row"><span><b>CCS car</b><br>Tesla Supercharger</span><span class="arr">DC adapter →</span><span>Automaker-approved<br><b>not</b> a home adapter</span></div>
-        <div class="adapter-row"><span><b>NACS car</b><br>CCS fast charger</span><span class="arr">DC adapter →</span><span>The opposite adapter<br>often in the trunk</span></div>
-        <div class="adapter-row"><span><b>Either car</b><br>Other home plug</span><span class="arr">AC adapter →</span><span>Small, cheap<br>home speeds only</span></div>
+        <div class="adapter-row"><span><b>CCS car</b> · Supercharger</span><span class="arr">→</span><span><b>DC adapter</b></span></div>
+        <div class="adapter-row"><span><b>NACS car</b> · CCS station</span><span class="arr">→</span><span><b>DC adapter</b></span></div>
+        <div class="adapter-row"><span><b>Either</b> · other home plug</span><span class="arr">→</span><span><b>AC adapter</b></span></div>
       </div>
-      <p class="note">The rule that matters: AC and DC adapters are different parts. Never put a little home adapter on a fast charger.</p>
+      <p class="note">Never use a home adapter on a fast charger.</p>
     </div>
 
     <div class="learn-sec" id="learn-curve">
-      <h2>Why the curve bends</h2>
-      <p class="sub">A charging curve is just hose speed as the tank fills.</p>
+      <h2>The curve</h2>
       <div class="learn-2">
         <div class="learn-card">
           <h3>Filling a glass</h3>
-          <p>Full blast when it is empty. Near the top you ease off, or it splashes. A battery does the same to protect itself: <b>fast to about 80%, then slower and slower.</b></p>
           <svg class="curve-demo" viewBox="0 0 360 170" role="img" aria-label="Fast charging is quick early and slows after eighty percent">
             <path d="M34 142H342M34 142V14" fill="none" stroke="var(--line)" stroke-width="2"/>
             <path d="M42 58C70 24 96 20 128 28c48 12 76 34 110 62 28 24 58 38 96 44" fill="none" stroke="var(--amber)" stroke-width="5" stroke-linecap="round"/>
@@ -1273,54 +1351,50 @@
             <circle cx="280" cy="108" r="6" fill="var(--green2)"/>
             <g fill="var(--muted)" font-size="12" font-weight="700"><text x="38" y="163">10%</text><text x="262" y="163">80%</text><text x="318" y="163">100%</text><text x="48" y="22">fast</text><text x="286" y="92">easing off</text></g>
           </svg>
-          <p><b>The 80% rule:</b> on a road trip, unplug around 80% and drive. The last 20% can take as long as the first 70%.</p>
+          <p class="learn-line">Fast to 80%. Then slow.</p>
+          <details><summary>More</summary><p>Full blast when the glass is empty; near the top you ease off, or it splashes. A battery does the same to protect itself.</p><p><b>The 80% rule:</b> on a road trip, unplug around 80% and drive. The last 20% can take as long as the first 70%.</p></details>
         </div>
         <div class="learn-card" id="learn-voltage">
           <h3>400 V vs. 800 V</h3>
-          <p>Voltage is pressure. Double the pressure and the same pipe can carry <b>about double the power</b>, with less heat — if the station can supply it.</p>
           <div class="volt-bars">
             <div class="volt-row"><span>400 V</span><span class="track"><i style="width:50%"></i></span><b>most EVs</b></div>
             <div class="volt-row hi"><span>800 V</span><span class="track"><i style="width:100%"></i></span><b>faster DC</b></div>
           </div>
-          <p style="margin-top:13px">800 V-class cars like the Hyundai Ioniq 5, Kia EV6 and Porsche Taycan can hold high fast-charge speeds longer. At home it barely matters; the house hose is small either way.</p>
-          <details><summary>Is a bigger battery always better?</summary><p>More gallons means more range, but also more weight, more cost and a longer fill. Efficiency matters too: a smaller tank in a slippery car can go surprisingly far.</p></details>
+          <p class="learn-line" style="margin-top:14px">Double pressure ≈ double power.</p>
+          <details><summary>More</summary><p>Same pipe, about double the power, with less heat — if the station can supply it. 800 V-class cars like the Ioniq 5, EV6 and Taycan hold high fast-charge speeds longer.</p><p>At home it barely matters. The house hose is small either way.</p><p><b>Bigger battery?</b> More range, but more weight, more cost, longer fill. A smaller tank in a slippery car can go surprisingly far.</p></details>
         </div>
       </div>
     </div>
 
     <div class="learn-sec" id="learn-power">
-      <h2>Torque is the shove. Power keeps it going.</h2>
-      <p class="sub">The two numbers car people argue about, without a physics class.</p>
+      <h2>Torque + power</h2>
       <div class="learn-2">
         <div class="learn-card">
-          <h3>Torque · the first shove</h3>
-          <p><b>Torque is twisting force</b>, measured in lb-ft. It is the hand that breaks a jar lid loose, or the shove that gets a heavy shopping cart moving.</p>
+          <h3>Torque · the shove</h3>
           <svg class="curve-demo" viewBox="0 0 360 180" role="img" aria-label="An electric motor gives full torque immediately, while a gas engine builds torque as revs rise">
             <path d="M34 148H342M34 148V16" fill="none" stroke="var(--line)" stroke-width="2"/>
             <path d="M40 42h150c42 0 66 18 92 48 20 24 38 38 56 44" fill="none" stroke="var(--green2)" stroke-width="5" stroke-linecap="round"/>
             <path d="M40 132c44-4 70-22 96-48 28-28 58-38 94-34 42 5 76 30 108 72" fill="none" stroke="var(--amber)" stroke-width="5" stroke-linecap="round"/>
             <g fill="var(--muted)" font-size="12" font-weight="700"><text x="44" y="30">EV · full shove now</text><text x="142" y="118">Gas · builds with revs</text><text x="36" y="170">stopped</text><text x="286" y="170">faster →</text></g>
           </svg>
-          <p>An electric motor makes its best shove <b>from a standstill</b>. No waiting for revs, no downshift. That instant push is why even a heavy EV feels awake in traffic.</p>
+          <p class="learn-line">Full shove, from a standstill.</p>
+          <details><summary>More</summary><p><b>Torque is twisting force</b> (lb-ft): the hand that breaks a jar lid loose.</p><p>No waiting for revs, no downshift. That instant push is why even a heavy EV feels awake in traffic.</p></details>
         </div>
         <div class="learn-card">
-          <h3>Power · how long the shove lasts</h3>
-          <p><b>Power is how fast work gets done.</b> Horsepower and motor kW are the same idea in different units: <b>1 kW ≈ 1.34 hp</b>.</p>
-          <div class="formula" style="margin:16px 0">
+          <h3>Power · staying power</h3>
+          <div class="formula" style="margin:14px 0">
             <span>Torque<small>how hard</small></span><span class="op">×</span>
-            <span>Speed<small>how fast it twists</small></span><span class="op">=</span>
-            <span>Power<small>horsepower / kW</small></span>
+            <span>Speed<small>how fast</small></span><span class="op">=</span>
+            <span>Power<small>hp / kW</small></span>
           </div>
-          <p>Torque launches the car and pulls a trailer away from a light. <b>Power</b> is what keeps it accelerating at highway speed and climbing a long grade without running out of breath.</p>
-          <details><summary>Why do most EVs have one gear?</summary><p>A gas engine only works well in a narrow rev range, so gears keep it there. An electric motor pulls hard from zero and spins very fast, so one gear usually covers the whole job.</p></details>
-          <details><summary>Is motor kW the same as charger kW?</summary><p>Same unit, opposite direction. Charger kW is energy flowing into the tank; motor kW is energy flowing out to the wheels. A 300 hp motor is about 224 kW.</p></details>
+          <p class="learn-line">1 kW ≈ 1.34 hp.</p>
+          <details><summary>More</summary><p>Torque launches the car. <b>Power</b> keeps it accelerating at highway speed and up a long grade.</p><p><b>One gear?</b> A gas engine works in a narrow rev range, so gears keep it there. A motor pulls hard from zero and spins very fast.</p><p><b>Motor kW vs. charger kW:</b> same unit, opposite direction — out to the wheels, or in from the wall.</p></details>
         </div>
       </div>
     </div>
 
     <div class="learn-sec" id="learn-cost">
-      <h2>Gas money vs. electric money</h2>
-      <p class="sub" id="learnCostSub">Your selected car and electricity plan, against the gas car in Compare.</p>
+      <h2>Money</h2>
       <div class="learn-2">
         <div class="learn-card">
           <h3>100 miles</h3>
@@ -1328,44 +1402,46 @@
             <div class="math-card ev"><div class="k" id="learnEvName">Electric</div><div class="v" id="learnEv100">—</div><p id="learnEvCpm">—</p></div>
             <div class="math-card"><div class="k" id="learnGasName">Gas</div><div class="v" id="learnGas100">—</div><p id="learnGasCpm">—</p></div>
           </div>
-          <p style="margin-top:13px">MPG becomes <b>cents per mile</b>. That one number replaces tank size, gas price and fuel economy arguments.</p>
+          <details><summary>More</summary><p>MPG becomes <b>cents per mile</b>. One number replaces tank size, gas price and fuel-economy arguments. Your selected car and plan, against the gas car in Compare.</p></details>
         </div>
         <div class="learn-card">
-          <h3>Your time is the trick</h3>
+          <h3>Overnight</h3>
+          <div class="learn-big">10 <small>seconds to plug in</small></div>
           <p id="learnFillText">—</p>
-          <p style="margin-top:10px">A gas fill is five minutes standing there. Home charging is <b>ten seconds to plug in</b>, then dinner, sleep and a full tank. Slow does not matter when the car was parked anyway.</p>
+          <details><summary>More</summary><p>A gas fill is five minutes standing there. Home charging is dinner, sleep, and a full tank. Slow does not matter when the car was parked anyway.</p></details>
         </div>
       </div>
     </div>
 
     <div class="learn-sec" id="learn-rates">
-      <h2>Cheap hours, cold days, blackouts</h2>
-      <p class="sub">The three everyday surprises, minus the surprise.</p>
+      <h2>Everyday</h2>
       <div class="learn-2">
         <div class="learn-card">
           <h3>Peak vs. off-peak</h3>
-          <p>Electricity costs more when everyone gets home and turns everything on. <b>Peak</b> is rush hour; <b>off-peak</b> is the empty road at night.</p>
           <div class="day-strip" id="learnDayStrip" aria-hidden="true"></div>
           <div class="chart-x" aria-hidden="true"><span style="left:2%">12a</span><span style="left:27%">6a</span><span style="left:52%">12p</span><span style="left:77%">6p</span><span style="left:98%">11p</span></div>
-          <p id="learnRateText" style="margin-top:8px">—</p>
+          <p class="learn-line" id="learnRateText" style="margin-top:8px">—</p>
+          <details><summary>More</summary><p><b>Peak</b> is rush hour: everyone home, everything on. <b>Off-peak</b> is the empty road at night. Same electricity, different hour.</p></details>
         </div>
         <div class="learn-card">
           <h3>Cold shrinks the tank</h3>
-          <p>Cold batteries give up energy reluctantly, and heating the cabin takes some too. The kWh are still there; the miles are not.</p>
           <div class="cold-row"><span>70°F</span><span class="track"><i style="width:100%"></i></span><b>100%</b></div>
           <div class="cold-row"><span>32°F</span><span class="track"><i style="width:78%"></i></span><b>78%</b></div>
           <div class="cold-row"><span>20°F</span><span class="track"><i style="width:69%"></i></span><b>69%</b></div>
-          <p style="margin-top:12px">Preheat while plugged in and the house pays for the warm cabin, not the battery.</p>
+          <p class="learn-line" style="margin-top:13px">Preheat while plugged in.</p>
+          <details><summary>More</summary><p>Cold batteries give up energy reluctantly, and heating the cabin takes some too. The kWh are still there; the miles are not. Preheat on the plug and the house pays for the warm cabin, not the battery.</p></details>
         </div>
         <div class="learn-card">
-          <h3>The wall box is not the charger</h3>
-          <p>At home, the wall box is a safe, smart hose. The car’s <b>onboard charger</b> is the funnel that converts AC to DC. That is why a 19.2 kW wall charger cannot push an 11.5 kW car any faster.</p>
-          <details><summary>Then why buy a bigger wall charger?</summary><p>Future cars, two EVs, faster recovery after a late arrival, or vehicle-to-home hardware. For one car overnight, enough is enough.</p></details>
+          <h3>The wall box</h3>
+          <div class="learn-big">19.2 <span class="arr">→</span> 11.5 <small>kW</small></div>
+          <p class="learn-line">The car sets the limit.</p>
+          <details><summary>More</summary><p>The wall box is a safe, smart hose. The car's <b>onboard charger</b> is the funnel, so a 19.2 kW box cannot push an 11.5 kW car any faster.</p><p><b>Buy bigger anyway?</b> Future cars, two EVs, or vehicle-to-home hardware. For one car overnight, enough is enough.</p></details>
         </div>
         <div class="learn-card" id="learn-v2h">
-          <h3>When the tank runs backwards</h3>
-          <p><b>Vehicle-to-home (V2H)</b> lets a compatible car power the house in a blackout. It needs a bidirectional charger and transfer hardware that safely disconnects from the grid — never a normal extension cord.</p>
-          <p style="margin-top:9px">An EV battery holds days of careful household energy, not unlimited air conditioning. The Home tab shows the honest version.</p>
+          <h3>Blackouts · V2H</h3>
+          <div class="learn-big">Car <span class="arr">→</span> house</div>
+          <p class="learn-line">Days of careful use.</p>
+          <details><summary>More</summary><p><b>Vehicle-to-home</b> needs a bidirectional charger and transfer hardware that safely disconnects from the grid — never a normal extension cord.</p><p>Not unlimited air conditioning. The Home tab shows the honest version.</p></details>
         </div>
       </div>
     </div>
@@ -2438,6 +2514,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<div title="'+esc(per.label+" · "+cents(rateNow)+"/kWh · EPA consumption")+'"><div class="v">'+cents(cpm)+'<small> /mi</small></div><div class="k">Per mile now</div></div>'+
       '<div><div class="v">'+Math.round(homePower(car)/(car.combE/100))+'<small> mi/hr</small></div><div class="k">Charging speed</div></div>'+
       '<div><div class="v">'+money(cpm*100)+'</div><div class="k">100 miles</div></div>';
+    /* What this charge is for: drivable range when it unplugs, at
+       today's temperature, with the EPA figure for the same target
+       beside it. Added is the difference of the two rounded ranges,
+       so the numbers on screen always add up. */
+    var rangeFrom=Math.round(from/100*car.range*f),
+        rangeAt=Math.round(to/100*car.range*f),
+        epaAt=Math.round(to/100*car.range);
+    $("aRange").innerHTML=rangeAt+'<small> mi</small>';
+    $("aRangeK").textContent="Range · "+temp+"°F";
+    $("aRangeBar").innerHTML='<i class="had" style="width:'+from+'%"></i>'+
+      '<i class="adds" style="width:'+Math.max(0,to-from)+'%"></i>';
+    $("aRangeSub").innerHTML=(needed
+        ? '<span class="added">+'+(rangeAt-rangeFrom)+' mi added</span>'
+        : '<span>No miles added</span>')+
+      "<span>· "+(f>=.995?"EPA rated":epaAt+" mi EPA")+" at "+to+"%</span>";
     var v=$("verdict");
     if(!needed){
       v.className="verdict";
@@ -2453,9 +2544,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       $("aTime").textContent=fmtDur(s.hours);
       $("aFine").innerHTML=
         "<span>Done <b>"+fmtTime(s.end)+"</b> "+dayNote(now,s.end)+"</span>"+
-        '<span class="g"><b style="color:inherit">+'+Math.round(miles)+" mi</b> at "+temp+"°F</span>"+
         "<span><b>"+s.wall.toFixed(1)+" kWh</b> from wall</span>"+
-        "<span><b>"+s.batt.toFixed(1)+" kWh</b> into battery</span>"+
         (s.peakShare>.01?"<span><b>"+Math.round(s.peakShare*100)+"%</b> at peak</span>":"");
       $("altBox").style.display=go?"none":"";
       $("altBox").innerHTML=go?""
@@ -2480,7 +2569,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("wVerdict").style.color=go||!needed?"#067a5b":"#b26a00";
     $("wSub").textContent=cents(rateAt(st.plan,now))+"/kWh now";
     $("wCost").textContent=money(s.cost)+" · "+from+"→"+to+"%";
-    $("wNote").textContent=fmtDur(s.hours)+", done "+fmtTime(s.end)+" · +"+Math.round(miles)+" miles";
+    $("wNote").textContent=rangeAt+" mi range · "+fmtDur(s.hours)+", done "+fmtTime(s.end);
   }
 
   function renderCurves(car,from,to,temp,f,now){
@@ -2627,6 +2716,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         money(car.combE*habitRate),money(b.combE*habitRate),-1],
       ["Charging speed at home",mph(car),mph(b),
         Math.round(mph(car))+" mi/hr",Math.round(mph(b))+" mi/hr",1],
+      ["Range at "+to+"% · "+temp+"°F",to/100*car.range*f,to/100*b.range*f,
+        Math.round(to/100*car.range*f)+" mi",Math.round(to/100*b.range*f)+" mi",1],
       ["EPA range",car.range,b.range,car.range+" mi",b.range+" mi",1],
       ["Home "+from+"–"+to+"% · time",sa.hours,sb.hours,fmtDur(sa.hours),fmtDur(sb.hours),-1],
       ["That session, now · cost",sa.cost,sb.cost,money(sa.cost),money(sb.cost),-1],
@@ -2635,6 +2726,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var rows=[
       ["Battery",kwhTxt(car),kwhTxt(b),0,0,0],
       ["Range at "+temp+"°F",Math.round(car.range*f)+" mi",Math.round(b.range*f)+" mi",car.range,b.range,1],
+      ["Added this charge","+"+Math.round(Math.max(0,to-from)/100*car.range*f)+" mi","+"+Math.round(Math.max(0,to-from)/100*b.range*f)+" mi",car.range,b.range,1],
       ["kWh / 100 mi",car.combE.toFixed(1),b.combE.toFixed(1),car.combE,b.combE,-1],
       ["DC 10–80%",da?fmtDur(da):"—",db?fmtDur(db):"—",da||9,db||9,-1],
       ["Home AC",car.ac+" kW",b.ac+" kW",car.ac,b.ac,1],
@@ -2773,11 +2865,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("simStream").style.width=(3+15*(+$("simHose").value/100))+"px";
     $("simTime").textContent=simTimeText(h);
     $("simMiles").textContent="+"+Math.round(.7*kwh*st.car.range/st.car.kwh)+" mi";
-    $("simNote").textContent=kw<=2
-      ? "A normal outlet. No install, no hurry — about 40 miles while you sleep."
-      : kw<=20
-      ? "Home charging. The car’s funnel sets the real ceiling, so a bigger wall box may not help this car."
-      : "A fire hose, with the taper included. It starts near "+Math.round(kw)+" kW and eases off as the tank fills.";
+    $("simNote").textContent=kw<=2?"Outlet · ~40 mi overnight"
+      :kw<=20?"Home · full by morning"
+      :"Fire hose · eases off near the top";
     $("raceL1").textContent=simTimeText(simHours(kwh,1.4,10,80));
     $("raceL2").textContent=simTimeText(simHours(kwh,11.5,10,80));
     $("raceDC").textContent=simTimeText(simHours(kwh,150,10,80));
@@ -2836,23 +2926,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var gas=Math.max(.5,+$("gasPrice").value||GAS[rival.fuel]);
     $("learnEvName").textContent=car.base+" · "+cheap.label.toLowerCase();
     $("learnEv100").textContent=money(car.combE*rate);
-    $("learnEvCpm").textContent=cents(car.combE/100*rate)+" per mile at home";
+    $("learnEvCpm").textContent=cents(car.combE/100*rate)+"/mi";
     $("learnGasName").textContent=rival.short+" · "+mpg+" mpg";
     $("learnGas100").textContent=money(100/mpg*gas);
-    $("learnGasCpm").textContent=cents(gas/mpg)+" per mile at "+money(gas)+"/gal";
+    $("learnGasCpm").textContent=cents(gas/mpg)+"/mi · "+money(gas)+"/gal";
     var homeH=.7*car.wall/homePower(car);
-    $("learnFillText").innerHTML="Filling the <b>"+esc(car.base)+"</b> from 10% to 80% at home takes about <b>"+
-      fmtDur(homeH)+"</b> and <b>"+money(.7*car.wall*rate)+"</b> at the cheapest rate. The same miles in the "+
-      esc(rival.short)+" cost about <b>"+money(.7*car.range/mpg*gas)+"</b> in gas.";
+    $("learnFillText").innerHTML="<b>"+esc(car.base)+" 10–80%:</b> "+fmtDur(homeH)+
+      " · <b>"+money(.7*car.wall*rate)+"</b> home · <b>"+money(.7*car.range/mpg*gas)+"</b> gas";
     var mid=new Date(Date.UTC(now.getUTCFullYear(),now.getUTCMonth(),now.getUTCDate()));
     $("learnDayStrip").innerHTML=Array.from({length:24},function(_,h){
       var per=periodAt(st.plan,new Date(mid.getTime()+h*3600000));
       return '<span class="'+per.kind+'" title="'+fmtHour(h)+' · '+esc(per.label)+'"></span>';
     }).join("");
     $("learnRateText").innerHTML=dear.cents>cheap.cents+.05
-      ? "Today on <b>"+esc(planTitle(planOf(st.plan)))+"</b>: <b>"+cents(cheap.cents/100)+"/kWh</b> at the cheapest, <b>"+
-        cents(dear.cents/100)+"/kWh</b> at the dearest. Same electricity, different hour."
-      : "Your selected plan is flat today: <b>"+cents(cheap.cents/100)+"/kWh</b> whenever you plug in.";
+      ? cents(cheap.cents/100)+"/kWh cheap · "+cents(dear.cents/100)+" peak"
+      : "Flat today · "+cents(cheap.cents/100)+"/kWh";
   }
   document.querySelectorAll("[data-learn]").forEach(function(b){
     b.addEventListener("click",function(){
