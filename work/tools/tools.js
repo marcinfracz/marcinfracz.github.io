@@ -735,12 +735,24 @@ var CASES=[
   thesis:'A real home-charging question, turned into a product I specified, directed and shipped in one evening.',
   gap:'EV owners guess what a charge will cost and when it will finish. The rate plan, the charger and the car all change the answer.',
   role:'Product owner: found the problem, wrote the spec, directed the design through each round and checked the hardware facts myself.',
-  mech:'A phone app built on EPA FuelEconomy.gov data for 1,171 US EV versions, 2022 to 2026. It works out cost, time and miles on DTE rates, picks the cheapest hour, compares EVs with each other and with gas cars, and maps my GM Energy vehicle-to-home setup.',
+  mech:'A phone and web app built on EPA FuelEconomy.gov data for 1,171 US EV versions, 2022 to 2026. It works out cost, time and miles on DTE rates, picks the cheapest hour, compares EVs with each other and with gas cars, and maps my GM Energy vehicle-to-home setup.',
   win:'Live the same evening at marcinfracz.ai/ev-charging. It installs on a phone like an app and answers “charge now or wait?” on one screen.',
   figs:[['1 night','idea to live app'],['1,171','EV versions'],['35','brands']],
   more:[{t:'Open the app',d:'Live now. On a phone, add it to your Home Screen.',h:'ev-charging/',hot:1,em:'Live',i:'bolt'}],
   ex:'The app',fn:exEv,road:'onstar',
   flow:['The question','Spec','EPA data','Design rounds','Check the hardware','Ship']},
+ {id:'china',alias:['china-talk','shanghai-talk','talk'],yr:2026.96,yrs:'Dec 2026',ch:'dig',short:'China talk',
+  logos:[{mono:'CN'}],org:'marcinfracz.ai · a talk for kids',
+  title:'Shanghai and the cars of the future',tag:'Talk',
+  thesis:'Three years of China car research, turned into a talk kids can follow, tap and vote on.',
+  gap:'In China, technology is the new luxury. Most people here have never seen those cars, and a deck of specs loses a young audience in a minute.',
+  role:'Wrote the story, chose the cars and the facts, and directed the design and motion with AI, round by round, to present it in person.',
+  mech:'An interactive slide show in the browser: the flight from Detroit to Shanghai on a globe, old luxury versus new, a tap-to-explore car lineup, the auto show halls drawn to scale, my own show videos, and a live vote on which features to bring to the US.',
+  win:'Runs full screen on any projector or laptop, with presenter notes. The audience does the work: they guess, tap and vote.',
+  figs:[['3 years','in Shanghai'],['5x','a Detroit show'],['129','China EV brands']],
+  more:[{t:'Open the talk',d:'The slides, live. Tap Next or use the arrow keys.',h:'talks/china/?ref=portfolio',hot:1,em:'Live',i:'play'}],
+  ex:'The talk',fn:exChina,road:'shanghai',
+  flow:['The question','Story','Facts','Design rounds','Motion','Present']},
  {id:'kit',alias:['tools','more','habits','contact','talk','ai','builder'],yr:2027.1,yrs:'2025–now',ch:'dig',short:'The builder’s kit',
   logos:[{mono:'AI'}],org:'Built with AI agents',
   title:'The builder’s kit',tag:'Live and illustrative',
@@ -901,17 +913,40 @@ function exEv(body,setNote){
          ['when','When','Each hour of the day, so the cheapest start is easy to see.'],
          ['compare','Compare','Any two of 1,171 EV versions side by side, or an EV against a gas car.'],
          ['home','Home','My GM Energy vehicle-to-home setup: the car charges, and in a blackout it powers the house.']];
-  var w=H('div',{class:'evx'},body),ph=H('div',{class:'evx-ph'},w),im=H('img',{alt:'',src:ROOT+'assets/portfolio/ev/charge.webp',width:'585',height:'1266',decoding:'async'},ph);
+  var w=H('div',{class:'evx'},body),dv=H('div',{class:'evx-dev'},w),lp=H('div',{class:'evx-lp'},dv),sc=H('div',{class:'evx-scr'},lp);
+  var il=H('img',{alt:'',src:ROOT+'assets/portfolio/ev/lp-charge.webp',width:'1280',height:'800',decoding:'async'},sc);H('div',{class:'evx-base'},lp);
+  var ph=H('div',{class:'evx-ph'},dv),im=H('img',{alt:'',src:ROOT+'assets/portfolio/ev/charge.webp',width:'585',height:'1266',decoding:'async'},ph);
   var side=H('div',{class:'evx-s'},w),tb=H('div',{class:'evx-t',role:'group','aria-label':'Screens'},side),bs=[];
   T.forEach(function(t,i){var b=H('button',{type:'button','aria-pressed':String(i===0)},tb,esc(t[1]));bs.push(b);b.onclick=function(){stop();show(i)}});
   var cap=H('p',{class:'evx-c'},side,'');
   H('a',{class:'evx-go',href:ROOT+'ev-charging/',target:'_blank',rel:'noopener'},side,'Open the live app');
-  T.forEach(function(t){var p=new Image();p.src=ROOT+'assets/portfolio/ev/'+t[0]+'.webp'});
+  T.forEach(function(t){var p=new Image();p.src=ROOT+'assets/portfolio/ev/'+t[0]+'.webp';var q=new Image();q.src=ROOT+'assets/portfolio/ev/lp-'+t[0]+'.webp'});
   var k=0,tm=null;
-  function show(i){k=i;im.src=ROOT+'assets/portfolio/ev/'+T[i][0]+'.webp';bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});cap.textContent=T[i][2]}
+  function show(i){k=i;im.src=ROOT+'assets/portfolio/ev/'+T[i][0]+'.webp';il.src=ROOT+'assets/portfolio/ev/lp-'+T[i][0]+'.webp';bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});cap.textContent=T[i][2]}
   function stop(){if(tm){clearInterval(tm);tm=null}}
-  show(0);setNote('Screens from the live app. It does not connect to the car yet: that is on the roadmap. Some battery sizes are estimated.');
+  show(0);setNote('Screens from the live app, on a laptop and on a phone. It does not connect to the car yet: that is on the roadmap. Some battery sizes are estimated.');
   if(!reduce)tm=every(function(){show((k+1)%T.length)},3200);
+}
+
+/* ================= China talk (Dec 17 draft): five slides from the live talk on a laptop ================= */
+function exChina(body,setNote){
+  var T=[['trip','The trip','Detroit to Shanghai: about 7,000 miles. The audience guesses the flight time first.'],
+         ['fancy','New luxury','Then: chrome, leather and a big engine. Now, in China: screens, voice and updates overnight.'],
+         ['cars','The cars','Eight Chinese cars, from a tiny city EV to a supercar. Tap one to see what it does.'],
+         ['shows','Auto shows','Shanghai’s show floor is about five Detroit shows, drawn to scale.'],
+         ['vote','The vote','Twelve features, and the room votes on which ones to bring to the US.']];
+  var w=H('div',{class:'evx cnx'},body),dv=H('div',{class:'evx-dev'},w),lp=H('div',{class:'evx-lp'},dv),sc=H('div',{class:'evx-scr'},lp);
+  var im=H('img',{alt:'',src:ROOT+'assets/portfolio/china/trip.webp',width:'1280',height:'720',decoding:'async'},sc);H('div',{class:'evx-base'},lp);
+  var side=H('div',{class:'evx-s'},w),tb=H('div',{class:'evx-t',role:'group','aria-label':'Slides'},side),bs=[];
+  T.forEach(function(t,i){var b=H('button',{type:'button','aria-pressed':String(i===0)},tb,esc(t[1]));bs.push(b);b.onclick=function(){stop();show(i)}});
+  var cap=H('p',{class:'evx-c'},side,'');
+  H('a',{class:'evx-go',href:ROOT+'talks/china/?ref=portfolio',target:'_blank',rel:'noopener'},side,'Open the talk');
+  T.forEach(function(t){var p=new Image();p.src=ROOT+'assets/portfolio/china/'+t[0]+'.webp'});
+  var k=0,tm=null;
+  function show(i){k=i;im.src=ROOT+'assets/portfolio/china/'+T[i][0]+'.webp';bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});cap.textContent=T[i][2]}
+  function stop(){if(tm){clearInterval(tm);tm=null}}
+  show(0);setNote('Slides from the live talk. Brand count: AlixPartners via Reuters, July 2025.');
+  if(!reduce)tm=every(function(){show((k+1)%T.length)},3400);
 }
 
 })();
