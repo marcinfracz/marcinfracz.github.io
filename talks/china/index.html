@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -1453,7 +1453,11 @@ html.mland:has(#stage .lb13.on),html.mland:has(#stage .lb13.on) body,html.mland:
 html.mland:has(#stage .cmp11.on),html.mland:has(#stage .cmp11.on) body,html.mland:has(#stage .cmp11.on) #view,html.mland:has(#stage #lb),html.mland:has(#stage #lb) body,html.mland:has(#stage #lb) #view{background:#0b0c10!important}
 html.mland:has(.rl22.on),html.mland:has(.rl22.on) body,html.mland:has(.rl22.on) #view{background:#000!important}
 
-/* v41: phone held upright: tidy top bar (title on two lines, four even round buttons) */
+/* v41: link home to marcinfracz.ai */
+#bHome{text-decoration:none}
+html.pres #bHome{display:none!important}
+
+/* v42 (site): phone held upright: tidy top bar (title on two lines, four even round buttons) */
 @media(max-width:600px){
 header{gap:8px;padding:10px 12px 6px}
 header h1{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;row-gap:1px;align-items:center;flex:1 1 auto;min-width:0;font-size:16px;line-height:1.08;white-space:nowrap}
@@ -1463,14 +1467,16 @@ header h1 span{overflow:hidden;text-overflow:ellipsis}
 .hb{width:38px;height:38px;min-height:38px;padding:0;gap:0;justify-content:center;flex:none}
 .hb .ico{width:18px;height:18px}
 }
-@media(max-width:360px){header h1{font-size:14.5px}.hbs{gap:4px}.hb{width:35px;height:35px;min-height:35px}}
-@media(max-width:340px){header{padding:10px 8px 6px}header h1{font-size:13px;column-gap:8px}header h1::before{width:24px;height:24px;font-size:14px}.hb{width:32px;height:32px;min-height:32px}.hb .ico{width:16px;height:16px}}
+@media(max-width:430px){header h1{font-size:14.5px;column-gap:8px}header h1::before{width:26px;height:26px;font-size:15px}.hbs{gap:4px}.hb{width:34px;height:34px;min-height:34px}.hb .ico{width:17px;height:17px}}
+@media(max-width:370px){header{padding:10px 8px 6px}header h1{font-size:13.5px}header h1::before{width:24px;height:24px;font-size:14px}.hbs{gap:3px}.hb{width:32px;height:32px;min-height:32px}.hb .ico{width:16px;height:16px}}
+@media(max-width:340px){header h1{font-size:12.5px;column-gap:6px}header h1::before{width:22px;height:22px;font-size:13px}.hb{width:30px;height:30px;min-height:30px}.hb .ico{width:15px;height:15px}}
 </style>
 </head>
 <body>
 <header>
   <h1>Shanghai &amp; the <span>Cars of the Future</span></h1>
   <div class="hbs">
+    <a class="hb" id="bHome" href="https://marcinfracz.ai/" title="Go to marcinfracz.ai"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/></svg><span class="tx">marcinfracz.ai</span></a>
     <button class="hb" id="bNotes" aria-pressed="false" title="Presenter notes (N)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9.5 13h6M9.5 17h4"/></svg><span class="tx">Notes</span></button>
     <button class="hb" id="bPres" title="Present (P)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h18v12H3z"/><path d="M10 8.5v4l3.5-2z" fill="currentColor"/><path d="M12 16v4M8 20h8"/></svg><span class="tx">Present</span></button>
     <button class="hb" id="bFull" title="Full screen (F)"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span class="tx">Full screen</span></button>
@@ -2405,7 +2411,7 @@ const full=()=>{try{document.fullscreenElement?document.exitFullscreen():documen
  d.addEventListener('fullscreenchange',fc);d.addEventListener('webkitfullscreenchange',fc);
  let mt=0;addEventListener('mousemove',()=>{if(!H.classList.contains('pres'))return;H.classList.remove('idle');clearTimeout(mt);mt=setTimeout(()=>H.classList.add('idle'),2500)},{passive:true});}
 
-const root=document.documentElement,th=LS.g('theme',null);if(th)root.dataset.theme=th;
+const root=document.documentElement;root.dataset.theme='light';try{if(window.top!==window)$('#bHome').target='_blank'}catch(e){$('#bHome').target='_blank'}
 $('#bTheme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';LS.s('theme',root.dataset.theme)};
 function closeNp(){const o=$('.np31');if(o)o.remove();window.__npKey=null}
 function numPick(anchor,val,onPick){closeNp();const st=$('#stage');if(!st)return;const sr=st.getBoundingClientRect(),sc=sr.width/st.offsetWidth||1,br=anchor.getBoundingClientRect();
