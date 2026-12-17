@@ -4,11 +4,11 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#f4f5f3" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#121514" />
+<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e4eae5" />
+<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070908" />
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
-<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
 <meta name="apple-mobile-web-app-title" content="EV Charging" />
 <link rel="manifest" href="manifest.webmanifest" />
 <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADXklEQVR4nO3cwW3bQBRF0XGQClxlesjaPaTKbGzvs5Dh2LJMkXykqJl/TgUD6OJpRBB6eHl9brDWj6MPQN8ERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAS0wOPTr8enX0ef4r4IaK5TOn9//zn6IPdFQEQENItvru8I6Dr1TBDQFeqZJiAiAppifq4S0LfUM4eALlPPTAJawFPErwR0gfmZT0Dn1LOIgD5Rz1ICIiKg/8zPCgJ6o551BNSaegICIiIg8xOpHpB6QtUDIlQ6IPOTqxuQejZRNCD1bKVoQGylYkDmZ0PlAlLPtmoFpJ7N1QqIzRUKKJwfL0RfVCUgX147KRGQevZTIiD2M35A5mdXgweknr2NHJB6bmDkgLiBYQMyP7cxZkDquZmfRx+gG3tH2emT7gEXqMf56bSeNl5A6rmxoQLqsZ7eDRVQj7qenzZSQD3OT+/1tGECUs9RRghIPQcaISAO1H1A5udYfQeknsN1HJB67kHHAXVnvHpavwH1OD9D6jKgHusZcn5ajwGp5670F1B3Bq6ndRdQd/Mzdj2tuzcSb/B5dNfosTpboL4MPz9NQGc2nJ8K9TQB7aRIPU1Ae6hTTxMQIQFtrNT8NAF9lN+gq9XTBLShgvU0AW2lZj1NQIQEtIGy89MElKtcTxPQu3U/wYrX0wRESEDrmZ8moNXUcyKgNdTzTkCtLbxBq+cjARER0DLm54yAFlDPVwKaSz0XCWjWDVo93xEQEQFdZ34mCOgK9UwT0BT1XFU9oIkbtHrmqB4QIQFdZn5mEtAF6plPQOfUs4iAPlHPUqUD8mdkudIBnTE/KwjojXrWEVBr6gkISD2RugG5QW+ibkAn5idUNKDT/Kgn9/Dy+nz0GehY0QViKwIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAi/wAHaKY4eSGSMQAAAABJRU5ErkJggg==" />
@@ -2404,6 +2404,85 @@
     #s-charge .big3 #aTime.xlong{font-size:29px}
   }
 
+  /* ================================================================
+     Dec 17 spacing, measured. Charge never stretches three groups
+     across a tall phone again: fixed gaps, flex-start, and any real
+     leftover height goes to the "when to plug in" chart (fitCharge
+     measures and sizes it), or is shared into the two gaps, capped.
+     The tab bar is the page colour, so status bar, app and system
+     bar read as one surface.
+     ================================================================ */
+  :root{--nav:#e4eae5}
+  html[data-theme="dark"]{--nav:#070908}
+  html,body,#app{background:var(--bg)}
+  nav{background:var(--bg);box-shadow:none}
+  /* Temperature chip, in the row whose miles it changes */
+  .soc{gap:10px}
+  .temp-chip{margin-left:auto;flex:none;display:flex;align-items:center;gap:6px;
+    min-height:42px;padding:4px 10px 4px 8px;border:1.5px solid var(--line);
+    border-radius:999px;background:var(--panel);color:var(--ink);text-align:left}
+  .temp-chip svg{color:var(--blue);flex:none}
+  .temp-chip b{display:block;font-size:15px;line-height:1.1;letter-spacing:-.01em;white-space:nowrap}
+  .temp-chip small{display:block;font-size:9px;font-weight:800;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--muted);line-height:1.2;white-space:nowrap}
+  .temp-chip.yours{border-color:var(--green);background:var(--tint)}
+  .temp-chip.yours small{color:var(--green)}
+  .temp-chip .tc-chev{color:var(--faint);font-size:15px;font-weight:800}
+  /* Charger: one slim row, not a box */
+  .session-charger{height:44px;margin-top:7px;padding:3px 8px 3px 6px;
+    background:transparent;border:0;border-top:1px solid var(--line);border-radius:0}
+  .session-charger .sc-ic{width:28px;height:28px;background:var(--soft)}
+  .sc-text{display:flex;align-items:center;gap:7px;min-width:0}
+  .sc-title{min-width:0;font-size:13px;flex:1 1 auto}
+  .sc-tag{flex:none;font-size:9.5px;font-weight:850;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--muted);background:var(--soft);
+    border:1px solid var(--line);border-radius:999px;padding:2px 7px;white-space:nowrap}
+  /* Temperature sheet */
+  .temp-now{display:flex;align-items:baseline;gap:10px;margin-top:10px}
+  .temp-now b{font-size:44px;line-height:1;letter-spacing:-.04em}
+  .temp-now span{color:var(--muted);font-size:13px;font-weight:750;line-height:1.35}
+  .temp-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+  .temp-opts button,.temp-presets button{min-height:52px;padding:7px 10px;
+    border:1.5px solid var(--line);border-radius:13px;background:var(--raised);
+    color:var(--ink);font-weight:850;font-size:14px;text-align:left}
+  .temp-opts small{display:block;color:var(--muted);font-size:11.5px;font-weight:700;margin-top:1px}
+  .temp-opts button.on,.temp-presets button.on{background:var(--tint);
+    border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+  .temp-presets{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:8px}
+  .temp-presets button{min-height:46px;text-align:center;padding:4px 2px}
+  #tempCustom{width:100%;margin:16px 0 4px}
+  .temp-scale{display:flex;justify-content:space-between;color:var(--faint);
+    font-size:10.5px;font-weight:800}
+  .temp-impact{margin-top:14px;padding:11px 13px;border:1px solid var(--line);
+    border-radius:13px;background:var(--soft);font-size:13.5px;font-weight:700;
+    color:var(--muted);line-height:1.5}
+  .temp-impact b{color:var(--ink)}
+  #tempReset{width:100%;min-height:48px;margin-top:10px;border:1.5px solid var(--line);
+    border-radius:13px;background:var(--raised);font-weight:850;font-size:14px}
+  #tempReset[hidden]{display:none}
+  @media (max-width:767px){
+    #s-charge.on{justify-content:flex-start;gap:12px}
+    body[data-fit="tall"] #s-charge.on{gap:14px}
+    body[data-fit="short"] #s-charge.on,body[data-fit="tiny"] #s-charge.on{gap:10px}
+    .session-charger,body[data-fit="tall"] .session-charger,
+    body[data-fit="short"] .session-charger{height:44px;margin-top:6px}
+    body[data-fit="tiny"] .session-charger{height:40px;margin-top:4px;padding:2px 6px}
+    /* Leftover height becomes the real price-by-hour chart */
+    #s-charge .charge-when{display:none;flex:none;flex-direction:column;
+      background:var(--panel);border:1px solid var(--line);border-radius:16px;
+      padding:10px 14px 8px;overflow:hidden;box-shadow:var(--card-shadow)}
+    #s-charge .charge-when.fill{display:flex}
+    .charge-when .mini-when-head{align-items:center;gap:10px;flex:none}
+    .charge-when .mini-when-head .label{margin:0}
+    .charge-when #miniWhenText{font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .charge-when .mini-when-btn{min-height:36px;padding:0 11px;font-size:12.5px}
+    .charge-when .mini-chart{flex:1 1 auto;min-height:24px;height:auto;margin-top:8px}
+    .charge-when .chart-x{flex:none;margin-top:4px;height:13px}
+    .screen{padding-bottom:calc(18px + var(--safe-b))}
+  }
+  @media (min-width:768px){.session-charger{height:46px;margin-top:8px}
+    #sheet-temp{width:min(520px,calc(100vw - 48px))}}
+
 </style>
 </head>
 <body data-screen="charge">
@@ -2489,6 +2568,11 @@
     <div class="soc">
       <div class="pct"><span id="socPct">30</span><small>%</small></div>
       <div class="soc-meta"><span class="soc-label">Starting charge</span><div class="mi" id="socMi">—</div></div>
+      <button class="temp-chip" id="tempChip" type="button" aria-haspopup="dialog" aria-label="Change the outside temperature">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 4a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0z"/><circle cx="12" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>
+        <span><b id="tempChipV">31°F</b><small id="tempChipS">Dec snapshot</small></span>
+        <span class="tc-chev" aria-hidden="true">›</span>
+      </button>
     </div>
     <div class="slider-wrap">
       <input type="range" id="socStart" min="0" max="100" step="1" value="30" aria-label="Starting charge, percent">
@@ -2867,8 +2951,8 @@
   <p class="label">Vehicle list text</p>
   <div class="detail-seg" id="detailSegSettings" role="group" aria-label="How much text on vehicle rows"></div>
   <div class="ctl-head"><p class="label">Outside</p><output id="oTemp">31°F</output></div>
-  <input type="range" class="thin" id="temp" min="0" max="90" step="1" value="31" aria-label="Outside temperature">
-  <p class="note" style="margin-top:4px">31°F when checked Dec 16, 2026. Cold cuts range and slows charging — a little on Level 2, a lot on DC if the battery isn't preconditioned.</p>
+  <input type="range" class="thin" id="temp" min="-10" max="110" step="1" value="31" aria-label="Outside temperature">
+  <p class="note" style="margin-top:4px">31°F when checked Dec 16, 2026 — a snapshot, not live weather. The temperature chip on Charge sets the same thing. Cold cuts range and slows charging — a little on Level 2, a lot on DC if the battery isn't preconditioned.</p>
   <p class="label">Utility plan</p>
   <button class="pickrow" id="openPlans" aria-haspopup="dialog">
     <span><span class="t" id="planName">—</span><br><span class="d" id="planMeta">—</span></span>
@@ -2966,6 +3050,23 @@
     <button id="quickSaveCharger" type="button" hidden>Save as my charger</button>
     <button id="quickAllChargers" type="button" aria-haspopup="dialog"><span>All chargers</span><i>›</i></button>
   </div>
+</div>
+<div class="sheet" id="sheet-temp" role="dialog" aria-label="Outside temperature">
+  <div class="grab"></div>
+  <h2>Outside temperature</h2>
+  <p class="sub">Not live weather, and the app isn't reading your location. 31°F was checked Dec 16, 2026. Set your own and every range, time and cost-per-mile number follows it.</p>
+  <div class="temp-now"><b id="tempBig">31°F</b><span id="tempSource">Dec 16 snapshot</span></div>
+  <div class="temp-opts">
+    <button type="button" data-temp-mode="snapshot">Dec snapshot<small>31°F · checked Dec 16, 2026</small></button>
+    <button type="button" data-temp-mode="room">Room temp<small>70°F · the rated numbers</small></button>
+  </div>
+  <div class="temp-presets" role="group" aria-label="Temperature presets">
+    <button type="button" data-temp-p="20">20°</button><button type="button" data-temp-p="32">32°</button><button type="button" data-temp-p="50">50°</button><button type="button" data-temp-p="70">70°</button><button type="button" data-temp-p="90">90°</button>
+  </div>
+  <input type="range" id="tempCustom" min="-10" max="110" step="1" value="31" aria-label="Custom outside temperature, degrees Fahrenheit">
+  <div class="temp-scale" aria-hidden="true"><span>−10°F</span><span>32°</span><span>70°</span><span>110°F</span></div>
+  <p class="temp-impact" id="tempImpact"></p>
+  <button id="tempReset" type="button" hidden>Back to the Dec snapshot · 31°F</button>
 </div>
 <div class="sheet" id="sheet-chargers" role="dialog" aria-label="Choose a home charger">
   <div class="grab"></div>
@@ -4119,10 +4220,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return true;
   }
   function rangeFactor(f){
-    var pts=[[0,.60],[20,.69],[32,.78],[50,.90],[70,1],[80,1],[90,.97]];
-    if(f<=0)return .60;
+    var pts=[[-10,.54],[0,.60],[20,.69],[32,.78],[50,.90],[70,1],[80,1],[90,.97],[110,.93]];
+    if(f<=-10)return .54;
     for(var i=1;i<pts.length;i++)if(f<=pts[i][0]){var a=pts[i-1],b=pts[i];return a[1]+(b[1]-a[1])*(f-a[0])/(b[0]-a[0]);}
-    return .97;
+    return .93;
   }
   function homePower(car){return Math.min(chargerKW(charger(),st.amps),car.ac)}
   /* AC: full power to 90%, then taper. Wall energy from EPA, losses included. */
@@ -4260,17 +4361,67 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var pw=Math.min(chargerKW(CHARGERS[setup.id],setup.amps),car.ac);
     return pw*chargeTempFactor(outsideTemp(),false,pw)/(car.combE/100);
   }
+
+  /* ---- Temperature: a dated snapshot, never dressed as live ----
+     31°F was checked Dec 16, 2026. No location, no weather feed.
+     An override (room temp, a preset, the slider, or Settings) is
+     the user's, is badged as theirs, and sticks on this device. */
+  var TEMP_SNAPSHOT=31,tempMode="snapshot";
+  function setTemp(t,mode){
+    t=Math.max(-10,Math.min(110,Math.round(t)));
+    tempMode=mode||"custom";
+    $("temp").value=t;
+    try{localStorage.setItem("ev-charging-temp",
+      JSON.stringify({mode:tempMode,temp:t}))}catch(e){}
+    render();
+  }
+  function tempSourceText(){
+    return tempMode==="snapshot"?"Dec 16 snapshot · not live weather"
+      :tempMode==="room"?"Room temp · your setting":"Your setting";
+  }
+  function renderTempChip(temp){
+    $("tempChipV").textContent=temp+"°F";
+    $("tempChipS").textContent=tempMode==="snapshot"?"Dec snapshot"
+      :tempMode==="room"?"Room temp":"Your temp";
+    $("tempChip").classList.toggle("yours",tempMode!=="snapshot");
+    $("tempChip").setAttribute("aria-label","Outside temperature "+temp+
+      " degrees, "+tempSourceText()+". Change it");
+    if($("sheet-temp").classList.contains("on"))renderTempSheet();
+  }
+  function renderTempSheet(){
+    var temp=outsideTemp(),car=st.car,from=+$("socStart").value,
+        to=Math.max(from,+$("socTarget").value),f=rangeFactor(temp),
+        s=session(st.plan,planNow(),from,to,car,sessionSetup()),
+        per=periodAt(st.plan,planNow());
+    $("tempBig").textContent=temp+"°F";
+    $("tempSource").textContent=tempSourceText();
+    $("tempCustom").value=temp;
+    paint($("tempCustom"),getComputedStyle(document.documentElement)
+      .getPropertyValue("--blue").trim());
+    document.querySelectorAll("[data-temp-mode]").forEach(function(b){
+      b.classList.toggle("on",b.dataset.tempMode===tempMode);
+      b.setAttribute("aria-pressed",b.dataset.tempMode===tempMode);});
+    document.querySelectorAll("[data-temp-p]").forEach(function(b){
+      var on=tempMode!=="snapshot"&&+b.dataset.tempP===temp;
+      b.classList.toggle("on",on); b.setAttribute("aria-pressed",on);});
+    $("tempImpact").innerHTML="At <b>"+temp+"°F</b> this "+esc(car.base)+
+      " goes <b>"+Math.round(to/100*car.range*f)+" mi</b> at "+to+"% ("+
+      Math.round(f*100)+"% of rated), the charge takes <b>"+fmtDur(s.hours)+
+      "</b>"+(s.coldPct>=2?" — cold adds "+s.coldPct+"%":"")+
+      ", and a mile costs <b>"+cents(car.combE/100*(per.cents/100)/f)+
+      "</b> at the current rate.";
+    $("tempReset").hidden=tempMode==="snapshot";
+  }
   function renderSessionCharger(car,setup){
     var cap=setupCapNote(car,setup);
-    var sub=setup.dc?"Road trip · home-rate cost"
-      :(st.chargeWith?(cap?"This session":"This session only"):"My charger")+
-        (cap?" · car cap "+fmtKW(car.ac)+" kW":"");
+    var tag=setup.dc?"DC":st.chargeWith?"Session":"Mine";
     $("sessionChargerText").innerHTML=
       '<span class="sc-title"><span class="sc-name">'+esc(setupName(setup))+'</span>'+
       '<span class="sc-kw">· '+esc(setupKW(car,setup))+'</span></span>'+
-      '<span class="sc-sub">'+esc(sub)+'</span>';
+      '<span class="sc-tag">'+esc(tag)+'</span>';
     $("sessionCharger").setAttribute("aria-label",
-      "Charging with "+setupName(setup)+", "+setupKW(car,setup)+". Change the charger for this session");
+      "Charging with "+setupName(setup)+", "+setupKW(car,setup)+
+      (cap?", "+cap:"")+". Change the charger for this session");
   }
   function renderQuickChargers(){
     var car=st.car,now=planNow(),from=+$("socStart").value,to=+$("socTarget").value,
@@ -4372,7 +4523,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("nowDot").className="dot"+(per.kind==="peak"?" peak":"");
     $("nowPill").textContent=per.label+" · "+cents(per.cents/100)+"/kWh · "+planTitle(per.plan);
     $("socPct").textContent=from;
-    $("socMi").innerHTML="<b>"+Math.round(from/100*car.range*f)+" mi · "+temp+"°F</b>";
+    $("socMi").innerHTML="<b>"+Math.round(from/100*car.range*f)+" mi</b>";
+    renderTempChip(temp);
     var cs=getComputedStyle(document.documentElement);
     paint($("socStart"),from<12?cs.getPropertyValue("--red").trim():from<25?cs.getPropertyValue("--amber").trim():null);
     paint($("socTarget"));
@@ -4395,9 +4547,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     /* Everyday numbers at the price in effect right now, EPA
        consumption at the wall: what a mile costs, how fast miles
        arrive on this charger, what 100 miles costs. */
-    var rateNow=per.cents/100,cpm=car.combE/100*rateNow;
+    var rateNow=per.cents/100,cpm=car.combE/100*rateNow/f; /* per drivable mile at this temperature */
     $("aGlance").innerHTML=
-      '<div title="'+esc(per.label+" · "+cents(rateNow)+"/kWh · EPA consumption")+'"><div class="v">'+cents(cpm)+'<small> /mi</small></div><div class="k">Per mile</div></div>'+
+      '<div title="'+esc(per.label+" · "+cents(rateNow)+"/kWh · at "+temp+"°F")+'"><div class="v">'+cents(cpm)+'<small> /mi</small></div><div class="k">Per mile</div></div>'+
       '<div><div class="v">'+Math.round(setupSpeed(car,setup,s,from,to))+'<small> mi/hr</small></div><div class="k">Speed</div></div>'+
       '<div><div class="v">'+money(cpm*100)+'</div><div class="k">100 miles</div></div>';
     /* What this charge is for: drivable range when it unplugs, at
@@ -6470,7 +6622,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function setTheme(t){
     document.documentElement.dataset.theme=t;
     document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){
-      m.setAttribute("content",t==="dark"?"#121514":"#f4f5f3")});
+      m.setAttribute("content",t==="dark"?"#070908":"#e4eae5")});
     document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.innerHTML=t==="light"?MOON:SUN});
     render();
   }
@@ -6518,6 +6670,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      is the visible affordance, and one tap on a preset reprices the
      session and closes. Nothing here persists; the saved charger
      only moves on the explicit Save button. */
+  $("temp").addEventListener("input",function(){setTemp(+this.value,"custom")});
+  $("tempChip").addEventListener("click",function(){navOpen("temp")});
+  document.querySelectorAll("[data-temp-mode]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(b.dataset.tempMode==="snapshot")setTemp(TEMP_SNAPSHOT,"snapshot");
+      else setTemp(70,"room");});
+  });
+  document.querySelectorAll("[data-temp-p]").forEach(function(b){
+    b.addEventListener("click",function(){
+      setTemp(+b.dataset.tempP,+b.dataset.tempP===70?"room":"custom");});
+  });
+  $("tempCustom").addEventListener("input",function(){setTemp(+this.value,"custom")});
+  $("tempReset").addEventListener("click",function(){setTemp(TEMP_SNAPSHOT,"snapshot")});
   document.querySelector("#s-charge .answer").addEventListener("click",function(){
     navOpen("quick");
   });
@@ -6682,7 +6847,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(st.custom.end===st.custom.start)st.custom.end=st.custom.start+1;
     customChanged();
   });
-  ["socStart","temp","annualMiles","customMpg","backupSoc","gasPrice"].forEach(function(id){
+  ["socStart","annualMiles","customMpg","backupSoc","gasPrice"].forEach(function(id){
     $(id).addEventListener("input",queueRender);
   });
 
@@ -6706,7 +6871,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var NAV_TABS=["charge","curves","when","compare","learn","home"];
   var TOUR_IDS=NAV_TABS.concat(["picker"]);
   var NAV_SHEETS={cars:"sheet-cars",rivals:"sheet-rivals",settings:"sheet-settings",
-    chargers:"sheet-chargers",plans:"sheet-plans",quick:"sheet-quick-charger"};
+    chargers:"sheet-chargers",plans:"sheet-plans",quick:"sheet-quick-charger",temp:"sheet-temp"};
   var navCurrent=null,navStack=[],navReady=false,navApplying=false,
       navHistoryOK=true,navSyncTimer=null;
 
@@ -6844,6 +7009,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     state.layers.forEach(function(layer){
       if(layer.type==="cars"){navApplyPicker(layer);return;}
       if(layer.type==="quick")renderQuickChargers();
+      if(layer.type==="temp")renderTempSheet();
       if(layer.type==="chargers")renderChargerList();
       if(layer.type==="plans"){$("planSearch").value=layer.search||"";renderPlanList();}
       if(layer.type==="rivals")rivalList();
@@ -7097,18 +7263,50 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      a browser toolbar can take 80px the viewport media queries never
      see, so measure the usable height and pick the tier from that. */
   function fitCharge(){
-    if(window.innerWidth>=768){delete document.body.dataset.fit;return;}
+    var sc=$("s-charge"),when=sc&&sc.querySelector(".charge-when");
+    if(window.innerWidth>=768){
+      delete document.body.dataset.fit;
+      if(sc)sc.style.gap="";
+      if(when){when.classList.remove("fill");when.style.height="";}
+      return;
+    }
     var nav=document.querySelector("nav");
     var usable=window.innerHeight-(nav?nav.offsetHeight:0);
     var tier=usable<=680?"tiny":usable<=730?"short":usable<=802?"regular":"tall";
-    document.body.dataset.fit=tier;
-    /* Whatever the viewport claims, the screen itself knows: if
-       Charge still overflows, step down until it fits whole. */
-    var sc=$("s-charge");
-    while(tier!=="tiny"&&sc&&sc.classList.contains("on")&&
-          sc.scrollHeight>sc.clientHeight+2){
-      tier={tall:"regular",regular:"short",short:"tiny"}[tier];
-      document.body.dataset.fit=tier;
+    if(!sc||!sc.classList.contains("on")){
+      if(!document.body.dataset.fit)document.body.dataset.fit=tier;
+      return;
+    }
+    /* Measure, never stretch. The chart starts hidden and the gaps
+       at their base; whatever height is really left is then spent
+       on purpose: a little is shared into the two gaps (never past
+       26px), a lot becomes the price-by-hour chart sized to the
+       pixel. A leftover in between steps the type tier down until
+       the chart fits honestly, so no phone gets a dead zone. */
+    if(when){when.classList.remove("fill");when.style.height="";}
+    sc.style.gap="";
+    function apply(t){tier=t;document.body.dataset.fit=t;}
+    function leftover(){
+      var cs=getComputedStyle(sc),used=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom),
+          kids=[].filter.call(sc.children,function(k){
+            return getComputedStyle(k).display!=="none";});
+      kids.forEach(function(k){used+=k.getBoundingClientRect().height;});
+      used+=parseFloat(cs.rowGap||cs.gap||0)*Math.max(0,kids.length-1);
+      return sc.clientHeight-used;
+    }
+    apply(tier);
+    var down={tall:"regular",regular:"short",short:"tiny"};
+    while(tier!=="tiny"&&leftover()<-2)apply(down[tier]);
+    var gap=parseFloat(getComputedStyle(sc).rowGap)||12,left=leftover();
+    while(tier!=="tiny"&&left>28&&left<88+gap){
+      apply(down[tier]);
+      gap=parseFloat(getComputedStyle(sc).rowGap)||12; left=leftover();
+    }
+    if(when&&left>=88+gap){
+      when.classList.add("fill");
+      when.style.height=Math.floor(left-gap)+"px";
+    }else if(left>2){
+      sc.style.gap=Math.min(26,gap+left/2)+"px";
     }
   }
   fitCharge();
@@ -7141,6 +7339,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       [".charge-now .slider-wrap","Starting charge","Drag to set your starting charge — what is in the battery right now."],
       [".charge-target","Charge to","80% for daily driving, 100% for trips. The slider snaps to both."],
       [".charge-result .answer","The answer","Range, cost and time for this charge, priced minute by minute. The cheapest start sits above the charger."],
+      ["#tempChip","Temperature","31 degrees is a December snapshot, not live weather. Tap to use room temp or your own number — range, time and cost per mile follow."],
       ["#sessionCharger","Try another charger","Tap here to price this session on a 120 V outlet, Level 2 or a DC fast charger. Your saved home setup stays put."],
       ["nav","The rest of the app","Curves for road trips, When for the clock, then Compare, Learn and your Home system."]];
     if(id==="curves")return [
@@ -7445,6 +7644,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try{
       var dt=localStorage.getItem("ev-charging-detail");
       if(DETAILS.filter(function(x){return x[0]===dt})[0])st.detail=dt;
+    }catch(e){}
+    try{
+      var tp=JSON.parse(localStorage.getItem("ev-charging-temp")||"null");
+      if(tp&&["snapshot","room","custom"].indexOf(tp.mode)>=0&&isFinite(+tp.temp)){
+        tempMode=tp.mode;
+        $("temp").value=tp.mode==="snapshot"?TEMP_SNAPSHOT
+          :Math.max(-10,Math.min(110,Math.round(+tp.temp)));
+      }
     }catch(e){}
     try{
       var sp=JSON.parse(localStorage.getItem("ev-charging-plan")||"null");
