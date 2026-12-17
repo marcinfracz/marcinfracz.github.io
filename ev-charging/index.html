@@ -236,6 +236,16 @@
   nav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0 2px;color:var(--faint);font-size:11px;font-weight:800;border-radius:12px;min-width:0}
   nav button.on{color:var(--green)}
 
+  /* A deployed version should never hide behind an old open tab. This
+     sits above the tab bar, leaves the app usable, and waits for a tap. */
+  #updateToast{position:fixed;left:50%;bottom:calc(var(--tabbar) + 12px);transform:translateX(-50%);z-index:60;display:flex;align-items:center;gap:8px;width:max-content;max-width:calc(100vw - 24px);padding:7px 7px 7px 16px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);box-shadow:0 10px 30px rgb(10 12 11 / .16);font-size:13.5px;font-weight:800}
+  #updateToast[hidden]{display:none}
+  #updateToast span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #updateRefresh{min-height:40px;padding:0 16px;border-radius:999px;background:var(--green);color:#fff;font-weight:800;flex:none}
+  html[data-theme="dark"] #updateRefresh{color:#0c1712}
+  #updateDismiss{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--faint);flex:none}
+  @media (min-width:768px){#updateToast{left:auto;right:24px;bottom:calc(24px + var(--safe-b));transform:none}}
+
   .scrim{position:fixed;inset:0;background:rgb(10 12 11 / .55);z-index:40;display:none}
   .scrim.on{display:block}
   .sheet{position:fixed;left:50%;transform:translate(-50%,105%);bottom:0;width:min(560px,100%);z-index:41;background:var(--bg);border-radius:24px 24px 0 0;padding:12px var(--pad-r) calc(20px + var(--safe-b)) var(--pad-l);max-height:calc(100dvh - env(safe-area-inset-top,0px) - 14px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent;transition:transform .28s cubic-bezier(.32,.72,.24,1)}
@@ -859,7 +869,7 @@
   }
 
   #widget{display:none}
-  html[data-hatch-view="widget"] #app,html[data-hatch-view="widget"] nav,html[data-hatch-view="widget"] .sheet,html[data-hatch-view="widget"] #sheet-cars,html[data-hatch-view="widget"] .scrim{display:none}
+  html[data-hatch-view="widget"] #app,html[data-hatch-view="widget"] nav,html[data-hatch-view="widget"] .sheet,html[data-hatch-view="widget"] #sheet-cars,html[data-hatch-view="widget"] .scrim,html[data-hatch-view="widget"] #updateToast{display:none}
   html[data-hatch-view="widget"] #widget{display:flex;flex-direction:column;justify-content:center;height:100dvh;padding:16px 24px 12px;overflow:hidden;color:#171a18}
   @media (prefers-color-scheme:dark){html[data-hatch-view="widget"] #widget{color:#f2f4f1}}
   #widget .w-tag{font-size:11px;line-height:13px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;opacity:.6}
@@ -1443,6 +1453,14 @@
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 6.5 12 2.5l4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</button>
   </div>
 </nav>
+
+<div id="updateToast" role="status" aria-live="polite" hidden>
+  <span>New version available</span>
+  <button id="updateRefresh" type="button">Refresh</button>
+  <button id="updateDismiss" type="button" aria-label="Dismiss update notice">
+    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"/></svg>
+  </button>
+</div>
 
 <div class="scrim" id="scrim"></div>
 
@@ -3773,6 +3791,98 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
   window.addEventListener("appinstalled",function(){$("installBox").hidden=true;installPrompt=null;});
 
+  /* Updates: the deployed shell registers sw.js after this script, so
+     listen for the controller now and attach to the registration when
+     it is ready. A new worker only raises a toast; reloading stays the
+     person's choice, never a surprise mid-slider or mid-picker. */
+  (function(){
+    var sw;
+    try{sw=navigator.serviceWorker;}catch(e){return;}
+    if(!sw)return;
+
+    var toast=$("updateToast"), registration=null;
+    var hadController=!!sw.controller, dismissed=false, reloading=false, lastCheck=0;
+    var appScope="", appWorker="";
+    try{
+      appScope=new URL("./",location.href).href;
+      appWorker=new URL("sw.js",location.href).href;
+    }catch(e){}
+
+    function pathOf(url){
+      try{return new URL(url).pathname;}catch(e){return "";}
+    }
+    function isAppWorker(worker){
+      return !!worker&&(worker.scriptURL===appWorker||/\/ev-charging\/sw\.js$/.test(pathOf(worker.scriptURL)));
+    }
+    function isAppRegistration(reg){
+      var workers=[reg.active,reg.waiting,reg.installing].filter(Boolean);
+      if(workers.length)return workers.some(isAppWorker);
+      return reg.scope===appScope||/\/ev-charging\/$/.test(pathOf(reg.scope));
+    }
+    function showUpdate(){
+      if(!dismissed&&!reloading)toast.hidden=false;
+    }
+    function watchWorker(worker,reg){
+      if(!worker)return;
+      worker.addEventListener("statechange",function(){
+        /* Installed beside an existing worker means an update. On a
+           first install there is no old worker, so stay quiet. */
+        if(worker.state==="installed"&&(hadController||reg.active))showUpdate();
+      });
+    }
+    function attach(reg){
+      if(!reg||registration===reg||!isAppRegistration(reg))return;
+      registration=reg;
+      if(reg.waiting&&reg.active)showUpdate();
+      watchWorker(reg.installing,reg);
+      reg.addEventListener("updatefound",function(){
+        dismissed=false;
+        watchWorker(reg.installing,reg);
+      });
+    }
+    function checkForUpdate(){
+      var now=Date.now();
+      if(!registration||now-lastCheck<30000)return;
+      lastCheck=now;
+      registration.update().catch(function(){});
+    }
+
+    sw.addEventListener("controllerchange",function(){
+      if(reloading)return;
+      /* The live worker skips waiting and claims the tab, so this is
+         usually the moment a deploy becomes available to an old tab. */
+      if(hadController&&isAppWorker(sw.controller))showUpdate();
+      hadController=!!sw.controller;
+    });
+    sw.ready.then(attach).catch(function(){});
+    document.addEventListener("visibilitychange",function(){
+      if(document.visibilityState==="visible")checkForUpdate();
+    });
+    window.addEventListener("focus",checkForUpdate);
+    window.addEventListener("online",checkForUpdate);
+    setInterval(checkForUpdate,30*60*1000);
+
+    $("updateDismiss").addEventListener("click",function(){
+      dismissed=true; toast.hidden=true;
+    });
+    $("updateRefresh").addEventListener("click",function(){
+      if(reloading)return;
+      reloading=true; toast.hidden=true;
+      var waiting=registration&&registration.waiting;
+      if(!waiting){location.reload();return;}
+      var done=false;
+      function reloadOnce(){
+        if(done)return;
+        done=true; location.reload();
+      }
+      sw.addEventListener("controllerchange",reloadOnce,{once:true});
+      try{waiting.postMessage({type:"SKIP_WAITING"});}catch(e){}
+      /* The current worker already skips waiting on install and may
+         not answer the message. Either way, one reload, no loop. */
+      setTimeout(reloadOnce,1200);
+    });
+  })();
+
   /* Your charger sticks on this device; a shared setup link then wins
      for this visit, without overwriting what you saved. Unknown or
      broken values are ignored, piece by piece. */
@@ -3831,5 +3941,5 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   setInterval(render,60000);
 })();
 </script>
-<script>if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script></body>
+</body>
 </html>
