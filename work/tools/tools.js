@@ -414,12 +414,35 @@ function exKit(body,setNote){
 }
 
 /* ======================= CASES ======================= */
-/* Head gasket: engine volumes only (Dec 6). Patent drawings in src/patent.js are a different stopper design, kept for a later patent entry. */
+/* Head gasket (Dec 17): one bank of the multi-layer steel gasket, drawn as an illustration, over the engine volumes */
 function exPentastarVol(body,setNote){
   var area=H('div',{style:'margin-top:4px'},body);
-  var ph=phone(),W=VW(),Hh=250,L=0;var svg=S('svg',{class:'viz',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Pentastar engines built: 1 million 18 months after launch, 10 million by 2019'},area);
-  [['1M','18 months after launch',1],['10M','by 2019, across 16 models',10]].forEach(function(b,i){var y=20+i*110,w=(W-(ph?190:240))*b[2]/10;var r=S('rect',{x:L,y:y,width:0,height:56,rx:8,fill:i?'var(--accent)':'var(--data)'},svg);grow(r,'width',w,i*250);S('text',{x:L+w+14,y:y+26,class:'tb',style:'font-size:24px'},svg,b[0]);S('text',{x:L+w+14,y:y+48,class:'ts'},svg,b[1])});
-  setNote('Engine volumes are public figures.');
+  var ph=phone(),W=VW(),cx=W/2,R=ph?54:58,sp=R*2.62,pw=R*8.8,phh=R*3.7,gy=phh/2+34,Hh=Math.round(gy+phh/2+(ph?34:40)+(ph?54:58)+44);
+  var svg=S('svg',{class:'viz hg',viewBox:'0 0 '+W+' '+Hh,role:'img','aria-label':'Illustration of one bank of the multi-layer steel head gasket, three cylinder bores, over the engine volumes: 1 million 18 months after launch, 10 million by 2019'},area);
+  var x0=cx-pw/2,y0=gy-phh/2;
+  hgDraw(svg,cx,gy,R,sp,pw,phh);
+  S('text',{x:x0,y:y0-12,class:'ts'},svg,'One bank of the 3.6L V6 · multi-layer steel · illustration');
+  var L=0,by=gy+phh/2+(ph?34:40),bw=W-(ph?225:200);
+  [['1M','18 months after launch',1],['10M','by 2019, across 16 models',10]].forEach(function(b,i){var y=by+i*(ph?54:58),w=bw*b[2]/10;var r=S('rect',{x:L,y:y,width:0,height:ph?30:34,rx:7,fill:i?'var(--accent)':'var(--data)'},svg);grow(r,'width',w,i*250);S('text',{x:L+w+12,y:y+(ph?17:19),class:'tb',style:'font-size:20px'},svg,b[0]);S('text',{x:L+w+12,y:y+(ph?33:36),class:'ts'},svg,b[1])});
+  setNote('The gasket drawing is an illustration, not the production part. Engine volumes are public figures.');
+}
+
+/* the gasket plate: three bores with their stopper and bead rings, bolt holes, coolant slots */
+function hgDraw(svg,cx,gy,R,sp,pw,phh){
+  var x0=cx-pw/2,y0=gy-phh/2,c=Math.min(18,phh*.12);
+  S('path',{d:'M'+(x0+c)+' '+y0+'H'+(x0+pw-c)+'q'+c+' 0 '+c+' '+c+'V'+(y0+phh-c)+'q0 '+c+' -'+c+' '+c+'H'+(x0+pw*.62)+'l-'+c*.55+' -'+c*.55+'H'+(x0+pw*.38)+'l-'+c*.55+' '+c*.55+'H'+(x0+c)+'q-'+c+' 0 -'+c+' -'+c+'V'+(y0+c)+'q0 -'+c+' '+c+' -'+c+'z',class:'hg-p'},svg);
+  var bo=R*.12;
+  for(var k=0;k<3;k++){var bx=cx+(k-1)*sp;
+    S('circle',{cx:bx,cy:gy,r:R*1.26,class:'hg-b'},svg);S('circle',{cx:bx,cy:gy,r:R*1.12,class:'hg-s'},svg);S('circle',{cx:bx,cy:gy,r:R,class:'hg-o'},svg);
+    [-1,1].forEach(function(s){[-1,1].forEach(function(t){var hx=bx+sp/2*s,hy=gy+t*(R*1.44);
+      S('circle',{cx:hx,cy:hy,r:bo*2.1,class:'hg-s'},svg);S('circle',{cx:hx,cy:hy,r:bo,class:'hg-o'},svg)})});
+    S('rect',{x:bx-R*.24,y:gy-R*1.62,width:R*.48,height:R*.15,rx:R*.075,class:'hg-w'},svg);S('rect',{x:bx-R*.24,y:gy+R*1.47,width:R*.48,height:R*.15,rx:R*.075,class:'hg-w'},svg)}
+}
+/* card preview: the gasket alone, large */
+function thPentastar(body,w,h){
+  var svg=S('svg',{class:'viz hg hg-th',viewBox:'0 0 '+w+' '+h,width:w,height:h},body);
+  var pw=Math.min(w*.9,h*2),R=pw/8.8,sp=R*2.62,phh=R*3.7;
+  hgDraw(svg,w/2,h/2,R,sp,pw,phh);
 }
 /* Build complexity, second screen (Dec 6, round 3): real 2026 order guide data drawn as a top-to-bottom tree, every build visible.
    Lineup -> brand -> segment -> vehicle -> trim -> (cab and bed) -> engine and transmission -> drive -> each factory package, one decision per level.
@@ -614,6 +637,60 @@ function exTraverseX(body,setNote){
     else{h3.textContent=H0;tag.textContent=T0;exTraverse(inner,setNote)}}
   go(0);
 }
+/* ================= Patents (Dec 17): five granted U.S. patents, drawings shown as filed ================= */
+var PATS=[
+ {no:'9,027,935',g:'US9027935B2',yr:2015,nick:'Gear stop',t:'Gasket with a compression limiter',img:'fig6',ar:1100/776,
+  d:'The gear stop. Teeth formed into the layer around each bore keep the seal beads from crushing flat, with no separate ring or weld.',inv:'Marcin Fracz, Jim Zwick, Edward Lesnau IV'},
+ {no:'10,119,614',g:'US10119614B2',yr:2018,nick:'Gear stop, layers',t:'Gasket with a compression limiter',img:'p614',ar:734/619,
+  d:'The same gear stop, claimed for the stacked sealing layers: the teeth sit just below the two beads, so the beads never bottom out.',inv:'Edward Lesnau IV, Jim Zwick, Marcin Fracz'},
+ {no:'8,375,800',g:'US8375800B2',yr:2013,nick:'Sensor gasket',t:'Compression sensor gasket and method of construction',img:'p800',ar:727/1186,
+  d:'A pressure sensor threads into the gasket body and seals on a tapered seat, reading pressure right at the joint.',inv:'Edward Lesnau IV, James R. Zwick, Marcin Fracz'},
+ {no:'8,371,156',g:'US8371156B2',yr:2013,nick:'Sensor passage',t:'Compression sensor gasket assembly and method of construction',img:'p156',ar:734/535,
+  d:'A passage through the gasket carries a removable pressure sensor, so it can be swapped without taking the engine apart.',inv:'David Toth, Bhawani Tripathy, Marcin Fracz, Daniele DeFranceshi'},
+ {no:'8,505,922',g:'US8505922B2',yr:2013,nick:'Spiral wound',t:'Bi-metal spiral wound gasket',img:'p922',ar:796/557,
+  d:'Two metals wound in a spiral with mica and graphite, to seal hot exhaust joints.',inv:'Joseph Henne, Marcin Fracz, Thomas O. Zurfluh'}];
+var PIMG=WORK+'tools/patent/';
+var EXT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg>';
+function pmask(p,cls,par){return H('div',{class:cls||'pfig-i',role:'img','aria-label':'Patent drawing from US '+p.no+': '+p.t,style:'--src:url("'+PIMG+p.img+'.png");aspect-ratio:'+p.ar},par)}
+function exPatents(body,setNote){
+  var cur=0,auto=!reduce,top=H('div',{class:'ctrl-row'},body);
+  top.appendChild(seg(PATS.map(function(p){return p.nick}),0,function(i){auto=false;show(i)}));
+  var area=H('div',{class:'pt-a'},body);
+  function show(i){cur=i;var p=PATS[i];area.innerHTML='';
+    var f=H('figure',{class:'pfig pt-f'},area);pmask(p,'pfig-i',f);
+    H('figcaption',null,f,'<b>'+p.nick+'</b> '+esc(p.d));
+    H('p',{class:'plink'},area,'<a href="https://patents.google.com/patent/'+p.g+'/en" target="_blank" rel="noopener">US '+p.no+' · '+esc(p.t)+' '+EXT+'</a><span>Granted '+p.yr+'. Inventors: '+esc(p.inv)+'.</span>');
+    var b=body.querySelectorAll('.seg button');b.forEach(function(x,j){x.classList.toggle('on',j===i);x.setAttribute('aria-pressed',j===i?'true':'false')});
+    setNote('Drawings from the granted U.S. patents, shown as filed. All five are assigned to Federal-Mogul.')}
+  show(0);
+  if(auto)every(function(){if(auto)show((cur+1)%PATS.length)},3600);
+}
+/* card previews (Dec 17): drawn to the card's own size, w x h, wider when the card is wide */
+function thPatents(body,w,h){
+  var g=H('div',{class:'pt-th'+(w/h>2?' wide':''),style:'height:'+h+'px'},body);
+  pmask(PATS[0],'pt-m a',g);pmask(PATS[2],'pt-m b',g);pmask(PATS[4],'pt-m c',g);
+  if(w/h>2){pmask(PATS[1],'pt-m d',g);pmask(PATS[3],'pt-m e',g)}
+}
+/* This website: The Road, with the voiceover reel inset */
+function thSite(body,w,h){
+  var P=ROOT+'assets/portfolio/feat/';
+  var g=H('div',{class:'st-th',style:'height:'+h+'px'},body);
+  H('span',{class:'st-s a'},g,'<img src="'+P+'road.webp" alt=""><i>'+MI.road+'The Road</i>');
+  H('span',{class:'st-s b'},g,'<img src="'+P+'reel.webp" alt=""><em>'+MI.play+'</em>');
+}
+/* China talk: the globe slide; a second slide beside it on a wide card */
+function thChina(body,w,h){
+  var P=ROOT+'assets/portfolio/china/';
+  var g=H('div',{class:'cn-th'+(w/h>2?' wide':''),style:'height:'+h+'px'},body);
+  H('img',{src:P+'trip.webp',alt:''},g);if(w/h>2)H('img',{src:P+'cars.webp',alt:''},g);
+}
+/* EV app: the laptop view with the phone app beside it */
+function thEv(body,w,h){
+  var P=ROOT+'assets/portfolio/ev/';
+  var g=H('div',{class:'ev-th'+(w/h>2?' wide':''),style:'height:'+h+'px'},body);
+  H('img',{class:'lp',src:P+'lp-charge.webp',alt:''},g);H('img',{class:'ph',src:P+'charge.webp',alt:''},g);
+  if(w/h>2)H('img',{class:'ph p2',src:P+'curves.webp',alt:''},g);
+}
 var CASES=[
  {id:'pentastar',alias:['engineering','gasket','federal-mogul'],yr:2008.4,yrs:'2007–2011',ch:'eng',short:'Pentastar head gasket',
   logos:[{src:'fm.png'},{src:'chrysler-group.png'}],org:'Federal-Mogul · Chrysler Group',
@@ -624,8 +701,19 @@ var CASES=[
   mech:'Designed a new multi-layer steel gasket, proved it on the thermal pulsator and took it to production. At Chrysler, stopped a plant over a rear main seal quality spill.',
   win:'The engine passed 10 million built by 2019, across 16 models. One global head gasket strategy for Chrysler and Fiat saved $700k a year.',
   figs:[['10M+','engines built by 2019'],['16','models'],['$700k','a year saved']],
-  ex:'Engines built',fn:exPentastarVol,road:'federal-mogul',
+  ex:'Engines built',fn:exPentastarVol,th:thPentastar,road:'federal-mogul',
   flow:['Fatigue cracks','New multi-layer steel design','Thermal pulsator proof','Production','Global sourcing']},
+ {id:'patents',alias:['patent','gear-stop','gearstop','inventor'],yr:2010.4,yrs:'2008–2012',ch:'eng',short:'Five patents',
+  logos:[{src:'fm.png'}],org:'Federal-Mogul · named inventor',
+  title:'Five U.S. gasket patents',tag:'Granted',
+  thesis:'Five U.S. patents from my engineering years, led by the gear stop: a head gasket idea that took out a part and a weld.',
+  gap:'Multi-layer head gaskets used a separate stopper ring, laser welded in place, to keep the seal beads from crushing flat. One more part, one more operation and a fixed height.',
+  role:'Named inventor on all five. I brought the ideas and took each one through design, test and filing with Federal-Mogul colleagues.',
+  mech:'The gear stop forms a ring of teeth into the gasket layer itself, right around each cylinder bore. Two more patents put a pressure sensor inside the gasket, and one winds two metals into a spiral gasket for hot exhaust joints.',
+  win:'Granted 2013 to 2018. The gear stop removed a part and a laser weld, and let the crush height be tuned around each bore.',
+  figs:[['5','U.S. patents'],['−1','part and weld'],['2013–18','granted']],
+  ex:'The drawings',fn:exPatents,th:thPatents,road:'federal-mogul',
+  flow:['The idea','Sketch','Prototype','Test','File','Granted']},
  {id:'map',alias:['ross','ideaconnection','mba'],yr:2012.8,yrs:'Fall 2012',ch:'edu',short:'Ross MAP',
   logos:[{src:'ross.png',keep:1},{src:'ideaconnection.png',color:1}],org:'Michigan Ross · IdeaConnection',
   title:'Market entry for an open innovation firm',tag:'Illustrative',
@@ -727,7 +815,7 @@ var CASES=[
         {t:'The Road',d:'The career as a drive, with a narrated tour.',h:'road.html',i:'road'},
         {t:'Meet Marcin',d:'The animated reel.',h:'reel.html',i:'play'},
         {t:'Career timeline',d:'Every role on one line.',h:'work/timeline.html',i:'line'}],
-  ex:'The building blocks',fn:exSite,road:'onstar',
+  ex:'The building blocks',fn:exSite,th:thSite,road:'onstar',
   flow:['The story','Domain','Build with AI','Voice and 3D','Publish','Measure']},
  {id:'ev',alias:['ev-charging','charging','ev-app'],yr:2026.95,yrs:'Dec 2026',ch:'dig',short:'EV charging app',
   logos:[{mono:'EV'}],org:'marcinfracz.ai · built solo',
@@ -739,7 +827,7 @@ var CASES=[
   win:'Live the same evening at marcinfracz.ai/ev-charging. It installs on a phone like an app and answers “charge now or wait?” on one screen.',
   figs:[['1 night','idea to live app'],['1,171','EV versions'],['35','brands']],
   more:[{t:'Open the app',d:'Live now. On a phone, add it to your Home Screen.',h:'ev-charging/',hot:1,em:'Live',i:'bolt'}],
-  ex:'The app',fn:exEv,road:'onstar',
+  ex:'The app',fn:exEv,th:thEv,road:'onstar',
   flow:['The question','Spec','EPA data','Design rounds','Check the hardware','Ship']},
  {id:'china',alias:['china-talk','shanghai-talk','talk'],yr:2026.96,yrs:'Dec 2026',ch:'dig',short:'China talk',
   logos:[{mono:'CN'}],org:'marcinfracz.ai · a talk for kids',
@@ -751,7 +839,7 @@ var CASES=[
   win:'Runs full screen on any projector or laptop, with presenter notes. The audience does the work: they guess, tap and vote.',
   figs:[['3 years','in Shanghai'],['5x','a Detroit show'],['129','China EV brands']],
   more:[{t:'Open the talk',d:'The slides, live. Tap Next or use the arrow keys.',h:'talks/china/?ref=portfolio',hot:1,em:'Live',i:'play'}],
-  ex:'The talk',fn:exChina,road:'shanghai',
+  ex:'The talk',fn:exChina,th:thChina,road:'shanghai',
   flow:['The question','Story','Facts','Design rounds','Motion','Present']},
  {id:'kit',alias:['tools','more','habits','contact','talk','ai','builder'],yr:2027.1,yrs:'2025–now',ch:'dig',short:'The builder’s kit',
   logos:[{mono:'AI'}],org:'Built with AI agents',
@@ -800,6 +888,29 @@ function edge(p){return p<9?' l':p>91?' r':''}
 function themeBtn(){var b=$('#themeBtn');if(b)b.addEventListener('click',function(){var d=root.getAttribute('data-theme')!=='dark';root.setAttribute('data-theme',d?'dark':'light');try{var k='mf-site-prefs-v7',q=JSON.parse(localStorage.getItem(k)||'{}');q.dark=d;localStorage.setItem(k,JSON.stringify(q));localStorage.removeItem('bb-theme')}catch(e){}})}
 
 /* ================= launch page (v3): the tools, with a slim career line above them ================= */
+/* Dec 17: phone showcase strip. Swipes on its own, stops for good once touched. */
+function featStrip(motion){
+  var F=ROOT+'assets/portfolio/',S=[
+    {h:WORK+'tools/china.html',k:'Live talk · Dec 2026',t:'Shanghai and the cars of the future',m:'<img src="'+F+'china/trip.webp" alt="" loading="lazy">'},
+    {h:ROOT+'reel.html',k:'Video · voiceover',t:'Meet Marcin: my story in one minute',m:'<video src="'+F+'feat/reel-clip.mp4" poster="'+F+'feat/reel.webp" muted loop playsinline preload="metadata"></video><em>'+MI.play+'</em>'},
+    {h:ROOT+'road.html',k:'3D · interactive',t:'The Road: drive or fly through my career',m:'<img src="'+F+'feat/road.webp" alt="" loading="lazy">'},
+    {h:WORK+'tools/ev.html',k:'Live app · installable',t:'EV charging: charge now or wait?',m:'<span class="fs-ev"><img class="lp" src="'+F+'ev/lp-charge.webp" alt="" loading="lazy"><img class="ph" src="'+F+'ev/charge.webp" alt="" loading="lazy"></span>'},
+    {h:WORK+'tools/patents.html',k:'Five U.S. patents',t:'The gear stop and the drawings behind it',m:'<span class="fs-pt"></span>'}];
+  var lead=$('.lead');if(!lead)return;
+  var sec=H('section',{class:'fstrip','aria-label':'Featured work'},null);lead.parentNode.insertBefore(sec,lead.nextSibling);
+  var sc=H('div',{class:'fs-sc'},sec),dots=H('div',{class:'fs-dots','aria-hidden':'true'},sec);
+  var slides=S.map(function(x,i){var a=H('a',{class:'fs-a',href:x.h},sc,'<span class="fs-m">'+x.m+'</span><span class="fs-t"><small>'+esc(x.k)+'</small><b>'+esc(x.t)+'</b></span>');H('i',null,dots);return a});
+  var pt=$('.fs-pt',sec);if(pt&&typeof PATS!=='undefined'){pmask(PATS[0],'pt-m a',pt);pmask(PATS[2],'pt-m b',pt);pmask(PATS[4],'pt-m c',pt)}
+  var vid=$('video',sec),cur=0,user=false;if(vid)vid.muted=true;
+  function mark(){var w=slides[0].offsetWidth+12,k=Math.round(sc.scrollLeft/(w||1));k=Math.max(0,Math.min(S.length-1,k));cur=k;
+    [].forEach.call(dots.children,function(d,j){d.classList.toggle('on',j===k)});
+    if(vid){if(k===1&&motion){var p=vid.play();if(p&&p.catch)p.catch(function(){})}else vid.pause()}}
+  sc.addEventListener('scroll',function(){clearTimeout(sc._t);sc._t=setTimeout(mark,80)},{passive:true});
+  ['pointerdown','touchstart','wheel','keydown'].forEach(function(e){sec.addEventListener(e,function(){user=true},{passive:true})});
+  mark();
+  if(motion)setInterval(function(){if(user||document.hidden)return;var r=sec.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+    var n=(cur+1)%S.length;sc.scrollTo({left:slides[n].offsetLeft-slides[0].offsetLeft,behavior:'smooth'})},3200);
+}
 function launch(){
   var ct=$('#ct'),grid=$('#tgrid'),N=CASES.length,motion=!reduce;
   var from=-1;try{var f=new URLSearchParams(location.search).get('from');from=CASES.findIndex(function(c){return c.id===f})}catch(e){}
@@ -811,8 +922,11 @@ function launch(){
     a.addEventListener('mouseenter',function(){hl(i)});a.addEventListener('mouseleave',function(){hl(-1)});
     a.addEventListener('focus',function(){hl(i)});a.addEventListener('blur',function(){hl(-1)});
     return a});
+  /* Dec 17: the showcase pieces get a wide card on laptops (wide set changes with the column count) */
+  var FEAT={china:'f6 f4',site:'f6 f4 f3',ev:'f6',patents:'f6'};
+  var lis=[];
   var cards=CASES.map(function(c,i){
-    var li=H('li',{class:N%2&&c.id==='site'?'wide':(N%2&&i===N-1?'wide-ph':''),style:'--c:'+CH[c.ch]+';--d:'+del(c)},grid);
+    var li=H('li',{class:FEAT[c.id]||'',style:'--c:'+CH[c.ch]+';--d:'+del(c)},grid);lis.push(li);
     var a=H('a',{class:'tcard',href:toolHref(c)},li,
       '<span class="tc-th" aria-hidden="true"><span class="tc-s" inert></span></span>'+
       '<span class="tc-b"><span class="tc-m"><i>'+String(i+1).padStart(2,'0')+'</i>'+esc(c.yrs)+'</span><b class="tc-t">'+esc(c.short)+'</b></span>'+
@@ -822,20 +936,37 @@ function launch(){
     return a});
   function hl(i){var k=i<0?from:i;dots.forEach(function(d,j){d.classList.toggle('on',j===k)});cards.forEach(function(c,j){c.classList.toggle('on',j===k&&i<0)})}
   hl(-1);
+  /* Dec 17: newest first by default, with a switch like the career timeline's (saved per device) */
+  var OK='mf-tools-order',REV=true;try{REV=localStorage.getItem(OK)!=='old'}catch(e){}
+  var orow=H('div',{class:'ord-row'},null);grid.parentNode.insertBefore(orow,grid);
+  var ob=H('button',{type:'button',class:'order-btn'},orow);
+  function order(){(REV?lis.slice().reverse():lis).forEach(function(li,k){grid.appendChild(li)});
+    lis.forEach(function(li,i){li.style.setProperty('--d',REV?Math.round(160+(lis.length-1-i)*70)+'ms':del(CASES[i]))});
+    ob.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16M3 16l4 4 4-4M17 20V4M13 8l4-4 4 4"/></svg>'+(REV?'Newest first':'Oldest first');
+    ob.setAttribute('aria-label',REV?'Showing newest first. Switch to oldest first':'Showing oldest first. Switch to newest first')}
+  order();
+  ob.addEventListener('click',function(){REV=!REV;try{localStorage.setItem(OK,REV?'new':'old')}catch(e){}order();setTimeout(fit,0)});
+  /* Dec 17: on phones, a strip of the strongest previews rotates above the timeline */
+  if(phone())featStrip(motion);
   /* the intro: the arrow draws itself left to right, and each tool pops up as the line reaches it */
   if(motion){ct.classList.add('intro');grid.classList.add('intro');setTimeout(function(){ct.classList.remove('intro');grid.classList.remove('intro')},2600)}
   /* each card shows its own exhibit, drawn once and held still (no motion inside the cards) */
   reduce=true;
-  var W=VW();
-  cards.forEach(function(a,i){var s=$('.tc-s',a);var inner=H('div',{style:'width:'+(N%2&&CASES[i].id==='site'?Math.round(W*1.15):W)+'px'},s);try{CASES[i].fn(inner,function(){})}catch(e){}});
+  var W=VW(),RW=[];
+  function thumb(i,r){var c=CASES[i],s=$('.tc-s',cards[i]);s.innerHTML='';RW[i]=r;
+    if(c.th){var w=Math.round((W+32)*r),h=Math.round((W+32)*.625);var inner=H('div',{class:'tc-x',style:'width:'+w+'px;height:'+h+'px;padding:0'},s);try{c.th(inner,w,h)}catch(e){}}
+    else{var inner2=H('div',{style:'width:'+W+'px'},s);try{c.fn(inner2,function(){})}catch(e){}}}
+  cards.forEach(function(a,i){thumb(i,1)});
   setTimeout(function(){clearTimers()},1200);
   function isWide(li){var cs=getComputedStyle(li);return (cs.gridColumnStart+cs.gridColumnEnd).indexOf('span')>=0}
   function fit(){var base=null;cards.forEach(function(a){var li=a.parentNode;if(!base&&!isWide(li))base=$('.tc-th',a)});
-    var sc=(base?base.clientWidth:200)/(W+32),hh=base?base.clientHeight:0;
-    cards.forEach(function(a){var th=$('.tc-th',a),s=$('.tc-s',a);var wide=isWide(a.parentNode);
+    var bw=base?base.clientWidth:200,sc=bw/(W+32),hh=base?base.clientHeight:0;
+    cards.forEach(function(a,i){var th=$('.tc-th',a);var wide=isWide(a.parentNode);
       th.style.height=wide&&hh?hh+'px':'';th.style.aspectRatio=wide&&hh?'auto':'';
-      var k=sc;if(wide&&hh)k=Math.min(th.clientWidth/(s.offsetWidth||1),hh/(s.offsetHeight||1));
-      var off=wide?Math.max(0,(th.clientWidth-s.offsetWidth*k)/2):0;
+      if(CASES[i].th){var r=wide?th.clientWidth/bw:1;if(Math.abs(r-(RW[i]||1))>.04)thumb(i,r)}
+      var s=$('.tc-s',a);
+      var k=sc;if(wide&&hh&&!CASES[i].th)k=Math.min(th.clientWidth/(s.offsetWidth||1),hh/(s.offsetHeight||1));
+      var off=wide&&!CASES[i].th?Math.max(0,(th.clientWidth-s.offsetWidth*k)/2):0;
       s.style.setProperty('--sc',k);s.style.left=off+'px';s.style.transform='scale('+k+')'})}
   fit();var rt;addEventListener('resize',function(){clearTimeout(rt);rt=setTimeout(fit,120)});
   if(from>=0)setTimeout(function(){cards[from].scrollIntoView({block:'center',behavior:motion?'smooth':'auto'})},motion?700:0);
