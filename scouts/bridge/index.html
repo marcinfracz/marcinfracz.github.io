@@ -325,12 +325,15 @@ details.more[open] summary{margin-bottom:8px}
 .board .bb .del{border-color:var(--line);color:var(--ink2);padding:0 10px}
 .board li.mine b::after{content:" ⭐"}
 .bempty{color:var(--ink2);font-weight:700;padding:14px 0}
+.you.gate{font-weight:700}
+#bGo{margin:4px 0 10px}
+.fixrow{margin-top:8px}
 .board li.bempty{display:block;grid-template-columns:none}
 .qrs{justify-content:center;align-items:center;background:#000c}
-.qrs>div.qrbox{width:min(640px,100%);height:auto;max-height:100%;border-radius:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px max(5vw,16px)}
+.qrs>div.qrbox{width:min(640px,100%);height:auto;max-height:100%;overflow-x:hidden;border-radius:24px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:10px;padding:22px max(5vw,16px)}
 .qrbox h2{font-size:clamp(26px,5vw,40px);margin:0}
 .qrbox p{margin:0;font-weight:600;color:var(--ink2)}
-.qrcode{background:#fff;padding:14px;border-radius:16px;width:min(78vh,88vw,520px);aspect-ratio:1}
+.qrcode{background:#fff;padding:14px;border-radius:16px;width:min(62vh,100%,520px);max-width:100%;aspect-ratio:1;flex:none}
 .qrcode svg{display:block;width:100%;height:100%}
 .qrurl{font:700 clamp(16px,3vw,22px) Fredoka,sans-serif;color:var(--ink);overflow-wrap:anywhere}
 .qrbox .x{position:absolute;top:calc(env(safe-area-inset-top,0px) + 12px);right:16px}
@@ -380,7 +383,7 @@ body.vwait .card .acts:has(.act.hot)::before{content:"🔊 Listen first. Your bu
 @media(max-width:900px){.home .tx{display:none}}
 @media(max-width:700px){.hb .tx{display:none}.hb{padding:0 11px}}
 @media(max-width:480px){.hl{gap:8px}}
-/* v19-board merge: the header buttons go to their own row on phones, so nothing covers the title */
+/* merge: the header buttons go to their own row on phones, so nothing covers the title */
 @media(max-width:560px){header{flex-wrap:wrap;row-gap:8px}.hbtns{width:100%;justify-content:space-between}}
 
 .tiphelp{margin:-6px 0 0}
@@ -431,13 +434,49 @@ body.vwait .card .acts:has(.act.hot)::before{content:"🔊 Listen first. Your bu
 @keyframes tvSpin{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.tv *{animation-duration:0s!important;animation-iteration-count:1!important}}
 
+.splash{position:fixed;inset:0;z-index:40;background:#120f2e;color:#fff;overflow:hidden}
+.splash[hidden]{display:none}
+#spCv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.sin{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:calc(env(safe-area-inset-top,0px) + clamp(18px,4vh,44px)) max(5vw,16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + clamp(16px,3.5vh,36px)) max(5vw,16px,env(safe-area-inset-left,0px));pointer-events:none}
+.stop,.sbot{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,14px);pointer-events:auto;max-width:100%}
+.spack{font:800 13px Nunito,sans-serif;letter-spacing:.24em;color:#ffd257;margin:0;text-shadow:0 1px 8px #0008}
+.stitle{font:700 clamp(50px,9.5vw,108px)/.95 Fredoka,sans-serif;letter-spacing:-.025em;color:#fff;margin:0;text-shadow:0 4px 0 #2a1f5c,0 10px 40px #0009}
+.stitle span{color:#ffc42e;display:inline-block}
+.ssub{font:700 clamp(16px,2.1vw,20px)/1.35 Nunito,sans-serif;color:#efe7ff;margin:0;max-width:26em;text-shadow:0 2px 12px #000a}
+.sk{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0;padding:0;list-style:none}
+.sk li{display:flex;align-items:center;gap:8px;background:#ffffff1a;border:1px solid #ffffff38;border-radius:999px;padding:7px 14px 7px 8px;font:700 15px Nunito,sans-serif;color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.sk b{font:700 14px Fredoka,sans-serif;background:#ffc42e;color:#3a2a00;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
+.sgo{min-height:66px;min-width:min(100%,270px);padding:0 42px;border-radius:999px;border:0;background:linear-gradient(#ffd75a,#ffb21f);color:#3a2a00;font:700 28px Fredoka,sans-serif;box-shadow:0 6px 0 #b77d00,0 14px 34px #ff9a3c66;cursor:pointer}
+.sgo:active{transform:translateY(3px);box-shadow:0 3px 0 #b77d00,0 6px 14px #0006}
+.sgo:focus-visible{outline:4px solid #fff;outline-offset:4px}
+.slinks{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.slink{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #ffffff4d;background:#14103080;color:#fff;font:700 15px Nunito,sans-serif;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.slink:focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media(max-height:640px){.sk{display:none}.ssub{display:none}}
+@media(max-height:480px){.slinks{display:none}}
 </style>
 </head>
 <body>
+<div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="spT">
+  <canvas id="spCv" aria-hidden="true"></canvas>
+  <div class="sin">
+    <div class="stop" id="spTop">
+      <p class="spack">CUB SCOUTS · PACK 1034</p>
+      <h1 class="stitle" id="spT">Bridge <span>Lab</span></h1>
+      <p class="ssub">Make a popsicle stick bridge strong enough to hold a bucket of sand.</p>
+    </div>
+    <div class="sbot" id="spBot">
+      <ol class="sk"><li><b>1</b>🧩 Design it</li><li><b>2</b>🪣 Test it</li><li><b>3</b>🔨 Build it</li></ol>
+      <button class="sgo" id="goStart">Start ▶</button>
+      <div class="slinks"><button class="slink" id="goOver" hidden>↺ Start from the beginning</button><button class="slink" id="goBoard">🏆 Best bridges</button><button class="slink" id="goShare">📱 Share</button></div>
+    </div>
+  </div>
+</div>
 <header class="pad">
-  <div class="hl"><a class="hb home" href="../" aria-label="Back to Scouts projects" title="Back to Scouts projects">🏠<span class="tx">Scouts</span></a><h1><span class="pk">Pack 1034 </span><span>Bridge Lab</span></h1></div>
+  <div class="hl"><a class="hb home" href="../" aria-label="Back to Scouts projects" title="Back to Scouts projects">⬅<span class="tx">Scouts</span></a><h1><span class="pk">Pack 1034 </span><span>Bridge Lab</span></h1></div>
   <div class="hbtns">
     <button class="hb" id="toStart" aria-label="Go back to the first step" title="Go back to the first step">⏮<span class="tx">First step</span></button>
+    <button class="hb" id="openHome" aria-label="Start screen">🏠<span class="tx">Home</span></button>
     <span class="meter" id="meter" title="Sticks glued">🪵 0/50</span>
     <button class="hb" id="openShare" aria-label="Share with a QR code">📱<span class="tx">Share</span></button>
     <button class="hb" id="openBoard" aria-label="Leaderboard">🏆<span class="tx">Leaderboard</span></button>
@@ -493,9 +532,10 @@ body.vwait .card .acts:has(.act.hot)::before{content:"🔊 Listen first. Your bu
   <p class="small" id="bMode">Saved on this device.</p>
   <form class="bform" id="bForm" autocomplete="off">
     <div class="you" id="bYou"></div>
-    <label for="bName">Your first name or nickname<input id="bName" maxlength="16" required placeholder="e.g. Sam or RocketFox"></label>
-    <label for="bWhere">Den or town (optional)<input id="bWhere" maxlength="24" placeholder="e.g. Bear Den"></label>
-    <div class="row"><button class="act sm gold" id="bSave" type="submit">🏆 Save my bridge</button><span class="small">No last names, please.</span></div>
+    <button class="act sm hot" id="bGo" type="button" hidden>🧩 Go to Design</button>
+    <label class="bfld" for="bName">Your first name or nickname<input id="bName" maxlength="16" required placeholder="e.g. Sam or RocketFox"></label>
+    <label class="bfld" for="bWhere">Den or town (optional)<input id="bWhere" maxlength="24" placeholder="e.g. Bear Den"></label>
+    <div class="row bfld"><button class="act sm gold" id="bSave" type="submit">🏆 Save my bridge</button><span class="small">No last names, please.</span></div>
     <input id="bHp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
     <div class="msg" id="bMsg"></div>
   </form>
@@ -1137,7 +1177,7 @@ function updDesignCard(){const t=tally(),c=$('#dcount');if(c){c.textContent=`�
  const xb=$('#dxa');if(xb){xb.textContent=dz.xm?'✅ Done adding':'🟩 Sticks across';xb.classList.toggle('on',dz.xm);xb.setAttribute('aria-pressed',dz.xm)}
  $('#dz').classList.toggle('xm',dz.xm&&S[cur].sc==='design');
  const u=$('#dundo');if(u)u.disabled=!dz.hist.length}
-function commit(){XA=XA.filter(i=>D.some(m=>m[0]===i||m[1]===i));store.set('design',D);store.set('across',XA);G=groups(D);dz.view=null;dz.sel=null;makeS();updDesignCard();if(R&&S[cur].sc==='design'){clear();design3D()}const lb=$('#dlb');if(lb)lb.textContent='? lb';dzDraw()}
+function commit(){hideFix();XA=XA.filter(i=>D.some(m=>m[0]===i||m[1]===i));store.set('design',D);store.set('across',XA);G=groups(D);dz.view=null;dz.sel=null;makeS();updDesignCard();if(R&&S[cur].sc==='design'){clear();design3D()}const lb=$('#dlb');if(lb)lb.textContent='? lb';dzDraw()}
 function edit(fn){dz.hist.push(JSON.stringify({D,XA}));if(dz.hist.length>60)dz.hist.shift();fn();commit()}
 const hasM=(a,b)=>D.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 function tapAcross(id){const used=D.some(m=>m[0]===id||m[1]===id);
@@ -1154,7 +1194,9 @@ function tapNode(id){if(dz.xm){tapAcross(id);return}if(dz.sel==null){dz.sel=id;d
  if(lo===4&&rowOf(hi)===1){dzDraw();dzMsg('Keep the bar slot open! The loading bar goes there.','bad');return}
  if(hasM(lo,hi)){dzDraw();dzMsg('Already there. Tap the stick to change it.');return}
  edit(()=>D.push([lo,hi,1]));dzMsg('Stick added.','ok')}
-function tapMem(i){const was=D[i][2];edit(()=>{if(was===1)D[i][2]=2;else D.splice(i,1)});dzMsg(was===1?'2 layers: stronger, but more sticks.':'Stick removed. Undo brings it back.')}
+function showFix(){const f=$('#dfix');if(!f)return;f.hidden=false;$('#dfix2').hidden=dz.fix==null}
+function hideFix(){dz.fix=null;const f=$('#dfix');if(f)f.hidden=true}
+function tapMem(i){if(dz.xm){dzMsg('You are adding sticks across right now. Tap ✅ Done adding first, then tap the stick.','bad');return}const was=D[i][2];edit(()=>{if(was===1)D[i][2]=2;else D.splice(i,1)});dzMsg(was===1?'2 layers: stronger, but more sticks.':'Stick removed. Undo brings it back.')}
 const PART=i=>{const [a,b]=D[i];return isChord(a,b)?['bottom beam','top beam','under beam'][rowOf(a)]:'in-between stick'};
 const HOW={snap:'snapped',buckle:'bent sideways (buckled)',pull:'pulled its glue apart',glue:'popped its glue joint'};
 const WHY={apart:'The 2 sides will tip over! Tap 🟩 Sticks across and add at least 2, to hold them together.',wobbly:'It squishes, like the square bridge! Add sticks that make triangles.',loose:'One stick is loose at one end. Connect it, or tap it to take it off.',ends:'The bottom beam has to reach both supports.',bar:'Build the bottom beam across the middle. The bar sits there.'};
@@ -1182,12 +1224,13 @@ function dzTest(){if(dz.anim)return;sfxInit();dz.sel=null;const r=an().ok&&XA.le
  const step=now=>{if(dz.anim!==id||S[cur].sc!=='design')return;const f=Math.min(1,(now-t0)/dur),L=target*(f<.5?2*f*f:1-2*(1-f)*(1-f));
   dz.view=view(L);dzDraw();t3show(dz.view);if(lbEl)lbEl.textContent=Math.round(L)+' lb';
   if(f<1){requestAnimationFrame(step);return}
-  dz.anim=0;const lb=Math.round(r.pf);
-  if(r.pf>150){dzMsg('Holds 150+ lb! 💪 Super strong. Lightest wins: can you take a stick away?'+over,over?'bad':'ok');speakOne('Wow, super strong! The lightest bridge wins, so try taking a stick away.');return}
+  dz.anim=0;markTested();const lb=Math.round(r.pf);
+  if(r.pf>150){dz.fix=null;showFix();dzMsg('Holds 150+ lb! 💪 Super strong. Lightest wins: can you take a stick away?'+over,over?'bad':'ok');speakOne('Wow, super strong! The lightest bridge wins, so try taking a stick away.');return}
   dz.view=Object.assign(view(L),{broke:r.fail});dzDraw();t3show(dz.view);sfx('crack');const sv=$('#dz svg');if(sv){sv.classList.remove('shake');void sv.offsetWidth;sv.classList.add('shake')}
-  const why=`The ${PART(r.fail)} ${HOW[r.mode]}.`,tip=D[r.fail][2]===1?' Tip: tap it to make it 2 layers.':' Tip: add a triangle to help it.';
+  const why=`The ${PART(r.fail)} ${HOW[r.mode]}.`,tip=D[r.fail][2]===1?' Fix it: tap the 💥 stick once to make it 2 layers, or tap the button below.':' Fix it: add a triangle next to the 💥 stick.';
+  dz.fix=lb<70&&D[r.fail][2]===1?r.fail:null;showFix();
   if(lb>=70){dzMsg(`Holds about ${lb} lb ✅ Passes 70! Then the ${PART(r.fail)} ${HOW[r.mode]}.${over||' Lightest wins: can you take a stick away?'}`,over?'bad':'ok');speakOne(`It held ${lb} pounds! That passes.`)}
-  else{dzMsg(`Breaks at about ${lb} lb. Needs 70. ${why}${tip}${over}`,'bad');speakOne(`Crack! It broke at ${lb} pounds. ${why}${tip.replace('Tip: ','')}`)}};
+  else{dzMsg(`Breaks at about ${lb} lb. Needs 70. ${why}${tip}${over}`,'bad');speakOne(`Crack! It broke at ${lb} pounds. ${why}${tip.replace('Fix it: ','').replace(', or tap the button below','')}`)}};
  requestAnimationFrame(step)}
 $('#dz').onclick=e=>{if(S[cur].sc!=='design'||dz.anim)return;const n=e.target.closest('[data-n]'),m=e.target.closest('[data-m]');
  if(n)tapNode(+n.dataset.n);else if(m)tapMem(+m.dataset.m);else if(dz.sel!=null){dz.sel=null;dzDraw()}};
@@ -1213,7 +1256,7 @@ function render(){const s=S[cur];
  if(s.tm)x+=`<div class="acts"><button class="act" id="tmBtn">⏱ Start ${s.tm}-min timer</button></div>`;
  if(s.act==='drive'){const st=strength();x+=`<div class="msg ${st.ok?'ok':'bad'}">${esc(st.txt)}</div><div class="acts"><button class="act hot" id="drive">🚗 Drive through</button></div><div class="msg" id="cmsg"></div>`}
  if(s.act==='bend')x+=`<div class="acts"><button class="act hot" id="bend">👇 Bend it</button></div><div class="msg" id="cmsg"></div>`;
- if(s.act==='design')x+=`<div class="res" id="dres"><span class="pill" id="dcount"></span><span class="rlb" id="dlb">? lb</span><button class="act sm gold" id="dsave">🏆 Save</button></div><div class="msg" id="cmsg"></div>
+ if(s.act==='design')x+=`<div class="res" id="dres"><span class="pill" id="dcount"></span><span class="rlb" id="dlb">? lb</span><button class="act sm gold" id="dsave">🏆 Save</button></div><div class="msg" id="cmsg"></div><div class="acts fixrow" id="dfix" hidden><button class="act sm hot" id="dfix2" hidden>🪵 Make that stick 2 layers</button><button class="act sm" id="dkeep">✏️ Keep building</button></div>
   <div class="acts"><button class="act sm hot" id="dtest">🪣 Test it!</button><button class="act sm" id="dundo">↶ Undo</button><button class="act sm" id="dxa"></button><button class="act sm warnb" id="dclr">🧹 Clear</button></div><div class="sure" id="dsure" hidden><span>Clear the whole bridge?</span><button class="act sm warnb" id="dyes">Yes, clear it</button><button class="act sm" id="dno">No, keep it</button></div>
   <h3 class="invh">Sticks you need · both sides</h3><ul class="inv" id="dinv"></ul>
   <details class="more" id="dmore"><summary>⚙️ More: examples, extra dots</summary>
@@ -1271,7 +1314,9 @@ function wireCard(s){
  const dc=$('#dclr'),dsu=$('#dsure');if(dc)dc.onclick=()=>{if(dz.anim)return;dsu.hidden=!dsu.hidden};
  const dno=$('#dno');if(dno)dno.onclick=()=>{dsu.hidden=true};
  const dye=$('#dyes');if(dye)dye.onclick=()=>{if(dz.anim)return;dsu.hidden=true;edit(()=>{D=BLANK_D.map(m=>[...m]);XA=[]});dzMsg('Cleared. Oops? Tap ↶ Undo to bring it back. Or add sticks: make triangles, then sticks across!')};
- const dx=$('#dxa');if(dx)dx.onclick=()=>{if(dz.anim)return;dz.xm=!dz.xm;dz.sel=null;dzDraw();updDesignCard();dzMsg(dz.xm?'Tap a dot to put a stick across, from side 1 to side 2. Tap it again to take it off.':'')};
+ const df2=$('#dfix2');if(df2)df2.onclick=()=>{const i=dz.fix;if(dz.anim||i==null||!D[i]||D[i][2]!==1)return;dz.xm=false;edit(()=>{D[i][2]=2});dzMsg('Done! That stick is 2 layers now, on both sides. Tap 🪣 Test it! again.','ok')};
+ const dk=$('#dkeep');if(dk)dk.onclick=()=>{if(dz.anim)return;dz.xm=false;commit();dzMsg('Keep building: tap 2 dots to add a stick. Tap a stick to make it 2 layers. Tap it again to take it off. Then tap 🪣 Test it!')};
+ const dx=$('#dxa');if(dx)dx.onclick=()=>{if(dz.anim)return;hideFix();dz.xm=!dz.xm;dz.sel=null;dzDraw();updDesignCard();dzMsg(dz.xm?'Tap a dot to put a stick across, from side 1 to side 2. Tap it again to take it off.':'')};
  const da=$('#dadv');if(da)da.onclick=()=>{if(dz.anim)return;if(hasUnder()){dzMsg('Take the under-road sticks off first.','bad');return}dz.adv=!dz.adv;store.set('adv',dz.adv);dz.sel=null;dzDraw();updDesignCard();dzMsg(dz.adv?'New dots under the road! Sticks there hang between the supports.':'')};
  const pu=$('#push');if(pu)pu.onclick=()=>{if(tri.run||!R)return;triReset();cardMsg('');pu.textContent='↺ Again'};
  const po=$('#pour');if(po)po.onclick=pour;
@@ -1284,7 +1329,7 @@ function pour(){const po=$('#pour'),r=an(),pf=r.ok?r.pf:5;sfxInit();
  const rate=first?22:16,id=test.id;let last=performance.now();
  const step=now=>{if(test.id!==id||!$('#lb'))return;const dt=(now-last)/1000;last=now;test.load=Math.min(target,test.load+rate*dt);$('#lb').textContent=Math.round(test.load)+' lb';setTest(test.load);if(r.ok)creakAt(test.load,pf);
   if(test.load<target){requestAnimationFrame(step);return}
-  po.disabled=false;const lb=Math.round(test.load);
+  po.disabled=false;if(r.ok)markTested();const lb=Math.round(test.load);
   if(first&&pf>=70){test.phase='held';cardMsg('Full bucket! Your bridge held ✅','ok');po.textContent='💥 Keep going?';speakOne('Full bucket! Your bridge held! Want to see how much more it takes?');return}
   test.phase='broken';po.textContent='↺ Try again';
   if(!first&&pf>150){cardMsg('Still holding at 150 lb! 💪 The lightest bridge that held 70 wins.','ok');speakOne('Still holding! Super strong.');return}
@@ -1302,7 +1347,7 @@ $('#toStart').onclick=()=>{$('#next').classList.remove('nudge');go(0)};
 $('#next').onclick=()=>{$('#next').classList.remove('nudge');go(cur+1)};
 $('#back').onclick=()=>go(cur-1);
 $('#track').onclick=e=>{const p=e.target.closest('[data-i]');if(p){go(+p.dataset.i);return}const b=e.target.closest('button[data-c]');if(b)go(S.findIndex(s=>s.ch===b.dataset.c))};
-addEventListener('keydown',e=>{if(e.target.closest('input')||dz.anim||!$('#dadSheet').hidden||!$('#tipsSheet').hidden||!$('#boardSheet').hidden||!$('#qrSheet').hidden)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
+addEventListener('keydown',e=>{if(e.target.closest('input')||dz.anim||!$('#dadSheet').hidden||!$('#tipsSheet').hidden||!$('#boardSheet').hidden||!$('#qrSheet').hidden||!$('#splash').hidden)return;if(e.key==='ArrowRight')go(cur+1);if(e.key==='ArrowLeft')go(cur-1)});
 if(cur>0)$('#next').classList.remove('nudge');
 
 /* ---------------- timer ---------------- */
@@ -1385,10 +1430,16 @@ function ranked(){const all=[...B.remote.map(e=>Object.assign({},e,{src:'shared'
  const seen=new Set(),u=all.filter(e=>{const k=e.id+'|'+e.name;if(seen.has(k))return false;seen.add(k);return true});
  return u.sort((a,b)=>(passes(b)-passes(a))||(passes(a)?a.sticks-b.sticks||b.lb-a.lb:b.lb-a.lb||a.sticks-b.sticks)||a.at.localeCompare(b.at))}
 const lbTxt=lb=>lb>150?'150+ lb':lb+' lb';
-function bYou(){const r=XA.length<2?{ok:false,why:'apart'}:an(),t=tally();
+const sigOf=()=>JSON.stringify([D,[...XA].sort((a,b)=>a-b)]);
+const isExample=()=>JSON.stringify(D)===JSON.stringify(WARREN_D);
+function markTested(){try{store.set('tested',sigOf())}catch(e){}}
+function bYou(){if(isExample()||store.get('bload','')===sigOf())return{ok:false,need:'build',txt:'First design your own bridge on the 🧩 Design step. Change it any way you like.'};
+ if(store.get('tested','')!==sigOf())return{ok:false,need:'test',txt:'Next, tap 🪣 Test it! on the 🧩 Design step. Then you can save your bridge here.'};
+ const r=XA.length<2?{ok:false,why:'apart'}:an(),t=tally();
  if(!r.ok)return{ok:false,txt:'Your bridge can’t stand yet: '+WHY[r.why]};
- const lb=Math.min(151,Math.round(r.pf));return{ok:true,lb,sticks:t.total,txt:`Your bridge: ${t.total} sticks · holds ${lbTxt(lb)} ${lb>=70&&t.total<=50?'✅':'⚠️ needs 70 lb'}`}}
+ const lb=Math.min(151,Math.round(r.pf));return{ok:true,lb,sticks:t.total,txt:`Your bridge: ${t.total} sticks · holds ${lbTxt(lb)} ${lb>=70&&t.total<=50?'✅':t.total>50?'⚠️ max is 50 sticks':'⚠️ needs 70 lb'}`}}
 function drawBoard(){const y=bYou();$('#bYou').textContent=y.txt;$('#bSave').disabled=!y.ok||B.saving;
+ const gate=!!y.need;document.querySelectorAll('#bForm .bfld').forEach(el=>el.hidden=gate);$('#bGo').hidden=!gate;$('#bYou').classList.toggle('gate',gate);
  $('#bMode').textContent=B.shared?(B.canWrite?'Shared: everyone who opens this link sees these.':'You can see the shared board. Saving here keeps your bridge on this device only.'):(B.loading?'Loading the board…':B.err?'Could not reach the shared board, so saving on this device for now.':'Saved on this device only.');
  const L=ranked();
  $('#bList').innerHTML=L.length?L.slice(0,50).map((e,i)=>{const d=new Date(e.at),when=d.toLocaleString([],{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}),mine=e.src==='shared'?B.mine.some(m=>m.id===e.id):e.src==='local';
@@ -1427,8 +1478,9 @@ async function saveB(e){e.preventDefault();if(B.saving)return;const y=bYou(),nam
  B.saving=false;if(where2!=='the shared board'||!B.remote.some(r=>r.id===ent.id)){if(where2==='the shared board')B.remote=[...B.remote,ent]}
  m.textContent=`Saved to ${where2}! ${passes(ent)?'🎉':'Make it hold 70 lb to climb the board.'}`;m.className='msg ok';drawBoard()}
 $('#bForm').onsubmit=saveB;
+$('#bGo').onclick=()=>{$('#boardSheet').hidden=true;const di=S.findIndex(x=>x.sc==='design');if(di>=0)go(di,false)};
 $('#bList').onclick=async e=>{const lo=e.target.closest('[data-load]'),de=e.target.closest('[data-del]');
- if(lo){const [src,id]=lo.dataset.load.split('|'),en=ranked().find(x=>x.src===src&&x.id===id);if(!en)return;edit(()=>{D=en.D.map(m=>[...m]);XA=[...en.XA]});if(hasUnder()){dz.adv=true;store.set('adv',true)}
+ if(lo){const [src,id]=lo.dataset.load.split('|'),en=ranked().find(x=>x.src===src&&x.id===id);if(!en)return;edit(()=>{D=en.D.map(m=>[...m]);XA=[...en.XA]});store.set('bload',sigOf());if(hasUnder()){dz.adv=true;store.set('adv',true)}
   $('#boardSheet').hidden=true;const di=S.findIndex(s=>s.sc==='design');go(di,false);dzMsg(`Loaded ${en.name}'s bridge. Tap Test it! Then make it your own.`,'ok');return}
  if(de&&B.owner&&B.db){const id=de.dataset.del;try{const snap=await B.db.collection('board').get();for(const d of snap.docs){const arr=((d.data()||{}).entries||[]);if(Array.isArray(arr)&&arr.some(x=>x&&x.id===id)){await B.db.doc('board/'+d.id).set({entries:arr.filter(x=>!(x&&x.id===id))});break}}}catch(err){$('#bMsg').textContent='Could not remove it.';$('#bMsg').className='msg bad'}}};
 (async()=>{try{if(!window.claude||typeof window.claude.use!=='function'){loadWeb();return}B.loading=true;
@@ -1449,6 +1501,120 @@ $('#theme').onclick=()=>{const t=isDark()?'light':'dark';applyTh(t);store.set('t
 
 $('#showPane').onclick=()=>setPane(false);document.querySelector('main').classList.toggle('hide',!!store.get('paneHide',false));
 render();syncFab();
+(()=>{const sp=$('#splash'),go1=$('#goStart'),ov=$('#goOver'),cv=$('#spCv');
+let cx=null;try{cx=cv.getContext('2d')}catch(e){}
+const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+const T=16.5,cl=(v,a,b)=>v<a?a:v>b?b:v,eo=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+ bk=t=>{const c=1.6;t-=1;return 1+(c+1)*t*t*t+c*t*t};
+const mk=s=>()=>(s=s*16807%2147483647)/2147483647;
+let W=1,H=1,DPR=1,G=null,raf=0,t0=0,lastT=0,px=0,py=0,tpx=0,tpy=0,fx=[],stars=[],motes=[];
+function layout(){if(!cx)return;W=innerWidth||800;H=innerHeight||600;DPR=Math.min(2,devicePixelRatio||1);
+ cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);
+ const tb=$('#spTop').getBoundingClientRect(),bb=$('#spBot').getBoundingClientRect();
+ let y0=tb.bottom+12,y1=bb.top-12;if(!(y1-y0>=150)){y0=H*.32;y1=H*.8}
+ const sh=y1-y0,L=Math.max(240,Math.min(W*.86,sh*2.5,1000)),h=L*.17,sw=Math.max(5,L*.017),
+  deckY=(y0+y1)/2+L*.012,bx0=W/2-L/2,dx=L*.04,dy=-L*.032,hY=deckY+h*.25;
+ const r=mk(1034),N=8,S=[];
+ const side=back=>{const m=[];for(let i=0;i<N;i++)m.push([i/N,0,(i+1)/N,0]);
+  for(let i=0;i<N-1;i++)m.push([(i+.5)/N,1,(i+1.5)/N,1]);
+  for(let i=0;i<N;i++){m.push([i/N,0,(i+.5)/N,1]);m.push([(i+.5)/N,1,(i+1)/N,0])}
+  m.forEach(q=>S.push({q,k:back?1:0}))};
+ side(1);for(let i=0;i<=N;i++)S.push({q:[i/N,0,i/N,0],k:2});side(0);
+ S.forEach((s,i)=>{s.st=.5+i*.058;s.ox=(r()-.5)*W*.7;s.oy=-H*(.55+r()*.35);s.a0=(r()-.5)*5;s.on=0});
+ stars=[];for(let i=0;i<120;i++)stars.push([r()*W,r()*hY*.82,.5+r()*1.3,r()*6.3,.6+r()*2]);
+ motes=[];for(let i=0;i<36;i++)motes.push([r()*W,r()*H,4+r()*10,6+r()*14,.6+r()*1.6]);
+ G={L,h,sw,deckY,bx0,dx,dy,hY,S,N}}
+const P=(u,lv,k,sag)=>{const g=G,b=k===1||k===3;return[g.bx0+u*g.L+(b?g.dx:0),g.deckY-lv*g.h+(b?g.dy:0)+sag*Math.sin(Math.PI*cl(u,0,1))]};
+function stk(a,b,w,c){const x=cx;x.lineCap='round';x.strokeStyle=c[0];x.lineWidth=w+2.4;x.beginPath();x.moveTo(a[0],a[1]);x.lineTo(b[0],b[1]);x.stroke();
+ x.strokeStyle=c[1];x.lineWidth=w;x.stroke();const L=Math.hypot(b[0]-a[0],b[1]-a[1])||1,nx=(b[1]-a[1])/L*w*.2,ny=-(b[0]-a[0])/L*w*.2,s=ny>0?-1:1;
+ x.strokeStyle=c[2];x.lineWidth=w*.26;x.beginPath();x.moveTo(a[0]+nx*s,a[1]+ny*s);x.lineTo(b[0]+nx*s,b[1]+ny*s);x.stroke()}
+const COL=[['#5a3712','#e3b16b','#fde6b8'],['#2f1d0b','#a3733b','#c79a60'],['#3f2810','#c48d4d','#e8bf83']];
+function hills(base,amp,f,ph,shift,col){const x=cx;x.fillStyle=col;x.beginPath();x.moveTo(-20,H+10);
+ for(let X=-20;X<=W+20;X+=8){const u=(X+shift)/W;x.lineTo(X,base-amp*(.55+.25*Math.sin(u*f+ph)+.2*Math.sin(u*f*2.3+ph*1.7)))}
+ x.lineTo(W+20,H+10);x.closePath();x.fill()}
+function cliff(dir,cy,rY){const x=cx,g=G,xi=dir<0?g.bx0+g.L*.05:g.bx0+g.L*.95,ex=dir<0?-30:W+30,r=mk(dir<0?7:11);
+ x.beginPath();x.moveTo(ex,cy);x.lineTo(xi,cy);let y=cy;while(y<rY){y=Math.min(rY,y+g.h*.22);x.lineTo(xi-dir*((y-cy)*.1+r()*g.sw*1.6),y)}
+ x.lineTo(ex,rY);x.closePath();const gr=x.createLinearGradient(0,cy,0,rY);gr.addColorStop(0,'#5466ad');gr.addColorStop(1,'#1b1d47');x.fillStyle=gr;x.fill();
+ x.save();x.clip();x.strokeStyle='#ffffff14';x.lineWidth=2;for(let k=1;k<6;k++){const yy=cy+(rY-cy)*k/6;x.beginPath();x.moveTo(ex,yy);x.lineTo(xi,yy+dir*4);x.stroke()}x.restore();
+ x.strokeStyle='#9fb2ee';x.lineWidth=3;x.beginPath();x.moveTo(ex,cy);x.lineTo(xi,cy);x.stroke()}
+function car(cxp,cyp,w,spin){const x=cx,h=w*.42;x.save();x.translate(cxp,cyp);
+ x.fillStyle='#00000033';x.beginPath();x.ellipse(0,2,w*.5,w*.06,0,0,7);x.fill();
+ x.fillStyle='#ff5a4e';x.beginPath();x.roundRect?x.roundRect(-w/2,-h*.75,w,h*.5,h*.18):x.rect(-w/2,-h*.75,w,h*.5);x.fill();
+ x.fillStyle='#ff7d6e';x.beginPath();x.moveTo(-w*.26,-h*.75);x.lineTo(-w*.14,-h*1.12);x.lineTo(w*.18,-h*1.12);x.lineTo(w*.32,-h*.75);x.closePath();x.fill();
+ x.fillStyle='#cfe8ff';x.beginPath();x.moveTo(-w*.17,-h*.8);x.lineTo(-w*.1,-h*1.04);x.lineTo(w*.15,-h*1.04);x.lineTo(w*.24,-h*.8);x.closePath();x.fill();
+ x.fillStyle='#ffe27a';x.fillRect(w*.42,-h*.62,w*.07,h*.12);
+ for(const wx of[-w*.3,w*.3]){x.fillStyle='#161b33';x.beginPath();x.arc(wx,-h*.22,h*.24,0,7);x.fill();x.strokeStyle='#c9d3ea';x.lineWidth=Math.max(1,h*.05);
+  x.beginPath();for(let k=0;k<3;k++){const a=spin+k*2.09;x.moveTo(wx,-h*.22);x.lineTo(wx+Math.cos(a)*h*.17,-h*.22+Math.sin(a)*h*.17)}x.stroke()}
+ x.restore()}
+function bucket(bx,by,bw,fill){const x=cx,bh=bw*.9;x.save();
+ const gr=x.createLinearGradient(bx-bw/2,0,bx+bw/2,0);gr.addColorStop(0,'#ffa23f');gr.addColorStop(1,'#d9661c');
+ x.fillStyle=gr;x.beginPath();x.moveTo(bx-bw/2,by);x.lineTo(bx+bw/2,by);x.lineTo(bx+bw*.38,by+bh);x.lineTo(bx-bw*.38,by+bh);x.closePath();x.fill();
+ x.fillStyle='#ffffff26';x.fillRect(bx-bw*.32,by+bh*.18,bw*.1,bh*.62);
+ if(fill>0){x.fillStyle='#ecc777';x.beginPath();x.ellipse(bx,by+bh*(1-.9*fill)+2,bw*(.38+.12*fill),bw*.08,0,0,7);x.fill()}
+ x.strokeStyle='#ffd7a8';x.lineWidth=2;x.beginPath();x.ellipse(bx,by,bw/2,bw*.1,0,0,7);x.stroke();
+ x.strokeStyle='#dfe5f3';x.beginPath();x.arc(bx,by,bw*.48,Math.PI,0);x.stroke();x.restore()}
+function pill(x0,y0,txt,big){const x=cx,fs=Math.round(G.h*(big?.24:.2));x.font='700 '+Math.max(14,fs)+'px Fredoka, Nunito, sans-serif';
+ const w=x.measureText(txt).width+fs*.9,hh=Math.max(14,fs)*1.5;x.fillStyle=big?'#ffc42e':'#120f2ecc';x.beginPath();
+ x.roundRect?x.roundRect(x0,y0-hh/2,w,hh,hh/2):x.rect(x0,y0-hh/2,w,hh);x.fill();x.fillStyle=big?'#3a2a00':'#fff';x.textBaseline='middle';x.fillText(txt,x0+fs*.45,y0+1)}
+function draw(t,live){const x=cx,g=G;if(!x||!g)return;x.setTransform(DPR,0,0,DPR,0,0);
+ px+=(tpx-px)*.05;py+=(tpy-py)*.05;
+ const sky=x.createLinearGradient(0,0,0,g.hY);sky.addColorStop(0,'#0b0d2b');sky.addColorStop(.5,'#2b2263');sky.addColorStop(.85,'#8a447f');sky.addColorStop(1,'#ff9b57');
+ x.fillStyle=sky;x.fillRect(0,0,W,H);
+ for(const s of stars){x.globalAlpha=.25+.75*Math.pow(Math.sin(t*s[4]+s[3]),2);x.fillStyle='#fff';x.fillRect(s[0]-px*3,s[1]-py*2,s[2],s[2])}x.globalAlpha=1;
+ const sx=W*.74-px*8,sy=g.hY-g.h*.35,gl=x.createRadialGradient(sx,sy,0,sx,sy,g.L*.6);gl.addColorStop(0,'#ffc77acc');gl.addColorStop(.25,'#ff8f5a55');gl.addColorStop(1,'#ff8f5a00');
+ x.fillStyle=gl;x.fillRect(0,0,W,H);x.fillStyle='#ffe0a0';x.beginPath();x.arc(sx,sy,g.L*.06,0,7);x.fill();
+ hills(g.hY-g.h*.05,g.h*1.1,5,1.2,px*10,'#5a3f8a');hills(g.hY+g.h*.12,g.h*.75,7,.4,px*20,'#3c2b6c');hills(g.hY+g.h*.3,g.h*.45,9,2.6,px*34,'#2a1f53');
+ const cy=g.deckY+g.sw*.55,rY=Math.min(H+4,g.deckY+g.h*2.6);
+ const rv=x.createLinearGradient(0,rY-g.h*.2,0,rY);rv.addColorStop(0,'#2f4fb0');rv.addColorStop(1,'#1d2c78');x.fillStyle=rv;x.fillRect(g.bx0,rY-g.h*.2,g.L,g.h*.2+H);
+ x.strokeStyle='#bfe0ff88';x.lineWidth=2;for(let k=0;k<9;k++){const u=((k*.137+t*.06)%1),xx=g.bx0+g.L*(.1+.8*u),yy=rY-g.h*(.04+.12*((k*.37)%1));x.globalAlpha=.3+.5*Math.abs(Math.sin(t*2+k));x.beginPath();x.moveTo(xx,yy);x.lineTo(xx+g.L*.035,yy);x.stroke()}x.globalAlpha=1;
+ const mist=x.createLinearGradient(0,cy,0,rY);mist.addColorStop(0,'#ff9b5722');mist.addColorStop(.35,'#1a143d00');mist.addColorStop(1,'#07061bcc');x.fillStyle=mist;x.fillRect(g.bx0,cy,g.L,rY-cy);
+ cliff(-1,cy,H+20);cliff(1,cy,H+20);
+ if(live)for(const m of motes){const mx=((m[0]+t*m[2]+px*20)%W+W)%W,my=((m[1]-t*m[3])%H+H)%H;x.globalAlpha=.18+.2*Math.sin(t*m[4]+m[0]);x.fillStyle='#ffd88a';x.beginPath();x.arc(mx,my,1.4,0,7);x.fill()}x.globalAlpha=1;
+ const lt=t>=9.4?cl((t-9.4)/3.2,0,1):0,load=70*eo(lt),sag=g.L*.012*load/70,out=t>15.2?cl((t-15.2)/1,0,1):0;
+ x.save();x.globalAlpha=1-out;
+ let done=0;const drawS=k=>{for(const s of g.S){if(s.k!==k)continue;const p=cl((t-s.st)/.75,0,1);if(p<=0)continue;
+  const kk=s.k===2?3:s.k,a0=P(s.q[0],s.q[1],s.k,sag),b0=s.k===2?P(s.q[2],s.q[3],3,sag):P(s.q[2],s.q[3],kk,sag);
+  let a=a0,b=b0;if(p<1){const e=bk(p),mxp=(a0[0]+b0[0])/2,myp=(a0[1]+b0[1])/2,ang=(1-e)*s.a0,c=Math.cos(ang),sn=Math.sin(ang),ox=(1-e)*s.ox,oy=(1-e)*s.oy,
+   rot=q=>{const vx=q[0]-mxp,vy=q[1]-myp;return[mxp+ox+vx*c-vy*sn,myp+oy+vx*sn+vy*c]};a=rot(a0);b=rot(b0)}
+  else{done++;if(live&&!s.on){s.on=1;for(let j=0;j<7;j++)fx.push({x:(a0[0]+b0[0])/2,y:(a0[1]+b0[1])/2,vx:(Math.random()-.5)*160,vy:-Math.random()*150,l:.5,c:'#ffd257',s:2})}}
+  stk(a,b,s.k===1?g.sw*.85:g.sw,COL[s.k])}};
+ drawS(1);drawS(2);
+ const allIn=t>g.S[g.S.length-1].st+.8;
+ if(allIn){x.fillStyle='#c48d4d55';x.beginPath();const p0=P(0,0,0,sag),p1=P(1,0,0,sag),p2=P(1,0,1,sag),p3=P(0,0,1,sag);x.moveTo(p0[0],p0[1]);
+  for(let u=.1;u<=1.001;u+=.1){const q=P(u,0,0,sag);x.lineTo(q[0],q[1])}x.lineTo(p2[0],p2[1]);for(let u=.9;u>=-.001;u-=.1){const q=P(u,0,1,sag);x.lineTo(q[0],q[1])}x.closePath();x.fill()}
+ if(t>5.6&&t<9){const u=-.15+1.3*eio(cl((t-5.6)/3,0,1)),q=P(u,0,0,0),q2=P(u,0,1,0);car((q[0]+q2[0])/2,(q[1]+q2[1])/2-g.sw*.4+Math.sin(t*22)*.6,g.L*.1,t*14)}
+ drawS(0);
+ if(allIn){x.fillStyle='#fff6d6cc';for(let i=0;i<=g.N;i++){const q=P(i/g.N,0,0,sag);x.beginPath();x.arc(q[0],q[1],g.sw*.42,0,7);x.fill()}
+  for(let i=0;i<g.N;i++){const q=P((i+.5)/g.N,1,0,sag);x.beginPath();x.arc(q[0],q[1],g.sw*.42,0,7);x.fill()}}
+ if(t>8.8){const q=P(.5,0,0,sag),q2=P(.5,0,1,sag),hx=(q[0]+q2[0])/2,hy=(q[1]+q2[1])/2,len=g.h*.62*eo(cl((t-8.8)/.7,0,1)),bw=g.L*.085;
+  x.strokeStyle='#e8ecf7';x.lineWidth=2;x.beginPath();x.moveTo(hx,hy);x.lineTo(hx,hy+len);x.stroke();
+  x.fillStyle='#e0453a';x.fillRect(hx-g.sw*1.4,hy-g.sw*.6,g.sw*2.8,g.sw*1.2);
+  const by=hy+len,mouthX=hx;bucket(hx,by,bw,lt);
+  if(t>9.4&&t<12.7){const scx=hx+bw*1.25,scy=by-bw*1.05;x.save();x.translate(scx,scy);x.rotate(-.75);x.fillStyle='#4fb3ff';x.beginPath();x.moveTo(-bw*.28,-bw*.18);x.lineTo(bw*.28,-bw*.18);x.lineTo(bw*.2,bw*.2);x.lineTo(-bw*.2,bw*.2);x.closePath();x.fill();
+   x.fillRect(bw*.24,-bw*.06,bw*.36,bw*.1);x.restore();
+   if(live)for(let j=0;j<4;j++)fx.push({x:scx-bw*.18+Math.random()*4,y:scy+Math.random()*3,vx:-(bw*2.35+Math.random()*bw*.45),vy:bw*.1,l:1.2,c:'#ecc777',s:1.8,sand:by,mx:mouthX,bw,g:bw*12})}
+  if(t>9.2){const fin=t>12.6;pill(hx+bw*.75,by+bw*.45,fin?'Held 70 lb ✅':'🪣 '+Math.round(load)+' lb',fin)}
+  if(live&&t>12.6&&!g.boom){g.boom=1;const C=['#ffc42e','#ff5a4e','#4fd1ff','#8bff7a','#c58bff'];for(let j=0;j<110;j++){const a=-Math.PI/2+(Math.random()-.5)*2.4,v=g.L*(.4+Math.random()*.6);
+   fx.push({x:hx,y:hy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:2.6,c:C[j%5],s:3+Math.random()*3,cf:1,r:Math.random()*6})}}}
+ x.restore();
+ const dt=1/60;fx=fx.filter(p=>{p.l-=dt;if(p.l<=0)return false;p.vy+=(p.cf?g.L*.9:p.g||420)*dt;p.vx*=p.cf?.985:1;p.x+=p.vx*dt;p.y+=p.vy*dt;
+  if(p.sand&&p.y>p.sand&&(Math.abs(p.x-p.mx)<p.bw*.5||p.y>p.sand+p.bw))return false;
+  x.globalAlpha=cl(p.l*2,0,1);x.fillStyle=p.c;if(p.cf){x.save();x.translate(p.x,p.y);x.rotate(p.r+=.15);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}else x.fillRect(p.x,p.y,p.s,p.s);return true});x.globalAlpha=1}
+function frame(now){if(sp.hidden||!cx){raf=0;return}const t=Math.max(0,(now-t0)/1000)%T;if(t<lastT){fx=[];if(G){G.S.forEach(s=>s.on=0);G.boom=0}}lastT=t;draw(t,true);raf=requestAnimationFrame(frame)}
+function run(){if(!cx)return;layout();if(RM){draw(13.4,false);return}if(!raf){t0=performance.now();lastT=0;fx=[];raf=requestAnimationFrame(frame)}}
+function label(){if(cur>0){go1.textContent='Keep going ▶';ov.hidden=false}else{go1.textContent='Start ▶';ov.hidden=true}}
+function show(){try{hush()}catch(e){}document.querySelectorAll('.sheet').forEach(s=>s.hidden=true);label();sp.hidden=false;if(raf){cancelAnimationFrame(raf);raf=0}run();go1.focus()}
+label();
+const start=()=>{sp.hidden=true;if(voiceOn)readFrom(0);const n=$('#next');if(n)n.focus()};
+go1.onclick=start;ov.onclick=()=>{sp.hidden=true;go(0)};
+$('#goBoard').onclick=()=>{sp.hidden=true;openBoard()};$('#goShare').onclick=()=>{sp.hidden=true;openShare()};
+const hb=$('#openHome');if(hb)hb.onclick=show;
+sp.addEventListener('pointermove',e=>{tpx=e.clientX/W*2-1;tpy=e.clientY/H*2-1});
+addEventListener('resize',()=>{if(!sp.hidden){layout();if(RM)draw(13.4,false)}});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!sp.hidden){layout();if(RM)draw(13.4,false)}}).catch(()=>{});
+if(!sp.hidden)run();
+go1.focus();
+addEventListener('keydown',e=>{if(!sp.hidden&&e.key==='Enter'&&document.activeElement===document.body){e.preventDefault();start()}})})();
 }
 </script>
 <!-- Cloudflare Web Analytics --><script>if (!window.__mfMe) { (function () { var s = document.createElement("script"); s.type = "module"; s.src = "https://static.cloudflareinsights.com/beacon.min.js"; s.setAttribute("data-cf-beacon", '{"token": "18aafd4fcbc5429e9148c50c5ca2d470"}'); document.body.appendChild(s); })(); }</script><!-- End Cloudflare Web Analytics -->
