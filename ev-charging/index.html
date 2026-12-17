@@ -1910,6 +1910,261 @@
   .fast-main .model-art{height:70px}
   .other-years{min-height:40px;padding:6px 12px}
   @media (max-width:767px){.specstrip .k{font-size:7.8px;letter-spacing:.04em}}
+
+  /* ================================================================
+     Spacing pass, Dec 17. One 4pt rhythm, and every row is tall
+     enough for the text inside it before any height is reserved:
+     spec labels own a full line under their number, slider thumbs
+     get clear air above and below, tick labels sit below the thumb
+     (and fade when the thumb is on them), and Charge is sized to
+     the screen it is on instead of stretching three small groups
+     across a tall phone. Short, regular and tall phones each get
+     their own honest sizes; space-between only shares out the
+     few pixels left over.
+     ================================================================ */
+  .specstrip{height:auto}
+  .specstrip .v{line-height:1.15}
+  .specstrip .k{line-height:1.35;margin-top:3px}
+  .ticks span{transition:opacity .12s ease}
+  .ticks span.covered{opacity:0}
+  @media (prefers-reduced-motion:reduce){.ticks span{transition:none}}
+  .sheet{transition:transform .2s cubic-bezier(.32,.72,.24,1)}
+  @media (prefers-reduced-motion:reduce){.sheet{transition:none}}
+  @media (prefers-reduced-motion:no-preference){.screen.on{animation:in .16s ease}}
+  nav button{transition:color .15s ease,background-color .15s ease,transform .12s ease}
+  nav button:active{transform:scale(.96)}
+  .target-preset,.choice,.chips button,.sort-chips button,.seg button{
+    transition:background-color .15s ease,color .15s ease,border-color .15s ease}
+  @media (prefers-reduced-motion:reduce){
+    nav button{transition:none} nav button:active{transform:none}
+  }
+  /* Tabs: air between the spec strip and the title, and around the
+     controls that used to sit on their neighbours. */
+  .scrub-row{margin-top:8px}
+  .scrub-row input[type=range]{margin:12px 0 8px}
+  .curve-card .legend{margin-top:12px}
+  #s-when .chart{margin-top:14px}
+  .chart-x{margin-top:8px;height:16px}
+  .lesson-slider input{margin:12px 0 6px}
+  .ctl-head{margin-top:22px}
+
+  @media (max-width:767px){
+    #appHeader{padding-top:calc(6px + env(safe-area-inset-top,0px))}
+    .top{min-height:38px;gap:6px}.iconbtn{width:38px;height:38px}
+    .where{font-size:10.5px;letter-spacing:.04em}
+    .carpick{height:64px;padding:4px 0 6px}
+    .carpick .name{font-size:25px}.carpick .trim{font-size:12.5px;margin-top:3px}
+    .specstrip{min-height:56px}
+    .specstrip div{padding:8px 6px 8px 0}
+    .specstrip div+div{padding-left:10px}
+    .specstrip .v{font-size:17px}
+    .specstrip .k{font-size:8.5px;letter-spacing:.05em}
+    .screen{padding-top:18px}
+    h1.screen-title{margin-top:2px}
+    #s-charge{overflow-y:auto;scrollbar-width:none}
+    #s-charge::-webkit-scrollbar{display:none}
+    #s-charge.on{padding-top:14px;padding-bottom:14px;gap:16px;justify-content:space-between}
+    #s-charge .charge-now,#s-charge .charge-target{height:auto}
+    .statusline{height:20px;font-size:11px}
+    .soc{height:52px;margin-top:2px}
+    .soc .pct{font-size:48px}.soc .pct small{font-size:25px}
+    #s-charge .slider-wrap{height:54px;margin-top:2px}
+    #s-charge input[type=range]{margin:15px 0 0}
+    #s-charge .detents i{top:20px}
+    #s-charge .ticks{height:15px;margin-top:12px;font-size:10.5px}
+    .target-label{height:18px;line-height:18px}
+    .target-cluster{height:56px;margin-top:6px}
+    .target-preset{height:46px}
+    .charge-target .slider-wrap{margin-top:4px}
+    #s-charge .answer{padding:12px 16px}
+    #s-charge .verdict{height:28px}
+    #s-charge .big3{height:50px;margin-top:5px}
+    #s-charge .big3 .v{font-size:25px}
+    #s-charge .big3 .k{margin-top:4px;line-height:1.3}
+    #s-charge .range-bar{margin-top:7px}
+    #s-charge .range-sub{height:19px;margin-top:4px;align-items:center}
+    #s-charge .glance{height:47px;margin-top:7px;padding-top:7px}
+    #s-charge .glance .k{line-height:1.3;margin-top:3px}
+    #s-charge .fine{height:27px;margin-top:5px;padding-top:5px}
+    #s-charge .alt{height:44px;margin-top:7px}
+  }
+  /* Tall phones: bigger type and controls, not bigger holes.
+     The tier is measured from the height actually available
+     (shell bars included), not the raw viewport. */
+  @media (max-width:767px){
+    body[data-fit="tall"] .carpick{height:68px}body[data-fit="tall"] .carpick .name{font-size:27px}
+    body[data-fit="tall"] .specstrip{min-height:60px}body[data-fit="tall"] .specstrip div{padding-top:10px;padding-bottom:10px}
+    body[data-fit="tall"] .specstrip .v{font-size:18px}
+    body[data-fit="tall"] #s-charge.on{padding-top:16px;padding-bottom:16px;gap:20px}
+    body[data-fit="tall"] .soc{height:58px}body[data-fit="tall"] .soc .pct{font-size:54px}body[data-fit="tall"] .soc .pct small{font-size:28px}
+    body[data-fit="tall"] #s-charge .slider-wrap{height:58px}
+    body[data-fit="tall"] #s-charge input[type=range]{margin-top:17px}
+    body[data-fit="tall"] #s-charge .detents i{top:22px}
+    body[data-fit="tall"] #s-charge .ticks{margin-top:13px}
+    body[data-fit="tall"] .target-cluster{height:60px}body[data-fit="tall"] .target-preset{height:50px}
+    body[data-fit="tall"] #s-charge .answer{padding:14px 18px}
+    body[data-fit="tall"] #s-charge .verdict{height:30px;font-size:16.5px}
+    body[data-fit="tall"] #s-charge .big3{height:54px;margin-top:6px}
+    body[data-fit="tall"] #s-charge .big3 .v{font-size:27px}
+    body[data-fit="tall"] #s-charge .range-bar{margin-top:8px}
+    body[data-fit="tall"] #s-charge .glance{height:50px;margin-top:8px;padding-top:8px}
+    body[data-fit="tall"] #s-charge .glance .v{font-size:21px}
+    body[data-fit="tall"] #s-charge .fine{height:29px;margin-top:6px}
+    body[data-fit="tall"] #s-charge .alt{height:48px;margin-top:8px}
+  }
+  /* Short phones: same clearances, quieter type. */
+  @media (max-width:767px){
+    body[data-fit="short"] #appHeader{padding-top:calc(4px + env(safe-area-inset-top,0px))}
+    body[data-fit="short"] .top{min-height:34px}body[data-fit="short"] .iconbtn{width:34px;height:34px}
+    body[data-fit="short"] .carpick{height:56px;padding:2px 0 4px}
+    body[data-fit="short"] .carpick .name{font-size:23px}body[data-fit="short"] .carpick .trim{font-size:12px}
+    body[data-fit="short"] .specstrip{min-height:50px}
+    body[data-fit="short"] .specstrip div{padding:6px 6px 6px 0}
+    body[data-fit="short"] .specstrip div+div{padding-left:9px}
+    body[data-fit="short"] .specstrip .v{font-size:15.5px}
+    body[data-fit="short"] .screen{padding-top:14px}
+    body[data-fit="short"] #s-charge.on{padding-top:8px;padding-bottom:8px;gap:10px}
+    body[data-fit="short"] .statusline{height:18px}
+    body[data-fit="short"] .soc{height:46px}body[data-fit="short"] .soc .pct{font-size:42px}body[data-fit="short"] .soc .pct small{font-size:22px}
+    body[data-fit="short"] #s-charge .slider-wrap{height:50px}
+    body[data-fit="short"] #s-charge input[type=range]{margin-top:14px}
+    body[data-fit="short"] #s-charge .detents i{top:19px}
+    body[data-fit="short"] #s-charge .ticks{height:14px;margin-top:10px}
+    body[data-fit="short"] .target-label{height:16px;line-height:16px}
+    body[data-fit="short"] .target-cluster{height:52px;margin-top:4px}
+    body[data-fit="short"] .target-preset{height:42px}
+    body[data-fit="short"] #s-charge .answer{padding:10px 14px}
+    body[data-fit="short"] #s-charge .verdict{height:26px}
+    body[data-fit="short"] #s-charge .big3{height:46px;margin-top:4px}
+    body[data-fit="short"] #s-charge .big3 .v{font-size:23px}
+    body[data-fit="short"] #s-charge .range-bar{margin-top:6px}
+    body[data-fit="short"] #s-charge .range-sub{height:18px;margin-top:3px}
+    body[data-fit="short"] #s-charge .glance{height:44px;margin-top:6px;padding-top:6px}
+    body[data-fit="short"] #s-charge .fine{height:25px;margin-top:4px;padding-top:4px}
+    body[data-fit="short"] #s-charge .alt{height:42px;margin-top:6px}
+  }
+
+  /* In a host shell, its tab bar plus ours can leave barely 600px.
+     Charge still fits whole: quieter type, same thumb clearances. */
+  @media (max-width:767px){
+    body[data-fit="tiny"] #appHeader{padding-top:calc(2px + env(safe-area-inset-top,0px))}
+    body[data-fit="tiny"] .top{min-height:32px}body[data-fit="tiny"] .iconbtn{width:32px;height:32px}
+    body[data-fit="tiny"] .helpbtn{width:32px;height:32px}
+    body[data-fit="tiny"] .carpick{height:50px;padding:1px 0 3px}
+    body[data-fit="tiny"] .carpick .name{font-size:21px}body[data-fit="tiny"] .carpick .trim{font-size:11.5px;margin-top:1px}
+    body[data-fit="tiny"] .carpick .brand{font-size:10px}
+    body[data-fit="tiny"] .specstrip{min-height:46px}
+    body[data-fit="tiny"] .specstrip div{padding:5px 6px 5px 0}
+    body[data-fit="tiny"] .specstrip div+div{padding-left:9px}
+    body[data-fit="tiny"] .specstrip .v{font-size:14.5px}
+    body[data-fit="tiny"] .screen{padding-top:12px}
+    body[data-fit="tiny"] #s-charge.on{padding-top:6px;padding-bottom:6px;gap:8px}
+    body[data-fit="tiny"] .statusline{height:16px;font-size:10.5px}
+    body[data-fit="tiny"] .soc{height:40px;margin-top:0}
+    body[data-fit="tiny"] .soc .pct{font-size:38px}body[data-fit="tiny"] .soc .pct small{font-size:20px}
+    body[data-fit="tiny"] #s-charge .slider-wrap{height:46px;margin-top:0}
+    body[data-fit="tiny"] #s-charge input[type=range]{margin-top:13px}
+    body[data-fit="tiny"] #s-charge .detents i{top:18px}
+    body[data-fit="tiny"] #s-charge .ticks{height:13px;margin-top:9px}
+    body[data-fit="tiny"] .target-label{height:14px;line-height:14px}
+    body[data-fit="tiny"] .target-cluster{height:48px;margin-top:3px}
+    body[data-fit="tiny"] .target-preset{height:38px}
+    body[data-fit="tiny"] .charge-target .slider-wrap{margin-top:2px}
+    body[data-fit="tiny"] #s-charge .answer{padding:8px 14px}
+    body[data-fit="tiny"] #s-charge .verdict{height:24px;font-size:14.5px}
+    body[data-fit="tiny"] #s-charge .big3{height:42px;margin-top:3px}
+    body[data-fit="tiny"] #s-charge .big3 .v{font-size:21.5px}
+    body[data-fit="tiny"] #s-charge .range-bar{margin-top:5px}
+    body[data-fit="tiny"] #s-charge .range-sub{height:17px;margin-top:2px;font-size:12.5px}
+    body[data-fit="tiny"] #s-charge .glance{height:40px;margin-top:5px;padding-top:5px}
+    body[data-fit="tiny"] #s-charge .glance .v{font-size:17.5px}
+    body[data-fit="tiny"] #s-charge .fine{height:23px;margin-top:4px;padding-top:4px;font-size:12px}
+    body[data-fit="tiny"] #s-charge .alt{height:38px;margin-top:5px;font-size:12.5px}
+  }
+  @media (max-width:380px){
+    .specstrip .v{font-size:14.5px}
+    .specstrip div+div{padding-left:7px}
+    #s-charge .big3 .v{font-size:21.5px}
+  }
+  /* Tablet and desktop get the same thumb clearance. */
+  @media (min-width:768px){
+    .specstrip{height:auto;min-height:64px}
+    .specstrip div{padding-top:10px;padding-bottom:10px}
+    #s-charge .slider-wrap{height:58px;margin-top:4px}
+    #s-charge input[type=range]{margin:17px 0 0}
+    #s-charge .detents i{top:22px}
+    #s-charge .ticks{height:15px;margin-top:13px}
+    .target-label{height:18px;line-height:18px}
+    .target-cluster{margin-top:8px}
+    .charge-target .slider-wrap{margin-top:6px}
+    .statusline{height:20px}
+  }
+
+  /* ---- Guided tour: a pulsing ?, one spotlight, one coach card ---- */
+  .helpbtn{position:relative;width:38px;height:38px;border-radius:50%;flex:none;
+    display:grid;place-items:center;background:var(--panel);border:1px solid var(--line);
+    color:var(--green);font-size:17px;font-weight:850;line-height:1;padding:0}
+  @media (prefers-reduced-motion:no-preference){
+    body:not(.tour-done) .helpbtn{animation:helpPulse 2.6s ease-out infinite}
+    @keyframes helpPulse{
+      0%{box-shadow:0 0 0 0 rgb(7 132 99 / .45)}
+      55%{box-shadow:0 0 0 9px rgb(7 132 99 / 0)}
+      100%{box-shadow:0 0 0 9px rgb(7 132 99 / 0)}
+    }
+  }
+  @media (max-width:767px){body[data-fit="short"] .helpbtn{width:34px;height:34px}}
+  .learn-home{position:relative}
+  .learn-home>.helpbtn{position:absolute;z-index:5;
+    top:calc(14px + env(safe-area-inset-top,0px));right:var(--pad-r)}
+  @media (min-width:768px){.learn-home>.helpbtn{top:24px;right:34px}}
+  .lesson-top .helpbtn{margin-left:2px}
+  .picker-head .helpbtn{margin-top:3px}
+  #tour{position:fixed;inset:0;z-index:120}
+  #tour[hidden]{display:none}
+  .tour-spot{position:absolute;border:2px solid var(--green2);border-radius:16px;
+    box-shadow:0 0 0 9999px rgb(4 10 7 / .74);pointer-events:none}
+  @media (prefers-reduced-motion:no-preference){
+    .tour-spot{transition:left .18s ease,top .18s ease,width .18s ease,height .18s ease}
+    .tour-coach{transition:left .18s ease,top .18s ease}
+  }
+  .tour-coach{position:absolute;width:min(324px,calc(100vw - 32px));
+    background:var(--panel);color:var(--ink);border:1px solid var(--line);
+    border-radius:18px;box-shadow:0 22px 60px rgb(0 0 0 / .38);padding:16px 18px 14px}
+  .tour-step{font-family:var(--mono);font-size:9.5px;font-weight:600;letter-spacing:.14em;
+    text-transform:uppercase;color:var(--green);margin:0 0 6px}
+  .tour-coach h2{margin:0;font-size:19px;line-height:1.15;letter-spacing:-.02em}
+  .tour-coach p.tour-text{margin:6px 0 0;color:var(--muted);font-size:13.5px;
+    font-weight:600;line-height:1.5}
+  .tour-dots{display:flex;gap:5px;margin:13px 0 0}
+  .tour-dots i{width:7px;height:7px;border-radius:99px;background:var(--panel2);
+    border:1px solid var(--line)}
+  .tour-dots i.on{width:20px;background:var(--green2);border-color:var(--green2)}
+  .tour-actions{display:flex;align-items:center;gap:8px;margin-top:12px}
+  .tour-skip{min-height:42px;padding:0 6px;color:var(--muted);font-size:13px;font-weight:800;margin-right:auto}
+  .tour-back{min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:12px;
+    background:var(--panel);font-size:13.5px;font-weight:800}
+  .tour-next{min-height:42px;padding:0 18px;border-radius:12px;background:var(--green);
+    color:#fff;font-size:13.5px;font-weight:850}
+  html[data-theme="dark"] .tour-next{color:#06130d;background:var(--green2)}
+  .tour-back[hidden]{display:none}
+  #tourPrompt{position:fixed;z-index:70;left:50%;transform:translateX(-50%);
+    bottom:calc(var(--tabbar) + 10px);display:flex;align-items:center;gap:10px;
+    width:max-content;max-width:calc(100vw - 24px);padding:8px 8px 8px 16px;
+    background:var(--ink);color:var(--panel);border-radius:999px;
+    box-shadow:0 16px 42px rgb(0 0 0 / .3);font-size:13.5px;font-weight:750}
+  #tourPrompt[hidden]{display:none}
+  #tourPrompt b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #tourPromptStart{min-height:38px;padding:0 16px;border-radius:999px;
+    background:var(--green2);color:#06130d;font-weight:850;flex:none}
+  #tourPromptSkip{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;
+    color:var(--panel);opacity:.75;flex:none;font-size:15px}
+  @media (min-width:768px){
+    #tourPrompt{left:auto;right:24px;transform:none;bottom:calc(24px + var(--safe-b))}
+  }
+  @media (prefers-reduced-motion:no-preference){
+    #tourPrompt{animation:promptIn .2s ease}
+    @keyframes promptIn{from{opacity:0}to{opacity:1}}
+  }
 </style>
 </head>
 <body data-screen="charge">
@@ -1968,6 +2223,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
         Home · <span id="clock">—</span>
       </span>
+      <button class="helpbtn" data-tour-help aria-label="Show me around this screen">?</button>
       <button class="iconbtn" data-theme-btn aria-label="Switch light or dark mode"></button>
       <button class="iconbtn" data-settings aria-label="Charging settings">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg>
@@ -1997,7 +2253,7 @@
     </div>
     <div class="slider-wrap">
       <input type="range" id="socStart" min="0" max="100" step="1" value="30" aria-label="Battery now, percent">
-      <div class="ticks"><span style="left:0">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span></div>
+      <div class="ticks" id="startTicks" aria-hidden="true"><span data-tick="0" style="left:0">0</span><span data-tick="25" style="left:25%">25</span><span data-tick="50" style="left:50%">50</span><span data-tick="75" style="left:75%">75</span><span data-tick="100" style="left:100%">100</span></div>
     </div>
 
     </div>
@@ -2018,7 +2274,7 @@
     <div class="slider-wrap">
       <div class="detents" id="detents" aria-hidden="true"><i data-d="80" style="left:calc(80% - 9px)"></i><i data-d="90" style="left:calc(90% - 12px)"></i><i data-d="100" style="left:calc(100% - 15px)"></i></div>
       <input type="range" id="socTarget" min="0" max="100" step="1" value="80" aria-label="Charge target, percent. Snaps to 80, 90 and 100.">
-      <div class="ticks"><span style="left:0">0</span><span style="left:50%">50</span><span style="left:80%">80</span><span style="left:90%">90</span><span style="left:100%">100</span></div>
+      <div class="ticks" id="targetTicks" aria-hidden="true"><span data-tick="0" style="left:0">0</span><span data-tick="50" style="left:50%">50</span><span data-tick="80" style="left:80%">80</span><span data-tick="90" style="left:90%">90</span><span data-tick="100" style="left:100%">100</span></div>
     </div>
 
     </div>
@@ -2291,6 +2547,7 @@
   <div class="grab"></div>
   <div class="picker-head">
     <div><p id="pickerStep">Step 1 of 5</p><h2 id="pickerTitle">Choose a vehicle</h2></div>
+    <button class="helpbtn" data-tour-help aria-label="Show me around this screen">?</button>
     <button class="picker-close" id="pickerClose" aria-label="Close vehicle picker">
       <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
     </button>
@@ -2476,6 +2733,26 @@
     <div>
       <input class="search" id="planSearch" type="search" placeholder="Search — PG&amp;E, Duke, Michigan…" aria-label="Search utility plans" style="margin-top:12px">
       <div id="planList"></div>
+    </div>
+  </div>
+</div>
+
+<div id="tourPrompt" role="status" hidden>
+  <b>New here? 30-second tour</b>
+  <button id="tourPromptStart" type="button">Start</button>
+  <button id="tourPromptSkip" type="button" aria-label="Skip the tour">✕</button>
+</div>
+<div id="tour" hidden>
+  <div class="tour-spot" id="tourSpot" aria-hidden="true"></div>
+  <div class="tour-coach" id="tourCoach" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-describedby="tourText">
+    <p class="tour-step" id="tourStep"></p>
+    <h2 id="tourTitle"></h2>
+    <p class="tour-text" id="tourText"></p>
+    <div class="tour-dots" id="tourDots" aria-hidden="true"></div>
+    <div class="tour-actions">
+      <button class="tour-skip" id="tourSkip" type="button">Skip</button>
+      <button class="tour-back" id="tourBack" type="button">Back</button>
+      <button class="tour-next" id="tourNext" type="button">Next</button>
     </div>
   </div>
 </div>
@@ -3348,6 +3625,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return '<div><div class="v">'+x[0]+'</div><div class="k">'+x[1]+'</div></div>'}).join("");
   }
 
+  var renderQueued=false;
+  function queueRender(){
+    /* A drag can fire several inputs a frame; paint once, on the frame. */
+    if(renderQueued)return;
+    renderQueued=true;
+    requestAnimationFrame(function(){renderQueued=false;render();});
+  }
   function render(){
     var now=planNow(),car=st.car,from=+$("socStart").value,temp=+$("temp").value;
     /* The target can never sit below the battery: raising the battery
@@ -3390,6 +3674,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       b.disabled=+b.dataset.t<=from;
       b.classList.toggle("on",+b.dataset.t===to&&!b.disabled);});
     $("tMinus").disabled=to<=from; $("tPlus").disabled=to>=100;
+    /* A tick label under the thumb is noise, not information: the
+       big number above already says it, so the label steps aside. */
+    [[$("startTicks"),from],[$("targetTicks"),to]].forEach(function(x){
+      x[0].querySelectorAll("[data-tick]").forEach(function(t){
+        t.classList.toggle("covered",Math.abs(+t.dataset.tick-x[1])<=4);});
+    });
 
     /* Everyday numbers at the price in effect right now, EPA
        consumption at the wall: what a mile costs, how fast miles
@@ -3998,7 +4288,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function renderLearnHome(){
     var done=LESSONS.filter(function(_,i){return learnDone[i+1]}).length;
-    $("learnApp").innerHTML='<div class="learn-home">'+
+    $("learnApp").innerHTML='<div class="learn-home">'+TOUR_HELP+
       '<div class="learn-home-head"><div><p class="learn-kicker">EV basics · 8 scenes</p>'+
       '<h1>Charging,<br>without jargon.</h1><p>Touch each scene. Keep the idea.</p></div>'+
       '<div class="learn-progress" style="--done:'+done+'" aria-label="'+done+' of 8 lessons complete"><b>'+done+'/8</b></div></div>'+
@@ -4449,7 +4739,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("learnApp").innerHTML='<div class="lesson">'+
       '<div class="lesson-top"><button class="lesson-back" id="lessonHome" aria-label="All lessons">'+
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>Lessons</button>'+
-      lessonDots(n)+'</div>'+
+      lessonDots(n)+TOUR_HELP+'</div>'+
       '<div class="lesson-copy"><p class="learn-kicker">Lesson '+n+' of 8</p><h1>'+l.title+'</h1><p>'+l.sub+'</p></div>'+
       view.scene+
       (view.controls?'<div class="lesson-controls">'+view.controls+'</div>':"")+
@@ -4502,7 +4792,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("scrim").addEventListener("click",function(){navCloseTop()});
   document.addEventListener("keydown",function(e){
     if(e.key!=="Escape")return;
-    if(!$("filterPanel").hidden)navBack(); else navCloseTop();
+    if(tourState)endTour(false);
+    else if(!$("filterPanel").hidden)navBack(); else navCloseTop();
   });
 
   var brands=[];CARS.forEach(function(c){if(brands.indexOf(c.make)<0)brands.push(c.make)});
@@ -5470,7 +5761,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     lastDetent=d===undefined?null:d;
     if(d!==undefined)this.value=d;
     if(+this.value<+$("socStart").value)this.value=$("socStart").value;
-    render();
+    queueRender();
   });
   $("socTarget").addEventListener("change",function(){
     var v=+this.value,d=[80,90,100].filter(function(x){return Math.abs(x-v)<=2})[0];
@@ -5601,7 +5892,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     customChanged();
   });
   ["socStart","temp","annualMiles","customMpg","backupSoc","gasPrice"].forEach(function(id){
-    $(id).addEventListener("input",render);
+    $(id).addEventListener("input",queueRender);
   });
 
   /* ---- In-app navigation ----
@@ -5622,6 +5913,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      replaceState turns that first entry into root Charge: the setup
      stays in the hash for reloads, but Back is never trapped by it. */
   var NAV_TABS=["charge","curves","when","compare","learn","home"];
+  var TOUR_IDS=NAV_TABS.concat(["picker"]);
   var NAV_SHEETS={cars:"sheet-cars",rivals:"sheet-rivals",settings:"sheet-settings",
     chargers:"sheet-chargers",plans:"sheet-plans"};
   var navCurrent=null,navStack=[],navReady=false,navApplying=false,
@@ -5699,6 +5991,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var tab=NAV_TABS.indexOf(x.tab)>=0?x.tab:"charge";
     return {ev:1,n:navInt(x.n,0),tab:tab,
       lesson:tab==="learn"?Math.round(navNum(x.lesson,0,0,8)):0,
+      tour:TOUR_IDS.indexOf(x.tour)>=0?x.tour:"",
       scroll:navNum(x.scroll,0,0,1000000),layers:layers};
   }
   function navLayerOf(state,type){
@@ -5764,6 +6057,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     var el=navScrollEl(state.tab); if(el)el.scrollTop=state.scroll||0;
     navApplying=false;
+    /* The tour is a history entry like any other view, so Android
+       Back and desktop Back close it before touching the tab under it. */
+    if(state.tour)openTour(state.tour); else closeTourUI();
   }
   function navSnapshot(){
     var state=navClone(navCurrent),el=navScrollEl(state.tab);
@@ -6002,6 +6298,225 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   }
 
+  /* Charge fits the height it is actually given. A shell tab bar or
+     a browser toolbar can take 80px the viewport media queries never
+     see, so measure the usable height and pick the tier from that. */
+  function fitCharge(){
+    if(window.innerWidth>=768){delete document.body.dataset.fit;return;}
+    var nav=document.querySelector("nav");
+    var usable=window.innerHeight-(nav?nav.offsetHeight:0);
+    var tier=usable<=680?"tiny":usable<=730?"short":usable<=802?"regular":"tall";
+    document.body.dataset.fit=tier;
+    /* Whatever the viewport claims, the screen itself knows: if
+       Charge still overflows, step down until it fits whole. */
+    var sc=$("s-charge");
+    while(tier!=="tiny"&&sc&&sc.classList.contains("on")&&
+          sc.scrollHeight>sc.clientHeight+2){
+      tier={tall:"regular",regular:"short",short:"tiny"}[tier];
+      document.body.dataset.fit=tier;
+    }
+  }
+  fitCharge();
+  window.addEventListener("resize",fitCharge);
+  window.addEventListener("orientationchange",fitCharge);
+  window.addEventListener("load",fitCharge);
+  /* A host shell can publish its bottom-bar inset after this script
+     runs, with no resize event. Re-measure once it has had a chance,
+     then keep a slow watch for toolbars coming and going. */
+  [0,150,400,1000].forEach(function(ms){setTimeout(fitCharge,ms)});
+  setInterval(fitCharge,1500);
+
+  /* ---- Guided tour ----
+     One pulsing ? on every screen. A tour dims the app, cuts a
+     spotlight around one real element at a time, and puts a short
+     coach card beside it — never over it. The spotlight re-reads the
+     element's position on scroll and resize, so it tracks the phone
+     tab bar, the desktop sidebar and the picker sheet alike. */
+  var TOUR_HELP='<button class="helpbtn" data-tour-help aria-label="Show me around this screen">?</button>';
+  var tourState=null,tourFlags={};
+  try{tourFlags=JSON.parse(localStorage.getItem("ev-charging-tour")||"{}")||{}}catch(e){}
+  if(tourFlags.done)document.body.classList.add("tour-done");
+  function saveTourFlags(){
+    try{localStorage.setItem("ev-charging-tour",JSON.stringify(tourFlags))}catch(e){}
+    document.body.classList.toggle("tour-done",!!tourFlags.done);
+  }
+  function tourSteps(id){
+    if(id==="charge")return [
+      ["#openCars","Your car","Tap here to change car. Every number in the app follows it."],
+      [".charge-now .slider-wrap","Battery now","Drag to set the charge you have right now."],
+      [".charge-target","Charge to","80% for daily driving, 100% for trips. The slider snaps to both."],
+      [".charge-result .answer","The answer","Range, cost and time for this charge, priced minute by minute. The cheapest start sits at the bottom."],
+      ["nav","The rest of the app","Curves for road trips, When for the clock, then Compare, Learn and your Home system."]];
+    if(id==="curves")return [
+      ["#curveSvg","Speed over the battery","The green line is your car on a DC fast charger. It eases off as the battery fills."],
+      ["#curveChips","Context","Tap a chip to show or hide the comparison car and the charger classes."],
+      ["#curveScrubRow","Scrub it","Drag to read the charging speed at any percent."],
+      ["#curveKpis","The short version","Peak, the knee where it bends, speed at 80%, and the 10 to 80 time."]];
+    if(id==="when")return [
+      ["#chart","Every start hour","Tap an hour. Green is cheapest, amber is the expensive start."],
+      [".when-answer","That start","What the charge costs from there, and when it is done."],
+      ["#windows","Your plan today","The peak and off-peak windows of the utility plan you picked."],
+      ["#whenMapBtn","Utility map","Every plan in the app on one map. Tap a dot to switch."]];
+    if(id==="compare")return [
+      [".vs-cars","Two cars","Tap either car to change it. Same charge, same plan, same charger."],
+      [".compare-disclose","The session","Change the charge, plan or charger behind these numbers."],
+      ["#vsBars .vsm","Bar by bar","Cost, speed and range, side by side. The check marks the winner."],
+      ["#rankPanel .rank-seg","The whole field","Rank every model like yours by cost, range or charging speed."]];
+    if(id==="learn")return learnLesson?[
+      [".lesson-copy","One idea","One scene, one idea, in plain words."],
+      [".lesson-controls,.scene-action","Touch it","Change the hose, drag the slider, pick the plug. The scene answers."],
+      [".lesson-foot","More, then Next","More has the engineering. Next keeps the story going."]]:[
+      [".lesson-tile","One idea per scene","Eight short scenes, each with one thing to touch. Start with the tank and hose."],
+      [".learn-progress","Progress sticks","Finished lessons stay checked on this device."],
+      [".learn-home .helpbtn","Help lives here","The question mark explains whatever screen you are on."]];
+    if(id==="home")return [
+      ["#homeVehicle","Your setup","Your car and the charger on your wall. Tap either row to change it."],
+      ["#v2hSeg","Vehicle to home","Tell it what you actually have. Backup hours only appear for a full V2H system."],
+      ["#flow .node","The chain","Grid to car, with the limit at each step."],
+      [$("backupSection").hidden?"#homeNote .home-note":"#backupSection",
+       $("backupSection").hidden?"Want backup?":"If the power goes out",
+       $("backupSection").hidden
+         ?"What a real vehicle-to-home system needs, before any backup hours are promised."
+         :"Drag the battery level. Hours of house, at three loads, with your reserve kept."]];
+    if(id==="picker")return [
+      ["#carSearch","Fastest: search","Type a model and hit enter. Done in seconds."],
+      ["#carList .quick-grid,#carList .pick-card,#carList .logo-grid","Quick picks and brands",
+       "Recents first, then logos. Tap a model to pick it; other years and trims are one tap deeper."],
+      ["#pickerNav","Your path","Type, brand, model, year, trim. Tap any step to go back up."],
+      ["#filterToggle","Filters and sort","Type, year, sort by range or cost per mile, and how much text the rows show."]];
+    return [];
+  }
+  function tourTarget(step){
+    var el=step&&document.querySelector(step[0]);
+    return el&&el.getBoundingClientRect().width>0?el:null;
+  }
+  function startTour(id){
+    if(!navReady||!navCurrent||navCurrent.tour||TOUR_IDS.indexOf(id)<0)return;
+    $("tourPrompt").hidden=true;
+    navSync();
+    var next=navClone(navCurrent); next.tour=id;
+    navPush(next);
+  }
+  function openTour(id){
+    var steps=tourSteps(id).filter(function(st){return !!tourTarget(st)});
+    if(!steps.length){closeTourUI();return;}
+    tourState={id:id,steps:steps,i:0};
+    $("tour").hidden=false;
+    showTourStep(0);
+  }
+  function closeTourUI(){
+    tourState=null;
+    $("tour").hidden=true;
+  }
+  function endTour(done){
+    if(!tourState)return;
+    tourFlags.prompted=true;
+    if(done)tourFlags.done=true;
+    saveTourFlags();
+    closeTourUI();   /* instant; the history move below just agrees */
+    if(navCurrent&&navCurrent.tour&&!navBack()){
+      navCurrent.tour=""; navWrite("replace",navCurrent);
+    }
+  }
+  function showTourStep(i){
+    if(!tourState)return;
+    tourState.i=Math.max(0,Math.min(tourState.steps.length-1,i));
+    var st=tourState.steps[tourState.i];
+    $("tourStep").textContent="Step "+(tourState.i+1)+" of "+tourState.steps.length;
+    $("tourTitle").textContent=st[1];
+    $("tourText").textContent=st[2];
+    $("tourDots").innerHTML=tourState.steps.map(function(_,n){
+      return '<i class="'+(n===tourState.i?"on":"")+'"></i>';}).join("");
+    $("tourBack").hidden=tourState.i===0;
+    $("tourNext").textContent=tourState.i===tourState.steps.length-1?"Done":"Next";
+    var el=tourTarget(st);
+    if(el&&!el.closest("nav"))el.scrollIntoView({block:"center",inline:"nearest"});
+    requestAnimationFrame(function(){
+      positionTour();
+      $("tourNext").focus({preventScroll:true});
+    });
+  }
+  function positionTour(){
+    if(!tourState)return;
+    var el=tourTarget(tourState.steps[tourState.i]);
+    if(!el)return;
+    var r=el.getBoundingClientRect(),pad=8,
+        vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
+    var x=Math.max(4,r.left-pad),y=Math.max(4,r.top-pad),
+        w=Math.min(vw-8,r.width+pad*2),h=Math.min(vh-8,r.height+pad*2);
+    if(x+w>vw-4)x=Math.max(4,vw-4-w);
+    if(y+h>vh-4)y=Math.max(4,vh-4-h);
+    var spot=$("tourSpot"),coach=$("tourCoach");
+    spot.style.left=x+"px"; spot.style.top=y+"px";
+    spot.style.width=w+"px"; spot.style.height=h+"px";
+    var cw=coach.offsetWidth,ch=coach.offsetHeight,gap=14,edge=16;
+    var spaces={below:vh-(y+h),above:y,right:vw-(x+w),left:x};
+    var side=["below","above","right","left"].filter(function(k){
+      return spaces[k]>=(k==="below"||k==="above"?ch:cw)+gap+8;})[0]||
+      Object.keys(spaces).sort(function(a,b){return spaces[b]-spaces[a]})[0];
+    var cx,cy;
+    if(side==="below"||side==="above"){
+      cx=Math.max(edge,Math.min(vw-cw-edge,x+w/2-cw/2));
+      cy=side==="below"?y+h+gap:y-gap-ch;
+    }else{
+      cy=Math.max(edge,Math.min(vh-ch-edge,y+h/2-ch/2));
+      cx=side==="right"?x+w+gap:x-gap-cw;
+    }
+    coach.style.left=Math.max(8,Math.min(vw-cw-8,cx))+"px";
+    coach.style.top=Math.max(8,Math.min(vh-ch-8,cy))+"px";
+  }
+  var tourRaf=false;
+  function tourTrack(){
+    if(!tourState||tourRaf)return;
+    tourRaf=true;
+    requestAnimationFrame(function(){tourRaf=false;positionTour();});
+  }
+  window.addEventListener("resize",tourTrack);
+  document.addEventListener("scroll",tourTrack,true);
+  $("tourNext").addEventListener("click",function(){
+    if(!tourState)return;
+    if(tourState.i>=tourState.steps.length-1)endTour(true);
+    else showTourStep(tourState.i+1);
+  });
+  $("tourBack").addEventListener("click",function(){
+    if(tourState)showTourStep(tourState.i-1);
+  });
+  $("tourSkip").addEventListener("click",function(){endTour(false)});
+  $("tour").addEventListener("keydown",function(e){
+    if(!tourState)return;
+    if(e.key==="ArrowRight"){$("tourNext").click();return;}
+    if(e.key==="ArrowLeft"&&tourState.i>0){showTourStep(tourState.i-1);return;}
+    if(e.key!=="Tab")return;
+    var btns=Array.from($("tourCoach").querySelectorAll("button"))
+      .filter(function(b){return !b.hidden});
+    var first=btns[0],last=btns[btns.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
+  document.addEventListener("click",function(e){
+    if(!e.target.closest||!e.target.closest("[data-tour-help]"))return;
+    if(!navCurrent)return;
+    startTour(navLayerOf(navCurrent,"cars")?"picker":navCurrent.tab);
+  });
+  $("tourPromptStart").addEventListener("click",function(){
+    tourFlags.prompted=true; saveTourFlags();
+    $("tourPrompt").hidden=true;
+    startTour("charge");
+  });
+  $("tourPromptSkip").addEventListener("click",function(){
+    tourFlags.prompted=true; saveTourFlags();
+    $("tourPrompt").hidden=true;
+  });
+  function tourPromptInit(){
+    if(document.documentElement.dataset.hatchView==="widget")return;
+    if(tourFlags.prompted||tourFlags.done||!navCurrent)return;
+    if(navCurrent.tab!=="charge"||navCurrent.layers.length||navCurrent.tour)return;
+    setTimeout(function(){
+      if(!tourState&&navCurrent&&navCurrent.tab==="charge"&&!navCurrent.layers.length)
+        $("tourPrompt").hidden=false;
+    },1400);
+  }
+
   /* Install as an app: Chrome hands us the prompt when the page is
      installable; iPhone has no prompt, so Settings shows the two taps. */
   var installPrompt=null;
@@ -6179,6 +6694,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   rivalList();
   setTheme("light");
   navInit();   /* after the setup hash above, so it becomes the root entry */
+  tourPromptInit();
   setInterval(render,60000);
 })();
 </script>
