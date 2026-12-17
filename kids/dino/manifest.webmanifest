@@ -1,0 +1,32 @@
+{
+  "id": "/kids/dino/",
+  "name": "Last Raptor Standing",
+  "short_name": "Raptor",
+  "description": "Grow from a small raptor into the biggest dinosaur.",
+  "start_url": "/kids/dino/",
+  "scope": "/kids/dino/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#1b1714",
+  "theme_color": "#1b1714",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
