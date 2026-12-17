@@ -125,13 +125,17 @@
   input[type=range].thin{height:7px}
   input[type=range].thin::-webkit-slider-thumb{width:25px;height:25px}
   input[type=range].thin::-moz-range-thumb{width:21px;height:21px}
-  .ticks{position:relative;height:16px;color:var(--faint);font-size:11.5px;font-weight:700}
+  .ticks{position:relative;height:16px;margin-top:5px;color:var(--faint);font-size:11.5px;font-weight:700}
   .ticks span{position:absolute;transform:translateX(-50%)}
   .ticks span:first-child{transform:none}.ticks span:last-child{transform:translateX(-100%)}
-  .detents{position:absolute;left:0;right:0;top:6px;height:20px;pointer-events:none}
-  .detents i{position:absolute;width:3px;height:20px;border-radius:2px;background:var(--bg);box-shadow:0 0 0 1px var(--faint);transform:translateX(-50%)}
-  .detents i.hit{background:var(--yellow);box-shadow:0 0 0 1.5px var(--ink)}
-  .detents i.off{opacity:.25}
+  /* Detents as ghost circles on the track, echoing the round thumb:
+     a faint hollow ring at 80/90/100 that opens into a green halo
+     around the thumb when it snaps in. No tick lines. */
+  .detents{position:absolute;left:0;right:0;top:0;height:32px;pointer-events:none}
+  .detents i{position:absolute;top:16px;width:24px;height:24px;border-radius:50%;border:1.5px solid var(--faint);background:transparent;opacity:.75;transform:translate(-50%,-50%);transition:transform .18s ease,border-color .18s ease,opacity .18s ease}
+  .detents i.hit{border:2px solid var(--green2);opacity:1;transform:translate(-50%,-50%) scale(1.5)}
+  .detents i.off{opacity:.2}
+  @media (prefers-reduced-motion:reduce){.detents i{transition:none}}
   .target-head{display:flex;align-items:center;gap:10px}
   .target-head .label{margin:0;margin-right:auto}
   .target-val{font-size:23px;font-weight:800;letter-spacing:-.02em;min-width:60px;text-align:center}
@@ -274,7 +278,7 @@
     .statusline{font-size:12px}
     .soc{margin-top:3px}.soc .pct{font-size:44px}.soc .pct small{font-size:22px}
     .soc .mi{font-size:13px}
-    input[type=range]{margin:9px 0 4px}.detents{top:4px}.ticks{height:13px;font-size:11px}
+    input[type=range]{margin:9px 0 4px}.detents i{top:14px}.ticks{height:13px;font-size:11px}
     .step{width:32px;height:32px}.target-val{font-size:20px}
     .presets{margin-top:4px}.presets button{min-height:38px;font-size:14px}
     .answer{padding:10px 14px 9px}.verdict{font-size:14.5px}.verdict .bolt{width:26px;height:26px}
@@ -312,45 +316,101 @@
   .sortrow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
   .clearbtn{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:0 18px;font-weight:800;font-size:13.5px;color:var(--muted);min-height:50px}
 
-  /* Picker hierarchy: segment, then one header per model year, then
-     trim rows. A bar per trim, one fixed scale for the whole database. */
-  .grouphead{position:sticky;top:0;z-index:3;background:var(--bg);margin:0;padding:13px 2px 7px;border-bottom:1px solid var(--line)}
-  .grouphead .cnt{margin-left:auto;color:var(--faint);font-size:11.5px;letter-spacing:0;text-transform:none;white-space:nowrap}
-  .grouphead .segic{width:30px;height:17px;color:var(--muted)}
-  .mg-head{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;padding:14px 2px 6px;min-height:48px}
-  .mg-head .segic{align-self:center;width:28px;height:16px;color:var(--muted)}
-  .mg-title{font-size:17.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;min-width:0}
-  .mg-title .yr{color:var(--muted);font-weight:700}
-  .mg-meta{margin-left:auto;color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap}
-  .mg-meta b{color:var(--ink);font-weight:800}
-  .mg-head .chev,.var-toggle .chev{align-self:center;display:grid;place-items:center;color:var(--faint);flex:none;transition:transform .18s ease}
+  /* Picker, visual first: a logo grid, then segment, model year,
+     trim. Names and numbers carry it; specs sit behind the info tap.
+     One fixed bar scale for the whole database. */
+  .bmark.lg{width:66px;height:44px}
+  .bmark.lg.wide{width:84px}
+  .bmark.lg.xwide{width:94px}
+  #pickerNav{display:flex;align-items:center;gap:12px;min-height:52px;margin-bottom:6px}
+  #pickerNav[hidden]{display:none}
+  .pick-back{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);flex:none}
+  .pick-brand{display:flex;align-items:center;gap:13px;min-width:0}
+  .pick-brand b{font-size:24px;font-weight:800;letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:14px 0 4px}
+  .quick button{justify-content:center;min-height:44px;padding:8px 10px;white-space:nowrap}
+  .brandgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 0 10px}
+  @media (min-width:520px){.brandgrid{grid-template-columns:repeat(4,1fr)}}
+  .brandtile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:110px;padding:16px 6px 12px;background:var(--panel);border:1px solid var(--line);border-radius:18px}
+  .brandtile .tile-logo{height:44px;display:grid;place-items:center}
+  .brandtile span:last-child{font-size:12.5px;font-weight:700;color:var(--muted);line-height:1.15;text-align:center}
+  .brandtile.cur{border-color:var(--green2);box-shadow:inset 0 0 0 1px var(--green2)}
+  .brandtile.cur span:last-child{color:var(--ink)}
+  .grouphead{position:sticky;top:0;z-index:3;background:var(--bg);margin:0;padding:16px 2px 6px}
+  .grouphead .segic{width:34px;height:19px;color:var(--muted)}
+  .mgroup{border-bottom:1px solid var(--line)}
+  .mg-head{display:block;width:100%;text-align:left;padding:16px 2px 14px;min-height:56px}
+  .mg-top{display:flex;align-items:center;gap:10px}
+  .mg-head .segic{width:30px;height:17px;color:var(--muted);flex:none}
+  .mg-title{flex:1;font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.15;min-width:0}
+  .mg-title .yr{color:var(--faint);font-weight:700;font-size:14px;letter-spacing:0;margin-right:2px}
+  .mg-max{font-size:17px;font-weight:800;white-space:nowrap}
+  .mg-max small,.opt.car .r small{display:inline;color:var(--faint);font-size:11.5px;font-weight:700}
+  .mg-under{display:flex;align-items:center;gap:12px;margin-top:11px}
+  .spanbar{position:relative;flex:1;height:7px;border-radius:99px;background:var(--track);overflow:hidden}
+  .spanbar b{position:absolute;top:0;left:0;height:100%;border-radius:99px;background:var(--green2);opacity:.28}
+  .spanbar i{position:absolute;top:0;height:100%;min-width:9px;border-radius:99px;background:var(--green2)}
+  .trimchip{flex:none;font-size:11.5px;font-weight:800;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px;white-space:nowrap}
+  .mg-head .chev,.var-toggle .chev{display:grid;place-items:center;color:var(--faint);flex:none;transition:transform .18s ease}
   .mg-head.open .chev,.var-toggle.open .chev{transform:rotate(180deg)}
   @media (prefers-reduced-motion:reduce){.mg-head .chev,.var-toggle .chev{transition:none}}
-  .mgroup.closed .mg-head{padding:11px 2px;border-bottom:1px solid var(--line)}
-  .mg-shared{margin:0 2px 5px;color:var(--muted);font-size:12.5px;font-weight:600}
-  .mg-rows{padding:2px 0 14px 14px}
-  .opt.car{display:block;padding:10px 10px 11px;min-height:0}
-  .opt-main{display:flex;align-items:baseline;gap:12px}
-  .opt.car .t{flex:1;min-width:0}
-  .opt.car .r{font-size:15.5px}
-  .opt.car .d,.var-row .d{display:block;margin-top:3px;line-height:1.45}
-  .opt.car .d{font-size:12px}
-  .opt.car .d b,.var-row .d b{color:var(--ink);font-weight:800}
-  .opt.car .d .best,.var-row .d .best{color:var(--green)}
+  .mgroup:not(.closed) .mg-head{padding-bottom:6px}
+  .mg-rows{padding:2px 0 14px}
+  .trim-line{display:flex;align-items:flex-start}
+  .trim-line .opt.car{flex:1;min-width:0}
+  .opt.car{display:block;padding:13px 4px 13px 10px;min-height:64px;border-top:0;border-radius:14px}
+  .opt-main{display:flex;align-items:center;gap:9px}
+  .opt.car .t{flex:1;min-width:0;font-size:16.5px;letter-spacing:-.01em}
+  .opt.car .r{font-size:16.5px}
+  .delta{flex:none;font-size:11.5px;font-weight:800;color:var(--muted);background:var(--panel2);border-radius:999px;padding:3px 9px;white-space:nowrap}
+  .specchip{flex:none;font-size:11px;font-weight:800;color:var(--amber);border:1px solid var(--amber);border-radius:999px;padding:2px 8px;white-space:nowrap}
   .sel{color:var(--green)}
-  .rangebar{display:block;height:7px;border-radius:99px;background:var(--track);margin-top:9px;overflow:hidden}
+  .info-btn{flex:none;width:44px;height:52px;display:grid;place-items:center;color:var(--faint);border-radius:12px}
+  .info-btn[aria-expanded="true"]{color:var(--green)}
+  .trim-info{margin:0 10px 10px;color:var(--muted);font-size:12.5px;font-weight:600;line-height:1.5}
+  .rangebar{display:block;height:7px;border-radius:99px;background:var(--track);margin-top:10px;overflow:hidden}
   .rangebar i{display:block;height:100%;border-radius:99px;background:var(--green2)}
   .rangebar.kwh i{background:var(--blue)}
   .rangebar.dc i{background:var(--amber)}
-  .var-toggle{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:8px 10px 10px;min-height:40px;color:var(--green);font-size:12.5px;font-weight:700;line-height:1.4}
+  .var-toggle{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:6px 10px 10px;min-height:44px;color:var(--green);font-size:12.5px;font-weight:700}
   .var-toggle>span:first-child{flex:1;min-width:0}
   .var-list{margin:0 0 8px 14px}
-  .var-row{display:block;width:100%;text-align:left;padding:9px 10px;border-top:1px dashed var(--line);border-radius:10px;min-height:44px}
-  .var-row .t{flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.3}
-  .var-row .r{margin-left:auto;font-weight:800;white-space:nowrap;font-size:13.5px}
-  .var-row .d{color:var(--muted);font-size:11.5px;font-weight:600}
+  .var-row{display:block;width:100%;text-align:left;padding:11px 10px;border-top:1px dashed var(--line);border-radius:10px;min-height:48px}
+  .var-row .t{flex:1;min-width:0;font-size:14px;font-weight:700;line-height:1.3}
+  .var-row .r{margin-left:auto;font-weight:800;white-space:nowrap;font-size:14px}
   .var-row.on{background:var(--panel)}
-  @media (max-width:380px){.mg-title{font-size:16.5px}.mg-rows{padding-left:10px}}
+  @media (max-width:380px){.mg-title{font-size:18.5px}.brandtile{min-height:102px}.bmark.lg{width:58px}.bmark.lg.wide{width:74px}.bmark.lg.xwide{width:84px}}
+
+  /* One in-house silhouette set, same jelly-bean language for every
+     body style, so a model is recognisable without a photo. */
+  .chiclet{width:74px;height:44px;border-radius:13px;background:var(--panel2);display:grid;place-items:center;color:var(--ink);flex:none}
+  .chiclet svg{width:66px;height:28px}
+  .chiclet .glass{fill:var(--panel2)}
+  .barline{display:flex;align-items:center;gap:12px;margin-top:10px}
+  .barline .rangebar{flex:1;margin-top:0}
+  .cpm{flex:none;font-size:11.5px;font-weight:800;color:var(--muted);white-space:nowrap;min-width:52px;text-align:right}
+  .tree-seg{margin-top:14px}
+  .tree-seg-head{display:flex;align-items:center;gap:10px;width:100%;text-align:left;background:var(--panel2);border-radius:14px;padding:8px 14px;min-height:52px}
+  .tree-seg-head .segic{width:36px;height:20px;color:var(--muted)}
+  .tree-seg-head b{flex:1;font-size:14px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .tree-seg-head .chev,.tree-model-head .chev{display:grid;place-items:center;color:var(--faint);flex:none;transition:transform .18s ease}
+  .tree-seg-head.open .chev,.tree-model-head.open .chev{transform:rotate(180deg)}
+  @media (prefers-reduced-motion:reduce){.tree-seg-head .chev,.tree-model-head .chev{transition:none}}
+  .tree-models{margin:4px 0 6px 12px;padding-left:14px;border-left:1.5px solid var(--line)}
+  .tree-model{border-bottom:1px solid var(--line)}
+  .tree-model:last-child{border-bottom:0}
+  .tree-model-head{display:block;width:100%;text-align:left;padding:13px 2px 13px 0;min-height:68px}
+  .tree-model-head .mg-title{font-size:19px}
+  .tree-model-head .yrs{display:block;color:var(--faint);font-size:11.5px;font-weight:700;margin-top:2px}
+  .tree-years{margin:0 0 8px 10px;padding-left:12px;border-left:1.5px solid var(--line)}
+  .tree-years .mgroup{border-bottom:0}
+  .tree-years .mg-head{padding:11px 2px 9px 0;min-height:48px}
+  .tree-years .mg-title{font-size:15.5px;color:var(--muted)}
+  .glance{display:grid;grid-template-columns:repeat(3,1fr);margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+  .glance>div+div{border-left:1px solid var(--line);padding-left:14px}
+  .glance .v{font-size:20px;font-weight:800;letter-spacing:-.025em;line-height:1.1;white-space:nowrap}
+  .glance .v small{font-size:11px;color:var(--muted);font-weight:700;letter-spacing:0}
+  .glance .k{color:var(--faint);font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;margin-top:2px;white-space:nowrap}
 
   /* Compare: the two cars in one compact strip, then bars */
   .vs-cars{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:18px;margin-top:12px;overflow:hidden}
@@ -551,7 +611,7 @@
       <button class="step" id="tPlus" aria-label="Target up one percent">+</button>
     </div>
     <div class="slider-wrap">
-      <div class="detents" id="detents"><i data-d="80" style="left:80%"></i><i data-d="90" style="left:90%"></i><i data-d="100" style="left:100%"></i></div>
+      <div class="detents" id="detents" aria-hidden="true"><i data-d="80" style="left:calc(80% - 9px)"></i><i data-d="90" style="left:calc(90% - 12px)"></i><i data-d="100" style="left:calc(100% - 15px)"></i></div>
       <input type="range" id="socTarget" min="0" max="100" step="1" value="80" aria-label="Charge target, percent. Snaps to 80, 90 and 100.">
       <div class="ticks"><span style="left:0">0</span><span style="left:50%">50</span><span style="left:80%">80</span><span style="left:90%">90</span><span style="left:100%">100</span></div>
     </div>
@@ -570,6 +630,7 @@
         <div><div class="v" id="aCost">—</div><div class="k">Cost now</div></div>
         <div><div class="v" id="aTime">—</div><div class="k">Charge time</div></div>
       </div>
+      <div class="glance" id="aGlance"></div>
       <div class="fine" id="aFine"></div>
     </div>
     <div class="alt" id="altBox"></div>
@@ -758,8 +819,8 @@
 <div class="sheet" id="sheet-cars" role="dialog" aria-label="Choose a vehicle">
   <div class="grab"></div>
   <h2 id="pickerTitle">Choose a vehicle</h2>
-  <p class="sub" id="pickerSub"></p>
-  <input class="search" id="carSearch" type="search" placeholder="Search — R1S, Ioniq, truck…" aria-label="Search vehicles">
+  <div id="pickerNav" hidden></div>
+  <input class="search" id="carSearch" type="search" placeholder="Search" aria-label="Search vehicles" style="margin-top:10px">
   <button class="disclose" id="filterToggle" data-disclose="filterPanel" aria-expanded="false" aria-controls="filterPanel">
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span class="sum" id="filterSummary">All brands</span><span class="chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
   </button>
@@ -787,8 +848,6 @@
       </select>
       <button class="clearbtn" id="clearFilters">Clear</button>
     </div>
-    <p class="mini-label">Quick picks</p>
-    <div class="quick" id="quickPicks" style="margin-top:0"></div>
   </div>
   <div id="carList"></div>
 </div>
@@ -1228,6 +1287,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function segIcon(id){
     return '<svg class="segic" viewBox="0 0 32 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+SEG[id].path+'"/><circle cx="7" cy="13" r="2.4"/><circle cx="21.2" cy="13" r="2.4"/></g></svg>';
+  }
+  /* Uniform silhouettes: one drawn set, no mixed photos. Body, glass
+     and wheels in the same treatment for all seven body styles. */
+  var SIL={
+    suv:["M8 30V16C8 10 11 6 18 5h42c8 0 14 3 18 9l9 4c3 1 4 5 3 12z","M14 15V11c0-2 2-3 5-3h12v7zM35 8h13v7H35zM52 8h7c5 0 9 2 12 7H52z"],
+    truck:["M5 30V18c0-2 2-3 5-3h23l3-7c1-3 3-4 7-4h14c5 0 9 3 12 8l2 3h15c3 0 5 3 5 15z","M40 15l2-6c0-1 1-2 3-2h6v8zM55 7h3c4 0 7 3 9 8H55z"],
+    sedan:["M5 30c-1-6 2-9 10-11l13-2C34 10 42 7 52 7c10 0 16 4 22 9l12 3c4 1 6 5 5 11z","M34 16C38 11 43 9 48 9v7zM52 9c7 0 12 3 16 7H52z"],
+    hatch:["M10 30C8 19 12 8 23 6h29c9 0 15 4 20 10l12 3c4 1 6 5 5 11z","M17 16c1-5 4-7 9-7h7v7zM37 9h12v7H37zM53 9c6 0 10 3 13 7H53z"],
+    wagon:["M6 30V16c0-5 3-8 9-9h43c8 0 13 3 18 8l12 3c3 1 4 5 3 12z","M12 15v-3c0-2 1-2 4-2h13v5zM33 10h13v5H33zM50 10h7c6 0 10 2 13 5H50z"],
+    van:["M7 30V10c0-4 3-6 8-6h50c8 0 14 4 18 10l5 4c2 2 3 6 2 12z","M13 15V9c0-1 1-2 3-2h13v8zM33 7h14v8H33zM51 7h13c6 0 10 3 13 8H51z"],
+    sports:["M4 30c1-6 6-9 16-11C30 12 40 9 50 10c10 1 16 4 22 7l16 3c3 1 5 5 4 10z","M31 17c6-4 11-5 16-5v5zM51 12c6 1 10 3 14 5H51z"]
+  };
+  function chiclet(seg){
+    var a=SIL[seg]||SIL.sedan;
+    function wheel(x){return '<circle class="glass" cx="'+x+'" cy="31" r="8"/><circle cx="'+x+'" cy="31" r="6.2" fill="currentColor"/><circle class="glass" cx="'+x+'" cy="31" r="2.4"/>'}
+    return '<span class="chiclet" aria-hidden="true"><svg viewBox="0 0 96 40"><path d="'+a[0]+'" fill="currentColor"/><path class="glass" d="'+a[1]+'"/>'+wheel(23)+wheel(73)+'</svg></span>';
   }
   /* Paired bars: [label, a, b, aText, bText, better] — better 1 higher,
      -1 lower, 0 neither. Scaled to the larger of the two. */
@@ -1684,6 +1759,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       b.classList.toggle("on",+b.dataset.t===to&&!b.disabled);});
     $("tMinus").disabled=to<=from; $("tPlus").disabled=to>=100;
 
+    /* Everyday numbers at the price in effect right now, EPA
+       consumption at the wall: what a mile costs, how fast miles
+       arrive on this charger, what 100 miles costs. */
+    var rateNow=per.cents/100,cpm=car.combE/100*rateNow;
+    $("aGlance").innerHTML=
+      '<div title="'+esc(per.label+" · "+cents(rateNow)+"/kWh · EPA consumption")+'"><div class="v">'+cents(cpm)+'<small> /mi</small></div><div class="k">Per mile now</div></div>'+
+      '<div><div class="v">'+Math.round(homePower(car)/(car.combE/100))+'<small> mi/hr</small></div><div class="k">Charging speed</div></div>'+
+      '<div><div class="v">'+money(cpm*100)+'</div><div class="k">100 miles</div></div>';
     var v=$("verdict");
     if(!needed){
       v.className="verdict";
@@ -1702,10 +1785,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<span class="g"><b style="color:inherit">+'+Math.round(miles)+" mi</b> at "+temp+"°F</span>"+
         "<span><b>"+s.wall.toFixed(1)+" kWh</b> from wall</span>"+
         "<span><b>"+s.batt.toFixed(1)+" kWh</b> into battery</span>"+
-        "<span>"+fmtKW(s.power)+" kW"+(s.peakShare>.01?" · "+Math.round(s.peakShare*100)+"% at peak":"")+"</span>";
-      $("altBox").style.display="";
-      $("altBox").innerHTML=go
-        ? "<span>Cheapest start in the next 24 hours is <b>now</b> · "+cents(per.cents/100)+"/kWh.</span>"
+        (s.peakShare>.01?"<span><b>"+Math.round(s.peakShare*100)+"%</b> at peak</span>":"");
+      $("altBox").style.display=go?"none":"";
+      $("altBox").innerHTML=go?""
         : "<span>Wait until <b>"+fmtTime(best.at)+"</b> "+dayNote(now,best.at)+" — <b>"+money(best.cost)+"</b>, done "+fmtTime(best.s.end)+" "+dayNote(now,best.s.end)+"</span>"+
           '<span class="save2">Save '+money(extra)+"</span>";
     }
@@ -1857,17 +1939,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var sa=sess(car),sb=sess(b),da=dct(car),db=dct(b);
     /* Content first: the six numbers people actually argue about, as bars.
        Green is the first car, blue the second, matching the dots above. */
+    function mph(c){return homePower(c)/(c.combE/100)}
     $("vsBars").innerHTML=pairedBars([
-      ["EPA range",car.range,b.range,car.range+" mi",b.range+" mi",1],
-      ["Battery",car.kwh,b.kwh,kwhTxt(car),kwhTxt(b),0],
-      ["DC peak",car.dc||0,b.dc||0,car.dc?car.dc+" kW":"—",b.dc?b.dc+" kW":"—",1],
-      ["Home "+from+"–"+to+"% · time",sa.hours,sb.hours,fmtDur(sa.hours),fmtDur(sb.hours),-1],
-      ["That session, now · cost",sa.cost,sb.cost,money(sa.cost),money(sb.cost),-1],
       ["Cost per mile · "+st.habit.toLowerCase(),
         car.combE/100*habitRate,b.combE/100*habitRate,
-        cents(car.combE/100*habitRate),cents(b.combE/100*habitRate),-1]
+        cents(car.combE/100*habitRate),cents(b.combE/100*habitRate),-1],
+      ["100 miles · "+st.habit.toLowerCase(),car.combE*habitRate,b.combE*habitRate,
+        money(car.combE*habitRate),money(b.combE*habitRate),-1],
+      ["Charging speed at home",mph(car),mph(b),
+        Math.round(mph(car))+" mi/hr",Math.round(mph(b))+" mi/hr",1],
+      ["EPA range",car.range,b.range,car.range+" mi",b.range+" mi",1],
+      ["Home "+from+"–"+to+"% · time",sa.hours,sb.hours,fmtDur(sa.hours),fmtDur(sb.hours),-1],
+      ["That session, now · cost",sa.cost,sb.cost,money(sa.cost),money(sb.cost),-1],
+      ["DC peak",car.dc||0,b.dc||0,car.dc?car.dc+" kW":"—",b.dc?b.dc+" kW":"—",1]
     ]);
     var rows=[
+      ["Battery",kwhTxt(car),kwhTxt(b),0,0,0],
       ["Range at "+temp+"°F",Math.round(car.range*f)+" mi",Math.round(b.range*f)+" mi",car.range,b.range,1],
       ["kWh / 100 mi",car.combE.toFixed(1),b.combE.toFixed(1),car.combE,b.combE,-1],
       ["DC 10–80%",da?fmtDur(da):"—",db?fmtDur(db):"—",da||9,db||9,-1],
@@ -1990,10 +2077,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     brands.map(function(b){return '<option>'+esc(b)+'</option>'}).join("");
   $("dbCount").textContent=CARS.length.toLocaleString("en-US");
 
-  var QUICK=[["Cadillac Optiq",2025,"Cadillac","Optiq AWD"],
-             ["Rivian R1S Max",2026,"Rivian","R1S Dual Max (22in)"],
+  var QUICK=[["Optiq",2025,"Cadillac","Optiq AWD"],
+             ["R1S Max",2026,"Rivian","R1S Dual Max (22in)"],
              ["R1S Standard",2026,"Rivian","R1S Dual Standard (22in)"],
-             ["Escalade IQ Premium",2026,"Cadillac","Escalade IQ Premium Luxury AWD"]];
+             ["Escalade IQ",2026,"Cadillac","Escalade IQ Premium Luxury AWD"]];
   /* One fixed bar scale per metric, from the whole database, so a bar
      means the same thing in every brand and every search. */
   var BAR_MAX={range:0,kwh:0,dc:0};
@@ -2153,79 +2240,125 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function blockBest(b,sort){
     return Math.max.apply(null,b.cars.map(function(c){return metricVal(c,sort)}));
   }
-  function diffLine(g,c,withTag){
-    var p=[];
-    if(g.max>g.min)p.push(c.range===g.max?'<b class="best">Longest range</b>':"<b>−"+(g.max-c.range)+" mi</b>");
-    if(withTag&&trimInfo(c).tag&&!(g.vary.ac&&/kW charger$/.test(trimInfo(c).tag)))p.push(esc(trimInfo(c).tag));
-    if(g.vary.drive&&trimLabel(c).indexOf(c.drive)<0)p.push(c.drive);
-    if(g.vary.kwh)p.push(kwhText(c));
-    if(g.vary.dc)p.push("DC "+(c.dc?c.dc+" kW":"—"));
-    if(g.vary.ac)p.push("AC "+c.ac+" kW");
-    if(g.vary.comb)p.push(combText(c));
+  /* Rows say name and number only. The full specs live behind the
+     info tap; the one callout that stays on the row is charging that
+     is meaningfully slower than the rest of the model year. */
+  function infoLine(c){
+    var p=[c.drive,kwhText(c)];
+    if(trimInfo(c).tag)p.push(trimInfo(c).tag);
+    p.push(c.dc?"DC "+c.dc+" kW":"no DC fast charging","AC "+c.ac+" kW",combText(c));
     return p.join(" · ");
+  }
+  function slowChips(g,c){
+    var h="",mains=g.blocks.map(function(x){return x.cars[0]});
+    if(c.ac<Math.max.apply(null,mains.map(function(x){return x.ac})))
+      h+='<span class="specchip" title="Slower home charging than the other trims">AC '+c.ac+'</span>';
+    var dcMax=Math.max.apply(null,mains.map(function(x){return x.dc||0}));
+    if(dcMax&&(!c.dc||c.dc<dcMax*.7))
+      h+='<span class="specchip" title="Slower DC fast charging than the other trims">DC '+(c.dc||"—")+'</span>';
+    return h;
+  }
+  function metricText(c){
+    var m=PICK.metric[0];
+    if(m==="kwh")return (c.kwh%1?c.kwh.toFixed(1):c.kwh)+'<small> kWh</small>';
+    if(m==="dc")return c.dc?c.dc+'<small> kW</small>':"—";
+    return c.range+'<small> mi</small>';
+  }
+  function deltaChip(g,c){
+    var v=metricVal(c,PICK.sort),d=(g.mMax||0)-v;
+    if(!v||d<=0)return "";
+    return '<span class="delta" aria-hidden="true">−'+(PICK.metric[0]==="kwh"?d.toFixed(1).replace(/\.0$/,""):Math.round(d))+'</span>';
+  }
+  function rowLabel(g,c){
+    var t=trimLabel(c);
+    if(g.vary.drive&&t.indexOf(c.drive)<0&&t.indexOf(driveNorm(c))<0)t+=" "+c.drive;
+    return t;
   }
   function variantName(b,c,short){
     var main=b.cars[0],same=coreKey(c)===coreKey(main),t=trimInfo(c).tag;
     if(!same)return short?trimLabel(c):trimLabel(c)+(t?" · "+t:"");
     return t||(trimInfo(main).tag?"standard configuration":"other EPA configuration");
   }
-  var PICK={groups:[],metric:["range","EPA range","mi"],showBrand:false,showSeg:false};
+  var PICK={groups:[],metric:["range","EPA range","mi"],sort:"brand",showBrand:false,showSeg:false};
+  var INFO_IC='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><circle cx="12" cy="8" r=".6" fill="currentColor"/></svg>';
   var PICK_CHEV='<span class="chev" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>';
   function carAria(c){
     return esc(c.year+" "+c.make+" "+c.model+", "+SEG[segmentOf(c)].label+", "+c.range+" miles EPA");
   }
   function trimHTML(g,b){
     var c=b.cars[0],vars=b.cars.slice(1),metric=PICK.metric;
-    var v=metric[0]==="dc"?(c.dc||0):c[metric[0]],diff=diffLine(g,c,true);
-    var h='<div class="trim"><button class="opt car'+(c===st[st.pickFor]?" on":"")+'" data-i="'+c.i+'" aria-label="'+carAria(c)+'">'+
-      '<span class="opt-main"><span class="t">'+esc(trimLabel(c))+
+    var v=metric[0]==="dc"?(c.dc||0):c[metric[0]];
+    var h='<div class="trim"><div class="trim-line"><button class="opt car'+(c===st[st.pickFor]?" on":"")+'" data-i="'+c.i+'" aria-label="'+carAria(c)+'">'+
+      '<span class="opt-main"><span class="t">'+esc(rowLabel(g,c))+
       (c===st[st.pickFor]?' <span class="sel" aria-hidden="true">✓</span>':"")+'</span>'+
-      '<span class="r">'+c.range+' mi</span></span>'+
-      (diff?'<span class="d">'+diff+'</span>':"")+
-      '<span class="rangebar '+metric[0]+'" aria-hidden="true"><i style="width:'+
-      (v>0?Math.max(1.5,v/BAR_MAX[metric[0]]*100):0).toFixed(1)+'%"></i></span></button>';
+      slowChips(g,c)+deltaChip(g,c)+
+      '<span class="r">'+metricText(c)+'</span></span>'+
+      '<span class="barline"><span class="rangebar '+metric[0]+'" aria-hidden="true"><i style="width:'+
+      (v>0?Math.max(1.5,v/BAR_MAX[metric[0]]*100):0).toFixed(1)+'%"></i></span>'+
+      '<span class="cpm" title="Per mile at the price in effect now, EPA consumption">'+cents(c.combE/100*(PICK.rate||0))+'/mi</span></span></button>'+
+      '<button class="info-btn" data-info aria-expanded="false" aria-label="Specs, '+esc(rowLabel(g,c))+'">'+INFO_IC+'</button></div>'+
+      '<p class="trim-info" hidden>'+esc(infoLine(c))+'</p>';
     if(vars.length){
-      var shorts=uniq(vars.map(function(x){return variantName(b,x,true)}));
       var sum=vars.length===1?variantName(b,vars[0])+" · "+vars[0].range+" mi":
-        vars.length+" options · "+shorts.slice(0,3).join(", ")+(shorts.length>3?", …":"");
+        vars.length+" options";
       var openVars=vars.indexOf(st[st.pickFor])>=0;
       h+='<button class="var-toggle'+(openVars?" open":"")+'" data-vars aria-expanded="'+openVars+'">'+
         '<span>+ '+esc(sum)+'</span>'+PICK_CHEV+'</button>'+
         '<div class="var-list"'+(openVars?"":" hidden")+'>'+vars.map(function(x){
-          var d=diffLine(g,x,false);
           return '<button class="var-row'+(x===st[st.pickFor]?" on":"")+'" data-i="'+x.i+'" aria-label="'+carAria(x)+'">'+
             '<span class="opt-main"><span class="t">'+esc(variantName(b,x))+
             (x===st[st.pickFor]?' <span class="sel" aria-hidden="true">✓</span>':"")+'</span>'+
-            '<span class="r">'+x.range+' mi</span></span>'+
-            (d?'<span class="d">'+d+'</span>':"")+'</button>';
+            '<span class="r">'+x.range+' mi</span></span></button>';
         }).join("")+'</div>';
     }
     return h+'</div>';
+  }
+  function spanBar(min,max){
+    return '<span class="spanbar" aria-hidden="true"><b style="width:'+(max/BAR_MAX.range*100).toFixed(1)+'%"></b><i style="left:'+
+      (min/BAR_MAX.range*100).toFixed(1)+'%;width:'+Math.max(0,(max-min)/BAR_MAX.range*100).toFixed(1)+'%"></i></span>';
+  }
+  var SEG_PLURAL={suv:"SUVs",truck:"Trucks",sedan:"Sedans",hatch:"Hatchbacks",wagon:"Wagons",van:"Vans",sports:"Sports"};
+  function treeHTML(){
+    return PICK.tree.map(function(sg,si){
+      var h='<div class="tree-seg"><button class="tree-seg-head'+(sg.open?" open":"")+'" data-seg-node="'+si+'" aria-expanded="'+!!sg.open+'">'+
+        segIcon(sg.seg)+'<b>'+SEG_PLURAL[sg.seg]+'</b>'+
+        '<span class="trimchip">'+sg.models.length+(sg.models.length===1?" model":" models")+'</span>'+PICK_CHEV+'</button>';
+      if(sg.open)h+='<div class="tree-models">'+sg.models.map(function(m,mi){
+        var yrs=m.years.map(function(g){return g.year});
+        var yrTxt=yrs.length>1?Math.min.apply(null,yrs)+"–"+Math.max.apply(null,yrs):yrs[0];
+        var x='<div class="tree-model"><button class="tree-model-head'+(m.open?" open":"")+'" data-model-node="'+si+'.'+mi+'" aria-expanded="'+!!m.open+'" aria-label="'+
+          esc(m.name+", up to "+m.max+" miles")+'">'+
+          '<span class="mg-top">'+chiclet(m.seg)+
+          '<span class="mg-title">'+esc(m.name)+'<span class="yrs">'+yrTxt+'</span></span>'+
+          '<span class="mg-max">'+m.max+'<small> mi</small></span>'+PICK_CHEV+'</span>';
+        if(!m.open)x+='<span class="mg-under">'+spanBar(m.min,m.max)+'</span>';
+        x+='</button>';
+        if(m.open)x+='<div class="tree-years">'+m.years.map(function(g){return groupHTML(g)}).join("")+'</div>';
+        return x+'</div>';
+      }).join("")+'</div>';
+      return h+'</div>';
+    }).join("");
   }
   function groupHTML(g){
     var span=g.min===g.max?g.max+" mi":g.min+"–"+g.max+" mi";
     var h='<div class="mgroup'+(g.open?"":" closed")+'">'+
       '<button class="mg-head'+(g.open?" open":"")+'" data-group="'+g.idx+'" aria-expanded="'+!!g.open+'" aria-label="'+
       esc(g.year+" "+g.make+" "+g.name+", "+span+", "+g.blocks.length+(g.blocks.length===1?" trim":" trims"))+'">'+
-      (PICK.showSeg?segIcon(g.seg):"")+
-      '<span class="mg-title"><span class="yr">'+g.year+'</span> '+(PICK.showBrand?esc(g.make)+" ":"")+esc(g.name)+'</span>'+
-      '<span class="mg-meta"><b>'+span+'</b> · '+g.blocks.length+(g.blocks.length===1?" trim":" trims")+'</span>'+
-      PICK_CHEV+'</button>';
-    if(g.open){
-      if(g.shared.length)h+='<p class="mg-shared">'+esc(g.shared.join(" · "))+'</p>';
-      h+='<div class="mg-rows">'+g.blocks.map(function(b){return trimHTML(g,b)}).join("")+'</div>';
+      '<span class="mg-top">'+(g.treeYear?"":chiclet(g.seg))+
+      (g.treeYear?'<span class="mg-title">'+g.year+'</span>'
+        :'<span class="mg-title"><span class="yr">'+g.year+'</span> '+(PICK.showBrand?esc(g.make)+" ":"")+esc(g.name)+'</span>')+
+      '<span class="mg-max">'+g.max+'<small> mi</small></span>'+PICK_CHEV+'</span>';
+    if(!g.open){
+      /* The span itself, on the same fixed scale as every trim bar. */
+      h+='<span class="mg-under">'+spanBar(g.min,g.max)+
+        '<span class="trimchip">'+g.blocks.length+(g.blocks.length===1?" trim":" trims")+'</span></span>';
     }
+    h+='</button>';
+    if(g.open)h+='<div class="mg-rows">'+g.blocks.map(function(b){return trimHTML(g,b)}).join("")+'</div>';
     return h+'</div>';
   }
   function renderPicker(){
     $("pickerTitle").textContent=st.pickFor==="carB"?"Compare against":"Choose a vehicle";
-    $("quickPicks").innerHTML=QUICK.map(function(q,i){return '<button data-q="'+i+'">'+brandMark(q[2],"xs")+q[0]+'</button>'}).join("");
-    document.querySelectorAll("#quickPicks button").forEach(function(b){
-      b.addEventListener("click",function(){
-        var q=QUICK[+b.dataset.q],c=findCar(q[1],q[2],q[3]);
-        if(c){st[st.pickFor]=c;closeSheets();render();}
-      });
-    });
     $("segChips").innerHTML='<button data-seg="" class="'+(st.seg?"":"on")+'">All types</button>'+
       SEGMENTS.map(function(s){
         return '<button data-seg="'+s[0]+'" class="'+(st.seg===s[0]?"on":"")+'">'+segIcon(s[0])+s[2]+'</button>';
@@ -2236,6 +2369,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     var q=$("carSearch").value.trim().toLowerCase(),brand=$("brandSel").value,
         year=$("yearSel").value,sort=$("sortSel").value;
+    /* A brand replaces the title with its own mark and a way back;
+       the filter row speaks only when a filter is actually on. */
+    $("pickerTitle").hidden=!!brand;
+    var nav=$("pickerNav"); nav.hidden=!brand;
+    if(brand)nav.innerHTML='<button class="pick-back" data-back aria-label="All brands">'+
+      '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg></button>'+
+      '<span class="pick-brand">'+brandMark(brand)+'<b>'+esc(brand)+'</b></span>';
+    var active=[];
+    if(year)active.push(year);
+    if(st.seg)active.push(SEG[st.seg].short);
+    if(sort!=="brand")active.push(SORT_LABEL[sort].replace(/^ · /,""));
+    $("filterSummary").textContent=active.length?active.join(" · "):"Filters";
+    /* Nothing searched or filtered: brands as marks, not a car list. */
+    if(!q&&!brand&&!year&&!st.seg&&sort==="brand"){
+      PICK.groups=[];
+      $("carList").innerHTML=
+        '<div class="quick">'+QUICK.map(function(x,i){
+          return '<button data-q="'+i+'">'+brandMark(x[2],"xs")+esc(x[0])+'</button>'}).join("")+'</div>'+
+        '<div class="brandgrid">'+brands.map(function(b){
+          return '<button class="brandtile'+(st[st.pickFor]&&st[st.pickFor].make===b?" cur":"")+'" data-brand="'+esc(b)+'" aria-label="'+esc(b)+'">'+
+            '<span class="tile-logo">'+brandMark(b,"lg")+'</span><span>'+esc(b)+'</span></button>';
+        }).join("")+'</div>';
+      return;
+    }
     var list=CARS.filter(function(c){
       return (!brand||c.make===brand)&&(!year||c.year===+year)&&(!st.seg||segmentOf(c)===st.seg)&&
         (!q||(c.year+" "+c.make+" "+c.model+" "+modelNameOf(c)+" "+SEG[segmentOf(c)].label+" "+SEG[segmentOf(c)].short).toLowerCase().indexOf(q)>=0);
@@ -2247,6 +2404,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var groups=modelGroups(list);
     groups.forEach(function(g){
       g.bestVal=Math.max.apply(null,g.blocks.map(function(b){return blockBest(b,sort)}));
+      g.mMax=Math.max.apply(null,g.blocks.map(function(b){return metricVal(b.cars[0],sort)}));
       g.blocks.sort(function(a,b){
         if(sort==="name")return trimLabel(a.cars[0]).localeCompare(trimLabel(b.cars[0]));
         return metricVal(b.cars[0],sort)-metricVal(a.cars[0],sort)||
@@ -2278,31 +2436,80 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       g.open=!!q||g.year===newest[g.make+"|"+g.seg+"|"+g.name]||
         g.cars.indexOf(st[st.pickFor])>=0;
     });
-    PICK={groups:groups,metric:metric,showBrand:sort!=="brand"&&!brand,showSeg:sort!=="brand"};
-    $("pickerSub").textContent=list.length.toLocaleString("en-US")+" configurations · "+metric[1]+
-      " bars, 0–"+Math.round(BAR_MAX[metric[0]])+" "+metric[2];
-    $("filterSummary").textContent=(brand||"All brands")+" · "+(year||"2022–2026")+" · "+
-      (st.seg?SEG[st.seg].short:"All types")+SORT_LABEL[sort];
+    PICK={groups:groups,metric:metric,sort:sort,showBrand:sort!=="brand"&&!brand,showSeg:sort!=="brand",
+      rate:periodAt(st.plan,planNow()).cents/100,tree:null};
+    /* A brand is a tree: segment, model, year, trims, expanding in
+       place. Models start closed (the selected car\'s model open) so
+       the whole brand fits a glance; search is the shortcut past it. */
+    if(brand&&!q&&sort==="brand"){
+      var tree=[];
+      groups.forEach(function(g){
+        g.treeYear=true;
+        var sg=tree.filter(function(x){return x.seg===g.seg})[0];
+        if(!sg){sg={seg:g.seg,open:true,models:[]};tree.push(sg);}
+        var m=sg.models.filter(function(x){return x.name===g.name})[0];
+        if(!m){m={name:g.name,seg:g.seg,years:[],open:false};sg.models.push(m);}
+        m.years.push(g);
+      });
+      tree.forEach(function(sg){sg.models.forEach(function(m){
+        m.min=Math.min.apply(null,m.years.map(function(g){return g.min}));
+        m.max=Math.max.apply(null,m.years.map(function(g){return g.max}));
+        m.years.forEach(function(g,i){
+          g.open=i===0||g.cars.indexOf(st[st.pickFor])>=0;
+          if(g.cars.indexOf(st[st.pickFor])>=0)m.open=true;
+        });
+      })});
+      PICK.tree=tree;
+      $("carList").innerHTML=tree.length?treeHTML():'<p class="note">No matches.</p>';
+      return;
+    }
 
     var html="";
     if(sort==="brand"){
-      var counts={};
-      list.forEach(function(c){var k=c.make+"|"+segmentOf(c);counts[k]=(counts[k]||0)+1});
       var last="";
       groups.forEach(function(g){
         var k=g.make+"|"+g.seg;
         if(k!==last){
           last=k;
           html+='<p class="grouphead">'+(brand?"":brandMark(g.make,"sm"))+segIcon(g.seg)+
-            '<span>'+esc(brand?SEG[g.seg].label:g.make+" · "+SEG[g.seg].label)+'</span>'+
-            '<span class="cnt">'+counts[k]+(counts[k]===1?" car":" cars")+'</span></p>';
+            '<span>'+esc(brand?SEG[g.seg].short:g.make+" · "+SEG[g.seg].short)+'</span></p>';
         }
         html+=groupHTML(g);
       });
     }else html=groups.map(function(g){return groupHTML(g)}).join("");
-    $("carList").innerHTML=html||'<p class="note">Nothing matches. Clear the filters, or try a brand or a type like truck.</p>';
+    $("carList").innerHTML=html||'<p class="note">No matches.</p>';
   }
+  $("pickerNav").addEventListener("click",function(e){
+    if(e.target.closest("[data-back]")){
+      $("brandSel").value="";$("carSearch").value="";renderPicker();$("carList").scrollTop=0;
+    }
+  });
   $("carList").addEventListener("click",function(e){
+    var tile=e.target.closest("[data-brand]");
+    if(tile){$("brandSel").value=tile.dataset.brand;renderPicker();$("carList").scrollTop=0;return;}
+    var quick=e.target.closest("[data-q]");
+    if(quick){
+      var x=QUICK[+quick.dataset.q],c=findCar(x[1],x[2],x[3]);
+      if(c){st[st.pickFor]=c;closeSheets();render();}
+      return;
+    }
+    var info=e.target.closest("[data-info]");
+    if(info){
+      var line=info.closest(".trim").querySelector(".trim-info"),open=line.hidden;
+      line.hidden=!open; info.setAttribute("aria-expanded",open?"true":"false");
+      return;
+    }
+    var segNode=e.target.closest("[data-seg-node]"),modelNode=e.target.closest("[data-model-node]");
+    if(segNode||modelNode){
+      var top=$("carList").scrollTop;
+      if(segNode)PICK.tree[+segNode.dataset.segNode].open=!PICK.tree[+segNode.dataset.segNode].open;
+      else{
+        var a=modelNode.dataset.modelNode.split("."),m=PICK.tree[+a[0]].models[+a[1]];
+        m.open=!m.open;
+      }
+      $("carList").innerHTML=treeHTML();$("carList").scrollTop=top;
+      return;
+    }
     var head=e.target.closest("[data-group]");
     if(head){
       var g=PICK.groups[+head.dataset.group]; if(!g)return;
@@ -2332,6 +2539,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
   function openPicker(which){
     st.pickFor=which;
+    /* Always start at the brand marks, not wherever the last visit ended. */
+    $("carSearch").value="";$("brandSel").value="";$("yearSel").value="";
+    $("sortSel").value="brand";st.seg="";
     setDisclose($("filterToggle"),false);   /* cars first, filters on tap */
     renderPicker();openSheet("sheet-cars");$("carList").scrollTop=0;
   }
