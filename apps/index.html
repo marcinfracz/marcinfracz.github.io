@@ -205,7 +205,7 @@ dialog.qrd::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-we
       <div class="grid">
         <div class="cw">
         <a class="card" href="../ev-charging/">
-          <div class="thumb ev" style="background-image:url(ev.jpg)" role="img" aria-label="The EV Charging app on a phone: battery now 30 percent, charge to 80 percent, cost and charge time"></div>
+          <div class="thumb ev" style="background-image:url(ev.jpg)" role="img" aria-label="The EV Charging app on a laptop and on a phone: battery now 30 percent, charge to 80 percent, cost and charge time"><video muted loop playsinline preload="none" poster="ev.jpg" data-src="ev-clip.mp4" aria-hidden="true"></video></div>
           <div class="info">
             <span class="meta">App 1 &middot; Home EV charging</span>
             <h2>EV Charging</h2>
@@ -257,6 +257,41 @@ dialog.qrd::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-we
 </script>
 <script>
 (function(){ var el=document.getElementById('clock'); function t(){ try{ el.textContent=new Date().toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}); }catch(e){} } t(); setInterval(t,30000); })();
+</script>
+<script>
+/* preview clips: a card shows its still and plays its clip only while hovered with a mouse or focused from the keyboard; on touch, the first tap plays it and the second opens it; one clip at a time; reduced motion keeps the still */
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('a.card')).filter(function(c){ return c.querySelector('.thumb video[data-src]'); });
+  var still=matchMedia('(prefers-reduced-motion: reduce)');
+  var active=null, downType='', wasActive=false;
+  function vid(c){ return c.querySelector('.thumb video'); }
+  function stop(c){ var v=vid(c); v.classList.remove('on'); if(v.src){ v.pause(); try{ v.currentTime=0; }catch(e){} } if(active===c) active=null; }
+  function start(c){
+    if(still.matches) return;
+    if(active&&active!==c) stop(active);
+    var v=vid(c); active=c;
+    if(!v.src){ v.src=v.getAttribute('data-src'); v.addEventListener('playing',function(){ if(active===c) v.classList.add('on'); }); }
+    else if(!v.paused) { v.classList.add('on'); }
+    var p=v.play(); if(p&&p.catch) p.catch(function(){});
+    if(v.readyState>2) v.classList.add('on');
+  }
+  cards.forEach(function(c){
+    c.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') start(c); });
+    c.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse'&&active===c) stop(c); });
+    c.addEventListener('pointerdown',function(e){ downType=e.pointerType; wasActive=(active===c); });
+    c.addEventListener('focusin',function(){ var k=false; try{ k=c.matches(':focus-visible'); }catch(e){} if(k) start(c); });
+    c.addEventListener('focusout',function(){ if(active===c&&downType!=='touch'&&downType!=='pen') stop(c); });
+    c.addEventListener('click',function(e){
+      var t=downType; downType='';
+      if((t==='touch'||t==='pen')&&!still.matches&&!wasActive){ e.preventDefault(); start(c); }
+    });
+  });
+  /* a tap outside the playing card stops it */
+  document.addEventListener('pointerdown',function(e){ if(active&&!active.contains(e.target)&&e.pointerType!=='mouse') stop(active); },true);
+  /* a clip that scrolls off the screen stops */
+  if('IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(!x.isIntersecting&&active===x.target) stop(x.target); }); }); cards.forEach(function(c){ io.observe(c); }); }
+  if(still.addEventListener) still.addEventListener('change',function(){ if(still.matches&&active) stop(active); });
+})();
 </script>
 <script>
 /* move the window by its title bar (laptop and tablet only), kept inside the screen; same feel as the home page */
