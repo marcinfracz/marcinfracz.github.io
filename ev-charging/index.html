@@ -312,19 +312,45 @@
   .sortrow{display:grid;grid-template-columns:1fr auto;gap:8px;margin-top:12px}
   .clearbtn{border:1px solid var(--line);background:var(--panel);border-radius:14px;padding:0 18px;font-weight:800;font-size:13.5px;color:var(--muted);min-height:50px}
 
-  /* Picker rows: a bar per car, one fixed scale for the whole database */
-  .opt.car{display:block;padding:11px 10px 12px;min-height:0}
-  .opt-main{display:flex;align-items:flex-start;gap:12px}
-  .opt-text{flex:1;min-width:0}
-  .opt.car .t{display:block}
-  .opt.car .d{display:block;font-size:12px}
+  /* Picker hierarchy: segment, then one header per model year, then
+     trim rows. A bar per trim, one fixed scale for the whole database. */
+  .grouphead{position:sticky;top:0;z-index:3;background:var(--bg);margin:0;padding:13px 2px 7px;border-bottom:1px solid var(--line)}
+  .grouphead .cnt{margin-left:auto;color:var(--faint);font-size:11.5px;letter-spacing:0;text-transform:none;white-space:nowrap}
+  .grouphead .segic{width:30px;height:17px;color:var(--muted)}
+  .mg-head{display:flex;align-items:baseline;gap:8px;width:100%;text-align:left;padding:14px 2px 6px;min-height:48px}
+  .mg-head .segic{align-self:center;width:28px;height:16px;color:var(--muted)}
+  .mg-title{font-size:17.5px;font-weight:800;letter-spacing:-.02em;line-height:1.2;min-width:0}
+  .mg-title .yr{color:var(--muted);font-weight:700}
+  .mg-meta{margin-left:auto;color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap}
+  .mg-meta b{color:var(--ink);font-weight:800}
+  .mg-head .chev,.var-toggle .chev{align-self:center;display:grid;place-items:center;color:var(--faint);flex:none;transition:transform .18s ease}
+  .mg-head.open .chev,.var-toggle.open .chev{transform:rotate(180deg)}
+  @media (prefers-reduced-motion:reduce){.mg-head .chev,.var-toggle .chev{transition:none}}
+  .mgroup.closed .mg-head{padding:11px 2px;border-bottom:1px solid var(--line)}
+  .mg-shared{margin:0 2px 5px;color:var(--muted);font-size:12.5px;font-weight:600}
+  .mg-rows{padding:2px 0 14px 14px}
+  .opt.car{display:block;padding:10px 10px 11px;min-height:0}
+  .opt-main{display:flex;align-items:baseline;gap:12px}
+  .opt.car .t{flex:1;min-width:0}
+  .opt.car .r{font-size:15.5px}
+  .opt.car .d,.var-row .d{display:block;margin-top:3px;line-height:1.45}
+  .opt.car .d{font-size:12px}
+  .opt.car .d b,.var-row .d b{color:var(--ink);font-weight:800}
+  .opt.car .d .best,.var-row .d .best{color:var(--green)}
+  .sel{color:var(--green)}
   .rangebar{display:block;height:7px;border-radius:99px;background:var(--track);margin-top:9px;overflow:hidden}
   .rangebar i{display:block;height:100%;border-radius:99px;background:var(--green2)}
   .rangebar.kwh i{background:var(--blue)}
   .rangebar.dc i{background:var(--amber)}
-  .grouphead{position:sticky;top:0;z-index:3;background:var(--bg);margin:0;padding:13px 2px 7px;border-bottom:1px solid var(--line)}
-  .grouphead .cnt{margin-left:auto;color:var(--faint);font-size:11.5px;letter-spacing:0;text-transform:none;white-space:nowrap}
-  .grouphead .segic{width:30px;height:17px;color:var(--muted)}
+  .var-toggle{display:flex;align-items:center;gap:6px;width:100%;text-align:left;padding:8px 10px 10px;min-height:40px;color:var(--green);font-size:12.5px;font-weight:700;line-height:1.4}
+  .var-toggle>span:first-child{flex:1;min-width:0}
+  .var-list{margin:0 0 8px 14px}
+  .var-row{display:block;width:100%;text-align:left;padding:9px 10px;border-top:1px dashed var(--line);border-radius:10px;min-height:44px}
+  .var-row .t{flex:1;min-width:0;font-size:13.5px;font-weight:700;line-height:1.3}
+  .var-row .r{margin-left:auto;font-weight:800;white-space:nowrap;font-size:13.5px}
+  .var-row .d{color:var(--muted);font-size:11.5px;font-weight:600}
+  .var-row.on{background:var(--panel)}
+  @media (max-width:380px){.mg-title{font-size:16.5px}.mg-rows{padding-left:10px}}
 
   /* Compare: the two cars in one compact strip, then bars */
   .vs-cars{display:grid;grid-template-columns:1fr auto 1fr;align-items:stretch;background:var(--panel);border:1px solid var(--line);border-radius:18px;margin-top:12px;overflow:hidden}
@@ -1372,6 +1398,220 @@
     BAR_MAX.dc=Math.max(BAR_MAX.dc,c.dc||0);
   });
   var SORT_LABEL={brand:"",range:" · by range",battery:" · by battery",dc:" · by DC",name:" · A–Z"};
+  /* Picker hierarchy: segment, then one header per model year, then
+     trims. EPA names repeat the year and model on every configuration
+     and bury the difference in wheel and charger suffixes, so the model
+     is named once in the header and each configuration is split into a
+     trim plus a variant tag (19″ wheels, 19 kW charger, MT tires). */
+  var MODEL_NAME={"Chevrolet|Blazer":"Blazer EV","Chevrolet|Equinox":"Equinox EV",
+    "Chevrolet|Silverado":"Silverado EV","GMC|Sierra":"Sierra EV","Hyundai|Kona":"Kona Electric",
+    "Kia|Niro":"Niro Electric","Audi|RS e-tron":"RS e-tron GT","Audi|S e-tron":"S e-tron GT",
+    "Genesis|G80":"Electrified G80","Genesis|GV70":"Electrified GV70","Jeep|Wagoneer":"Wagoneer S",
+    "Mercedes-Benz|CLA-Class":"CLA","Dodge|Charger":"Charger Daytona","Porsche|Cayenne":"Cayenne Electric",
+    "Porsche|Macan":"Macan Electric","Volvo|C40":"C40 Recharge","Volvo|XC40":"XC40 Recharge",
+    "MINI|Cooper":"Cooper SE"};
+  function modelNameOf(c){
+    if(c._mn)return c._mn;
+    var m=MODEL_NAME[c.make+"|"+c.base]||c.base;
+    if(c.make==="Polestar")m="Polestar "+c.base;
+    if(c.base==="Hummer EV")m=segmentOf(c)==="truck"?"Hummer EV Pickup":"Hummer EV SUV";
+    if((c.base==="EQE"||c.base==="EQS")&&segmentOf(c)==="suv")m=c.base+" SUV";
+    c._mn=m;return m;
+  }
+  function rxEsc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}
+  function cutPhrase(s,p){
+    var r=new RegExp("(^|\\s)"+rxEsc(p)+"(?=$|[\\s(\\d])","i");
+    return r.test(s)?s.replace(r,"$1"):null;
+  }
+  function variantLabel(t){
+    t=t.replace(/\s+/g," ").trim();
+    var m=t.match(/^(11|19)\s*kW\s*charger$/i); if(m)return m[1]+" kW charger";
+    m=t.match(/^energy capacity (\d+) Ah$/i); if(m)return m[1]+" Ah battery";
+    t=t.replace(/(\d{2})\s*(?:inch|in\.?)\b/gi,"$1″")
+       .replace(/(\d{2}) and (\d{2}″)/,"$1″ and $2")
+       .replace(/\bWheels\b/g,"wheels").replace(/\bTires\b/g,"tires")
+       .replace(/\s+-\s+/g," · ");
+    if(/^\d{2}″$/.test(t)||/^\d{2}″ (AT|UHP)$/.test(t))t+=" wheels";
+    return t;
+  }
+  function trimInfo(c){
+    if(c._ti)return c._ti;
+    var s=c.model.replace(/\s*\(SUV\)/i,""),name=modelNameOf(c),cut=cutPhrase(s,name);
+    if(cut===null){
+      cut=cutPhrase(s,c.base); if(cut!==null)s=cut;
+      name.split(/\s+/).forEach(function(w){
+        if(w.length>1){var x=cutPhrase(s,w); if(x!==null)s=x;}
+      });
+    }else s=cut;
+    if(c.base==="G-Class")s=s.replace(/^\s*G\s+/,"");
+    var tags=[];
+    function tag(t){t=(t||"").replace(/\s+/g," ").trim(); if(t&&tags.indexOf(t)<0)tags.push(t);}
+    s=s.replace(/\((2|3)R\)/,"$1-row")
+       .replace(/\((Long Range|Standard Range)\)/i,"$1")
+       .replace(/\((\d+) kW-hr battery pack\)/i,"$1 kWh battery");
+    s=s.replace(/\(([^)]*)\)/g,function(m,p){tag(variantLabel(p));return " ";});
+    s=s.replace(/\b\d{3}\/\d{2}Z?R\d{2}(?:\s+Rear)?(?:\s+A\/S)?\b/g,function(m){tag(m+" tires");return " ";});
+    s=s.replace(/\bw\/(\d{2}F)(\d{2}R)\s*wheels\b/i,function(m,a,b){tag(a+"/"+b+" wheels");return " ";});
+    s=s.replace(/\b(11|19)\s*kW\s*charger\b/i,function(m,n){tag(n+" kW charger");return " ";});
+    s=s.replace(/\bRange Setup\b/i,function(){tag("range setup");return " ";});
+    s=s.replace(/\bMT Tires\b/i,function(){tag("MT tires");return " ";});
+    s=s.replace(/\bAll Season\b/i,function(){tag("all season");return " ";});
+    s=s.replace(/(?:with\s*|w\/\s*|\b)(\d{2})\s*(?:inch|in\.?)(?:\s+(all-season|aero-design|nexen|goodyear))?(?:\s+(wheels?|tires?))?\b/gi,
+      function(m,n,kind,noun){
+        var t=n+"″"+(kind?" "+(/nexen|goodyear/i.test(kind)?kind:kind.toLowerCase()):"");
+        tag(t+(noun?" "+noun.toLowerCase().replace(/wheel$/,"wheels").replace(/tire$/,"tires"):kind?"":" wheels"));
+        return " ";
+      });
+    s=s.replace(/\b(18|19|20|21|22)\s+(AWD|RWD|FWD)\b/,function(m,n,d){tag(n+"″ wheels");return d;});
+    if(/kWh/.test(s))s=s.replace(/\s(19|20)\s*$/,function(m,n){tag(n+"″ wheels");return "";});
+    s=s.replace(/\bA\/S\b/,function(){tag("A/S tires");return " ";});
+    s=s.replace(/-(?:I|E)\b/g,"");
+    if(c.base==="i4")s=s.replace(/\bGran Coupe\b/i,"");
+    if(c.base==="i5"||c.base==="i7")s=s.replace(/\bSedan\b/i,"");
+    if(c.base==="F-150 Lightning")s=s.replace(/\b4WD\b/g,"");
+    s=s.replace(/\bPerf\b/g,"Performance").replace(/\bExt Range\b/g,"Extended Range")
+       .replace(/\bStd Range\b/g,"Standard Range").replace(/\b2-Dr\b/g,"2-door")
+       .replace(/\b4matic\b/gi,"4MATIC").replace(/\bAT\b/g,"All-Terrain")
+       .replace(/\s+with EQ Tech\s*$/i,"").replace(/\b(Long|Standard) range\b/g,"$1 Range")
+       .replace(/\s+/g," ").trim();
+    tags.sort(function(a,b){return (b.indexOf("″")>=0)-(a.indexOf("″")>=0)});
+    c._ti={core:s,tag:tags.join(" · ")};
+    return c._ti;
+  }
+  function driveNorm(c){return c.drive==="4WD"?"AWD":c.drive}
+  function trimLabel(c){return trimInfo(c).core||c.drive}
+  function coreKey(c){
+    return trimInfo(c).core.replace(/\b(RWD|FWD|AWD|4WD)\b/g,"").replace(/\s+/g," ").trim().toLowerCase()+"|"+driveNorm(c);
+  }
+  function uniq(a){var u=[];a.forEach(function(x){if(u.indexOf(x)<0)u.push(x)});return u}
+  function kwhText(c){return (c.kwh%1?c.kwh.toFixed(1):c.kwh)+" kWh"+(c.kwhEst?" est.":"")}
+  function combText(c){return c.combE.toFixed(0)+" kWh/100 mi"}
+  /* One row per trim. Wheel, tire, charger and stray EPA configurations of
+     that trim fold under it, and trims whose EPA numbers are identical
+     (Rivian Dual vs Performance Dual, ID.4 Pro vs Pro S, Escalade Luxury
+     vs Sport) share a row too. Nothing is dropped: every folded
+     configuration stays selectable behind the options line. */
+  function trimBlocks(cars){
+    var by={},blocks=[];
+    cars.forEach(function(c){
+      var k=coreKey(c);
+      if(!by[k]){by[k]={cars:[]};blocks.push(by[k]);}
+      by[k].cars.push(c);
+    });
+    var merged=[],seen={};
+    blocks.forEach(function(b){
+      var sig=b.cars.map(function(c){
+        return [trimInfo(c).tag,driveNorm(c),c.range,c.combE,c.kwh,c.dc||"",c.ac].join("|");
+      }).sort().join(";");
+      if(seen[sig])seen[sig].cars=seen[sig].cars.concat(b.cars);
+      else{seen[sig]=b;merged.push(b);}
+    });
+    merged.forEach(function(b){
+      /* The row shows the longest-range version of the trim; ties go to
+         the plain name and the standard charger. */
+      b.cars.sort(function(a,x){
+        return x.range-a.range||
+          (trimInfo(a).tag?1:0)-(trimInfo(x).tag?1:0)||
+          trimLabel(a).localeCompare(trimLabel(x))||a.ac-x.ac||
+          trimInfo(a).tag.localeCompare(trimInfo(x).tag);
+      });
+    });
+    return merged;
+  }
+  function modelGroups(list){
+    var by={},groups=[];
+    list.forEach(function(c){
+      var seg=segmentOf(c),k=c.make+"|"+seg+"|"+modelNameOf(c)+"|"+c.year;
+      if(!by[k]){by[k]={make:c.make,seg:seg,name:modelNameOf(c),year:c.year,cars:[]};groups.push(by[k]);}
+      by[k].cars.push(c);
+    });
+    groups.forEach(function(g){
+      g.blocks=trimBlocks(g.cars);
+      g.min=Math.min.apply(null,g.cars.map(function(c){return c.range}));
+      g.max=Math.max.apply(null,g.cars.map(function(c){return c.range}));
+      /* Specs the whole model year shares go in the header once; rows
+         carry only what actually differs between trims. */
+      var drives=uniq(g.cars.map(driveNorm)),rawDrives=uniq(g.cars.map(function(c){return c.drive}));
+      var kwh=uniq(g.cars.map(kwhText)),dc=uniq(g.cars.map(function(c){return c.dc||0})),
+          ac=uniq(g.cars.map(function(c){return c.ac})),comb=uniq(g.cars.map(combText));
+      g.vary={drive:drives.length>1,kwh:kwh.length>1,dc:dc.length>1,ac:ac.length>1,comb:comb.length>1};
+      g.shared=[];
+      if(!g.vary.drive)g.shared.push(rawDrives.length===1?rawDrives[0]:drives[0]);
+      if(!g.vary.kwh)g.shared.push(kwh[0]);
+      if(!g.vary.dc&&dc[0])g.shared.push("DC "+dc[0]+" kW");
+      if(!g.vary.ac)g.shared.push("AC "+ac[0]+" kW");
+      if(!g.vary.comb)g.shared.push(comb[0]);
+    });
+    return groups;
+  }
+  function metricVal(c,sort){return sort==="battery"?c.kwh:sort==="dc"?(c.dc||0):c.range}
+  function blockBest(b,sort){
+    return Math.max.apply(null,b.cars.map(function(c){return metricVal(c,sort)}));
+  }
+  function diffLine(g,c,withTag){
+    var p=[];
+    if(g.max>g.min)p.push(c.range===g.max?'<b class="best">Longest range</b>':"<b>−"+(g.max-c.range)+" mi</b>");
+    if(withTag&&trimInfo(c).tag&&!(g.vary.ac&&/kW charger$/.test(trimInfo(c).tag)))p.push(esc(trimInfo(c).tag));
+    if(g.vary.drive&&trimLabel(c).indexOf(c.drive)<0)p.push(c.drive);
+    if(g.vary.kwh)p.push(kwhText(c));
+    if(g.vary.dc)p.push("DC "+(c.dc?c.dc+" kW":"—"));
+    if(g.vary.ac)p.push("AC "+c.ac+" kW");
+    if(g.vary.comb)p.push(combText(c));
+    return p.join(" · ");
+  }
+  function variantName(b,c,short){
+    var main=b.cars[0],same=coreKey(c)===coreKey(main),t=trimInfo(c).tag;
+    if(!same)return short?trimLabel(c):trimLabel(c)+(t?" · "+t:"");
+    return t||(trimInfo(main).tag?"standard configuration":"other EPA configuration");
+  }
+  var PICK={groups:[],metric:["range","EPA range","mi"],showBrand:false,showSeg:false};
+  var PICK_CHEV='<span class="chev" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>';
+  function carAria(c){
+    return esc(c.year+" "+c.make+" "+c.model+", "+SEG[segmentOf(c)].label+", "+c.range+" miles EPA");
+  }
+  function trimHTML(g,b){
+    var c=b.cars[0],vars=b.cars.slice(1),metric=PICK.metric;
+    var v=metric[0]==="dc"?(c.dc||0):c[metric[0]],diff=diffLine(g,c,true);
+    var h='<div class="trim"><button class="opt car'+(c===st[st.pickFor]?" on":"")+'" data-i="'+c.i+'" aria-label="'+carAria(c)+'">'+
+      '<span class="opt-main"><span class="t">'+esc(trimLabel(c))+
+      (c===st[st.pickFor]?' <span class="sel" aria-hidden="true">✓</span>':"")+'</span>'+
+      '<span class="r">'+c.range+' mi</span></span>'+
+      (diff?'<span class="d">'+diff+'</span>':"")+
+      '<span class="rangebar '+metric[0]+'" aria-hidden="true"><i style="width:'+
+      (v>0?Math.max(1.5,v/BAR_MAX[metric[0]]*100):0).toFixed(1)+'%"></i></span></button>';
+    if(vars.length){
+      var shorts=uniq(vars.map(function(x){return variantName(b,x,true)}));
+      var sum=vars.length===1?variantName(b,vars[0])+" · "+vars[0].range+" mi":
+        vars.length+" options · "+shorts.slice(0,3).join(", ")+(shorts.length>3?", …":"");
+      var openVars=vars.indexOf(st[st.pickFor])>=0;
+      h+='<button class="var-toggle'+(openVars?" open":"")+'" data-vars aria-expanded="'+openVars+'">'+
+        '<span>+ '+esc(sum)+'</span>'+PICK_CHEV+'</button>'+
+        '<div class="var-list"'+(openVars?"":" hidden")+'>'+vars.map(function(x){
+          var d=diffLine(g,x,false);
+          return '<button class="var-row'+(x===st[st.pickFor]?" on":"")+'" data-i="'+x.i+'" aria-label="'+carAria(x)+'">'+
+            '<span class="opt-main"><span class="t">'+esc(variantName(b,x))+
+            (x===st[st.pickFor]?' <span class="sel" aria-hidden="true">✓</span>':"")+'</span>'+
+            '<span class="r">'+x.range+' mi</span></span>'+
+            (d?'<span class="d">'+d+'</span>':"")+'</button>';
+        }).join("")+'</div>';
+    }
+    return h+'</div>';
+  }
+  function groupHTML(g){
+    var span=g.min===g.max?g.max+" mi":g.min+"–"+g.max+" mi";
+    var h='<div class="mgroup'+(g.open?"":" closed")+'">'+
+      '<button class="mg-head'+(g.open?" open":"")+'" data-group="'+g.idx+'" aria-expanded="'+!!g.open+'" aria-label="'+
+      esc(g.year+" "+g.make+" "+g.name+", "+span+", "+g.blocks.length+(g.blocks.length===1?" trim":" trims"))+'">'+
+      (PICK.showSeg?segIcon(g.seg):"")+
+      '<span class="mg-title"><span class="yr">'+g.year+'</span> '+(PICK.showBrand?esc(g.make)+" ":"")+esc(g.name)+'</span>'+
+      '<span class="mg-meta"><b>'+span+'</b> · '+g.blocks.length+(g.blocks.length===1?" trim":" trims")+'</span>'+
+      PICK_CHEV+'</button>';
+    if(g.open){
+      if(g.shared.length)h+='<p class="mg-shared">'+esc(g.shared.join(" · "))+'</p>';
+      h+='<div class="mg-rows">'+g.blocks.map(function(b){return trimHTML(g,b)}).join("")+'</div>';
+    }
+    return h+'</div>';
+  }
   function renderPicker(){
     $("pickerTitle").textContent=st.pickFor==="carB"?"Compare against":"Choose a vehicle";
     $("quickPicks").innerHTML=QUICK.map(function(q,i){return '<button data-q="'+i+'">'+brandMark(q[2],"xs")+q[0]+'</button>'}).join("");
@@ -1393,59 +1633,90 @@
         year=$("yearSel").value,sort=$("sortSel").value;
     var list=CARS.filter(function(c){
       return (!brand||c.make===brand)&&(!year||c.year===+year)&&(!st.seg||segmentOf(c)===st.seg)&&
-        (!q||(c.year+" "+c.make+" "+c.model+" "+SEG[segmentOf(c)].label+" "+SEG[segmentOf(c)].short).toLowerCase().indexOf(q)>=0);
+        (!q||(c.year+" "+c.make+" "+c.model+" "+modelNameOf(c)+" "+SEG[segmentOf(c)].label+" "+SEG[segmentOf(c)].short).toLowerCase().indexOf(q)>=0);
     });
-    var grouped=sort==="brand";
-    function byName(a,b){return a.base.localeCompare(b.base)||a.make.localeCompare(b.make)||b.year-a.year||b.range-a.range}
-    if(grouped)list.sort(function(a,b){
-      return a.make.localeCompare(b.make)||SEG[segmentOf(a)].ord-SEG[segmentOf(b)].ord||
-        a.base.localeCompare(b.base)||b.year-a.year||b.range-a.range||a.model.localeCompare(b.model);
-    });
-    else if(sort==="range")list.sort(function(a,b){return b.range-a.range||byName(a,b)});
-    else if(sort==="battery")list.sort(function(a,b){return b.kwh-a.kwh||byName(a,b)});
-    else if(sort==="dc")list.sort(function(a,b){return (b.dc||0)-(a.dc||0)||byName(a,b)});
-    else list.sort(byName);
 
     /* The bar follows the sort: sorting by battery or DC should show
        battery or DC, not keep drawing range. */
     var metric=sort==="battery"?["kwh","battery","kWh"]:sort==="dc"?["dc","DC peak","kW"]:["range","EPA range","mi"];
-    var cap=200;
+    var groups=modelGroups(list);
+    groups.forEach(function(g){
+      g.bestVal=Math.max.apply(null,g.blocks.map(function(b){return blockBest(b,sort)}));
+      g.blocks.sort(function(a,b){
+        if(sort==="name")return trimLabel(a.cars[0]).localeCompare(trimLabel(b.cars[0]));
+        return metricVal(b.cars[0],sort)-metricVal(a.cars[0],sort)||
+          b.cars[0].range-a.cars[0].range||
+          trimLabel(a.cars[0]).localeCompare(trimLabel(b.cars[0]));
+      });
+    });
+    if(sort==="brand")groups.sort(function(a,b){
+      return a.make.localeCompare(b.make)||SEG[a.seg].ord-SEG[b.seg].ord||
+        a.name.localeCompare(b.name)||b.year-a.year;
+    });
+    else if(sort==="name")groups.sort(function(a,b){
+      return a.name.localeCompare(b.name)||a.make.localeCompare(b.make)||
+        SEG[a.seg].ord-SEG[b.seg].ord||b.year-a.year;
+    });
+    else groups.sort(function(a,b){
+      return b.bestVal-a.bestVal||b.year-a.year||a.name.localeCompare(b.name);
+    });
+
+    /* Newest year of each model open, older years one line each, so a
+       brand reads as a short list of models first. Search opens every
+       group with a match, and the selected car is never hidden. */
+    var newest={};
+    groups.forEach(function(g){
+      var k=g.make+"|"+g.seg+"|"+g.name; newest[k]=Math.max(newest[k]||0,g.year);
+    });
+    groups.forEach(function(g,i){
+      g.idx=i;
+      g.open=!!q||g.year===newest[g.make+"|"+g.seg+"|"+g.name]||
+        g.cars.indexOf(st[st.pickFor])>=0;
+    });
+    PICK={groups:groups,metric:metric,showBrand:sort!=="brand"&&!brand,showSeg:sort!=="brand"};
     $("pickerSub").textContent=list.length.toLocaleString("en-US")+" configurations · "+metric[1]+
-      " bars, 0–"+Math.round(BAR_MAX[metric[0]])+" "+metric[2]+(list.length>cap?" · first "+cap:"");
+      " bars, 0–"+Math.round(BAR_MAX[metric[0]])+" "+metric[2];
     $("filterSummary").textContent=(brand||"All brands")+" · "+(year||"2022–2026")+" · "+
       (st.seg?SEG[st.seg].short:"All types")+SORT_LABEL[sort];
 
-    var counts={};
-    if(grouped)list.forEach(function(c){var k=c.make+"|"+segmentOf(c);counts[k]=(counts[k]||0)+1});
-    var html="",last="";
-    list.slice(0,cap).forEach(function(c){
-      var seg=segmentOf(c);
-      if(grouped){
-        var g=c.make+"|"+seg;
-        if(g!==last){
-          last=g;
-          html+='<p class="grouphead">'+(brand?"":brandMark(c.make,"sm"))+segIcon(seg)+
-            '<span>'+esc(brand?SEG[seg].label:c.make+" · "+SEG[seg].label)+'</span>'+
-            '<span class="cnt">'+counts[g]+(counts[g]===1?" car":" cars")+'</span></p>';
+    var html="";
+    if(sort==="brand"){
+      var counts={};
+      list.forEach(function(c){var k=c.make+"|"+segmentOf(c);counts[k]=(counts[k]||0)+1});
+      var last="";
+      groups.forEach(function(g){
+        var k=g.make+"|"+g.seg;
+        if(k!==last){
+          last=k;
+          html+='<p class="grouphead">'+(brand?"":brandMark(g.make,"sm"))+segIcon(g.seg)+
+            '<span>'+esc(brand?SEG[g.seg].label:g.make+" · "+SEG[g.seg].label)+'</span>'+
+            '<span class="cnt">'+counts[k]+(counts[k]===1?" car":" cars")+'</span></p>';
         }
-      }
-      var v=metric[0]==="dc"?(c.dc||0):c[metric[0]];
-      var title=c.year+" "+(grouped?"":c.make+" ")+c.model;
-      html+='<button class="opt car'+(c===st[st.pickFor]?" on":"")+'" data-i="'+c.i+'" aria-label="'+
-        esc(c.year+" "+c.make+" "+c.model+", "+SEG[seg].label+", "+c.range+" miles EPA")+'">'+
-        '<span class="opt-main"><span class="opt-text"><span class="t">'+esc(title)+'</span>'+
-        '<span class="d">'+(grouped?"":SEG[seg].short+" · ")+c.drive+" · "+
-        (c.kwh%1?c.kwh.toFixed(1):c.kwh)+" kWh"+(c.kwhEst?" est.":"")+
-        " · DC "+(c.dc?c.dc:"—")+" · AC "+c.ac+" kW</span></span>"+
-        '<span class="r">'+c.range+' mi<small>'+c.combE.toFixed(0)+' kWh/100</small></span></span>'+
-        '<span class="rangebar '+metric[0]+'" aria-hidden="true"><i style="width:'+
-        (v>0?Math.max(1.5,v/BAR_MAX[metric[0]]*100):0).toFixed(1)+'%"></i></span></button>';
-    });
+        html+=groupHTML(g);
+      });
+    }else html=groups.map(function(g){return groupHTML(g)}).join("");
     $("carList").innerHTML=html||'<p class="note">Nothing matches. Clear the filters, or try a brand or a type like truck.</p>';
-    document.querySelectorAll("#carList .opt").forEach(function(b){
-      b.addEventListener("click",function(){st[st.pickFor]=CARS[+b.dataset.i];closeSheets();render();});
-    });
   }
+  $("carList").addEventListener("click",function(e){
+    var head=e.target.closest("[data-group]");
+    if(head){
+      var g=PICK.groups[+head.dataset.group]; if(!g)return;
+      g.open=!g.open;
+      head.closest(".mgroup").outerHTML=groupHTML(g);
+      var again=$("carList").querySelector('[data-group="'+g.idx+'"]');
+      if(again)again.focus({preventScroll:true});
+      return;
+    }
+    var vt=e.target.closest("[data-vars]");
+    if(vt){
+      var box=vt.nextElementSibling,open=box.hidden;
+      box.hidden=!open; vt.classList.toggle("open",open);
+      vt.setAttribute("aria-expanded",open?"true":"false");
+      return;
+    }
+    var row=e.target.closest("[data-i]");
+    if(row){st[st.pickFor]=CARS[+row.dataset.i];closeSheets();render();}
+  });
   function setDisclose(b,open){
     $(b.dataset.disclose).hidden=!open;
     b.setAttribute("aria-expanded",open?"true":"false");
