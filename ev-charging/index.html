@@ -53,8 +53,11 @@
     --green:#35c79a; --green2:#35c79a; --amber:#f0ae3c; --red:#ff7a6b; --blue:#7db3e8; --yellow:#f2c531;
     --nav:#121514; --track:#2c322f; --thumb:#f2f4f1; --chart:#4a534d;
   }
-  html{height:100%;background:var(--bg);-webkit-text-size-adjust:100%;overscroll-behavior:none}
-  body{height:100vh;height:100dvh;margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.38;font-variant-numeric:tabular-nums;overflow:hidden;overscroll-behavior:none}
+  html{height:100%;background:var(--bg);-webkit-text-size-adjust:100%;overscroll-behavior:none;overflow:hidden}
+  /* The shell itself must never scroll — only screens inside it do.
+     Fixed to the viewport so a phone keyboard or a mode switch can
+     never leave the whole app shifted up with its header cut off. */
+  body{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;margin:0;background:var(--bg);color:var(--ink);font-family:"Manrope",system-ui,sans-serif;line-height:1.38;font-variant-numeric:tabular-nums;overflow:hidden;overscroll-behavior:none}
   button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   a{color:var(--green)} svg{display:block}
   /* App shell: the viewport never scrolls. Header and tab bar are always
@@ -7505,6 +7508,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var next=navClone(navCurrent);
     next.mode=on?"easy":"full";
     next.layers=[]; next.esheet=""; next.more=false; next.tour="";
+    /* A mode switch lands at the top, never at a scroll offset the
+       other shell left behind. */
+    next.scroll=0;
     return navPush(next);
   }
   function navEasyTab(tab){
@@ -7691,13 +7697,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      see, so measure the usable height and pick the tier from that. */
   function fitCharge(){
     var sc=$("s-charge"),when=sc&&sc.querySelector(".charge-when");
+    /* In Easy the full app is display:none: measuring it reads a
+       zero-height screen, a zero-height tab bar, and poisons the
+       tier and chart size the person returns to. Leave the last
+       honest fit alone; setEasy re-measures the moment Full shows. */
+    if(document.body.classList.contains("easy"))return;
+    if(sc&&sc.classList.contains("on")&&!sc.clientHeight)return;
     if(window.innerWidth>=768){
       delete document.body.dataset.fit;
       if(sc)sc.style.gap="";
       if(when){when.classList.remove("fill");when.style.height="";}
       return;
     }
-    var nav=document.querySelector("nav");
+    var nav=document.querySelector('nav[aria-label="App"]');
     var usable=window.innerHeight-(nav?nav.offsetHeight:0);
     var tier=usable<=680?"tiny":usable<=730?"short":usable<=802?"regular":"tall";
     if(!sc||!sc.classList.contains("on")){
@@ -7957,14 +7969,42 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* Paint only. Which mode is showing is a history entry (navSetMode),
      so Android Back undoes the switch like any other move; this just
      makes the chrome agree, and remembers the choice for next launch. */
+  var easyPainted=null;
+  /* Nothing outside a screen may hold a scroll offset. The document
+     and, below desktop (where #app is Charge's real scroller), both
+     shells go back to zero, so the header is always fully on screen
+     with its safe-area padding. */
+  function resetShellScroll(){
+    try{window.scrollTo(0,0);}catch(e){}
+    document.documentElement.scrollTop=0;
+    document.body.scrollTop=0;
+    if(window.innerWidth<1024)$("app").scrollTop=0;
+    $("easyApp").scrollTop=0;
+  }
   function setEasy(on){
     easyMode=!!on;
+    var changed=easyPainted!==easyMode;
+    easyPainted=easyMode;
     try{localStorage.setItem("ev-charging-easy",easyMode?"1":"0")}catch(e){}
+    if(changed&&document.activeElement&&document.activeElement.blur)
+      document.activeElement.blur();   /* drop the keyboard with the old shell */
     document.body.classList.toggle("easy",easyMode);
     $("easyApp").hidden=!easyMode;
     var sw=$("easySettingSwitch");
     if(sw){sw.classList.toggle("on",easyMode);
       $("easySetting").setAttribute("aria-checked",easyMode?"true":"false");}
+    resetShellScroll();
+    if(changed){
+      /* Land at the top of the shell being shown, then measure the
+         height it actually has now — and again once a closing
+         keyboard or toolbar has finished resizing the viewport,
+         which is when a stale offset used to survive the switch. */
+      if(easyMode)document.querySelectorAll(".easy-screen").forEach(function(x){x.scrollTop=0;});
+      fitCharge();
+      requestAnimationFrame(function(){resetShellScroll();fitCharge();});
+      [60,350].forEach(function(ms){
+        setTimeout(function(){resetShellScroll();fitCharge();},ms);});
+    }
   }
   function showEasyTab(tab){
     easyTab=tab;
