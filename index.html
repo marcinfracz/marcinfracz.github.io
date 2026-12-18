@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://marcinfracz.ai/">
 <meta property="og:image" content="https://marcinfracz.ai/assets/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#0b0e14">
+<meta name="theme-color" content="#e6ebf1">
 <link rel="icon" type="image/png" href="/assets/favicon.png">
 <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="/assets/office/three.min.js?v=149" as="script">
@@ -108,8 +108,8 @@
 </script>
 <style>
 *{box-sizing:border-box}
-html{background:#0b0e14;-webkit-tap-highlight-color:transparent}
-body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;color:#1d1d1f;-webkit-font-smoothing:antialiased;background:#0b0e14}
+html{background:#e6ebf1;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,system-ui,sans-serif;color:#1d1d1f;-webkit-font-smoothing:antialiased;background:#e6ebf1}
 body.desk{overflow:hidden;height:100vh}
 #stage{position:fixed;inset:0;overflow:hidden}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
@@ -220,23 +220,41 @@ body.desk #cmp{display:none}
 @media (min-width:700px){#cmp{left:18px;transform:none;top:16px}}
 #cue svg{width:16px;height:16px;animation:bob 2.2s ease-in-out infinite}
 @keyframes bob{50%{transform:translateY(3px)}}
-#below{position:relative;border-radius:26px 26px 0 0;padding:26px 18px calc(110px + env(safe-area-inset-bottom));background:var(--bg);color:var(--ink);box-shadow:0 -20px 60px rgba(0,0,0,.35);transition:background .8s,color .8s;min-height:60vh}
-.pg h2{margin:0;font-size:24px;line-height:1.25;letter-spacing:-.015em;font-weight:650}
-.pg .leverRow{margin-top:14px}
-.pg .lever{display:flex;width:100%}
-.pg .lever button{flex:1;font-size:13px;padding:9px 4px;line-height:1.2}
-.pg .cards{grid-template-columns:1fr;gap:12px;margin-top:16px}
-.pg .card h3{font-size:19px}
-.pg .card dl{font-size:14.5px}
-.pg .card a{font-size:15px;padding-top:10px}
-.tourRow{display:flex;align-items:center;gap:12px;margin-top:18px;flex-wrap:wrap}
-.tourRow span{font-size:13.5px;color:var(--mute);flex:1;min-width:170px}
+#below{position:relative;margin:0 12px calc(10px + env(safe-area-inset-bottom));border-radius:26px;padding:26px 18px 84px;background:var(--bg);color:var(--ink);box-shadow:0 -20px 60px rgba(0,0,0,.35);transition:background .8s,color .8s;min-height:60vh}
+.pg h2{margin:0;font-size:21px;line-height:1.28;letter-spacing:-.012em;font-weight:650}
+.pg .leverRow{margin-top:16px}
+.pg .lever{display:flex;width:100%;padding:4px;border-radius:14px}
+.pg .lever button{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:13px;padding:9px 2px 8px;line-height:1.1;border-radius:11px}
+.pg .lever svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pg .lever button[aria-pressed=true]{color:var(--acc)}
+.pg .cards{grid-template-columns:1fr;gap:10px;margin-top:14px}
+.pg a.card{flex-direction:row;align-items:center;gap:10px;padding:14px 12px 14px 16px;text-decoration:none;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.pg a.card:active{transform:scale(.985)}
+.pg .card .cb{flex:1;min-width:0}
+.pg .card h3{font-size:17px;margin:6px 0 3px}
+.pg .card .pr{margin:0;font-size:14px;line-height:1.38;color:var(--mute)}
+.pg .card .rs{display:flex;gap:7px;align-items:flex-start;margin:8px 0 0;font-size:14.5px;line-height:1.32;font-weight:550}
+.pg .card .rs b{font-weight:750}
+.pg .card .rs svg{flex:none;width:17px;height:17px;margin-top:1px;fill:none;stroke:#1f9d55;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.pg svg.go{flex:none;width:20px;height:20px;fill:none;stroke:var(--acc);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tourRow{display:flex;align-items:center;gap:12px;margin-top:14px;padding:14px 12px 14px 16px;border-radius:16px;background:var(--acc);color:var(--accInk);text-decoration:none}
+.tourRow .ti{flex:none;width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.tourRow .tt{flex:1;display:flex;flex-direction:column;gap:2px}
+.tourRow b{font-size:16px}
+.tourRow .tt span{font-size:13.5px;opacity:.85}
+.tourRow svg.go{stroke:currentColor}
+body.inBelow #ctl{opacity:0;pointer-events:none}
 .links{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:22px}
 .links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;border-radius:12px;background:var(--chip);text-decoration:none;font-size:14px;font-weight:600;padding:6px}
-#dockFixed{position:fixed;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5}
-#dockFixed a{min-width:72px;font-size:11.5px}
+#dockFixed{position:fixed;left:50%;bottom:calc(10px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:5;gap:0;padding:6px 4px 5px;width:max-content;max-width:calc(100vw - 16px)}
+#dockFixed a{min-width:0;width:calc((100vw - 32px)/7);max-width:66px;font-size:10.5px;letter-spacing:-.01em;gap:3px;padding:5px 0 4px;border-radius:12px}
+#dockFixed svg{width:23px;height:23px}
+@media (max-width:699px){#dockFixed{box-sizing:border-box;width:calc(100vw - 24px);max-width:calc(100vw - 24px);justify-content:center;padding-left:2px;padding-right:2px}#dockFixed a{width:calc((100vw - 30px)/7)}}
+#dockFixed{transition:transform .25s,box-shadow .25s,border-color .25s,background .25s}
+#dockFixed.docked{box-shadow:none;border-color:transparent;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;transform:translate(-50%,-12px)}
+@media (min-width:700px){#dockFixed{gap:4px;padding:7px 8px}#dockFixed a{width:auto;max-width:none;min-width:74px;font-size:11.5px;letter-spacing:0;padding:7px 6px 5px}#dockFixed svg{width:24px;height:24px}}
 body.desk #spacer,body.desk #below,body.desk:not(.tex) #dockFixed{display:none}
-@media (min-width:700px){#below{max-width:760px;margin:0 auto;padding:30px 34px 120px}.pg .cards{grid-template-columns:1fr 1fr}.pg .lever button{font-size:14px}}
+@media (min-width:700px){#below{max-width:760px;margin:0 auto;padding:30px 34px 102px}.pg .lever button{font-size:14px}}
 
 /* contact sheet */
 .sheet{position:fixed;inset:0;background:rgba(0,0,0,.42);display:none;align-items:center;justify-content:center;z-index:30}
@@ -274,7 +292,32 @@ body:not(.desk) #hint,body:not(.desk) #roomName{display:none}
   #clock{padding:0 6px 0 4px}
   #ctl .lbl{display:none}
 }
-@media (prefers-reduced-motion:reduce){.card{animation:none}#fade,#screen,#ctl,#cue,#open,#open .openIn{transition:none}#cue svg,.heroScr .live i{animation:none}}
+@media (max-width:389px){#dockFixed a{font-size:10px}}
+@media (max-width:419px){#ctl{gap:0;padding:3px}#ctl button{min-width:37px}#ctl .sep{margin:0 2px}#clock{font-size:11px;padding:0 4px 0 3px}}
+
+/* site menu (top bar, right end) */
+#menuShade{position:fixed;inset:0;z-index:18}
+#menu{position:fixed;z-index:19;top:calc(14px + 54px);right:14px;width:320px;max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;padding:8px;border-radius:18px;background:var(--card);color:var(--ink);box-shadow:0 18px 50px -12px rgba(0,0,0,.45);border:1px solid var(--line);font-size:15px;animation:mIn .18s ease-out}
+#menu[hidden],#menuShade[hidden]{display:none}
+@keyframes mIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+#menu .mh{font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding:12px 12px 6px}
+#menu a,#menu .mguide{all:unset;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border-radius:12px;font-weight:600;cursor:pointer;color:var(--ink);-webkit-tap-highlight-color:transparent}
+#menu a:hover,#menu .mguide:hover{background:var(--chip)}
+#menu a:focus-visible,#menu button:focus-visible{outline:2px solid #8cc2ff;outline-offset:-2px}
+#menu a svg,#menu .mguide svg{width:21px;height:21px;flex:none;opacity:.85}
+#menu small{margin-left:auto;font-size:12px;font-weight:600;color:var(--mute)}
+#menu .mrow{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:46px;padding:0 6px 0 12px;font-weight:600}
+#menu .seg{display:inline-flex;background:var(--chip);border-radius:11px;padding:3px;gap:2px}
+#menu .seg button{all:unset;cursor:pointer;font-size:13.5px;font-weight:600;padding:7px 11px;border-radius:9px;color:var(--mute)}
+#menu .seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.15)}
+#menu .sw{all:unset;cursor:pointer;width:46px;height:28px;border-radius:999px;background:var(--chip);position:relative;transition:background .2s}
+#menu .sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:transform .2s}
+#menu .sw[aria-checked=true]{background:#34c759}
+#menu .sw[aria-checked=true] i{transform:translateX(18px)}
+#menu .mguide{margin-top:4px;border-top:1px solid var(--line);border-radius:0 0 12px 12px}
+#ctl #menuBtn[aria-expanded=true]{background:rgba(255,255,255,.2);color:#fff}
+@media (max-width:699px){#menu{left:10px;right:10px;width:auto;top:calc(max(10px,env(safe-area-inset-top)) + 54px)}}
+@media (prefers-reduced-motion:reduce){#menu{animation:none}.card{animation:none}#fade,#screen,#ctl,#cue,#open,#open .openIn{transition:none}#cue svg,.heroScr .live i{animation:none}}
 </style>
 </head>
 <body>
@@ -352,27 +395,24 @@ body:not(.desk) #hint,body:not(.desk) #roomName{display:none}
   <h2 data-headline></h2>
   <div class="leverRow">
     <div class="lever" role="group" aria-label="What you need">
-      <button data-k="strategy">Strategy &amp; consulting</button>
-      <button data-k="product">Product &amp; marketing</button>
-      <button data-k="transformation">Transformation &amp; JVs</button>
+      <button data-k="strategy" aria-label="Strategy and consulting"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Strategy</button>
+      <button data-k="product" aria-label="Product and marketing"><svg viewBox="0 0 24 24"><path d="M5 16l2-6a2 2 0 0 1 2-1.4h6A2 2 0 0 1 17 10l2 6"/><rect x="3" y="15" width="18" height="4" rx="1.5"/><circle cx="7.5" cy="17" r=".6"/><circle cx="16.5" cy="17" r=".6"/></svg>Product</button>
+      <button data-k="transformation" aria-label="Transformation and joint ventures"><svg viewBox="0 0 24 24"><path d="M4 8h13l-3-3M20 16H7l3 3"/></svg>Transformation</button>
     </div>
-    <span class="pick">Pick what you need. The examples change.</span>
   </div>
   <div class="cards" data-cards></div>
-  <div class="tourRow"><a class="btn" href="/road.html">Take the tour →</a><span>The Road: my career as one drive, stop by stop</span></div>
-  <div class="links">
-    <a href="/about.html">About</a>
-    <a href="/work/timeline.html">Career timeline</a>
-    <a href="/work/tools.html">Portfolio</a>
-  </div>
+  <a class="tourRow" href="/road.html"><svg class="ti" viewBox="0 0 24 24"><path d="M8 21l2-18M16 21l-2-18M12 6v2M12 11v2M12 16v2"/></svg><span class="tt"><b>Take the tour</b><span>My career as one drive, stop by stop</span></span><svg class="go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></a>
 </template>
 
 <div id="dockWrap"><nav class="dock" id="dockFixed" aria-label="Quick links">
-      <a href="/road.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M8 3 5 21M16 3l3 18M12 4v3M12 11v3M12 18v2"/></svg>The Road</a>
-      <a href="/reel.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Meet Marcin</a>
-      <a href="/assets/resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h3"/></svg>Resume</a>
-      <a data-contact role="button" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Contact</a>
-    </nav></div>
+  <a href="/about.html" aria-label="About Marcin"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg>About</a>
+  <a href="/reel.html" aria-label="Meet Marcin, a short video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg>Meet me</a>
+  <a href="/work/timeline.html" aria-label="Career timeline"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><circle cx="6.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="17.5" cy="12" r="1.7"/><path d="M6.5 6.5v3M12 14.5v3M17.5 6.5v3"/></svg>Timeline</a>
+  <a href="/road.html" aria-label="The Road"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 5 21M16 3l3 18M12 4v3M12 11v3M12 18v2"/></svg>The Road</a>
+  <a href="/work/tools.html" aria-label="Portfolio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg>Portfolio</a>
+  <a href="/assets/resume.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h3"/></svg>Resume</a>
+  <a data-contact role="button" tabindex="0" aria-label="Contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg>Contact</a>
+</nav></div>
 
 <div class="sheet L" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetT">
   <div class="box">
@@ -397,12 +437,30 @@ body:not(.desk) #hint,body:not(.desk) #roomName{display:none}
   <button id="lightBtn" aria-label="Room lights"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg><span class="lbl">Lights</span></button>
   <button id="roomBtn" aria-label="Change room"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="1.5"/><path d="M9 4v16M15 4v16M3 15h18"/></svg><span class="lbl">Room</span></button>
   <span id="clock"></span>
+  <button id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><span class="lbl">Menu</span></button>
+</div>
+<div id="menuShade" hidden></div>
+<div id="menu" class="L" role="dialog" aria-label="Site menu" hidden>
+  <div class="mh">Pages</div>
+  <a href="/about.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8.5" r="3.6"/><path d="M5 20c.8-3.8 3.6-6 7-6s6.2 2.2 7 6"/></svg><span>About Marcin</span></a>
+  <a href="/reel.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M10 8.5v7l6-3.5z" fill="currentColor"/></svg><span>Meet Marcin</span><small>video</small></a>
+  <a href="/work/timeline.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18"/><circle cx="6.5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="17.5" cy="12" r="1.7"/><path d="M6.5 6.5v3M12 14.5v3M17.5 6.5v3"/></svg><span>Career timeline</span></a>
+  <a href="/road.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 5 21M16 3l3 18M12 4v3M12 11v3M12 18v2"/></svg><span>The Road</span></a>
+  <a href="/work/tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="7" height="7" rx="1.6"/><rect x="13" y="4" width="7" height="7" rx="1.6"/><rect x="4" y="13" width="7" height="7" rx="1.6"/><rect x="13" y="13" width="7" height="7" rx="1.6"/></svg><span>Portfolio</span></a>
+  <a href="/assets/resume.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 15.5h6M9 9h3"/></svg><span>Resume</span><small>PDF</small></a>
+  <a id="mContact" role="button" tabindex="0"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg><span>Contact</span></a>
+  <a href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.47-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45z"/></svg><span>LinkedIn</span></a>
+  <div class="mh">Room</div>
+  <div class="mrow"><span>Time</span><div class="seg" role="group" aria-label="Time of day"><button data-mt="day">Day</button><button data-mt="dusk">Dusk</button><button data-mt="night">Night</button></div></div>
+  <div class="mrow"><span>Lights</span><button class="sw" id="mLights" role="switch" aria-checked="false" aria-label="Room lights"><i></i></button></div>
+  <div class="mrow"><span>Room</span><div class="seg" role="group" aria-label="Room"><button data-mr="0">Office</button><button data-mr="1">Apartment</button></div></div>
+  <button class="mguide" id="mGuide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.4 2.3c-.6.3-1 .8-1 1.5v.6"/><circle cx="12" cy="16.8" r=".6" fill="currentColor"/></svg>How this page works</button>
 </div>
 <div id="fade"></div>
 
 <script src="/assets/office/three.min.js?v=149" defer></script>
-<script src="/assets/office/office.js?v=5" defer></script>
-<script src="/js/guide.js?v=3" defer></script>
+<script src="/assets/office/office.js?v=7" defer></script>
+<script src="/js/guide.js?v=5" defer></script>
 <!-- Cloudflare Web Analytics --><script>if (!window.__mfMe) { (function () { var s = document.createElement("script"); s.type = "module"; s.src = "https://static.cloudflareinsights.com/beacon.min.js"; s.setAttribute("data-cf-beacon", '{"token": "18aafd4fcbc5429e9148c50c5ca2d470"}'); document.body.appendChild(s); })(); }</script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

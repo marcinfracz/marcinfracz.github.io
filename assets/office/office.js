@@ -22,6 +22,7 @@ const SETS = {
 const $ = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const screenEl = $("#screen"), ui = $("#ui"), below = $("#below"), openEl = $("#open"), openBody = $("#openBody");
+{ const dk = document.getElementById("dockFixed"); const dockSet = () => { const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 3; dk.classList.toggle("docked", end); }; addEventListener("scroll", dockSet, {passive:true}); addEventListener("resize", dockSet); }
 const HEAD = "/assets/office/head.webp";
 const QS = new URLSearchParams(location.search);
 let entry = QS.get("entry") || (() => { try { return localStorage.getItem("mfEntry"); } catch(_){ return null; } })() || "scroll";
@@ -43,7 +44,8 @@ function renderSet(k){
   document.querySelectorAll(".lever button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
   const s = SETS[k];
   document.querySelectorAll("[data-headline]").forEach(e => e.textContent = s.line);
-  document.querySelectorAll("[data-cards]").forEach(e => e.innerHTML = s.cards.map(c => `<article class="card"><div class="where"><img src="${LOGO[c.logo]}" alt="">${c.where}</div><h3>${c.title}</h3><dl><dt>Problem</dt><dd>${c.p}</dd><dt>What I did</dt><dd>${c.d}</dd><dt>Result</dt><dd>${c.r}</dd></dl><a href="${SITE + c.href}">See the story →</a></article>`).join(""));
+  const OK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', GO = '<svg class="go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
+  document.querySelectorAll("[data-cards]").forEach(e => e.innerHTML = e.closest(".pg") ? s.cards.map(c => `<a class="card" href="${SITE + c.href}"><div class="cb"><div class="where"><img src="${LOGO[c.logo]}" alt="">${c.where}</div><h3>${c.title}</h3><p class="pr">${c.p}</p><p class="rs">${OK}<span>${c.r}</span></p></div>${GO}</a>`).join("") : s.cards.map(c => `<article class="card"><div class="where"><img src="${LOGO[c.logo]}" alt="">${c.where}</div><h3>${c.title}</h3><dl><dt>Problem</dt><dd>${c.p}</dd><dt>What I did</dt><dd>${c.d}</dd><dt>Result</dt><dd>${c.r}</dd></dl><a href="${SITE + c.href}">See the story →</a></article>`).join(""));
 }
 function wire(root){
   root.querySelectorAll(".lever button").forEach(b => b.onclick = () => renderSet(b.dataset.k));
@@ -150,25 +152,59 @@ function shanghaiHour(){
   return (+p.find(x=>x.type==="hour").value % 24) + (+p.find(x=>x.type==="minute").value)/60;
 }
 const timeFor = h => (h >= 7 && h < 17) ? "day" : ((h >= 5 && h < 7) || (h >= 17 && h < 19)) ? "dusk" : "night";
-function tickClock(){ $("#clock").textContent = (innerWidth < 700 ? "" : "Shanghai ") + new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Shanghai",hour:"numeric",minute:"2-digit"}).format(new Date()); }
-tickClock(); setInterval(tickClock, 30000);
-const ROOMS = [{key:"river", name:"Riverside office · Huangpu River"}, {key:"sky", name:"Sky office · above the clouds"}];
-const state = {t: timeFor(shanghaiHour()), lights: true, room: 0};
+/* the clock shows Shanghai time; if the hour picked in the room doesn't match it, the clock moves to that hour (minutes stay real) */
+function tickClock(){
+  const p = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Shanghai",hour:"numeric",hour12:false,minute:"2-digit"}).formatToParts(new Date());
+  let h = +p.find(x => x.type === "hour").value % 24; const m = p.find(x => x.type === "minute").value;
+  const band = {day:[7,16,10], dusk:[17,19,18], night:[20,30,21]}[state.t], hh = h < 7 ? h + 24 : h;
+  if (hh < band[0] || hh > band[1]) h = band[2];
+  $("#clock").textContent = (innerWidth < 700 ? "" : "Shanghai ") + ((h % 12) || 12) + ":" + m + (h % 24 < 12 ? " AM" : " PM");
+}
+const ROOMS = [{key:"river", name:"Riverside office · Huangpu River"}, {key:"sky", name:"Apartment · above the clouds"}];
+const state = {t: "day", lights: true, room: 0};
+setInterval(tickClock, 30000);
 const qt = new URLSearchParams(location.search).get("t"); if (["day","dusk","night"].includes(qt)) state.t = qt;
 const qr = new URLSearchParams(location.search).get("room"); if (qr === "sky") state.room = 1;
+state.lights = state.t !== "day"; /* room lights are for dusk and night; daylight opens with them off */
 let api = null;
 function applyTheme(){
-  const dark = state.t === "night";
-  for (const el of [screenEl, below, sheet, $("#dockWrap"), openEl]){ el.classList.toggle("L", !dark); el.classList.toggle("D", dark); }
+  const dark = state.t === "night"; tickClock();
+  document.documentElement.style.background = dark ? "#0b0e14" : "#e6ebf1";
+  { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? "#0b0e14" : "#e6ebf1"; }
+  for (const el of [screenEl, below, sheet, $("#dockWrap"), openEl, $("#menu")]){ el.classList.toggle("L", !dark); el.classList.toggle("D", dark); }
   document.querySelectorAll("#ctl [data-t]").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === state.t));
   $("#lightBtn").setAttribute("aria-pressed", state.lights);
   $("#roomName").textContent = ROOMS[state.room].name;
+  syncMenu();
   if (api) api.hero();
   if (!api) $("#bg").style.backgroundImage = `url(${IMG[ROOMS[state.room].key + "-" + state.t]})`;
 }
-document.querySelectorAll("#ctl [data-t]").forEach(b => b.onclick = () => { state.t = b.dataset.t; applyTheme(); api && api.look(); });
+document.querySelectorAll("#ctl [data-t]").forEach(b => b.onclick = () => { if (state.t !== b.dataset.t){ state.t = b.dataset.t; state.lights = state.t !== "day"; } applyTheme(); api && api.look(); });
 $("#lightBtn").onclick = () => { state.lights = !state.lights; applyTheme(); api && api.look(); };
 $("#roomBtn").onclick = () => { if (api) api.switchRoom(); else { state.room = (state.room + 1) % 2; applyTheme(); } };
+
+/* ---------- site menu ---------- */
+const menu = $("#menu"), menuShade = $("#menuShade"), menuBtn = $("#menuBtn");
+function syncMenu(){
+  const menu = $("#menu");
+  menu.querySelectorAll("[data-mt]").forEach(b => b.setAttribute("aria-pressed", b.dataset.mt === state.t));
+  menu.querySelectorAll("[data-mr]").forEach(b => b.setAttribute("aria-pressed", +b.dataset.mr === state.room));
+  $("#mLights").setAttribute("aria-checked", state.lights);
+}
+function menuOpen(on){
+  menu.hidden = menuShade.hidden = !on; menuBtn.setAttribute("aria-expanded", on);
+  if (on){ syncMenu(); if (kbOpen) setTimeout(() => menu.querySelector("a").focus({preventScroll:true}), 30); } else if (menu.contains(document.activeElement)) menuBtn.focus({preventScroll:true});
+}
+let kbOpen = false;
+menuBtn.onclick = e => { e.stopPropagation(); kbOpen = e.detail === 0; menuOpen(menu.hidden); };
+menuShade.onclick = () => menuOpen(false);
+addEventListener("keydown", e => { if (e.key === "Escape" && !menu.hidden) menuOpen(false); });
+menu.querySelectorAll("a[href]").forEach(a => a.addEventListener("click", () => setTimeout(() => menuOpen(false), 0)));
+const mC = $("#mContact"); mC.onclick = () => { menuOpen(false); openSheet(); }; mC.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); mC.onclick(); } };
+menu.querySelectorAll("[data-mt]").forEach(b => b.onclick = () => $(`#ctl [data-t="${b.dataset.mt}"]`).click());
+$("#mLights").onclick = () => $("#lightBtn").click();
+menu.querySelectorAll("[data-mr]").forEach(b => b.onclick = () => { if (+b.dataset.mr !== state.room) $("#roomBtn").click(); setTimeout(syncMenu, 900); });
+$("#mGuide").onclick = () => { menuOpen(false); window.mfGuide && window.mfGuide.open(); };
 
 /* ---------- still fallback ---------- */
 function flatLayout(){
@@ -221,6 +257,26 @@ function build3D(){
     for (let i = 0; i < 26000; i++){ const v = 95 + r()*70|0; g.fillStyle = `rgba(${v},${v-4},${v-10},.18)`; g.fillRect(r()*w, r()*h, 1.5, 1.5); }
     g.strokeStyle = "rgba(40,38,34,.35)"; g.lineWidth = 10; g.strokeRect(22, 22, w - 44, h - 44);
   });
+  const lightOak = canvasTex(1024, 256, (g, w, h) => {
+    const r = rnd(12); g.fillStyle = "#d8c3a2"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 300; i++){ const y = r()*h, a = .03 + r()*.08; g.strokeStyle = r() > .5 ? `rgba(150,110,70,${a})` : `rgba(250,235,210,${a})`; g.lineWidth = .5 + r()*2.2; g.beginPath(); g.moveTo(0, y); for (let x = 0; x <= w; x += 32) g.lineTo(x, y + Math.sin(x/130 + i*.6)*4 + (r()-.5)*1.4); g.stroke(); }
+  });
+  const rugTex2 = canvasTex(512, 512, (g, w, h) => {
+    const r = rnd(5); g.fillStyle = "#e6ddcf"; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 22000; i++){ const v = 200 + r()*50|0; g.fillStyle = `rgba(${v},${v-10},${v-26},.2)`; g.fillRect(r()*w, r()*h, 1.5, 1.5); }
+    g.strokeStyle = "rgba(190,92,58,.55)"; g.lineWidth = 14; g.strokeRect(30, 30, w - 60, h - 60); g.lineWidth = 4; g.strokeRect(58, 58, w - 116, h - 116);
+  });
+  const keysTex2 = canvasTex(512, 160, (g, w, h) => {
+    g.fillStyle = "#2a2c31"; g.fillRect(0, 0, w, h);
+    const rows = [14, 14, 13, 12, 9], kh = h / 5.4, acc = ["#e8834a", "#f0c35a", "#6fb3a6"];
+    rows.forEach((n, ri) => { const kw = w / 14.6; let x = 6 + (ri === 4 ? kw*2.2 : ri*kw*.18); for (let i = 0; i < n; i++){ const ww = (ri === 4 && i === 4) ? kw*4.6 : kw - 4; g.fillStyle = (i === 0 || i === n - 1) ? acc[ri % 3] : (ri === 4 && i === 4 ? "#e8834a" : "#e9e4da"); g.beginPath(); g.roundRect ? g.roundRect(x, 6 + ri*kh*1.05, ww, kh - 4, 5) : g.rect(x, 6 + ri*kh*1.05, ww, kh - 4); g.fill(); x += ww + 4; } });
+  });
+  const metroArt = canvasTex(512, 640, (g, w, h) => { g.fillStyle = "#f3efe7"; g.fillRect(0, 0, w, h);
+    g.lineWidth = 12; g.lineCap = "round"; g.lineJoin = "round";
+    [["#e3002b", [[40,140],[220,140],[300,220],[470,220]]], ["#8cc220", [[90,40],[90,300],[200,410],[200,600]]], ["#fcd600", [[40,520],[260,520],[360,420],[470,420]]], ["#00a0e9", [[420,40],[420,330],[300,450],[300,600]]], ["#b5a8d5", [[40,330],[470,330]]]].forEach(([c, pts]) => { g.strokeStyle = c; g.beginPath(); pts.forEach(([x, y], i) => i ? g.lineTo(x, y) : g.moveTo(x, y)); g.stroke(); });
+    g.fillStyle = "#fff"; g.strokeStyle = "#222"; g.lineWidth = 4; [[90,140],[300,220],[90,300],[200,410],[360,420],[420,330],[300,450],[200,520],[260,520]].forEach(([x, y]) => { g.beginPath(); g.arc(x, y, 11, 0, Math.PI*2); g.fill(); g.stroke(); }); });
+  const codeTex = canvasTex(512, 320, (g, w, h) => { g.fillStyle = "#16181d"; g.fillRect(0, 0, w, h); const r = rnd(31), cols = ["#7aa2f7", "#9ece6a", "#e0af68", "#bb9af7", "#c0caf5"];
+    for (let y = 22; y < h - 10; y += 18){ let x = 18 + ((r()*4)|0)*18; while (x < w - 60 && r() > .18){ const ww = 20 + r()*70; g.fillStyle = cols[(r()*5)|0]; g.globalAlpha = .85; g.fillRect(x, y, ww, 7); x += ww + 8; } } g.globalAlpha = 1; });
   const keysTex = canvasTex(512, 160, (g, w, h) => {
     g.fillStyle = "#d9dadd"; g.fillRect(0, 0, w, h);
     const rows = [14, 14, 13, 12, 9], kh = h / 5.4;
@@ -372,19 +428,20 @@ function build3D(){
   /* ---- desk ---- */
   const DY = .74, DZ = -.42;
   box(1.7, .035, .8, M.desk, 0, DY - .0175, DZ);
-  for (const x of [-.78, .78]){ box(.035, DY - .035, .03, M.black, x, (DY - .035)/2, DZ - .32); box(.035, DY - .035, .03, M.black, x, (DY - .035)/2, DZ + .32); box(.035, .03, .7, M.black, x, .015, DZ); box(.035, .03, .7, M.black, x, DY - .05, DZ); }
-  box(1.5, .05, .02, M.black, 0, DY - .06, DZ - .34);
+  M.legs = M.black.clone(); M.monBody = M.alu.clone(); M.kbBase = M.alu.clone(); M.lampM = M.black.clone();
+  const officeLegs = [];
+  for (const x of [-.78, .78]){ officeLegs.push(box(.035, DY - .035, .03, M.legs, x, (DY - .035)/2, DZ - .32), box(.035, DY - .035, .03, M.legs, x, (DY - .035)/2, DZ + .32), box(.035, .03, .7, M.legs, x, .015, DZ), box(.035, .03, .7, M.legs, x, DY - .05, DZ)); }
+  officeLegs.push(box(1.5, .05, .02, M.legs, 0, DY - .06, DZ - .34));
 
   // the display
   const MZ = DZ - .17, MCY = DY + .085 + .22;
   const mon = new T.Group(); mon.position.set(0, MCY, MZ); scene.add(mon);
   const BZ = .007;
-  const bodyM = [M.alu, M.alu, M.alu, M.alu, M.bezel, M.alu];
+  const bodyM = [M.monBody, M.monBody, M.monBody, M.monBody, M.bezel, M.monBody];
   add(new T.BoxGeometry(PANEL_W + BZ*2, PANEL_H + BZ*2, .012), bodyM, 0, 0, 0, {to:mon});
-  add(new T.BoxGeometry(PANEL_W - .02, PANEL_H - .02, .02), M.alu, 0, 0, -.014, {to:mon});
+  add(new T.BoxGeometry(PANEL_W - .02, PANEL_H - .02, .02), M.monBody, 0, 0, -.014, {to:mon});
   const disp = add(new T.PlaneGeometry(PANEL_W, PANEL_H), M.disp, 0, 0, .0062, {to:mon, cast:false});
-  box(.11, .24, .01, M.stand, 0, DY + .125, MZ - .06).rotation.x = -.16;
-  box(.2, .006, .17, M.stand, 0, DY + .003, MZ - .05);
+  const monStand = [box(.11, .24, .01, M.stand, 0, DY + .125, MZ - .06), box(.2, .006, .17, M.stand, 0, DY + .003, MZ - .05)]; monStand[0].rotation.x = -.16;
   const DISP_Z = MZ + .0062;
   // the hero, drawn straight onto the display so it always sits on the screen (phone, tablet)
   M.disp.toneMapped = false;
@@ -433,15 +490,15 @@ function build3D(){
   const screenLight = new T.PointLight(0xcfdcff, 0, 1.2, 2); screenLight.position.set(0, MCY - .02, MZ + .16); scene.add(screenLight);
 
   // keyboard, mouse, mug, notebook, pen
-  box(.29, .009, .115, M.alu, -.02, DY + .0045, DZ + .2);
+  box(.29, .009, .115, M.kbBase, -.02, DY + .0045, DZ + .2);
   add(new T.PlaneGeometry(.278, .104), M.keys, -.02, DY + .0095, DZ + .2, {cast:false}).rotation.x = -Math.PI/2;
-  const mouse = add(new T.SphereGeometry(.05, 24, 12), M.white, .25, DY + .009, DZ + .21); mouse.scale.set(.5, .22, 1);
+  const mouse = add(new T.SphereGeometry(.05, 24, 12), M.white, .25, DY + .009, DZ + .21); mouse.scale.set(.5, .22, 1); const mouseDark = new T.MeshStandardMaterial({color:0x2b2d31, roughness:.45, metalness:.1});
   const mug = new T.Group(); mug.position.set(.52, DY, DZ + .05); scene.add(mug);
   add(new T.LatheGeometry([[0,0],[.036,0],[.04,.005],[.042,.09],[.039,.092],[.036,.012],[0,.012]].map(p => new T.Vector2(p[0], p[1])), 40), M.ceramic, 0, 0, 0, {to:mug});
   add(new T.CircleGeometry(.036, 32), M.coffee, 0, .078, 0, {to:mug, cast:false}).rotation.x = -Math.PI/2;
   add(new T.TorusGeometry(.024, .006, 10, 24, Math.PI*1.3), M.ceramic, .04, .048, 0, {to:mug}).rotation.z = -Math.PI*.65;
   const book = box(.17, .014, .23, M.book[1], -.52, DY + .007, DZ + .12); book.rotation.y = .2;
-  box(.17, .002, .225, M.white, -.52, DY + .0145, DZ + .12).rotation.y = .2;
+  const page = box(.17, .002, .225, M.white, -.52, DY + .0145, DZ + .12); page.rotation.y = .2;
   const pen = add(new T.CylinderGeometry(.004, .004, .14, 8), M.black, -.44, DY + .02, DZ + .1); pen.rotation.set(Math.PI/2, 0, .9);
 
   // desk lamp, left: weighted base, angled arm, shade with a warm bulb
@@ -480,7 +537,8 @@ function build3D(){
     g.fillStyle = '#23324a'; g.fillRect(w*.2, h*.6, w*.62, h*.05); g.fillStyle = '#8a9a8c'; g.beginPath(); g.moveTo(w*.15, h*.86); g.quadraticCurveTo(w*.5, h*.55, w*.86, h*.86); g.fill(); });
   const pf = new T.Group(); pf.position.set(XL + .02, 1.55, -.25); pf.rotation.y = Math.PI/2; scene.add(pf);
   add(new T.BoxGeometry(.84, 1.04, .03), M.frame, 0, 0, 0, {to:pf});
-  add(new T.PlaneGeometry(.76, .96), new T.MeshStandardMaterial({map:art, roughness:.9}), 0, 0, .016, {to:pf, cast:false});
+  M.art = new T.MeshStandardMaterial({map:art, roughness:.9});
+  add(new T.PlaneGeometry(.76, .96), M.art, 0, 0, .016, {to:pf, cast:false});
   // office chair, pushed back to the right
   const chair = new T.Group(); chair.position.set(1.15, 0, .1); chair.rotation.y = -1.1; scene.add(chair);
   add(new T.CylinderGeometry(.025, .025, .3, 12), M.alu, 0, .3, 0, {to:chair});
@@ -488,6 +546,123 @@ function build3D(){
   const seat = add(new T.BoxGeometry(.48, .08, .46), M.fabric, 0, .47, 0, {to:chair});
   const back = add(new T.BoxGeometry(.46, .55, .06), M.fabric, 0, .83, .25, {to:chair}); back.rotation.x = -.12;
   add(new T.BoxGeometry(.06, .3, .03), M.black, 0, .6, .25, {to:chair});
+
+  /* ---- the second room: Marcin's apartment above the clouds ---- */
+  lamp.traverse(o => { if (o.material === M.black) o.material = M.lampM; });
+  M.keysA = M.keys.map; M.rugA = M.rug.map;
+  const homeOnly = [], officeOnly = [cr, chair, book, page, pen, mug, pot, sprig, ...officeLegs, ...monStand];
+  // home desk: splayed oak legs instead of the office's black sled legs
+  { const wood = new T.MeshStandardMaterial({map:lightOak, roughness:.5}), hl = DY - .035;
+    for (const [x, z] of [[-.74, -.3], [.74, -.3], [-.74, .3], [.74, .3]]){ const l = add(new T.CylinderGeometry(.024, .014, hl + .02, 14), wood, x, hl/2, DZ + z); l.rotation.set(z*.16, 0, -Math.sign(x)*.07); homeOnly.push(l); }
+    homeOnly.push(box(1.52, .06, .025, wood, 0, DY - .065, DZ - .33), box(1.52, .06, .025, wood, 0, DY - .065, DZ + .33)); }
+  // home display hangs on a monitor arm clamped to the back edge, with a light bar on top
+  { const arm = new T.MeshStandardMaterial({color:0x2b2d31, roughness:.4, metalness:.6}), zp = DZ - .36;
+    homeOnly.push(box(.07, .05, .06, arm, 0, DY + .01, zp));
+    homeOnly.push(add(new T.CylinderGeometry(.012, .012, MCY - DY + .02, 12), arm, 0, (MCY + DY)/2 + .01, zp));
+    homeOnly.push(box(.03, .022, Math.abs(zp - (MZ - .02)), arm, 0, MCY, (zp + MZ - .02)/2));
+    homeOnly.push(box(.08, .08, .015, arm, 0, MCY, MZ - .022));
+    const bar = add(new T.CylinderGeometry(.007, .007, .36, 16), arm, 0, MCY + PANEL_H/2 + .014, MZ + .004); bar.rotation.z = Math.PI/2; homeOnly.push(bar);
+    homeOnly.push(box(.03, .02, .024, arm, 0, MCY + PANEL_H/2 + .008, MZ - .014)); }
+  // a blue steel coffee mug with a white deer mark (a nod to the Luckin cups he got in Shanghai)
+  const lmug = new T.Group(); lmug.position.set(.2, DY, DZ - .02); lmug.rotation.y = -.27; scene.add(lmug); homeOnly.push(lmug);
+  { const enamel = new T.MeshStandardMaterial({color:0x1d4ba3, roughness:.32, metalness:.35}), steel = new T.MeshStandardMaterial({color:0xd5d8dd, roughness:.22, metalness:.95});
+    add(new T.CylinderGeometry(.04, .038, .092, 40, 1, true), enamel, 0, .046, 0, {to:lmug}).material.side = T.DoubleSide;
+    add(new T.CircleGeometry(.038, 32), enamel, 0, .001, 0, {to:lmug, cast:false}).rotation.x = Math.PI/2;
+    add(new T.TorusGeometry(.04, .0035, 8, 40), steel, 0, .092, 0, {to:lmug}).rotation.x = Math.PI/2;
+    add(new T.CircleGeometry(.037, 32), M.coffee, 0, .078, 0, {to:lmug, cast:false}).rotation.x = -Math.PI/2;
+    add(new T.TorusGeometry(.024, .0045, 10, 24, Math.PI*1.25), steel, .043, .052, 0, {to:lmug}).rotation.z = -Math.PI*.62;
+    const deer = canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = g.fillStyle = "#fff"; g.lineWidth = 9; g.lineCap = g.lineJoin = "round";
+      g.beginPath(); g.moveTo(112, 150); g.bezierCurveTo(96, 118, 98, 86, 84, 60); g.moveTo(98, 104); g.lineTo(70, 92); g.moveTo(92, 82); g.lineTo(104, 58);
+      g.moveTo(146, 150); g.bezierCurveTo(162, 118, 160, 86, 174, 60); g.moveTo(160, 104); g.lineTo(188, 92); g.moveTo(166, 82); g.lineTo(154, 58); g.stroke();
+      g.beginPath(); g.moveTo(104, 150); g.quadraticCurveTo(129, 140, 154, 150); g.quadraticCurveTo(156, 186, 132, 214); g.quadraticCurveTo(129, 218, 126, 214); g.quadraticCurveTo(102, 186, 104, 150); g.fill();
+      g.beginPath(); g.ellipse(92, 152, 16, 7, -.5, 0, Math.PI*2); g.ellipse(166, 152, 16, 7, .5, 0, Math.PI*2); g.fill(); });
+    const lm = new T.MeshStandardMaterial({map:deer, transparent:true, roughness:.4, depthWrite:false});
+    add(new T.CylinderGeometry(.0404, .0384, .06, 24, 1, true, -.55, 1.1), lm, 0, .046, 0, {to:lmug, cast:false}); }
+  // a small model crossover with a black roof next to the office monitor
+  const toy = new T.Group(); toy.position.set(.44, DY, DZ - .27); toy.rotation.y = -.5; toy.scale.setScalar(.8); scene.add(toy); officeOnly.push(toy);
+  { const red = new T.MeshPhysicalMaterial({color:0x9a1c22, roughness:.25, clearcoat:1, clearcoatRoughness:.1}), gl = new T.MeshStandardMaterial({color:0x1b2430, roughness:.1, metalness:.4});
+    add(new T.BoxGeometry(.15, .034, .062), red, 0, .029, 0, {to:toy}); add(new T.BoxGeometry(.095, .028, .056), gl, -.008, .058, 0, {to:toy}); add(new T.BoxGeometry(.1, .006, .058), M.black, -.008, .074, 0, {to:toy});
+    for (const [x, z] of [[-.048, .031], [.048, .031], [-.048, -.031], [.048, -.031]]){ const w = add(new T.CylinderGeometry(.016, .016, .012, 20), M.black, x, .016, z, {to:toy}); w.rotation.x = Math.PI/2; } }
+  // laptop on a stand beside the display (two screens at home)
+  const lap = new T.Group(); lap.position.set(-.5, DY, DZ - .04); lap.rotation.y = .42; scene.add(lap); homeOnly.push(lap);
+  { const silver = new T.MeshStandardMaterial({color:0xb9bcc2, roughness:.3, metalness:.9});
+    const base = add(new T.BoxGeometry(.3, .012, .21), silver, 0, .085, 0, {to:lap}); base.rotation.x = .22;
+    add(new T.BoxGeometry(.012, .11, .16), silver, -.1, .04, .02, {to:lap}); add(new T.BoxGeometry(.012, .11, .16), silver, .1, .04, .02, {to:lap});
+    const lid = new T.Group(); lid.position.set(0, .107, -.1); lid.rotation.x = -.18; lap.add(lid);
+    add(new T.BoxGeometry(.3, .2, .007), silver, 0, .1, 0, {to:lid});
+    add(new T.PlaneGeometry(.28, .18), new T.MeshBasicMaterial({map:codeTex, toneMapped:false}), 0, .1, .0041, {to:lid, cast:false}); }
+  // headphones on the desk
+  const cans = new T.Group(); cans.position.set(-.6, DY, DZ + .24); cans.rotation.set(0, .5, 0); scene.add(cans); homeOnly.push(cans);
+  { const band = add(new T.TorusGeometry(.075, .009, 10, 32, Math.PI), M.fabric, 0, .075, 0, {to:cans}); for (const x of [-.075, .075]){ const cup = add(new T.CylinderGeometry(.038, .038, .03, 28), M.fabric, x, .04, 0, {to:cans}); cup.rotation.z = Math.PI/2; } }
+  // desk chair at home: oak legs, cream cushion
+  const chair2 = new T.Group(); chair2.position.set(1.15, 0, .1); chair2.rotation.y = -1.1; scene.add(chair2); homeOnly.push(chair2);
+  { const wood = new T.MeshStandardMaterial({map:lightOak, roughness:.5}), cream = new T.MeshStandardMaterial({color:0xe6dccb, roughness:.95});
+    for (const [x, z] of [[-.19, -.18], [.19, -.18], [-.19, .18], [.19, .18]]){ const l = add(new T.CylinderGeometry(.018, .013, .46, 10), wood, x, .23, z, {to:chair2}); l.rotation.set(z*.4, 0, -x*.4); }
+    add(new T.BoxGeometry(.5, .07, .46), cream, 0, .49, 0, {to:chair2});
+    const bk = add(new T.CylinderGeometry(.3, .3, .26, 32, 1, true, -.9, 1.8), cream, 0, .76, .06, {to:chair2}); bk.material = cream.clone(); bk.material.side = T.DoubleSide; }
+  // the electric unicycle (EUC): a LeaperKim Sherman S style wheel, parked on its kickstand and tilted back
+  const euc = new T.Group(); euc.position.set(1.3, 0, -1.78); euc.rotation.y = -.55; scene.add(euc); homeOnly.push(euc);
+  { const rubber = new T.MeshStandardMaterial({color:0x141516, roughness:.9}), shell = new T.MeshPhysicalMaterial({color:0x1f2226, roughness:.38, clearcoat:.5}), trim = new T.MeshStandardMaterial({color:0x5b6068, roughness:.35, metalness:.7}),
+      metal = new T.MeshStandardMaterial({color:0x9aa0a7, roughness:.3, metalness:.9}), pad = new T.MeshStandardMaterial({color:0x2a2c30, roughness:.7, metalness:.4}), glow = new T.MeshBasicMaterial({color:0x7fc4ff, toneMapped:false});
+    const R = .255, AX = R + .008;                       // 20 inch knobby tire, axle height
+    // tire with chunky off-road knobs
+    add(new T.TorusGeometry(R - .04, .04, 16, 56), rubber, 0, AX, 0, {to:euc});
+    { const kg = new T.BoxGeometry(.012, .02, .03); for (let i = 0; i < 64; i++){ const t = i/64*Math.PI*2, k = add(kg, rubber, Math.cos(t)*(R - .004), AX + Math.sin(t)*(R - .004), (i % 2 ? .018 : -.018), {to:euc, cast:false}); k.rotation.z = t; } }
+    add(new T.CylinderGeometry(R - .07, R - .07, .066, 40), metal, 0, AX, 0, {to:euc}).rotation.x = Math.PI/2;
+    add(new T.CylinderGeometry(.09, .09, .074, 32), pad, 0, AX, 0, {to:euc}).rotation.x = Math.PI/2;
+    // body pivots on the axle and leans back onto the kickstand
+    const body = new T.Group(); body.position.set(0, AX, 0); body.rotation.z = .24; euc.add(body);
+    const side = new T.Shape(), a0 = .12, a1 = Math.PI - .12, SR = .29;
+    side.moveTo(Math.cos(a0)*SR, Math.sin(a0)*SR); side.absarc(0, 0, SR, a0, a1, false);
+    side.quadraticCurveTo(-.17, .0, -.075, -.06); side.lineTo(-.06, -.17); side.quadraticCurveTo(0, -.19, .06, -.17); side.lineTo(.075, -.06); side.quadraticCurveTo(.17, .0, Math.cos(a0)*SR, Math.sin(a0)*SR);
+    const sideG = new T.ExtrudeGeometry(side, {depth:.03, bevelEnabled:true, bevelThickness:.01, bevelSize:.012, bevelSegments:3, curveSegments:28});
+    const inset = new T.Shape(); inset.absarc(0, 0, .21, .35, Math.PI - .35, false); inset.quadraticCurveTo(-.1, .03, -.04, -.03); inset.lineTo(.04, -.03); inset.quadraticCurveTo(.1, .03, Math.cos(.35)*.21, Math.sin(.35)*.21);
+    const insetG = new T.ShapeGeometry(inset, 24);
+    for (const z of [.058, -.088]){ add(sideG, shell, 0, 0, z, {to:body});
+      const ins = add(insetG, trim, 0, 0, z > 0 ? z + .041 : z - .011, {to:body, cast:false}); if (z < 0) ins.rotation.y = Math.PI; }
+    // top cover joining the two sides, headlight at the front, tail light at the back
+    const topG = new T.CylinderGeometry(SR + .012, SR + .012, .176, 40, 1, false, Math.PI - .85, 1.7);
+    const top = add(topG, shell, 0, 0, 0, {to:body}); top.rotation.x = Math.PI/2; top.rotation.y = 0;
+    add(new T.BoxGeometry(.008, .022, .09), new T.MeshBasicMaterial({color:0xfff4dc, toneMapped:false}), .243, .2, 0, {to:body, cast:false}).rotation.z = -.75;
+    add(new T.BoxGeometry(.008, .014, .09), new T.MeshBasicMaterial({color:0xff3b30, toneMapped:false}), -.243, .2, 0, {to:body, cast:false}).rotation.z = .75;
+    add(new T.TorusGeometry(.235, .003, 6, 48, Math.PI - .9), glow, 0, 0, .101, {to:body, cast:false}).rotation.z = .45; add(new T.TorusGeometry(.235, .003, 6, 48, Math.PI - .9), glow, 0, 0, -.101, {to:body, cast:false}).rotation.z = .45;
+    // big spiked pedals folded up against each side
+    for (const z of [.11, -.11]){ box(.11, .2, .012, pad, 0, -.08, z, {to:body}); for (let i = 0; i < 8; i++) add(new T.CylinderGeometry(.003, .003, .008, 6), metal, (i % 2 ? .03 : -.03), -.16 + (i >> 1)*.05, z + Math.sign(z)*.009, {to:body}).rotation.x = Math.PI/2; box(.05, .03, .016, metal, 0, -.175, z*.92, {to:body}); }
+    // trolley handle pulled up from the back of the top cover
+    add(new T.CylinderGeometry(.012, .012, .34, 12), metal, -.06, SR + .17, 0, {to:body});
+    add(new T.CylinderGeometry(.016, .016, .13, 12), rubber, -.06, SR + .34, 0, {to:body}).rotation.x = Math.PI/2;
+    // kickstand from the back of the shell down to the floor
+    const ks = add(new T.CylinderGeometry(.008, .008, .14, 8), metal, -.26, AX - .2, -.1, {to:euc}); ks.rotation.z = -.65; }
+  // helmet on the floor next to it
+  const helmet = new T.Group(); helmet.position.set(1.85, 0, -1.15); helmet.rotation.y = .8; scene.add(helmet); homeOnly.push(helmet);
+  { const hm = new T.MeshPhysicalMaterial({color:0xf2f0ea, roughness:.3, clearcoat:.8}); add(new T.SphereGeometry(.15, 28, 16, 0, Math.PI*2, 0, Math.PI/2), hm, 0, 0, 0, {to:helmet}).scale.set(1, 1.05, 1.15);
+    add(new T.BoxGeometry(.2, .05, .012), new T.MeshStandardMaterial({color:0x22262c, roughness:.1, metalness:.5}), 0, .06, .16, {to:helmet}); }
+  // low oak console under the window with a 3D printer and a small plant
+  const con = new T.Group(); con.position.set(-1.75, 0, -1.78); scene.add(con); homeOnly.push(con);
+  { const wood = new T.MeshStandardMaterial({map:lightOak, roughness:.55}), wht = new T.MeshStandardMaterial({color:0xf1efea, roughness:.6});
+    add(new T.BoxGeometry(1.2, .46, .34), wht, 0, .27, 0, {to:con}); add(new T.BoxGeometry(1.22, .03, .36), wood, 0, .515, 0, {to:con});
+    for (const x of [-.55, .55]) add(new T.BoxGeometry(.03, .06, .3), wood, x, .03, 0, {to:con});
+    const pr = new T.Group(); pr.position.set(-.2, .53, 0); con.add(pr);
+    for (const [x, z] of [[-.12, -.12], [.12, -.12], [-.12, .12], [.12, .12]]) add(new T.BoxGeometry(.018, .3, .018), M.black, x, .15, z, {to:pr});
+    add(new T.BoxGeometry(.26, .02, .26), M.black, 0, .3, 0, {to:pr}); add(new T.BoxGeometry(.2, .01, .2), new T.MeshStandardMaterial({color:0x3a3d44, roughness:.4, metalness:.6}), 0, .07, 0, {to:pr});
+    add(new T.BoxGeometry(.05, .04, .04), M.black, .03, .2, 0, {to:pr}); add(new T.BoxGeometry(.24, .012, .012), M.alu, 0, .2, 0, {to:pr});
+    add(new T.BoxGeometry(.04, .03, .04), new T.MeshStandardMaterial({color:0xe8834a, roughness:.5}), -.02, .085, .02, {to:pr});
+    const spool = add(new T.CylinderGeometry(.07, .07, .05, 28), new T.MeshStandardMaterial({color:0x6fb3a6, roughness:.5}), .24, .1, 0, {to:pr}); spool.rotation.x = Math.PI/2;
+    add(new T.CylinderGeometry(.05, .04, .1, 24), M.ceramic, .38, .58, .02, {to:con});
+    const sp2 = new T.Group(); sp2.position.set(.38, .62, .02); con.add(sp2); { const r = rnd(41); for (let i = 0; i < 12; i++){ const g = new T.Group(); g.rotation.set(0, i*2.4, .2 + r()*.5); sp2.add(g); const l = add(leafG, M.leaf, 0, 0, 0, {to:g}); const s2 = .07 + r()*.05; l.scale.set(s2*.55, s2, s2); } } }
+  function setRoom(i){
+    const home = i === 1;
+    officeOnly.forEach(o => o.visible = !home); homeOnly.forEach(o => o.visible = home);
+    M.desk.map = home ? lightOak : walnut; M.desk.needsUpdate = true;
+    M.legs.color.setHex(home ? 0xf1efea : 0x18191b); M.legs.metalness = home ? .1 : .75;
+    M.monBody.color.setHex(home ? 0x2e3034 : 0xc9ccd1); M.kbBase.color.setHex(home ? 0x3a3c41 : 0xc9ccd1); M.stand.color.setHex(home ? 0x303236 : 0x8b8e94);
+    M.keys.map = home ? keysTex2 : M.keysA; M.keys.needsUpdate = true;
+    M.rug.map = home ? rugTex2 : M.rugA; M.rug.needsUpdate = true;
+    M.art.map = home ? metroArt : art; M.art.needsUpdate = true;
+    mouse.material = home ? mouseDark : M.white;
+  lamp.position.x = home ? .76 : -.76; lamp.rotation.y = home ? Math.PI : 0; lampLight.position.x = home ? .49 : -.49; lampLight.target.position.x = home ? .4 : -.4;
+    M.lampM.color.setHex(home ? 0xefece6 : 0x18191b); M.lampM.metalness = home ? .1 : .75; M.shade.color.setHex(home ? 0xefece6 : 0x1e1f22); M.shade.metalness = home ? .1 : .7;
+  }
 
   /* ---- light ---- */
   const hemi = new T.HemisphereLight(0xdfe8f5, 0x5a4a3c, 1); scene.add(hemi);
@@ -533,9 +708,11 @@ function build3D(){
   const colKeys = ["sky","gnd","sunCol","wall"];
   colKeys.forEach(k => { cur[k] = C(0xffffff); goal[k] = C(0xffffff); });
   const sunPosCur = new T.Vector3(-4, 6, -9), sunPosGoal = new T.Vector3();
-  let lampOverride = null, viewKey = null, viewFade = 1;
+  let lampOverride = null, lampT = state.t, viewKey = null, viewFade = 1;
   function look(instant){
-    const L = LOOK[state.t], on = state.lights, lampOn = lampOverride === null ? on : lampOverride;
+    if (lampT !== state.t){ lampT = state.t; lampOverride = null; }
+    setRoom(state.room);
+    const L = LOOK[state.t], on = state.lights, lampOn = lampOverride === null ? (on && state.t !== "day") : lampOverride;
     keys.forEach(k => goal[k] = L[k]);
     goal.spot = on ? L.spot : 0; goal.lamp = lampOn ? L.lamp : 0;
     goal.glow = L.glow * (on ? .7 : 1.4) + .25; goal.exp = L.exp * (on || state.t === "day" ? 1 : .95);
@@ -643,7 +820,7 @@ function build3D(){
     else { // a tap: the screen opens, the lamp switches on and off
       ndc.set(e.clientX/W*2 - 1, -(e.clientY/H)*2 + 1); ray.setFromCamera(ndc, camera);
       if (isTex() && ray.intersectObject(disp).length){ if (isTap()) openEntry(); else below.scrollIntoView({behavior: reduce ? "auto" : "smooth"}); }
-      else if (ray.intersectObject(lamp, true).length){ const curOn = lampOverride === null ? state.lights : lampOverride; lampOverride = !curOn; look(); }
+      else if (ray.intersectObject(lamp, true).length){ const curOn = lampOverride === null ? (state.lights && state.t !== "day") : lampOverride; lampOverride = !curOn; look(); }
     }
     lastTouch = !pd.m; pd = null; lastI = t;
   };
@@ -788,7 +965,7 @@ function build3D(){
   return {look: () => look(false), switchRoom, hero: drawHero, relayout(){ frame(); drawHero(); wake(); }, screenRect, setOpen};
 }
 
-addEventListener("scroll", () => $("#cue").classList.toggle("gone", scrollY > 40), {passive:true});
+addEventListener("scroll", () => { $("#cue").classList.toggle("gone", scrollY > 40); document.body.classList.toggle("inBelow", mode === "scroll" && below.getBoundingClientRect().top < 90); }, {passive:true});
 /* ---------- start ---------- */
 buildUI(); applyTheme(); fromHash();
 try { api = build3D(); applyTheme(); }
