@@ -1108,6 +1108,8 @@ function evReconcile(frames,id,key){
 /* ev-preview-driver:end */
 
 /* ================= EV charging app: the live app itself in laptop + phone frames, cycling screens ================= */
+/* Dec 18: modern frames (see .evx-* in tools.css) and a calm cadence: one screen every 6.5 s; on each change
+   both screens dip out, the app switches out of sight, and the new screen rises back in. */
 function exEv(body,setNote){
   var T=[['charge','Charge','Cost, time and miles for tonight\u2019s charge, at the DTE off-peak rate.'],
          ['curves','Curves','Fast charging versus home charging, on the same scale.'],
@@ -1117,17 +1119,19 @@ function exEv(body,setNote){
          ['home','Home','Any vehicle-to-home setup: the car charges, and in a blackout it powers the house.'],
          ['easy','Easy','Easy mode for everyone else: three tabs, plain words, the answer in sentences.']];
   var w=H('div',{class:'evx'},body),dv=H('div',{class:'evx-dev'},w),lp=H('div',{class:'evx-lp'},dv),sc=H('div',{class:'evx-scr'},lp);
-  var il=H('iframe',{class:'evx-live',src:ROOT+'ev-charging/',title:'EV Charging app, laptop view',tabindex:'-1','aria-hidden':'true',loading:'lazy'},sc);H('div',{class:'evx-base'},lp);
-  var ph=H('div',{class:'evx-ph'},dv),im=H('iframe',{class:'evx-live',src:ROOT+'ev-charging/',title:'EV Charging app, phone view',tabindex:'-1','aria-hidden':'true',loading:'lazy'},ph);
+  var gl=H('div',{class:'evx-gl'},sc),mvL=H('div',{class:'evx-mv'},gl);
+  var il=H('iframe',{class:'evx-live',src:ROOT+'ev-charging/',title:'EV Charging app, laptop view',tabindex:'-1','aria-hidden':'true',loading:'lazy'},mvL);H('div',{class:'evx-base'},lp);
+  var ph=H('div',{class:'evx-ph'},dv),gp=H('div',{class:'evx-gl'},ph),mvP=H('div',{class:'evx-mv'},gp);
+  var im=H('iframe',{class:'evx-live',src:ROOT+'ev-charging/',title:'EV Charging app, phone view',tabindex:'-1','aria-hidden':'true',loading:'lazy'},mvP);
   var side=H('div',{class:'evx-s'},w),tb=H('div',{class:'evx-t',role:'group','aria-label':'Screens'},side),bs=[];
   T.forEach(function(t,i){var b=H('button',{type:'button','aria-pressed':String(i===0)},tb,esc(t[1]));bs.push(b);b.onclick=function(){stop();show(i)}});
   var cap=H('p',{class:'evx-c'},side,'');
   H('a',{class:'evx-go',href:ROOT+'ev-charging/',target:'_blank',rel:'noopener'},side,'Open the live app');
-  /* fit inside the bezel (the frame's border), centred, so the app's bottom nav is never under the laptop base or phone edge */
+  /* the app is drawn at its own size (1280x800 laptop, 390 wide phone, below the phone's status bar) and scaled to fill the glass */
   function fit(){
-    [[sc,il,1280,800],[ph,im,390,844]].forEach(function(a){
+    [[gl,il,1280,800],[mvP,im,390,0]].forEach(function(a){
       var box=a[0],fr=a[1],W=a[2],Hh=a[3],w=box.clientWidth,h=box.clientHeight;
-      if(!w||!h)return;var k=Math.min(w/W,h/Hh);
+      if(!w||!h)return;if(!Hh)Hh=Math.round(W*h/w);var k=Math.max(w/W,h/Hh);
       fr.style.width=W+'px';fr.style.height=Hh+'px';
       fr.style.left=Math.round((w-W*k)/2)+'px';fr.style.top=Math.round((h-Hh*k)/2)+'px';
       fr.style.transform='scale('+k+')';
@@ -1137,47 +1141,66 @@ function exEv(body,setNote){
      then reconciled until the frames agree (see ev-preview-driver above).
      Tapping a bubble jumps both frames there and stops the auto-cycle; the watchdog
      keeps that chosen screen in both frames. */
-  var k=0,tm=null,gen=0,started=false;
-  function show(i){
+  var k=0,tm=null,gen=0,started=false,busy=false,MV=[mvL,mvP];
+  function show(i,now){
     k=i;gen++;var g=gen,id=T[i][0],key=g+':'+id;
     bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});
     cap.textContent=T[i][2];
-    evReconcile([il,im],id,key);
-    [180,500,1100].forEach(function(ms){later(function(){if(g===gen)evReconcile([il,im],id,key)},ms)});
+    function go(){evReconcile([il,im],id,key);[180,500,1100].forEach(function(ms){later(function(){if(g===gen)evReconcile([il,im],id,key)},ms)})}
+    if(now||reduce){busy=false;go();return}
+    busy=true;
+    MV.forEach(function(m){m.classList.remove('in');m.classList.add('out')});
+    later(function(){if(g===gen)go()},300);
+    later(function(){if(g!==gen)return;MV.forEach(function(m){m.classList.remove('out');void m.offsetWidth;m.classList.add('in')})},470);
+    later(function(){if(g===gen)busy=false},1200);
   }
   function stop(){if(tm){clearInterval(tm);tm=null}}
-  function startCycle(){if(started||reduce)return;started=true;tm=every(function(){show((k+1)%T.length)},3600)}
-  il.addEventListener('load',function(){fit();show(k);startCycle()});
-  im.addEventListener('load',function(){fit();show(k);startCycle()});
+  function startCycle(){if(started||reduce)return;started=true;tm=every(function(){show((k+1)%T.length)},6500)}
+  il.addEventListener('load',function(){fit();show(k,true);startCycle()});
+  im.addEventListener('load',function(){fit();show(k,true);startCycle()});
   if(window.ResizeObserver)new ResizeObserver(fit).observe(dv);
   window.addEventListener('resize',fit);
   window.addEventListener('pagehide',evRestore);
   evSnapshot();
-  show(0);fit();
-  every(function(){evReconcile([il,im],T[k][0],gen+':'+T[k][0])},900);
+  show(0,true);fit();
+  every(function(){if(!busy)evReconcile([il,im],T[k][0],gen+':'+T[k][0])},900);
   later(startCycle,4000);
   setNote('That is the live app itself, running in both frames and cycling its screens. It does not connect to the car yet: that is on the roadmap. Some battery sizes are estimated.');
 }
 
-/* ================= China talk (Dec 17 draft): five slides from the live talk on a laptop ================= */
+/* ================= China talk: five screens from the live talk on a laptop ================= */
+/* Dec 18: full 1280x800 screens of the talk (16:10, so the glass is filled), a soft crossfade between
+   slides and a slow drift on the slide that is showing; one slide every 6.5 s. */
 function exChina(body,setNote){
   var T=[['trip','The trip','Detroit to Shanghai: about 7,000 miles. The audience guesses the flight time first.'],
          ['fancy','New luxury','Then: chrome, leather and a big engine. Now, in China: screens, voice and updates overnight.'],
          ['cars','The cars','Eight Chinese cars, from a tiny city EV to a supercar. Tap one to see what it does.'],
-         ['shows','Auto shows','Shanghai’s show floor is about five Detroit shows, drawn to scale.'],
+         ['shows','Auto shows','Shanghai\u2019s show floor is about five Detroit shows, drawn to scale.'],
          ['vote','The vote','Twelve features, and the room votes on which ones to bring to the US.']];
-  var w=H('div',{class:'evx cnx'},body),dv=H('div',{class:'evx-dev'},w),lp=H('div',{class:'evx-lp'},dv),sc=H('div',{class:'evx-scr'},lp);
-  var im=H('img',{alt:'',src:ROOT+'assets/portfolio/china/trip.webp',width:'1280',height:'720',decoding:'async'},sc);H('div',{class:'evx-base'},lp);
+  var P=ROOT+'assets/portfolio/china/lp-',V='';
+  var w=H('div',{class:'evx cnx'},body),dv=H('div',{class:'evx-dev'},w),lp=H('div',{class:'evx-lp'},dv),sc=H('div',{class:'evx-scr'},lp),gl=H('div',{class:'evx-gl'},sc);
+  var L=[0,1].map(function(){return H('img',{alt:'',width:'1280',height:'800',decoding:'async'},gl)});
+  H('div',{class:'evx-base'},lp);
   var side=H('div',{class:'evx-s'},w),tb=H('div',{class:'evx-t',role:'group','aria-label':'Slides'},side),bs=[];
   T.forEach(function(t,i){var b=H('button',{type:'button','aria-pressed':String(i===0)},tb,esc(t[1]));bs.push(b);b.onclick=function(){stop();show(i)}});
   var cap=H('p',{class:'evx-c'},side,'');
   H('a',{class:'evx-go',href:ROOT+'talks/china/?ref=portfolio',target:'_blank',rel:'noopener'},side,'Open the talk');
-  T.forEach(function(t){var p=new Image();p.src=ROOT+'assets/portfolio/china/'+t[0]+'.webp'});
-  var k=0,tm=null;
-  function show(i){k=i;im.src=ROOT+'assets/portfolio/china/'+T[i][0]+'.webp';bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});cap.textContent=T[i][2]}
+  T.forEach(function(t){var p=new Image();p.src=P+t[0]+'.webp'+V});
+  var k=0,tm=null,cur=0,gen=0;
+  function swap(nx,old){
+    nx.classList.remove('drift');void nx.offsetWidth;
+    nx.classList.add('on');if(!reduce)nx.classList.add('drift');
+    if(old!==nx){old.classList.remove('on');later(function(){if(!old.classList.contains('on'))old.classList.remove('drift')},1000)}
+  }
+  function show(i){
+    k=i;var g=++gen,src=P+T[i][0]+'.webp'+V,old=L[cur],nx=L[1-cur];cur=1-cur;
+    bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});cap.textContent=T[i][2];
+    function done(){if(g===gen)swap(nx,old)}
+    nx.onload=done;nx.src=src;if(nx.complete&&nx.naturalWidth){nx.onload=null;done()}
+  }
   function stop(){if(tm){clearInterval(tm);tm=null}}
   show(0);setNote('Slides from the live talk. Brand count: AlixPartners via Reuters, July 2025.');
-  if(!reduce)tm=every(function(){show((k+1)%T.length)},3400);
+  if(!reduce)tm=every(function(){show((k+1)%T.length)},6500);
 }
 
 })();
