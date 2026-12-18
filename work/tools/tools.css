@@ -701,10 +701,8 @@ html[data-theme="dark"] .more-t b em{color:var(--accent)}
 .evx:not(.cnx) .evx-gl{background:#e6ebe6}
 .evx-ph .evx-gl{aspect-ratio:390/844;border-radius:13.5%/6.3%;background:#e4eae5}
 .evx-gl::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(118deg,rgba(255,255,255,.10),rgba(255,255,255,0) 38%);z-index:3}
-.evx-gl img{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
-.evx-gl img.on{opacity:1;z-index:1}
-.evx-gl img.drift{animation:evxDrift 9s ease-out forwards}
-@keyframes evxDrift{from{transform:scale(1)}to{transform:scale(1.035) translate(-.5%,-.4%)}}
+.evx-gl img,.evx-gl video{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s ease}
+.evx-gl img.on,.evx-gl video.on{opacity:1;z-index:1}
 .evx-mv{position:absolute;inset:0;transition:opacity .28s ease,transform .28s ease}
 .evx-mv.out{opacity:0;transform:scale(.985)}
 .evx-mv.in{animation:evxIn .65s cubic-bezier(.2,.7,.2,1)}
@@ -723,7 +721,7 @@ html[data-theme="dark"] .more-t b em{color:var(--accent)}
 .evx-c{margin:12px 0 14px;font:600 14px/1.45 var(--font);color:var(--ink-2);min-height:1.5em}
 .evx-go{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:10px 16px;background:var(--accent);color:#1E2124;font:800 13px/1 var(--font);text-decoration:none}
 @media (max-width:767px){.evx-dev{padding:0 19% 0 4.5%}.cnx .evx-dev{padding:0 4.5%}.evx-ph{width:23%}.evx-c{font-size:13px;min-height:3em}}
-@media (prefers-reduced-motion:reduce){.evx-gl img{transition:none}.evx-gl img.drift,.evx-mv.in{animation:none}.evx-mv{transition:none}}
+@media (prefers-reduced-motion:reduce){.evx-gl img,.evx-gl video{transition:none}.evx-mv.in{animation:none}.evx-mv{transition:none}}
 
 /* ================= Dec 17: patents, previews, newest first, phone strip ================= */
 /* head gasket illustration */
