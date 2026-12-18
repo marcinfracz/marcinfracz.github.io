@@ -688,7 +688,7 @@ function thChina(body,w,h){
 function thEv(body,w,h){
   var P=ROOT+'assets/portfolio/ev/';
   var g=H('div',{class:'ev-th'+(w/h>2?' wide':''),style:'height:'+h+'px'},body);
-  H('img',{class:'lp',src:P+'lp-charge.webp',alt:''},g);H('img',{class:'ph',src:P+'charge.webp',alt:''},g);
+  H('img',{class:'lp',src:P+'lp-charge.webp',alt:''},g);H('img',{class:'ph',src:P+'charge.webp',alt:''},g);var fr=H('iframe',{class:'ev-live',src:ROOT+'ev-charging/',title:'',tabindex:'-1','aria-hidden':'true',loading:'lazy'},g);fr.addEventListener('load',function(){try{var d=fr.contentDocument,t=d&&d.querySelector('[data-s="when"]');if(t)t.click()}catch(e){}});
   if(w/h>2)H('img',{class:'ph p2',src:P+'curves.webp',alt:''},g);
 }
 var CASES=[
@@ -1037,26 +1037,51 @@ function exSite(body,setNote){
   else pick(3);
 }
 
-/* ================= EV charging app (Dec 17 draft): the live app's five screens in a phone ================= */
+/* ================= EV charging app: the live app itself in laptop + phone frames, cycling screens ================= */
 function exEv(body,setNote){
-  var T=[['charge','Charge','Cost, time and miles for tonight’s charge, at the DTE off-peak rate.'],
+  var T=[['charge','Charge','Cost, time and miles for tonight\u2019s charge, at the DTE off-peak rate.'],
          ['curves','Curves','Fast charging versus home charging, on the same scale.'],
          ['when','When','Each hour of the day, so the cheapest start is easy to see.'],
          ['compare','Compare','Any two of 1,171 EV versions side by side, or an EV against a gas car.'],
-         ['home','Home','My GM Energy vehicle-to-home setup: the car charges, and in a blackout it powers the house.']];
+         ['learn','Learn','Eight one-screen lessons, from plugs to cold-weather range.'],
+         ['home','Home','Any vehicle-to-home setup: the car charges, and in a blackout it powers the house.'],
+         ['easy','Easy','Easy mode for everyone else: three tabs, plain words, the answer in sentences.']];
   var w=H('div',{class:'evx'},body),dv=H('div',{class:'evx-dev'},w),lp=H('div',{class:'evx-lp'},dv),sc=H('div',{class:'evx-scr'},lp);
-  var il=H('img',{alt:'',src:ROOT+'assets/portfolio/ev/lp-charge.webp',width:'1280',height:'800',decoding:'async'},sc);H('div',{class:'evx-base'},lp);
-  var ph=H('div',{class:'evx-ph'},dv),im=H('img',{alt:'',src:ROOT+'assets/portfolio/ev/charge.webp',width:'585',height:'1266',decoding:'async'},ph);
+  var il=H('iframe',{class:'evx-live',src:ROOT+'ev-charging/',title:'EV Charging app, laptop view',tabindex:'-1','aria-hidden':'true',loading:'lazy'},sc);H('div',{class:'evx-base'},lp);
+  var ph=H('div',{class:'evx-ph'},dv),im=H('iframe',{class:'evx-live',src:ROOT+'ev-charging/',title:'EV Charging app, phone view',tabindex:'-1','aria-hidden':'true',loading:'lazy'},ph);
   var side=H('div',{class:'evx-s'},w),tb=H('div',{class:'evx-t',role:'group','aria-label':'Screens'},side),bs=[];
   T.forEach(function(t,i){var b=H('button',{type:'button','aria-pressed':String(i===0)},tb,esc(t[1]));bs.push(b);b.onclick=function(){stop();show(i)}});
   var cap=H('p',{class:'evx-c'},side,'');
   H('a',{class:'evx-go',href:ROOT+'ev-charging/',target:'_blank',rel:'noopener'},side,'Open the live app');
-  T.forEach(function(t){var p=new Image();p.src=ROOT+'assets/portfolio/ev/'+t[0]+'.webp';var q=new Image();q.src=ROOT+'assets/portfolio/ev/lp-'+t[0]+'.webp'});
+  function fit(){
+    [[sc,il,1280,800],[ph,im,390,844]].forEach(function(a){
+      var box=a[0],fr=a[1],W=a[2],Hh=a[3],r=box.getBoundingClientRect();
+      if(!r.width)return;var k=r.width/W;
+      fr.style.width=W+'px';fr.style.height=Hh+'px';fr.style.transform='scale('+k+')';
+    });
+  }
+  function drive(fr,id){
+    try{
+      var d=fr.contentDocument;if(!d)return;
+      var easy=[].slice.call(d.querySelectorAll('button')).filter(function(b){return /^\s*(Easy|Full app)\s*$/.test(b.textContent)})[0];
+      if(id==='easy'){if(easy&&/Easy/.test(easy.textContent))easy.click();return}
+      if(easy&&/Full app/.test(easy.textContent))easy.click();
+      var tab=d.querySelector('[data-s="'+id+'"]');if(tab)tab.click();
+      if(id==='charge'){
+        var ranges=d.querySelectorAll('input[type=range]');
+        if(ranges.length){var r0=ranges[0];r0.value=30;r0.dispatchEvent(new fr.contentWindow.Event('input',{bubbles:true}));r0.dispatchEvent(new fr.contentWindow.Event('change',{bubbles:true}))}
+      }
+    }catch(e){}
+  }
   var k=0,tm=null;
-  function show(i){k=i;im.src=ROOT+'assets/portfolio/ev/'+T[i][0]+'.webp';il.src=ROOT+'assets/portfolio/ev/lp-'+T[i][0]+'.webp';bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});cap.textContent=T[i][2]}
+  function show(i){k=i;bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});cap.textContent=T[i][2];drive(il,T[i][0]);drive(im,T[i][0])}
   function stop(){if(tm){clearInterval(tm);tm=null}}
-  show(0);setNote('Screens from the live app, on a laptop and on a phone. It does not connect to the car yet: that is on the roadmap. Some battery sizes are estimated.');
-  if(!reduce)tm=every(function(){show((k+1)%T.length)},3200);
+  il.addEventListener('load',function(){fit();show(k)});im.addEventListener('load',function(){fit();show(k)});
+  if(window.ResizeObserver)new ResizeObserver(fit).observe(dv);
+  window.addEventListener('resize',fit);
+  show(0);fit();
+  setNote('That is the live app itself, running in both frames and cycling its screens. It does not connect to the car yet: that is on the roadmap. Some battery sizes are estimated.');
+  if(!reduce)tm=every(function(){show((k+1)%T.length)},3600);
 }
 
 /* ================= China talk (Dec 17 draft): five slides from the live talk on a laptop ================= */
