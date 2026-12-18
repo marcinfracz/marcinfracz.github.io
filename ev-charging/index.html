@@ -1368,7 +1368,7 @@
   .model-cards{grid-template-columns:1fr}
   .model-card{display:grid;grid-template-columns:132px minmax(0,1fr);gap:15px;align-items:center;
     min-height:126px;padding:14px 48px 14px 14px}
-  .model-art{height:82px;border-radius:16px;background:linear-gradient(145deg,var(--soft),var(--panel2));
+  .model-art{height:82px;border-radius:16px;background:var(--panel2);
     display:grid;place-items:center;color:var(--ink);overflow:hidden}
   .model-art .chiclet{width:118px;height:auto;background:transparent}
   .model-art .chiclet svg{width:100%;height:auto}
@@ -1850,7 +1850,7 @@
   .race-fill{background:var(--soft);box-shadow:inset -3px 0 0 var(--green2)}
   .race-car{color:var(--ink);filter:none}
   .race-car .chiclet{color:var(--ink)}
-  .race-car .chiclet svg *{fill:none!important;stroke:currentColor;stroke-width:1.6}
+  .race-car .chiclet svg *{fill:none!important;stroke:currentColor}
   .plug-choice{background:transparent;border-color:var(--line);color:var(--ink)}
   .plug-choice.on,.plug-choice.good{border-color:var(--green);background:var(--soft);box-shadow:inset 0 0 0 1.5px var(--green)}
   .plug-choice.bad{border-color:var(--red);background:transparent}
@@ -2711,10 +2711,13 @@
      ground line in every container. */
   .chiclet.car-profile{width:88px;height:42px;border-radius:12px;background:var(--panel2)}
   .chiclet.car-profile svg{width:84px;height:auto;display:block}
-  .pf-b{stroke-width:2.55}.pf-g{stroke-width:1.95;fill:currentColor;fill-opacity:.055}
-  .pf-d{stroke-width:1.28}.pf-s{stroke-width:1.1;opacity:.42}
-  .pf-f{stroke-width:1.05;opacity:.28}.pf-w{stroke-width:2.35}
-  .pf-ground{stroke-width:1.2;opacity:.16}
+  /* Two weights only, no fills or shading: a heavier outer contour
+     (body perimeter and tires) and one thinner interior line for
+     glass, panel gaps, handles, lights, mirrors and spokes. Ink is
+     currentColor, so it stays black-on-light and light-on-dark. */
+  .pf *{fill:none}
+  .pf-b,.pf-w{stroke-width:2.45}
+  .pf-g,.pf-d,.pf-s,.pf-f,.pf-ground{stroke-width:1.18}
   .model-art .chiclet.car-profile{width:126px;height:auto;background:transparent}
   .model-art .chiclet.car-profile svg{width:126px}
   .type-art .chiclet.car-profile{background:transparent}
@@ -2723,7 +2726,6 @@
   .pd-sil .chiclet.car-profile svg{width:100%}
   .race-car .chiclet.car-profile{width:62px;height:auto;background:transparent}
   .race-car .chiclet.car-profile svg{width:62px}
-  .race-car .chiclet svg *{stroke-width:inherit}
   .vs-profile{display:block;margin:2px 0 0;color:var(--ink)}
   .vs-profile .chiclet.car-profile{width:100%;height:auto;background:transparent;border-radius:0}
   .vs-profile .chiclet.car-profile svg{width:100%;max-width:190px}
@@ -3090,7 +3092,7 @@
         <li><b>Cold:</b> range from Recurrent's study of 59,000+ U.S. EVs — about 78% of best range at 32°F, 69% at 20°F. Charge time carries a modeled cold-battery derate for a pack that isn't preconditioned: at 32°F about 3% longer on Level 2, 14% on Level 1 (battery heating eats a real share of 1.4 kW) and 33% on DC, deepening above 80% and below freezing. Idaho National Laboratory fleet sessions held about a third less charge after 30 DC minutes at 32°F; a garage, a drive or nav preconditioning beat the model. Session kWh is EPA wall energy, so charging losses are already in the time — an Optiq's 20–30% is 10.3 kWh from the wall for 8.5 kWh into the pack, about 54 minutes warm at 11.5 kW, 55 at 31°F.</li>
         <li><b>Utility plans:</b> a December 2026 snapshot of published residential EV and time-of-use tariffs — DTE (all-in with fuel, surcharges and 4% tax), Consumers Energy Smart Hours (surcharges and fuel in, before tax), PG&amp;E EV2-A (Schedule EV2 total bundled, Jun 1, 2026), SCE TOU-D-PRIME (SCE's rounded published totals, Oct 1, 2026), SDG&amp;E EV-TOU-5 (total rates, Aug 1, 2026), ComEd Time of Day (supply + delivery, before monthly adjustments and tax), Xcel Colorado RE-TOU (riders in, before city fees and tax), Xcel Minnesota Time of Use (energy charge only, before fuel and riders), APS TOU-E (tariff energy, before adjustors), SRP E-28 (published totals, Nov 2026 cycle), Duke Energy Carolinas and Progress EV overnight pilots in North Carolina (base energy, before fuel and riders), Georgia Power Overnight Advantage TOU-OA-15 (energy + fuel + riders, before franchise fee and tax), FPL EVolution Home RS-2EV (charger kWh only; the $27–36 monthly program charge is not in a session), and Dominion Virginia Off-Peak Plan 1G (Dominion's posted all-in prices, before tax). Each plan in Settings says exactly what its cents include. Fixed monthly charges are left out everywhere, weekday holidays are priced as weekdays, and rates change — your bill is the final word. Con Edison and Austin Energy are not listed: Con Ed publishes delivery only with market supply on top, and Austin's time-of-use rate is a 100-meter pilot. Use Custom plan for those, or anywhere else.</li>
         <li><b>Snapshot:</b> gas and 31°F weather checked Dec 16, 2026; utility rates as published then. The clock is live, in the selected utility's time zone. DTE Time of Day 3–7 p.m. is the default — change it in settings.</li>
-        <li><b>Brand marks and car profiles:</b> brand emblems are monochrome line versions of the real emblems — Simple Icons, Cardog Icons and Wikimedia Commons artwork, with the Fisker badge redrawn in line form from the Wikimedia original. Lucid is its wide wordmark and Dodge its twin stripes, the marks those brands put on the cars. Vehicle side profiles are original wireframe drawings made for this app, one per model and material body variant, all facing the same way on one scale and ground line. No single licensable source covers this U.S. catalog in one uniform side view, so the drawings are built from published length, height and wheelbase — OpenEV Data where it carries the car, manufacturer figures for U.S.-only and newer models — plus each car’s roofline, glass, overhangs and signature cues. They are not traced photos or Carsized, Autohome or Dongchedi artwork, and a few dimensions are representative where trims or suspension move the figure. Charger rows carry the same line treatment: GM, Tesla, Rivian and Ford reuse or redraw the real emblem, ChargePoint is its dash-and-c, Emporia its e and leaf, Wallbox its plug, Grizzl-E its claw marks and Autel its A. JuiceBox has only a wordmark, so it gets a plain monogram rather than an invented logo. Utility rows redraw the real marks in one ink line: DTE’s Spirit of Detroit sunburst, PG&amp;E’s wedged square, SCE’s sunburst, Xcel’s ribbon, APS’s pinwheel, Duke’s orbit, Georgia Power’s triangle, FPL’s zigzag circle and Dominion’s striped D. Consumers Energy has no standalone icon, so its open swoosh stands alone; SDG&amp;E, ComEd and SRP are their lettering with the flag, spark and sunburst. Trademarks belong to their owners; nothing here is endorsed by them.</li>
+        <li><b>Brand marks and car profiles:</b> brand emblems are monochrome line versions of the real emblems — Simple Icons, Cardog Icons and Wikimedia Commons artwork, with the Fisker badge redrawn in line form from the Wikimedia original. Lucid is its wide wordmark and Dodge its twin stripes, the marks those brands put on the cars. Vehicle side profiles are original wireframe drawings made for this app, one per model and material body variant, all facing right on one scale and ground line. No single licensable source covers this U.S. catalog in one uniform side view, so the drawings are built from published length, height and wheelbase — OpenEV Data where it carries the car, manufacturer figures for U.S.-only and newer models — plus each car’s roofline, glass, overhangs and signature cues. They are not traced photos or Carsized, Autohome or Dongchedi artwork, and a few dimensions are representative where trims or suspension move the figure. Charger rows carry the same line treatment: GM, Tesla, Rivian and Ford reuse or redraw the real emblem, ChargePoint is its dash-and-c, Emporia its e and leaf, Wallbox its plug, Grizzl-E its claw marks and Autel its A. JuiceBox has only a wordmark, so it gets a plain monogram rather than an invented logo. Utility rows redraw the real marks in one ink line: DTE’s Spirit of Detroit sunburst, PG&amp;E’s wedged square, SCE’s sunburst, Xcel’s ribbon, APS’s pinwheel, Duke’s orbit, Georgia Power’s triangle, FPL’s zigzag circle and Dominion’s striped D. Consumers Energy has no standalone icon, so its open swoosh stands alone; SDG&amp;E, ComEd and SRP are their lettering with the flag, spark and sunburst. Trademarks belong to their owners; nothing here is endorsed by them.</li>
         <li><b>Home chargers:</b> max amps are the manufacturers' figures, checked Dec 16, 2026 — Tesla, Rivian and Ford Connected 48 A, Ford Charge Station Pro and GM PowerShift 80 A, ChargePoint and Autel 50 A, Grizzl-E 40 A. Installed amps is yours to set, because the same charger derates on a smaller breaker; the breaker shown is amps × 1.25 rounded up to a standard size, and a plug-in NEMA 14-50 caps at 40 A. Qmerit is an installer network, not a charger brand, so it isn't in the list — pick the charger they installed.</li>
         <li><b>Not connected to the car yet.</b> Set the battery slider yourself; live state of charge is next.</li>
       </ul>
@@ -4104,10 +4106,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }else if(cue("twoDoor"))doors=shut(Math.max(A1.r+.02,bx-.14),.006)+shut(cowl-.032,.008);
     else doors=shut(Math.max(A1.r+.016,glassRear+.10),.005)+shut(bx)+shut(cowl-.030,.008);
     if(kind==="van")doors+="M"+n(X(.16))+" "+n(Y(belt*H-55))+" L"+n(X(.40))+" "+n(Y(belt*H-55))+" ";
-    if(!cue("flush")&&kind!=="cyber"){
-      var hy=Y(belt*H-62),hw=n(105*s);
-      details+='<path class="pf-d" d="M'+n(X(bx-.052))+" "+n(hy)+" h"+hw+
-        " M"+n(X(bx+.038))+" "+n(hy)+" h"+hw+'"/>';
+    if(kind!=="cyber"){
+      /* Every car gets its handles: flush ones are drawn shorter, and
+         a two-door gets the one handle it has. Cybertruck has none. */
+      var hy=Y(belt*H-62),hw=n((cue("flush")?78:105)*s);
+      details+=cue("twoDoor")
+        ?'<path class="pf-d" d="M'+n(X(bx-.10))+" "+n(hy)+" h"+hw+'"/>'
+        :'<path class="pf-d" d="M'+n(X(bx-.052))+" "+n(hy)+" h"+hw+
+          " M"+n(X(bx+.038))+" "+n(hy)+" h"+hw+'"/>';
     }
     if(kind!=="cyber"&&kind!=="van"){
       details+='<path class="pf-f" d="M'+n(X(.045))+" "+n(Y(belt*H-92))+
@@ -4161,7 +4167,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(cue("softTop"))
       details+='<path class="pf-f" d="M'+n(X(.30))+" "+n(Y(topY-20))+" C"+n(X(.38))+" "+n(Y(topY+8))+
         " "+n(X(.48))+" "+n(Y(topY+8))+" "+n(X(.56))+" "+n(Y(topY-12))+'"/>';
-    if(kind!=="cyber"){
+    if(kind==="cyber"){
+      details+='<path class="pf-d" d="M'+n(X(.662))+" "+n(Y(beltY+18))+
+        " L"+n(X(.692))+" "+n(Y(beltY+72))+" L"+n(X(.726))+" "+n(Y(beltY+72))+
+        " L"+n(X(.716))+" "+n(Y(beltY+12))+" L"+n(X(.678))+" "+n(Y(beltY+4))+' Z"/>';
+    }else{
       var mx=X(cowl-.040),my=Y(beltY+42);
       details+='<path class="pf-d" d="M'+n(mx)+" "+n(my)+" c"+n(55*s)+" "+n(-42*s)+" "+
         n(125*s)+" "+n(-42*s)+" "+n(150*s)+" "+n(-8*s)+" c"+n(-18*s)+" "+n(42*s)+" "+
@@ -4175,7 +4185,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var pp=[],i;
         for(i=0;i<7;i++){var t=-Math.PI/2+i*2*Math.PI/7;
           pp.push(n(cx+Math.cos(t)*rim)+","+n(cy+Math.sin(t)*rim));}
-        out+='<polygon class="pf-d" points="'+pp.join(" ")+'"/>';
+        out+='<polygon class="pf-d" points="'+pp.join(" ")+'"/><path class="pf-d" d="'+
+          pp.map(function(q){return "M"+n(cx)+" "+n(cy)+" L"+q.replace(","," ")}).join(" ")+'"/>';
       }else{
         var cnt=cue("multi")?10:cue("truck")?6:5,d="",j;
         for(j=0;j<cnt;j++){
