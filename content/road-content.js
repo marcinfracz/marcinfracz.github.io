@@ -346,8 +346,8 @@ window.ROAD_CONTENT = {
   ],
 
   ui: {
-    home: "Desktop",
-    homeAria: "Back to desktop",
+    home: "Home",
+    homeAria: "Back to Home",
     resume: "Resume",
     resumeHref: "assets/resume.pdf",
     contact: "Contact",

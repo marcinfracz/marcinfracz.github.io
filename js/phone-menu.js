@@ -60,7 +60,7 @@
     var c = a.cloneNode(true);
     c.removeAttribute('id'); c.removeAttribute('data-action'); c.removeAttribute('data-reel-name'); c.className = '';
     var label = (a.textContent || '').trim() || a.getAttribute('aria-label') || '';
-    if (/desktop/i.test(a.getAttribute('aria-label') || '') && !/desktop/i.test(label)) label = 'Desktop';
+    if (/desktop/i.test(a.getAttribute('aria-label') || '') && !/desktop/i.test(label)) label = 'Home';
     c.textContent = label;
     navByLabel[label.toLowerCase()] = a;
     var isReel = a.hasAttribute('data-reel-name') || /reel\.html/i.test(a.getAttribute('href') || '') || /meet marcin/i.test(label);
