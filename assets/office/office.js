@@ -31,6 +31,9 @@ let forceTex = QS.get("css") === "0";
 const isTex = () => document.body.classList.contains("tex");
 const isTap = () => document.body.classList.contains("tap");
 /* a visitor who was here in the last 2 hours skips the zoom-in, and on a laptop lands on the screen ready to click */
+/* ?about=1 (every About link on the site) lands on Home with About open */
+const ABOUTQ = QS.has("about");
+if (ABOUTQ) try { QS.delete("about"); history.replaceState(history.state, "", location.pathname + (QS.toString() ? "?" + QS : "") + location.hash); } catch(_){}
 const RETURN = (() => { try { const t = +localStorage.getItem("mfSeen") || 0, now = Date.now(); localStorage.setItem("mfSeen", String(now)); return now - t < 2*3600e3; } catch(_){ return false; } })();
 const CHEV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
 const HAND = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="animation:none"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 16a1.6 1.6 0 0 1 2.4-2.1L9 16"/></svg>';
@@ -808,7 +811,7 @@ function build3D(){
     cssSize();
   }
   const ease = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3)/2;
-  let t = 0, introT = (reduce || RETURN || /[?&]skip/.test(location.search)) ? 9 : 0, INTRO = 2.6;
+  let t = 0, introT = (reduce || RETURN || ABOUTQ || /[?&]skip/.test(location.search)) ? 9 : 0, INTRO = 2.6;
   let px = 0, py = 0, tx = 0, ty = 0, hoverScreen = 0, steady = 0;
   let uaz = 0, uel = 0, vaz = 0, lastI = -99, pd = null, sc = 0;
   let trans = null; // room change
@@ -1014,7 +1017,7 @@ function build3D(){
 addEventListener("scroll", () => { $("#cue").classList.toggle("gone", scrollY > 40); document.body.classList.toggle("inBelow", mode === "scroll" && below.getBoundingClientRect().top < 90); }, {passive:true});
 /* ---------- start ---------- */
 buildUI(); applyTheme(); fromHash();
-try { api = build3D(); applyTheme(); if (RETURN && !isTex() && isTap()){ isOpen = true; document.body.classList.add("opened"); api.setOpen(1, null, true); } }
+try { api = build3D(); applyTheme(); if ((RETURN || ABOUTQ) && !isTex() && isTap()){ isOpen = true; document.body.classList.add("opened"); api.setOpen(1, null, true); } }
 catch (e) {
   console.log("still view:", e.message);
   document.body.classList.add("flat"); $("#stage").appendChild(screenEl); applyTheme(); flatLayout();
@@ -1022,4 +1025,5 @@ catch (e) {
   screenEl.style.cursor = "pointer"; screenEl.addEventListener("click", e => { if (isTap() && !e.target.closest("a,button")) openEntry(); });
   addEventListener("resize", () => { buildUI(); applyTheme(); flatLayout(); });
 }
+if (ABOUTQ) showAbout();
 }

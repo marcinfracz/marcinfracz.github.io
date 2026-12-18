@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<!-- One About only: opened on its own, this page goes to Home with About open inside the office screen -->
+<script>if (window.top === window.self) location.replace("/?about=1" + location.search.replace(/^\?/, "&") + location.hash);</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Marcin Fracz · About</title>
 <meta name="description" content="About Marcin Fracz: automotive product and software strategy leader. 20+ years shaping vehicle portfolios, pricing, and digital customer experiences across the US, Mexico, and China.">
