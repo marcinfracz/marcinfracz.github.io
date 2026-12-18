@@ -4,17 +4,19 @@
 (function () {
   var isHome = !!document.getElementById('welcome');
   var isTimeline = !!document.getElementById('layer') && !!document.getElementById('modal');
-  if (!isHome && !isTimeline) return;
+  var isOffice = !isHome && !!document.getElementById('gl') && !!document.getElementById('ctl');
+  if (!isHome && !isTimeline && !isOffice) return;
 
   var touch = matchMedia('(hover: none), (pointer: coarse)').matches;
   var tap = touch ? 'Tap' : 'Click';
-  var SEEN = 'mf-guide-seen-v1';
+  var SEEN = isOffice ? 'mf-guide-seen-office-v1' : 'mf-guide-seen-v1';
 
   /* ---------- styles ---------- */
   var css = document.createElement('style');
   css.textContent =
     '.gd-q{position:relative}' +
     '.gd-q svg{display:block}' +
+    '#ctl .gd-q{position:relative}#ctl .gd-q.gd-hi::after{border-color:#8cc2ff;border-radius:13px}' +
     '.gd-q.gd-hi::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:2px solid #2563eb;animation:gdPing 1.6s ease-out 3;pointer-events:none}' +
     '@keyframes gdPing{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.7);opacity:0}}' +
     '.gd-in{position:absolute;top:16px;right:62px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;z-index:3;padding:0}' +
@@ -85,6 +87,29 @@
       { el: function () { return first(['#conBtn']); }, t: 'Ready to talk?', d: 'LinkedIn or a quick message. Explore in any order you like.' }
     ];
   }
+  function officeSteps() {
+    var desk = document.body.classList.contains('desk') && !document.body.classList.contains('tex');
+    var hour = function () { return first(['#ctl [data-t="day"]']); }, hourAll = function () { return first(['#ctl [data-t="night"]']); };
+    var lr = function () { return first(['#lightBtn']); }, lrAll = function () { return first(['#roomBtn']); };
+    if (desk) return [
+      { el: function () { return first(['#screen']); }, t: 'Welcome to my office', d: 'My site lives on this screen. Click it to sit down and look closer. Drag anywhere else to look around the room.' },
+      { el: function () { return first(['#screen .lever']); }, also: function () { return first(['#screen .cards']); }, t: 'Short on time?', d: 'Pick what you need. Each card shows the problem, what I did and the result.' },
+      { el: function () { return first(['#screen .tourBox']); }, t: 'Have a few minutes?', d: 'Take the tour and drive my whole career, stop by stop.' },
+      { el: function () { return first(['#screen nav']); }, t: 'More ways in', d: 'Who I am, every role on one line, and the tools I built.' },
+      { el: function () { return first(['#screen .dock a[data-contact]', '#screen .dock']); }, t: 'Ready to talk?', d: 'Send me a quick message or find me on LinkedIn.' },
+      { el: hour, also: hourAll, t: 'Pick the hour', d: 'The room starts at the real time in Shanghai. Try day, dusk or night.' },
+      { el: lr, also: lrAll, t: 'Lights and view', d: 'Switch the lights, or move to the room with the sky view. Explore in any order you like.' }
+    ];
+    return [
+      { el: function () { return first(['#cue']); }, t: 'Welcome to my office', d: 'Scroll down to see my work. Swipe the room to look around.', r: 999 },
+      { el: function () { return first(['#dockFixed']); }, t: 'Quick links', d: 'The Road, a short video about me, my CV and a way to reach me.' },
+      { el: hour, also: hourAll, t: 'Pick the hour', d: 'The room starts at the real time in Shanghai. Try day, dusk or night.' },
+      { el: lr, also: lrAll, t: 'Lights and view', d: 'Switch the lights, or move to the room with the sky view.' },
+      { el: function () { return first(['#below .lever']); }, also: function () { return first(['#below .cards']); }, t: 'Short on time?', d: 'Pick what you need. Each card shows the problem, what I did and the result.' },
+      { el: function () { return first(['#below .tourRow']); }, t: 'Have a few minutes?', d: 'Take the tour and drive my whole career, stop by stop.' },
+      { el: function () { return first(['#below .links']); }, t: 'More ways in', d: 'Who I am, every role on one line, and the tools I built. Explore in any order you like.' }
+    ];
+  }
   function timelineSteps() {
     return [
       { el: function () { return first([$('.bx[data-open="shanghai"]'), firstOf('#layer .bx'), firstOf('.vt-row[data-open]') || firstOf('.vt-row')]); }, t: 'Every block is a role', d: tap + ' any role to open its full story.' },
@@ -133,7 +158,7 @@
   }
 
   function open() {
-    var list = isHome ? homeSteps() : (modalOpen() ? roleSteps() : timelineSteps());
+    var list = isHome ? homeSteps() : isOffice ? officeSteps() : (modalOpen() ? roleSteps() : timelineSteps());
     steps = list.filter(function (s) { return s.el(); });
     if (!steps.length) return;
     if (!catcher) build();
@@ -255,6 +280,16 @@
       new MutationObserver(addIn).observe(sheet, { childList: true });
       addIn();
     }
+  }
+
+  if (isOffice) {
+    var ctl = document.getElementById('ctl'), clk = document.getElementById('clock');
+    var ob = qButton('');
+    ob.innerHTML = Q_SVG.replace('width="16" height="16"', 'width="18" height="18"') + '<span class="lbl">Guide</span>';
+    ctl.insertBefore(ob, clk || null);
+    /* the bar fades in after the intro, so the first-visit pulse waits for it */
+    var pulse = function () { if (firstVisit && ctl.classList.contains('on') && !ob.classList.contains('gd-seen')) { ob.classList.add('gd-hi', 'gd-seen'); return true; } };
+    if (!pulse()) { var mo = new MutationObserver(function () { if (pulse()) mo.disconnect(); }); mo.observe(ctl, { attributes: true, attributeFilter: ['class'] }); }
   }
 
   window.mfGuide = { open: open, close: close };

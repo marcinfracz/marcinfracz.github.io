@@ -67,10 +67,26 @@ function buildUI(){
   wire(document); renderSet(lever);
 }
 const sheet = $("#sheet");
-function openSheet(){ sheet.classList.add("open"); $("#sheetClose").focus(); }
-$("#sheetClose").onclick = () => sheet.classList.remove("open");
-sheet.onclick = e => { if (e.target === sheet) sheet.classList.remove("open"); };
-addEventListener("keydown", e => { if (e.key === "Escape") sheet.classList.remove("open"); });
+let sheetFrom = null;
+function openSheet(){ sheetFrom = document.activeElement; sheet.classList.add("open"); setTimeout(() => sheet.querySelector("input").focus({preventScroll:true}), 30); }
+function closeSheet(){ if (!sheet.classList.contains("open")) return; sheet.classList.remove("open"); if (location.hash === "#contact") try { history.replaceState(null, "", location.pathname + location.search); } catch(e){} if (sheetFrom && sheetFrom.focus) try { sheetFrom.focus({preventScroll:true}); } catch(e){} }
+$("#sheetClose").onclick = closeSheet;
+sheet.onclick = e => { if (e.target === sheet) closeSheet(); };
+addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+/* the form opens your mail app with the message filled in, like the old home page did */
+$("#cform").onsubmit = e => {
+  e.preventDefault(); const f = e.target;
+  const subject = "Website contact: " + f.topic.value, text = "Name: " + f.name.value + "\nEmail: " + f.email.value + "\n\n" + f.message.value;
+  location.href = "mailto:marcin.fracz@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+};
+/* old links: #contact opens the form, #product / #strategy / #transformation pick the cards */
+function fromHash(){
+  const h = (location.hash || "").slice(1).toLowerCase();
+  if (h === "contact"){ openSheet(); return; }
+  const k = {consulting:"strategy", strategy:"strategy", product:"product", transformation:"transformation", jv:"transformation", jvs:"transformation"}[h];
+  if (k){ renderSet(k); try { history.replaceState(null, "", location.pathname + location.search); } catch(e){} }
+}
+addEventListener("hashchange", fromHash);
 
 /* ---------- tap the screen: the screen opens to the whole page ---------- */
 let isOpen = false;
@@ -259,6 +275,42 @@ function build3D(){
   box(.5, CEIL, .5, M.wall, XL + .25, CEIL/2, WINZ + .25);
   const downs = [];
   for (const [x, z] of [[-1.3, -.9], [1.3, -.9], [-1.3, 1.2], [1.3, 1.2]]){ const d = add(new T.CircleGeometry(.06, 24), M.downlight, x, CEIL - .005, z, {cast:false, recv:false}); d.rotation.x = Math.PI/2; downs.push(d); }
+  /* ---- tray ceiling: lowered soffit ring + warm cove light on the raised centre ---- */
+  const TR = {y: CEIL - .26, x0: XL + .72, x1: XR - .72, z0: WINZ + .5, z1: 4.9 - .72};
+  M.soffit = new T.MeshStandardMaterial({color:0xece9e4, roughness:.92});
+  const sofH = CEIL - TR.y, sofY = (CEIL + TR.y)/2, so = {cast:false};
+  box(TR.x0 - XL, sofH, 4.9 - WINZ, M.soffit, (XL + TR.x0)/2, sofY, (WINZ + 4.9)/2, so);
+  box(XR - TR.x1, sofH, 4.9 - WINZ, M.soffit, (XR + TR.x1)/2, sofY, (WINZ + 4.9)/2, so);
+  box(TR.x1 - TR.x0, sofH, TR.z0 - WINZ, M.soffit, (TR.x0 + TR.x1)/2, sofY, (WINZ + TR.z0)/2, so);
+  box(TR.x1 - TR.x0, sofH, 4.9 - TR.z1, M.soffit, (TR.x0 + TR.x1)/2, sofY, (TR.z1 + 4.9)/2, so);
+  const coveTex = (() => {
+    const W = TR.x1 - TR.x0, D = TR.z1 - TR.z0, cw = 256, chh = Math.round(256*D/W);
+    const c = document.createElement("canvas"); c.width = cw; c.height = chh;
+    const g = c.getContext("2d"), im = g.createImageData(cw, chh);
+    for (let j = 0; j < chh; j++) for (let i = 0; i < cw; i++){
+      const dx = Math.min(i, cw - 1 - i)/cw*W, dz = Math.min(j, chh - 1 - j)/chh*D, d = Math.min(dx, dz);
+      const v = Math.min(1, Math.exp(-d/.28)*.9 + .08*Math.exp(-d/1.2)), o = (j*cw + i)*4;
+      im.data[o] = im.data[o+1] = im.data[o+2] = v*255; im.data[o+3] = 255;
+    }
+    g.putImageData(im, 0, 0); const t = new T.CanvasTexture(c); return t;
+  })();
+  const vTex = (() => {
+    const c = document.createElement("canvas"); c.width = 4; c.height = 64; const g = c.getContext("2d");
+    const gr = g.createLinearGradient(0, 0, 0, 64); gr.addColorStop(0, "#fff"); gr.addColorStop(.6, "#555"); gr.addColorStop(1, "#111");
+    g.fillStyle = gr; g.fillRect(0, 0, 4, 64); return new T.CanvasTexture(c);
+  })();
+  const coveMat = new T.MeshBasicMaterial({color:0xffc98e, map:coveTex, transparent:true, opacity:0, blending:T.AdditiveBlending, depthWrite:false, toneMapped:false});
+  const coveVMat = new T.MeshBasicMaterial({color:0xffc98e, map:vTex, transparent:true, opacity:0, blending:T.AdditiveBlending, depthWrite:false, toneMapped:false});
+  const cove = add(new T.PlaneGeometry(TR.x1 - TR.x0, TR.z1 - TR.z0), coveMat, (TR.x0 + TR.x1)/2, CEIL - .004, (TR.z0 + TR.z1)/2, {cast:false, recv:false}); cove.rotation.x = Math.PI/2;
+  const zc = (TR.z0 + TR.z1)/2, xc = (TR.x0 + TR.x1)/2, vy = TR.y + sofH/2;
+  [[TR.x0 + .003, zc, Math.PI/2, TR.z1 - TR.z0], [TR.x1 - .003, zc, -Math.PI/2, TR.z1 - TR.z0], [xc, TR.z0 + .003, 0, TR.x1 - TR.x0], [xc, TR.z1 - .003, Math.PI, TR.x1 - TR.x0]].forEach(([x, z, ry, w]) => {
+    const p = add(new T.PlaneGeometry(w, sofH), coveVMat, x, vy, z, {cast:false, recv:false}); p.rotation.y = ry;
+  });
+  // small pin lights in the soffit ring
+  const pins = [];
+  [[XL + .36, 0], [XL + .36, 1.5], [XL + .36, 3], [XR - .36, 0], [XR - .36, 1.5], [XR - .36, 3], [-2, WINZ + .25], [0, WINZ + .25], [2, WINZ + .25]].forEach(([x, z]) => {
+    const d = add(new T.CircleGeometry(.04, 20), M.downlight, x, TR.y - .004, z, {cast:false, recv:false}); d.rotation.x = Math.PI/2; pins.push(d);
+  });
   // floor-to-ceiling glass: mullions, sill, head
   const mullX = []; for (let x = XL + 1.22; x < XR; x += 1.45) mullX.push(x);
   mullX.forEach(x => box(.05, CEIL, .14, M.frame, x, CEIL/2, WINZ, {recv:false}));
@@ -647,6 +699,7 @@ function build3D(){
     spots.forEach(s => s.intensity = cur.spot);
     lampLight.intensity = cur.lamp*3; M.bulb.emissiveIntensity = cur.lamp*1.2;
     M.downlight.color.setScalar(.25 + Math.min(1, cur.spot/12)*.75);
+    { const lit = Math.min(1, cur.spot/12), k = state.t === "day" ? .5 : 1; coveMat.opacity = lit*.62*k; coveVMat.opacity = lit*.4*k; }
     screenLight.intensity = cur.glow*.22;
     cityGlow.intensity = cur.city;
     M.wall.color.copy(cur.wall);
@@ -737,7 +790,7 @@ function build3D(){
 
 addEventListener("scroll", () => $("#cue").classList.toggle("gone", scrollY > 40), {passive:true});
 /* ---------- start ---------- */
-buildUI(); applyTheme();
+buildUI(); applyTheme(); fromHash();
 try { api = build3D(); applyTheme(); }
 catch (e) {
   console.log("still view:", e.message);
