@@ -276,7 +276,7 @@ dialog.qrd::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-we
     if(lp)lp.style.transform='scale('+(r.width*0.74/1280)+')';
     if(ph)ph.style.transform='scale('+(r.height*1.18/844)+')'; }
   function driveLive(c){ var id=LIVE[liveK%LIVE.length]; liveK++;
-    c.querySelectorAll('iframe[data-live]').forEach(function(fr){ try{ var d=fr.contentDocument; if(!d)return;
+    c.querySelectorAll('iframe[data-live]').forEach(function(fr){ try{ var d=fr.contentDocument; if(!d)return; try{if(!fr.contentWindow.__pvGuard){fr.contentWindow.__pvGuard=1;var ls=fr.contentWindow.localStorage,orig=ls.setItem.bind(ls);ls.setItem=function(k,v){if(/easy|mode|tab|screen/i.test(k))return;orig(k,v)}}}catch(e){}
       var easy=[].slice.call(d.querySelectorAll('button')).filter(function(b){return /^\s*(Easy|Full app)\s*$/.test(b.textContent)})[0];
       if(id==='easy'){ if(easy&&/Easy/.test(easy.textContent))easy.click(); return; }
       if(easy&&/Full app/.test(easy.textContent))easy.click();
