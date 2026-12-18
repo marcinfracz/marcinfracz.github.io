@@ -350,7 +350,8 @@ function build3D(){
     keys: new T.MeshStandardMaterial({map:keysTex, roughness:.55, metalness:.1}),
     white: new T.MeshStandardMaterial({color:0xf0efec, roughness:.5}),
     ceramic: new T.MeshPhysicalMaterial({color:0xece6dc, roughness:.2, clearcoat:.8}),
-    coffee: new T.MeshStandardMaterial({color:0x2a160a, roughness:.15}),
+    coffee: new T.MeshStandardMaterial({color:0x5a5a5a, roughness:.1, map:canvasTex(256, 256, (g, w, h) => { const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);   // black coffee, a lighter ring where it meets the cup
+      r.addColorStop(0, "#1c0f06"); r.addColorStop(.84, "#22130a"); r.addColorStop(.93, "#432a16"); r.addColorStop(.98, "#5e4128"); r.addColorStop(1, "#24150b"); g.fillStyle = r; g.fillRect(0, 0, w, h); })}),
     wall: new T.MeshStandardMaterial({color:0xe7e3dc, roughness:.92}),
     ceil: new T.MeshStandardMaterial({color:0xe9e6e1, roughness:.95}),
     frame: new T.MeshStandardMaterial({color:0x2a2b2e, roughness:.45, metalness:.7}),
@@ -363,6 +364,8 @@ function build3D(){
     book: [0x6f2f2a, 0x2c3e57, 0xc9b99a, 0x3d4a3a, 0x8a6a3a, 0x24262b].map(c => new T.MeshStandardMaterial({color:c, roughness:.8}))
   };
   const add = (geo, mat, x, y, z, o = {}) => { const m = new T.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = o.cast !== false; m.receiveShadow = o.recv !== false; (o.to || scene).add(m); return m; };
+  const rrect = (w, h, r) => { const s = new T.Shape(), x = -w/2, y = -h/2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
+  const slab = (w, d, t, r, bev = .0012) => { const g = new T.ExtrudeGeometry(rrect(w - bev*2, d - bev*2, Math.max(.0004, r - bev)), {depth:Math.max(.0001, t - bev*2), bevelEnabled:true, bevelThickness:bev, bevelSize:bev, bevelSegments:3, curveSegments:6}); g.rotateX(-Math.PI/2); g.translate(0, bev, 0); return g; };
   const box = (w, h, d, mat, x, y, z, o) => add(new T.BoxGeometry(w, h, d), mat, x, y, z, o);
 
   /* ---- room shell ---- */
@@ -486,7 +489,7 @@ function build3D(){
   add(new T.BoxGeometry(PANEL_W + BZ*2, PANEL_H + BZ*2, .012), bodyM, 0, 0, 0, {to:mon});
   add(new T.BoxGeometry(PANEL_W - .02, PANEL_H - .02, .02), M.monBody, 0, 0, -.014, {to:mon});
   const disp = add(new T.PlaneGeometry(PANEL_W, PANEL_H), M.disp, 0, 0, .0062, {to:mon, cast:false});
-  const monStand = [box(.11, .24, .01, M.stand, 0, DY + .125, MZ - .06), box(.2, .006, .17, M.stand, 0, DY + .003, MZ - .05)]; monStand[0].rotation.x = -.16;
+  const monStand = [add(slab(.11, .24, .01, .012, .002).rotateX(Math.PI/2).translate(0, 0, -.005), M.stand, 0, DY + .125, MZ - .06), add(slab(.2, .17, .006, .022, .002), M.stand, 0, DY, MZ - .05)]; monStand[0].rotation.x = -.16;   // rounded aluminum neck and foot
   const DISP_Z = MZ + .0062;
   // the hero, drawn straight onto the display so it always sits on the screen (phone, tablet)
   M.disp.toneMapped = false;
@@ -541,8 +544,11 @@ function build3D(){
 
   // keyboard, mouse, mug, notebook, pen
   // keyboards with real keycaps: one instanced mesh of rounded caps per keyboard, legends printed on top
-  const rrect = (w, h, r) => { const s = new T.Shape(), x = -w/2, y = -h/2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
-  const slab = (w, d, t, r, bev = .0012) => { const g = new T.ExtrudeGeometry(rrect(w - bev*2, d - bev*2, Math.max(.0004, r - bev)), {depth:Math.max(.0001, t - bev*2), bevelEnabled:true, bevelThickness:bev, bevelSize:bev, bevelSegments:3, curveSegments:6}); g.rotateX(-Math.PI/2); g.translate(0, bev, 0); return g; };
+  // soft contact shadows: a blurred dark patch where each object meets the desk or floor, so nothing looks pasted on
+  const csTex = canvasTex(128, 128, (g, w, h) => { const r = g.createRadialGradient(64, 64, 0, 64, 64, 64); r.addColorStop(0, "rgba(0,0,0,1)"); r.addColorStop(.45, "rgba(0,0,0,.85)"); r.addColorStop(.72, "rgba(0,0,0,.38)"); r.addColorStop(1, "rgba(0,0,0,0)"); g.fillStyle = r; g.fillRect(0, 0, w, h); }, false);
+  const csMat = {};
+  const cshadow = (w, d, x, y, z, op = .5, o = {}) => { const k = op.toFixed(2); const mat = csMat[k] || (csMat[k] = new T.MeshBasicMaterial({map:csTex, color:0x000000, transparent:true, opacity:op, depthWrite:false, toneMapped:false, polygonOffset:true, polygonOffsetFactor:-2, polygonOffsetUnits:-4}));
+    const m = add(new T.PlaneGeometry(w, d), mat, x, y + .0005, z, {to:o.to, cast:false, recv:false}); m.rotation.order = "YXZ"; m.rotation.set(-Math.PI/2, o.ry || 0, 0); m.renderOrder = 1; return m; };
   const KB_ROWS = [
     [["esc",1.5],["F1"],["F2"],["F3"],["F4"],["F5"],["F6"],["F7"],["F8"],["F9"],["F10"],["F11"],["F12"],["",1]],
     [["`"],["1"],["2"],["3"],["4"],["5"],["6"],["7"],["8"],["9"],["0"],["-"],["="],["delete",1.5]],
@@ -576,8 +582,14 @@ function build3D(){
   const deskKb = new T.Group(); deskKb.position.set(-.02, DY + .0016, DZ + .2); deskKb.rotation.x = .028; scene.add(deskKb);
   add(slab(.287, .114, .0055, .007, .0014), M.kbBase, 0, 0, 0, {to:deskKb});
   const KB = keyboard(.0185, .0029, .0036, M.keycap, 0x3b3d42); KB.grp.position.set(0, .0052, .0015); deskKb.add(KB.grp);
-  const mouse = add(new T.SphereGeometry(.05, 24, 12), M.white, .25, DY + .009, DZ + .21); mouse.scale.set(.5, .22, 1); const mouseDark = new T.MeshStandardMaterial({color:0x2b2d31, roughness:.45, metalness:.1});
+  const mouseG = new T.Group(); mouseG.position.set(.25, DY, DZ + .21); mouseG.rotation.y = -.08; scene.add(mouseG);
+  add(slab(.05, .102, .003, .024, .001), new T.MeshStandardMaterial({color:0xb4b8be, roughness:.38, metalness:1}), 0, 0, 0, {to:mouseG});
+  const mouse = add(new T.SphereGeometry(1, 48, 24, 0, Math.PI*2, 0, Math.PI/2), new T.MeshPhysicalMaterial({color:0xf2f2f3, roughness:.32, clearcoat:.6, clearcoatRoughness:.22}), 0, .0026, 0, {to:mouseG}); mouse.scale.set(.0288, .0158, .0572);
+  const mouseDark = new T.MeshPhysicalMaterial({color:0x26282c, roughness:.4, clearcoat:.6, clearcoatRoughness:.25}); const mouseWhite = mouse.material;
+  cshadow(.072, .13, .25, DY, DZ + .21, .5);
+  cshadow(.31, .14, -.02, DY, DZ + .2, .42);
   const mug = new T.Group(); mug.position.set(.52, DY, DZ + .05); scene.add(mug);
+  cshadow(.13, .13, 0, 0, 0, .55, {to:mug});
   add(new T.LatheGeometry([[0,0],[.036,0],[.04,.005],[.042,.09],[.039,.092],[.036,.012],[0,.012]].map(p => new T.Vector2(p[0], p[1])), 40), M.ceramic, 0, 0, 0, {to:mug});
   add(new T.CircleGeometry(.036, 32), M.coffee, 0, .078, 0, {to:mug, cast:false}).rotation.x = -Math.PI/2;
   add(new T.TorusGeometry(.024, .006, 10, 24, Math.PI*1.3), M.ceramic, .04, .048, 0, {to:mug}).rotation.z = -Math.PI*.65;
@@ -587,7 +599,7 @@ function build3D(){
 
   // desk lamp, left: weighted base, angled arm, shade with a warm bulb
   const lamp = new T.Group(); lamp.position.set(-.76, DY, DZ - .22); lamp.scale.setScalar(.82); scene.add(lamp);
-  add(new T.CylinderGeometry(.07, .08, .02, 36), M.black, 0, .01, 0, {to:lamp});
+  add(new T.CylinderGeometry(.07, .08, .02, 36), M.black, 0, .01, 0, {to:lamp}); cshadow(.2, .2, 0, 0, 0, .45, {to:lamp});
   const arm1 = add(new T.CylinderGeometry(.007, .007, .38, 10), M.black, .05, .19, 0, {to:lamp}); arm1.rotation.z = -.28;
   const arm2 = add(new T.CylinderGeometry(.007, .007, .3, 10), M.black, .19, .4, 0, {to:lamp}); arm2.rotation.z = -1.15;
   const shade = add(new T.CylinderGeometry(.035, .075, .11, 36, 1, true), M.shade, .33, .43, 0, {to:lamp}); shade.rotation.z = .35;
@@ -634,14 +646,14 @@ function build3D(){
   /* ---- the second room: Marcin's apartment above the clouds ---- */
   lamp.traverse(o => { if (o.material === M.black) o.material = M.lampM; });
   M.keysA = M.keys.map; M.rugA = M.rug.map;
-  const homeOnly = [], officeOnly = [cr, chair, book, page, pen, mug, pot, sprig, ...officeLegs, ...monStand];
+  const officeOnly = [cr, chair, book, page, pen, mug, pot, sprig, ...officeLegs, ...monStand, cshadow(.24, .2, 0, DY, MZ - .05, .4), cshadow(.2, .26, -.52, DY, DZ + .12, .35, {ry:.2})], homeOnly = [];
   // home desk: splayed oak legs instead of the office's black sled legs
   { const wood = new T.MeshStandardMaterial({map:lightOak, roughness:.5}), hl = DY - .035;
     for (const [x, z] of [[-.74, -.3], [.74, -.3], [-.74, .3], [.74, .3]]){ const l = add(new T.CylinderGeometry(.024, .014, hl + .02, 14), wood, x, hl/2, DZ + z); l.rotation.set(z*.16, 0, -Math.sign(x)*.07); homeOnly.push(l); }
     homeOnly.push(box(1.52, .06, .025, wood, 0, DY - .065, DZ - .33), box(1.52, .06, .025, wood, 0, DY - .065, DZ + .33)); }
   // home display hangs on a monitor arm clamped to the back edge, with a light bar on top
   { const arm = new T.MeshStandardMaterial({color:0x2b2d31, roughness:.4, metalness:.6}), zp = DZ - .36;
-    homeOnly.push(box(.07, .05, .06, arm, 0, DY + .01, zp));
+    homeOnly.push(add(slab(.07, .06, .05, .01, .003), arm, 0, DY, zp), cshadow(.11, .1, 0, DY, zp, .45));
     homeOnly.push(add(new T.CylinderGeometry(.012, .012, MCY - DY + .02, 12), arm, 0, (MCY + DY)/2 + .01, zp));
     homeOnly.push(box(.03, .022, Math.abs(zp - (MZ - .02)), arm, 0, MCY, (zp + MZ - .02)/2));
     homeOnly.push(box(.08, .08, .015, arm, 0, MCY, MZ - .022));
@@ -657,13 +669,11 @@ function build3D(){
     add(new T.TorusGeometry(r1 - th/2, .0021, 12, 72), blue, 0, MH - .0012, 0, {to:lmug}).rotation.x = Math.PI/2;              // rolled rim
     add(new T.TorusGeometry(r0 - .0008, .0011, 8, 72), ink, 0, .0016, 0, {to:lmug, cast:false}).rotation.x = Math.PI/2;          // dark steel showing at the base edge
     add(new T.CircleGeometry(rAt(.074) - th - .0004, 48), M.coffee, 0, .074, 0, {to:lmug, cast:false}).rotation.x = -Math.PI/2;
-    // strap handle: a flat enamel band, rolled black edges, riveted to the wall
-    const hp = [[rAt(.071) - .001, .071], [.07, .07], [.084, .061], [.088, .045], [.082, .029], [.067, .021], [rAt(.021) - .001, .021]].map(p => new T.Vector3(p[0], p[1], 0));
-    const curve = new T.CatmullRomCurve3(hp, false, "centripetal");
-    const band = new T.Shape(); band.moveTo(-.0013, -.0058); band.lineTo(.0013, -.0058); band.lineTo(.0013, .0058); band.lineTo(-.0013, .0058); band.lineTo(-.0013, -.0058);
-    add(new T.ExtrudeGeometry(band, {steps:64, extrudePath:curve, bevelEnabled:false}), blue, 0, 0, 0, {to:lmug});
-    for (const zz of [-.0059, .0059]) add(new T.TubeGeometry(new T.CatmullRomCurve3(hp.map(v => v.clone().setZ(zz)), false, "centripetal"), 64, .0012, 8), ink, 0, 0, 0, {to:lmug});
-    for (const p of [hp[0], hp[hp.length - 1]]) add(new T.SphereGeometry(.0036, 16, 10), blue, p.x + .0008, p.y, 0, {to:lmug}).scale.set(.6, 1, 1.4); }
+    // round enamel handle, welded on just under the rim and near the base, as on the real mug
+    const hp = [[rAt(.072) - .003, .072], [.064, .0725], [.0775, .0665], [.0835, .052], [.0815, .036], [.0715, .0265], [rAt(.024) - .003, .024]].map(p => new T.Vector3(p[0], p[1], 0));
+    add(new T.TubeGeometry(new T.CatmullRomCurve3(hp, false, "centripetal"), 72, .0043, 14), blue, 0, 0, 0, {to:lmug});
+    for (const p of [hp[0], hp[hp.length - 1]]) add(new T.SphereGeometry(.0058, 18, 12), blue, p.x + .0012, p.y, 0, {to:lmug}).scale.set(.45, 1, 1);
+    cshadow(.14, .14, 0, 0, 0, .6, {to:lmug}); cshadow(.05, .035, .07, 0, 0, .25, {to:lmug}); }
   // a small model crossover with a black roof next to the office monitor
   const toy = new T.Group(); toy.position.set(.44, DY, DZ - .27); toy.rotation.y = -.5; toy.scale.setScalar(.8); scene.add(toy); officeOnly.push(toy);
   { const red = new T.MeshPhysicalMaterial({color:0x9a1c22, roughness:.25, clearcoat:1, clearcoatRoughness:.1}), gl = new T.MeshStandardMaterial({color:0x1b2430, roughness:.1, metalness:.4});
@@ -671,6 +681,7 @@ function build3D(){
     add(slab(.094, .054, .03, .011, .007), gl, -.008, .04, 0, {to:toy});                                // glasshouse
     add(slab(.098, .057, .006, .012, .0025), new T.MeshPhysicalMaterial({color:0x0c0d0f, roughness:.35, metalness:0, clearcoat:1, clearcoatRoughness:.2}), -.008, .068, 0, {to:toy});                       // black roof
     const rim = new T.MeshStandardMaterial({color:0xb9bcc1, roughness:.3, metalness:.9});
+    cshadow(.19, .1, 0, 0, 0, .55, {to:toy});
     for (const [x, z] of [[-.048, .031], [.048, .031], [-.048, -.031], [.048, -.031]]){ const w = add(new T.CylinderGeometry(.0165, .0165, .013, 24), M.black, x, .0165, z, {to:toy}); w.rotation.x = Math.PI/2;
       const r = add(new T.CylinderGeometry(.0095, .0095, .0012, 20), rim, x, .0165, z + Math.sign(z)*.0067, {to:toy, cast:false}); r.rotation.x = Math.PI/2; } }
   // laptop on an aluminum stand beside the display (two screens at home): thin unibody, real keys,
@@ -684,6 +695,7 @@ function build3D(){
     const wg = new T.ExtrudeGeometry(wedge, {depth:.006, bevelEnabled:true, bevelThickness:.0012, bevelSize:.0012, bevelSegments:2, curveSegments:8});
     for (const x of [-.11, .11]) add(wg, standM, x + .003, 0, 0, {to:lap}).rotation.y = -Math.PI/2;
     box(.226, .006, .012, standM, 0, .004, .094, {to:lap}); box(.226, .006, .012, standM, 0, .004, -.115, {to:lap});
+    cshadow(.25, .035, 0, 0, .094, .45, {to:lap}); cshadow(.25, .035, 0, 0, -.115, .45, {to:lap}); cshadow(.3, .28, 0, 0, -.01, .22, {to:lap});
     const lb = new T.Group(); lb.position.set(0, .0712, -.008); lb.rotation.x = .2236; lap.add(lb);
     add(slab(.304, .214, .0105, .011, .0016), silver, 0, 0, 0, {to:lb});
     const well = add(new T.PlaneGeometry(.2475, .0955), new T.MeshStandardMaterial({color:0x0b0c0e, roughness:.7}), 0, .01062, -.036, {to:lb, cast:false}); well.rotation.x = -Math.PI/2;
@@ -733,6 +745,7 @@ function build3D(){
   { const shellH = new T.MeshPhysicalMaterial({color:0x2b2d31, roughness:.45, clearcoat:.5, clearcoatRoughness:.3}), cush = new T.MeshStandardMaterial({color:0x1b1c1f, roughness:.95}), steel = new T.MeshStandardMaterial({color:0x9aa0a8, roughness:.3, metalness:.9});
     add(new T.TorusGeometry(.08, .0035, 10, 48, Math.PI), steel, 0, .046, 0, {to:cans});                                   // steel headband
     add(new T.TorusGeometry(.076, .008, 12, 40, Math.PI*.6), cush, 0, .046, 0, {to:cans}).rotation.z = Math.PI*.2;         // padding under it
+    for (const x of [-.082, .082]) cshadow(.045, .1, x, 0, 0, .55, {to:cans});
     for (const x of [-.08, .08]){ const cup = new T.Group(); cup.position.set(x, .042, 0); cup.rotation.z = Math.PI/2; cans.add(cup);
       add(new T.SphereGeometry(.04, 28, 16), shellH, 0, 0, 0, {to:cup}).scale.set(1, .42, 1.2);                             // oval ear cup
       add(new T.TorusGeometry(.03, .011, 12, 32), cush, 0, Math.sign(x)*.015, 0, {to:cup}).rotation.x = Math.PI/2; } }       // cushion facing in
@@ -753,9 +766,12 @@ function build3D(){
     const panelM = new T.MeshPhysicalMaterial({color:0x1d2025, roughness:.32, metalness:.3, clearcoat:.9, clearcoatRoughness:.12}), pedM = new T.MeshStandardMaterial({color:0x26282c, roughness:.6, metalness:.5});
     const padM = new T.MeshStandardMaterial({color:0x2a2c2f, roughness:.95});
     const metal = new T.MeshStandardMaterial({color:0x7d8188, roughness:.35, metalness:.9});
+    cshadow(.42, .16, 0, 0, .01, .6, {to:euc}); cshadow(.8, .45, 0, 0, .03, .22, {to:euc});
     const body = new T.Group(); body.rotation.x = .075; euc.add(body);          // leans a little onto the kickstand
     const tire = add(new T.TorusGeometry(R - .04, .04, 24, 120), rubber, 0, R, 0, {to:body}); tire.scale.z = .9;
-    add(new T.CylinderGeometry(R - .07, R - .07, .05, 48), metal, 0, R, 0, {to:body}).rotation.x = Math.PI/2;
+    add(new T.CylinderGeometry(R - .07, R - .07, .05, 48), new T.MeshStandardMaterial({color:0x2c2e32, roughness:.45, metalness:.7}), 0, R, 0, {to:body}).rotation.x = Math.PI/2;   // motor hub
+    const grain = canvasTex(256, 256, (g, w, h) => { const d = g.createImageData(w, h); for (let i = 0; i < d.data.length; i += 4){ const v = 118 + Math.random()*20 | 0; d.data[i] = d.data[i+1] = d.data[i+2] = v; d.data[i+3] = 255; } g.putImageData(d, 0, 0); }, false);
+    grain.wrapS = grain.wrapT = T.RepeatWrapping; grain.repeat.set(6, 6); shellM.bumpMap = grain; shellM.bumpScale = .0006;   // fine matte texture on the shell
     // side panels: a tall rounded shell above the axle that narrows around the hub, so the tire shows front and back below it
     const prof = k => { const sh = new T.Shape(), X = .235*k, Y0 = .3, Y1 = .69 - (1 - k)*.12, c = .11*k, hy = .262 - .13*k;
       sh.moveTo(X, Y0); sh.lineTo(X, Y1 - c); sh.quadraticCurveTo(X, Y1, X - c, Y1); sh.lineTo(-X + c, Y1); sh.quadraticCurveTo(-X, Y1, -X, Y1 - c); sh.lineTo(-X, Y0);
@@ -775,6 +791,13 @@ function build3D(){
       add(slab(.11, .17, .008, .012, .002).rotateX(Math.PI/2).translate(0, .085, s > 0 ? 0 : -.008), pedM, 0, 0, 0, {to:ped});
       for (let i = 0; i < 12; i++) add(new T.CylinderGeometry(.0022, .0022, .004, 6), metal, -.036 + (i % 3)*.036, .03 + (i/3|0)*.038, .009*s, {to:ped, cast:false}).rotation.x = Math.PI/2;
     }
+    // thin light strip running up and over each side panel, glowing softly
+    { const k = .92, X = .235*k, Y1 = .69 - (1 - k)*.12, c = .11*k, path = new T.Path();
+      path.moveTo(X, .34); path.lineTo(X, Y1 - c); path.quadraticCurveTo(X, Y1, X - c, Y1); path.lineTo(-X + c, Y1); path.quadraticCurveTo(-X, Y1, -X, Y1 - c); path.lineTo(-X, .34);
+      const pts = path.getSpacedPoints(90), led = new T.MeshBasicMaterial({color:0xcfe6ff});
+      for (const z of [.0795, -.0795]) add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(q => new T.Vector3(q.x, q.y, z))), 140, .0021, 6), led, 0, 0, 0, {to:body, cast:false}); }
+    // power button and charge port on the back edge
+    for (const [y, r] of [[.5, .007], [.44, .009]]) add(new T.CylinderGeometry(r, r, .004, 20), y > .45 ? new T.MeshStandardMaterial({color:0x3a3d42, roughness:.3, metalness:.8}) : padM, -.2445, y, .02, {to:body, cast:false}).rotation.z = Math.PI/2;
     // top cover joining the two sides above the tire
     const top = new T.Shape(); top.moveTo(.235, .46); top.lineTo(.235, .58); top.quadraticCurveTo(.235, .69, .125, .69); top.lineTo(-.125, .69); top.quadraticCurveTo(-.235, .69, -.235, .58); top.lineTo(-.235, .46); top.lineTo(.235, .46);
     add(new T.ExtrudeGeometry(top, {depth:.1, bevelEnabled:true, bevelThickness:.004, bevelSize:.004, bevelSegments:3, curveSegments:24}), shellM, 0, 0, -.05, {to:body});
@@ -814,7 +837,7 @@ function build3D(){
     if (home) lapPick();
     M.rug.map = home ? rugTex2 : M.rugA; M.rug.needsUpdate = true;
     M.art.map = home ? metroArt : art; M.art.needsUpdate = true;
-    mouse.material = home ? mouseDark : M.white;
+    mouse.material = home ? mouseDark : mouseWhite;
   lamp.position.x = home ? .76 : -.76; lamp.rotation.y = home ? Math.PI : 0; lampLight.position.x = home ? .49 : -.49; lampLight.target.position.x = home ? .4 : -.4;
     M.lampM.color.setHex(home ? 0xefece6 : 0x18191b); M.lampM.metalness = home ? .1 : .75; M.shade.color.setHex(home ? 0xefece6 : 0x1e1f22); M.shade.metalness = home ? .1 : .7;
   }
@@ -853,7 +876,7 @@ function build3D(){
 
   /* ---- looks per time of day ---- */
   const LOOK = {
-    day:  {hemi:.55, sky:0xdfe8f5, gnd:0x6a5a4a, sun:5.2, sunCol:0xfff1dc, sunPos:[-5, 5.2, -9], exp:.9, spot:3, lamp:.6, env:.75, haze:1, blink:0, cars:0, boatL:0, hull:1, dust:.55, glow:0, city:0, view:1, wall:0xe7e3dc},
+    day:  {hemi:.45, sky:0xdfe8f5, gnd:0x6a5a4a, sun:3.4, sunCol:0xfff1dc, sunPos:[-5, 5.2, -9], exp:.9, spot:3, lamp:.6, env:.75, haze:1, blink:0, cars:0, boatL:0, hull:1, dust:.55, glow:0, city:0, view:1, wall:0xe7e3dc},
     dusk: {hemi:.35, sky:0xc8a0a0, gnd:0x4a3a30, sun:5, sunCol:0xff9a55, sunPos:[-7, 2.2, -9], exp:1.0, spot:12, lamp:3, env:.55, haze:.8, blink:.7, cars:.55, boatL:.5, hull:.6, dust:.8, glow:.6, city:1.2, view:1, wall:0xe2d7cc},
     night:{hemi:.08, sky:0x34456e, gnd:0x1a1612, sun:0, sunCol:0x9fb4ff, sunPos:[-4, 6, -9], exp:1.12, spot:38, lamp:6, env:.35, haze:.35, blink:1, cars:1, boatL:1, hull:0, dust:0, glow:1, city:3.5, view:1, wall:0xe0dbd3}
   };
