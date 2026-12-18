@@ -4613,7 +4613,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(k&&PROFILE_IMG[k]){
       var w=a[0]*.0403,x0=(248-w)/2,n=function(v){return Math.round(v*10)/10};
       return '<span class="chiclet car-profile has-img" aria-hidden="true">'+
-        '<img class="pf-img" src="assets/wireframes/'+PROFILE_IMG[k]+'.webp" alt="" loading="lazy" decoding="async" width="992" height="368">'+
+        '<img class="pf-img" src="'+PROFILE_IMG_DATA[PROFILE_IMG[k]]+'" alt="" loading="lazy" decoding="async" width="992" height="368">'+
         (ground===false?"":'<svg class="pf-groundline" viewBox="0 0 248 92"><g class="pf" fill="none" stroke="currentColor"><path class="pf-ground" d="M'+n(x0-w*.018)+' 89.7 H'+n(x0+w*1.018)+'"/></g></svg>')+
         "</span>";
     }
