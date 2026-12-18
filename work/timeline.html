@@ -32,7 +32,7 @@ html[data-theme="dark"]{
   --bg1:#141a24;--bg2:#0a0e15;--ink:#eef1f5;--ink2:#c3cad4;--muted:#8c96a4;--line:rgba(255,255,255,.14);--rule:rgba(255,255,255,.3);
   --glass:rgba(22,28,38,.78);--glass-line:rgba(255,255,255,.10);--surface:#171c25;--surface2:#1e2530;
   --axis:#c9cfd8;--axis-e:#6f7b8c;--star:rgba(220,230,255,.22);
-  --f-digital:#2a4aa8;--ring:#141a24;--shade:rgba(0,0,0,.8);
+  --f-digital:#2a4aa8;--f-product:#535b67;--f-eng:#4f5f74;--ring:#141a24;--shade:rgba(0,0,0,.8);
   color-scheme:dark;
 }
 *{box-sizing:border-box}
@@ -185,7 +185,15 @@ html[data-theme="dark"] img[src*="logos/onstar.png"]{filter:none!important;opaci
 .lg-chip.only b,.tiny .lg-chip b{display:none}.lg-chip.only{padding:0 6px}.tiny .lg-chip{padding:0 4px;height:26px;border-radius:7px}.tiny .lg-chip img{height:15px}
 /* v84: General Motors is one tall frame from 2014 to today; SAIC-GM and OnStar sit inside its lower half */
 .lg-chip.wrap{height:64px;padding-bottom:32px;background:linear-gradient(#fff 0 32px,rgba(255,255,255,.45) 32px)}
-html[data-theme="dark"] .lg-chip.wrap{background:linear-gradient(#fff 0 32px,rgba(255,255,255,.07) 32px)}
+/* v104: dark mode logo bars sit on a dark surface, logos and names in light ink (no white bars on a dark page) */
+html[data-theme="dark"] .lg-chip{background:var(--surface2);box-shadow:0 0 0 1px rgba(255,255,255,.12),0 6px 14px -8px rgba(0,0,0,.7)}
+html[data-theme="dark"] .lg-chip img{filter:brightness(0) invert(1);opacity:.88}
+html[data-theme="dark"] .lg-chip b{color:var(--ink)}
+html[data-theme="dark"] .lg-chip.wrap{background:linear-gradient(var(--surface2) 0 32px,rgba(255,255,255,.035) 32px)}
+html[data-theme="dark"] .lg-chip.sub{background:color-mix(in srgb,var(--f-digital) 24%,var(--surface));box-shadow:0 0 0 1px color-mix(in srgb,var(--f-digital) 60%,transparent)}
+html[data-theme="dark"] .lg-chip.sub em{color:var(--ink2)}
+html[data-theme="dark"] .bx-lg{background:rgba(10,14,22,.3);box-shadow:0 0 0 1px rgba(255,255,255,.22)}
+html[data-theme="dark"] .bx-lg img{filter:brightness(0) invert(1)}
 .tiny .lg-chip.wrap{height:64px;padding-bottom:32px}
 .lg-chip.sub{height:27px;border-radius:7px;background:color-mix(in srgb,var(--f-digital) 9%,#fff);box-shadow:0 0 0 1px color-mix(in srgb,var(--f-digital) 28%,transparent)}
 .lg-chip.sub img{height:16px}
@@ -1052,7 +1060,7 @@ html[data-theme="dark"] .stl-peek{box-shadow:0 12px 30px -18px rgba(0,0,0,.8)}
     <a class="cur" href="timeline.html" aria-current="page">Career timeline</a>
     <a href="../road.html" target="_top">The Road</a>
     <a href="../reel.html" target="_top" data-reel-name><svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true" style="margin-right:5px;vertical-align:-2px;opacity:.7"><path d="M8 5v14l11-7z"/></svg>Meet Marcin</a>
-    <a href="tools.html" target="_blank" rel="noopener">Tools I Built</a>
+    <a href="tools.html" target="_blank" rel="noopener">Portfolio</a>
     <a href="../assets/resume.pdf" target="_blank" rel="noopener">CV</a>
     <a href="../index.html#contact" target="_top">Contact</a>
     <span class="sep" aria-hidden="true"></span>
