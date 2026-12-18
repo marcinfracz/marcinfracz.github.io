@@ -2483,6 +2483,185 @@
   @media (min-width:768px){.session-charger{height:46px;margin-top:8px}
     #sheet-temp{width:min(520px,calc(100vw - 48px))}}
 
+  /* ---- Easy mode: one question at a time, plain words ----
+     The same car, plan, charger and session maths as the full app,
+     with everything that is not needed to plug in tonight removed.
+     Three tabs, big type, big targets, no units to decode. */
+  .easy-pill{flex:none;min-height:38px;padding:0 16px;border-radius:999px;
+    background:var(--green);color:#fff;font-size:14px;font-weight:850;letter-spacing:.01em}
+  html[data-theme="dark"] .easy-pill{color:#06130d;background:var(--green2)}
+  @media (max-width:430px){.where svg{display:none}.easy-pill{padding:0 13px}}
+  .easy-setting{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    background:var(--panel);border:1.5px solid var(--green2);border-radius:16px;
+    padding:15px 17px;margin:14px 0 4px;min-height:72px}
+  .easy-setting .t{display:block;font-size:17px;font-weight:850;letter-spacing:-.01em}
+  .easy-setting .d{display:block;color:var(--muted);font-size:13.5px;font-weight:600;margin-top:2px;line-height:1.4}
+  .easy-setting>span:first-child{flex:1;min-width:0}
+  .switch{flex:none;width:58px;height:34px;border-radius:999px;background:var(--track);
+    border:1px solid var(--line);position:relative}
+  .switch i{position:absolute;top:3px;left:3px;width:26px;height:26px;border-radius:50%;
+    background:var(--panel);box-shadow:0 1px 4px rgb(10 12 11 / .25);transition:left .18s ease}
+  .switch.on{background:var(--green2);border-color:var(--green2)}
+  .switch.on i{left:27px}
+  @media (prefers-reduced-motion:reduce){.switch i{transition:none}}
+
+  body.easy #app,body.easy>nav,body.easy #tourPrompt{display:none!important}
+  html[data-hatch-view="widget"] #easyApp{display:none!important}
+  #easyApp{width:min(560px,100%);height:100vh;height:100dvh;margin:0 auto;background:var(--bg);
+    position:relative;display:flex;flex-direction:column;overflow:hidden;
+    padding-bottom:calc(78px + var(--safe-b))}
+  #easyApp[hidden]{display:none}
+  @media (min-width:700px){#easyApp{border-left:1px solid var(--line);border-right:1px solid var(--line)}}
+  .easy-top{flex:none;display:flex;align-items:center;gap:10px;
+    padding:calc(10px + env(safe-area-inset-top,0px)) var(--pad-r) 4px var(--pad-l)}
+  .easy-top .easy-word{font-size:15px;font-weight:850;color:var(--green);margin-right:auto;
+    display:flex;align-items:center;gap:8px}
+  #easyHelp{width:46px;height:46px;font-size:20px}
+  .full-btn{min-height:46px;padding:0 18px;border-radius:999px;background:var(--panel);
+    border:1.5px solid var(--line);font-size:15px;font-weight:850}
+  .easy-screen{display:none;flex:1 1 auto;min-height:0;overflow-y:auto;overflow-x:hidden;
+    overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+    padding:10px var(--pad-r) 28px var(--pad-l);scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .easy-screen.on{display:block}
+  .easy-car{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    padding:10px 2px 6px;min-height:76px}
+  .easy-car .easy-logo{flex:none;display:grid;place-items:center;min-width:56px}
+  .easy-car .easy-car-text{flex:1;min-width:0}
+  .easy-car .easy-car-name{display:block;font-size:30px;line-height:1.08;font-weight:850;
+    letter-spacing:-.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .easy-car .easy-car-sub{display:block;color:var(--green);font-size:15px;font-weight:800;margin-top:3px}
+  .easy-q{font-size:21px;line-height:1.25;font-weight:850;letter-spacing:-.02em;margin:20px 0 0}
+  .easy-big{display:flex;align-items:baseline;gap:12px;margin-top:6px;flex-wrap:wrap}
+  .easy-big .pct{font-size:64px;line-height:1;font-weight:850;letter-spacing:-.045em}
+  .easy-big .pct small{font-size:32px;color:var(--muted)}
+  .easy-big .mi{color:var(--muted);font-size:17px;font-weight:700}
+  #easySoc{height:18px;margin:18px 0 4px}
+  #easySoc::-webkit-slider-thumb{width:42px;height:42px;border-width:4px}
+  #easySoc::-moz-range-thumb{width:36px;height:36px;border-width:4px}
+  .easy-scale{display:flex;justify-content:space-between;color:var(--faint);
+    font-size:13px;font-weight:800;margin-top:6px}
+  .easy-targets{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .easy-targets button{min-height:86px;border-radius:18px;background:var(--panel);
+    border:1.5px solid var(--line);color:var(--muted);padding:10px 4px}
+  .easy-targets button b{display:block;font-size:27px;line-height:1.05;font-weight:850;letter-spacing:-.02em}
+  .easy-targets button span{display:block;font-size:14.5px;font-weight:800;margin-top:4px}
+  .easy-targets button.on{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] .easy-targets button.on{background:var(--green2);border-color:var(--green2);color:#06130d}
+  .easy-targets button:disabled{opacity:.3;cursor:default}
+  .easy-answer{background:var(--panel);border:1px solid var(--line);border-radius:22px;
+    padding:18px 21px 16px;margin-top:20px;box-shadow:var(--card-shadow)}
+  .easy-answer p{margin:0;font-size:20px;line-height:1.4;font-weight:650;color:var(--muted)}
+  .easy-answer p+p{margin-top:9px}
+  .easy-answer .easy-ready{font-size:27px;line-height:1.18;font-weight:850;letter-spacing:-.025em;color:var(--ink)}
+  .easy-answer b{color:var(--ink);font-weight:850}
+  .easy-answer .easy-tip{margin-top:15px;padding-top:14px;border-top:1px solid var(--line);
+    font-size:17px;font-weight:800;color:var(--green)}
+  .easy-charger{display:flex;align-items:center;gap:13px;width:100%;text-align:left;
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:15px 18px;margin-top:14px;min-height:74px}
+  .easy-charger .ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;
+    place-items:center;background:var(--soft);color:var(--green)}
+  .easy-charger .t{display:block;font-size:18.5px;font-weight:850}
+  .easy-charger .d{display:block;color:var(--muted);font-size:14px;font-weight:650;margin-top:1px}
+  .easy-charger>span:nth-child(2){flex:1;min-width:0}
+  .easy-charger .chg{flex:none;color:var(--green);font-size:15.5px;font-weight:850}
+
+  /* Easy learn: one picture, one sentence */
+  .easy-learn-card{background:var(--panel);border:1px solid var(--line);border-radius:24px;
+    padding:22px 22px 26px;margin-top:14px;box-shadow:var(--card-shadow);touch-action:pan-y}
+  .easy-art{border-radius:18px;background:var(--soft);color:var(--ink);padding:14px 10px 6px}
+  .easy-art svg{width:100%;height:auto}
+  .easy-learn-card .easy-say{font-size:25px;line-height:1.28;font-weight:850;
+    letter-spacing:-.02em;margin:22px 2px 2px;min-height:96px}
+  .easy-dots{display:flex;justify-content:center;gap:8px;margin:20px 0 4px}
+  .easy-dots i{width:10px;height:10px;border-radius:99px;background:var(--track);border:1px solid var(--line)}
+  .easy-dots i.on{width:28px;background:var(--green2);border-color:var(--green2)}
+  .easy-learn-nav{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;margin-top:16px}
+  .easy-learn-nav button{min-height:60px;border-radius:16px;font-size:17px;font-weight:850;
+    background:var(--panel);border:1.5px solid var(--line)}
+  .easy-learn-nav .easy-next{background:var(--green);border-color:var(--green);color:#fff}
+  html[data-theme="dark"] .easy-learn-nav .easy-next{background:var(--green2);border-color:var(--green2);color:#06130d}
+  .easy-learn-nav button:disabled{opacity:.3;cursor:default}
+
+  /* Easy more */
+  .easy-h{font-size:30px;font-weight:850;letter-spacing:-.03em;margin:12px 0 4px}
+  .easy-weather{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+  .easy-weather button{min-height:78px;border-radius:18px;background:var(--panel);
+    border:1.5px solid var(--line);color:var(--muted);padding:8px 4px}
+  .easy-weather button b{display:block;font-size:18px;font-weight:850}
+  .easy-weather button span{display:block;font-size:13.5px;font-weight:700;margin-top:3px}
+  .easy-weather button.on{border-color:var(--green2);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--green2)}
+  .easy-why{color:var(--muted);font-size:15px;font-weight:650;line-height:1.5;margin:12px 2px 0}
+  .easy-share{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+    min-height:64px;border-radius:18px;background:var(--green);color:#fff;
+    font-size:18px;font-weight:850;margin-top:16px}
+  html[data-theme="dark"] .easy-share{background:var(--green2);color:#06130d}
+  #easyShareStatus{min-height:22px;text-align:center;color:var(--green);
+    font-size:14.5px;font-weight:800;margin:8px 0 0}
+  .easy-full{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    background:var(--panel);border:1.5px solid var(--line);border-radius:18px;
+    padding:17px 19px;margin-top:10px;min-height:80px}
+  .easy-full .t{display:block;font-size:18.5px;font-weight:850}
+  .easy-full .d{display:block;color:var(--muted);font-size:14.5px;font-weight:650;margin-top:2px;line-height:1.4}
+  .easy-full>span:first-child{flex:1;min-width:0}
+
+  #easyNav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);
+    width:min(560px,100%);height:calc(78px + var(--safe-b));z-index:30;background:var(--nav);
+    border:0;border-top:1px solid var(--line);display:flex;flex-direction:row;gap:4px;
+    padding:6px max(10px,env(safe-area-inset-right,0px)) calc(6px + var(--safe-b)) max(10px,env(safe-area-inset-left,0px));
+    -webkit-user-select:none;user-select:none}
+  #easyNav button{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:3px;color:var(--faint);font-size:14.5px;font-weight:850;border-radius:16px;min-width:0;min-height:0}
+  #easyNav button.on{color:var(--green);background:var(--soft)}
+
+  /* Easy sheets: change car, change charger. One list, big rows. */
+  .easy-scrim{position:fixed;inset:0;background:rgb(10 12 11 / .55);z-index:44;display:none}
+  .easy-scrim.on{display:block}
+  .easy-sheet{position:fixed;left:50%;transform:translate(-50%,105%);bottom:0;
+    width:min(560px,100%);z-index:45;background:var(--sheet,var(--bg));border-radius:26px 26px 0 0;
+    padding:12px var(--pad-r) calc(22px + var(--safe-b)) var(--pad-l);
+    max-height:calc(100dvh - env(safe-area-inset-top,0px) - 14px);
+    display:none;flex-direction:column}
+    .easy-sheet.on{display:flex;transform:translate(-50%,0)}
+  @media (prefers-reduced-motion:no-preference){
+    .easy-sheet.on{animation:easySheetIn .26s cubic-bezier(.32,.72,.24,1)}
+    @keyframes easySheetIn{from{transform:translate(-50%,105%)}to{transform:translate(-50%,0)}}
+  }
+  html[data-hatch-view="widget"] .easy-sheet,html[data-hatch-view="widget"] .easy-scrim{display:none!important}
+  @media (prefers-reduced-motion:reduce){.easy-sheet{transition:none}}
+  .easy-sheet h2{margin:0;font-size:26px;font-weight:850;letter-spacing:-.025em}
+  .easy-sheet-head{display:flex;align-items:center;gap:12px}
+  .easy-sheet-head h2{flex:1;min-width:0}
+  .easy-close{flex:none;width:48px;height:48px;border-radius:50%;background:var(--panel);
+    border:1px solid var(--line);display:grid;place-items:center;color:var(--muted)}
+  .easy-search{width:100%;font:inherit;font-weight:700;font-size:18px;color:var(--ink);
+    background:var(--panel);border:1.5px solid var(--line);border-radius:16px;
+    padding:15px 18px;min-height:60px;outline:none;margin-top:16px}
+  .easy-search:focus{border-color:var(--green2)}
+  .easy-list{overflow-y:auto;min-height:0;margin-top:8px;overscroll-behavior:contain;
+    -webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .easy-list .easy-list-title{color:var(--faint);font-size:13px;font-weight:850;
+    letter-spacing:.06em;text-transform:uppercase;margin:18px 2px 4px}
+  .easy-row{display:flex;align-items:center;gap:14px;width:100%;text-align:left;
+    background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:14px 17px;margin-top:9px;min-height:76px}
+  .easy-row .easy-logo{flex:none;display:grid;place-items:center;min-width:50px}
+  .easy-row>span:nth-child(2){flex:1;min-width:0}
+  .easy-row .t{display:block;font-size:18.5px;font-weight:850;line-height:1.2}
+  .easy-row .d{display:block;color:var(--muted);font-size:14.5px;font-weight:650;margin-top:2px;line-height:1.4}
+  .easy-row .r{flex:none;max-width:98px;text-align:right;font-size:16px;line-height:1.25;font-weight:850;color:var(--green)}
+  .easy-row.cur{border-color:var(--green2);box-shadow:inset 0 0 0 1.5px var(--green2)}
+  .easy-row:disabled{opacity:.4;cursor:default}
+  .easy-none{color:var(--muted);font-size:17px;font-weight:700;line-height:1.55;padding:26px 4px}
+  @media (max-height:720px){
+    .easy-car .easy-car-name{font-size:26px}.easy-q{margin-top:18px;font-size:19px}
+    .easy-big .pct{font-size:52px}.easy-targets button{min-height:74px}
+    .easy-answer{margin-top:18px;padding:16px 19px 14px}
+    .easy-answer .easy-ready{font-size:24px}.easy-answer p{font-size:18.5px}
+    .easy-learn-card .easy-say{min-height:0;font-size:22px}
+  }
+
+  .share-row{grid-template-columns:1fr}
 </style>
 </head>
 <body data-screen="charge">
@@ -2541,6 +2720,7 @@
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
         Home · <span id="clock">—</span>
       </span>
+      <button class="easy-pill" id="easyPill" type="button" aria-label="Switch to the easy version">Easy</button>
       <button class="helpbtn" data-tour-help aria-label="Show me around this screen">?</button>
       <button class="iconbtn" data-theme-btn aria-label="Switch light or dark mode"></button>
       <button class="iconbtn" data-settings aria-label="Charging settings">
@@ -2941,6 +3121,10 @@
 </div>
 <div class="sheet" id="sheet-settings" role="dialog" aria-label="Charging settings">
   <div class="grab"></div><h2>Settings</h2>
+  <button class="easy-setting" id="easySetting" type="button" role="switch" aria-checked="false">
+    <span><span class="t">Easy mode</span><span class="d">Three screens, plain words, big buttons. When will it be ready, what does it cost, how many miles — nothing else.</span></span>
+    <span class="switch" id="easySettingSwitch" aria-hidden="true"><i></i></span>
+  </button>
   <div class="settings-grid">
   <div class="set-panel">
   <p class="label">Appearance</p>
@@ -3026,9 +3210,6 @@
     <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 6.5 12 2.5l4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span id="shareBtnText">Share app</span>
   </button>
   <div class="share-row">
-    <button id="copyLinkBtn">
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg><span id="copyLinkText">Copy link</span>
-    </button>
     <button id="downloadQrBtn">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7.5 10.5 12 15l4.5-4.5"/><path d="M4 19h16"/></svg>Download QR
     </button>
@@ -3090,6 +3271,113 @@
       <div id="planList"></div>
     </div>
   </div>
+</div>
+
+
+<!-- EASY MODE: three tabs, plain words, same session maths -->
+<div id="easyApp" hidden>
+  <div class="easy-top">
+    <span class="easy-word"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Easy</span>
+    <button class="helpbtn" id="easyHelp" type="button" aria-label="Show me how this works">?</button>
+    <button class="full-btn" id="easyFullTop" type="button">Full app</button>
+  </div>
+
+  <section class="easy-screen on" id="easy-charge" aria-label="Charge">
+    <button class="easy-car" id="easyCar" type="button" aria-haspopup="dialog">
+      <span class="easy-logo" id="easyCarLogo"></span>
+      <span class="easy-car-text">
+        <span class="easy-car-name" id="easyCarName">—</span>
+        <span class="easy-car-sub">Tap to change car ›</span>
+      </span>
+    </button>
+
+    <div id="easyNow">
+      <h2 class="easy-q">How full is the battery now?</h2>
+      <div class="easy-big"><span class="pct"><span id="easyPct">30</span><small>%</small></span><span class="mi" id="easyMi">—</span></div>
+      <input type="range" id="easySoc" min="0" max="100" step="1" value="30" aria-label="How full the battery is now, percent">
+      <div class="easy-scale" aria-hidden="true"><span>Empty</span><span>Half</span><span>Full</span></div>
+    </div>
+
+    <div id="easyWant">
+      <h2 class="easy-q">How full do you want it?</h2>
+      <div class="easy-targets" id="easyTargets" role="group" aria-label="How full to charge">
+        <button type="button" data-easy-t="80"><b>80%</b><span>Everyday</span></button>
+        <button type="button" data-easy-t="90"><b>90%</b><span>Extra</span></button>
+        <button type="button" data-easy-t="100"><b>100%</b><span>Trip</span></button>
+      </div>
+    </div>
+
+    <div class="easy-answer" id="easyAnswer" aria-live="polite"></div>
+
+    <button class="easy-charger" id="easyCharger" type="button" aria-haspopup="dialog">
+      <span class="ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v5"/></svg></span>
+      <span><span class="t" id="easyChargerName">Home charger</span><span class="d" id="easyChargerSub">What you are plugging into</span></span>
+      <span class="chg">Change ›</span>
+    </button>
+  </section>
+
+  <section class="easy-screen" id="easy-learn" aria-label="Learn">
+    <h2 class="easy-h">Good to know</h2>
+    <div class="easy-learn-card" id="easyLearnCard">
+      <div class="easy-art" id="easyArt" aria-hidden="true"></div>
+      <p class="easy-say" id="easySay"></p>
+    </div>
+    <div class="easy-dots" id="easyDots" aria-hidden="true"></div>
+    <div class="easy-learn-nav">
+      <button type="button" id="easyLearnBack">Back</button>
+      <button type="button" class="easy-next" id="easyLearnNext">Next</button>
+    </div>
+  </section>
+
+  <section class="easy-screen" id="easy-more" aria-label="More">
+    <h2 class="easy-h">More</h2>
+    <h3 class="easy-q">How is the weather?</h3>
+    <div class="easy-weather" id="easyWeather" role="group" aria-label="Weather">
+      <button type="button" data-easy-temp="30"><b>Cold</b><span>about 30°F</span></button>
+      <button type="button" data-easy-temp="60"><b>Mild</b><span>about 60°F</span></button>
+      <button type="button" data-easy-temp="85"><b>Warm</b><span>about 85°F</span></button>
+    </div>
+    <p class="easy-why" id="easyWeatherWhy">Cold weather means fewer miles, so this changes the miles we show you.</p>
+
+    <h3 class="easy-q">Send this to someone</h3>
+    <button class="easy-share" id="easyShare" type="button">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3M8 6.5 12 2.5l4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
+      Share this app
+    </button>
+    <p id="easyShareStatus" aria-live="polite"></p>
+
+    <h3 class="easy-q">Want every detail?</h3>
+    <button class="easy-full" id="easyFull" type="button">
+      <span><span class="t">Full app</span><span class="d">Charts, prices by the hour, and every number. You can come back any time.</span></span>
+      <span class="switch" aria-hidden="true"><i></i></span>
+    </button>
+  </section>
+
+  <nav id="easyNav" aria-label="Easy">
+    <button type="button" data-easy-tab="charge" class="on">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Charge</button>
+    <button type="button" data-easy-tab="learn">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>Learn</button>
+    <button type="button" data-easy-tab="more">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="19" cy="12" r="1.9"/></svg>More</button>
+  </nav>
+</div>
+
+<div class="easy-scrim" id="easyScrim"></div>
+<div class="easy-sheet" id="easy-sheet-cars" role="dialog" aria-label="Choose your car">
+  <div class="grab"></div>
+  <div class="easy-sheet-head"><h2>Your car</h2>
+    <button class="easy-close" type="button" data-easy-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <input class="easy-search" id="easyCarSearch" type="search" placeholder="Type a car — Optiq, Model Y…" aria-label="Search for your car">
+  <div class="easy-list" id="easyCarList"></div>
+</div>
+<div class="easy-sheet" id="easy-sheet-charger" role="dialog" aria-label="What are you plugging into">
+  <div class="grab"></div>
+  <div class="easy-sheet-head"><h2>Plugging into…</h2>
+    <button class="easy-close" type="button" data-easy-close aria-label="Close"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="easy-list" id="easyChargerList"></div>
 </div>
 
 <div id="tourPrompt" role="status" hidden>
@@ -4616,6 +4904,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("wSub").textContent=cents(rateAt(st.plan,now))+"/kWh now";
     $("wCost").textContent=money(s.cost)+" · "+from+"→"+to+"%";
     $("wNote").textContent=rangeAt+" mi range · "+fmtDur(s.hours)+", done "+fmtTime(s.end);
+    /* Easy mode gets this exact priced session, never its own copy */
+    easyLast={car:car,from:from,to:to,temp:temp,now:now,s:s,best:best,extra:extra,
+      go:go,needed:needed,setup:setup,rangeFrom:rangeFrom,rangeAt:rangeAt};
+    if(easyReady)renderEasy();
   }
 
   /* Curves, console style: your car is the one thick green line,
@@ -6734,36 +7026,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     st.amps=normalizeAmps(charger(),+this.value); saveCharger(); render();
   });
 
-  /* Share: native sheet where there is one, copy where there is not,
-     and a QR drawn in the page, so it works offline too. */
+  /* Share: the phone's native sheet with the hardcoded public
+     address, and a QR drawn in the page, so it works offline too.
+     This page's own address is never read into any of it. */
   var shareTimer=null;
   function shareStatus(msg){
     $("shareStatus").textContent=msg;
     clearTimeout(shareTimer);
-    shareTimer=setTimeout(function(){
-      $("shareStatus").textContent=""; $("copyLinkText").textContent="Copy link";
-    },2600);
+    shareTimer=setTimeout(function(){$("shareStatus").textContent="";},3600);
   }
-  function copyShareLink(){
-    var url=st._shareUrl||APP_URL;
-    function done(){ $("copyLinkText").textContent="Copied ✓"; shareStatus("Link copied."); }
-    function legacy(){
-      var t=document.createElement("textarea");
-      t.value=url; t.setAttribute("readonly","");
-      t.style.cssText="position:fixed;left:-9999px;top:0";
-      document.body.appendChild(t); t.select();
-      var ok=false; try{ok=document.execCommand("copy");}catch(e){}
-      t.remove();
-      if(ok)done(); else shareStatus("Copy did not work here — the link is under the QR code.");
-    }
-    if(navigator.clipboard&&navigator.clipboard.writeText)
-      navigator.clipboard.writeText(url).then(done,legacy);
-    else legacy();
+  function shareFallback(){
+    /* No share sheet here: the canonical public address is already
+       printed under the QR code, so point at it instead of copying
+       anything or reading this page's own address. */
+    shareStatus("No share sheet in this browser — the address is under the QR code, or download the QR.");
   }
   document.querySelectorAll("#shareSeg button").forEach(function(b){
     b.addEventListener("click",function(){
-      st.shareMode=b.dataset.share; $("shareStatus").textContent="";
-      $("copyLinkText").textContent="Copy link"; render();
+      st.shareMode=b.dataset.share; $("shareStatus").textContent=""; render();
     });
   });
   /* The phone's own share sheet (Android and iOS both expose it as
@@ -6771,21 +7051,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      segmented control above has already put the right link and text
      in st._shareUrl / st._shareText. Backing out of the sheet is not
      an error, so AbortError says nothing. Only a browser with no
-     share sheet at all, or one that refuses the call, falls back to
-     copying the link with the "Link copied." confirmation. */
+     share sheet at all, or one that refuses the call, is pointed at
+     the public address printed under the QR code. */
   $("shareBtn").addEventListener("click",function(){
     var data={title:"EV Charging",
       text:st._shareText||"EV Charging: what home charging costs and how long it takes, for any EV",
       url:st._shareUrl||APP_URL};
-    function refused(e){ if(!e||e.name!=="AbortError")copyShareLink(); }
+    function refused(e){ if(!e||e.name!=="AbortError")shareFallback(); }
     if(navigator.share&&(!navigator.canShare||navigator.canShare(data))){
       try{
         var p=navigator.share(data);
         if(p&&p.catch)p.catch(refused);
       }catch(e){ refused(e); }
-    }else copyShareLink();
+    }else shareFallback();
   });
-  $("copyLinkBtn").addEventListener("click",copyShareLink);
   $("downloadQrBtn").addEventListener("click",function(){
     var c=document.createElement("canvas");
     try{drawQr(c,st._shareUrl||APP_URL,24);}catch(e){shareStatus("QR did not draw — try again.");return;}
@@ -6869,7 +7148,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      replaceState turns that first entry into root Charge: the setup
      stays in the hash for reloads, but Back is never trapped by it. */
   var NAV_TABS=["charge","curves","when","compare","learn","home"];
-  var TOUR_IDS=NAV_TABS.concat(["picker"]);
+  var TOUR_IDS=NAV_TABS.concat(["picker","easy"]);
   var NAV_SHEETS={cars:"sheet-cars",rivals:"sheet-rivals",settings:"sheet-settings",
     chargers:"sheet-chargers",plans:"sheet-plans",quick:"sheet-quick-charger",temp:"sheet-temp"};
   var navCurrent=null,navStack=[],navReady=false,navApplying=false,
@@ -7334,6 +7613,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     document.body.classList.toggle("tour-done",!!tourFlags.done);
   }
   function tourSteps(id){
+    if(id==="easy")return [
+      ["#easyNow","Start here","Slide this to how full the battery is right now."],
+      ["#easyWant","Pick one","Everyday is fine most of the time. Trip fills it all the way."],
+      ["#easyAnswer","That is the answer","When the car will be ready, what it costs, and how many miles you get."]];
     if(id==="charge")return [
       ["#openCars","Your car","Tap here to change car. Every number in the app follows it."],
       [".charge-now .slider-wrap","Starting charge","Drag to set your starting charge — what is in the battery right now."],
@@ -7504,7 +7787,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
   function tourPromptInit(){
     if(document.documentElement.dataset.hatchView==="widget")return;
-    if(tourFlags.prompted||tourFlags.done||!navCurrent)return;
+    if(easyMode||tourFlags.prompted||tourFlags.done||!navCurrent)return;
     if(navCurrent.tab!=="charge"||navCurrent.layers.length||navCurrent.tour)return;
     setTimeout(function(){
       if(!tourState&&navCurrent&&navCurrent.tab==="charge"&&!navCurrent.layers.length)
@@ -7512,9 +7795,316 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     },1400);
   }
 
-  /* Install as an app: Chrome hands us the prompt when the page is
-     installable; iPhone has no prompt, so Settings shows the two taps. */
-  var installPrompt=null;
+
+  /* ---- Easy mode ----
+     Not a second app and not second maths: render() hands this the
+     exact session it just priced for the full Charge screen, so the
+     ready time, the dollars and the miles can never disagree. Easy
+     only chooses plainer words and fewer of them. The mode itself is
+     this device's choice and stays here — a shared link carries the
+     car and session, never somebody else's mode. */
+  var easyReady=false,easyMode=false,easyTab="charge",easyCard=0,easyLast=null;
+  try{easyMode=localStorage.getItem("ev-charging-easy")==="1"}catch(e){}
+  function setEasy(on){
+    easyMode=!!on;
+    try{localStorage.setItem("ev-charging-easy",easyMode?"1":"0")}catch(e){}
+    document.body.classList.toggle("easy",easyMode);
+    $("easyApp").hidden=!easyMode;
+    var sw=$("easySettingSwitch");
+    if(sw){sw.classList.toggle("on",easyMode);
+      $("easySetting").setAttribute("aria-checked",easyMode?"true":"false");}
+    easyCloseSheets();
+    if(easyMode)showEasyTab(easyTab);
+    render();
+  }
+  function showEasyTab(tab){
+    easyTab=tab;
+    document.querySelectorAll(".easy-screen").forEach(function(x){
+      x.classList.toggle("on",x.id==="easy-"+tab);});
+    document.querySelectorAll("#easyNav button").forEach(function(x){
+      var on=x.dataset.easyTab===tab;
+      x.classList.toggle("on",on);
+      if(on)x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current");});
+  }
+  function plainDur(hours){
+    var t=Math.round(hours*60),h=Math.floor(t/60),m=t%60;
+    if(t<=0)return "no time at all";
+    if(!h)return m+(m===1?" minute":" minutes");
+    return h+(h===1?" hour":" hours")+(m?" "+m+" min":"");
+  }
+  function easyKind(setup){
+    return setup.dc?"fast":setup.preset==="l1"?"wall":"home";
+  }
+  var EASY_CHARGERS=[
+    {kind:"wall",name:"Wall outlet",sub:"The plug already in the wall. Very slow."},
+    {kind:"home",name:"Home charger",sub:"Your charger at home. Ready by morning."},
+    {kind:"fast",name:"Fast charger",sub:"The quick stop on a trip."}];
+  function easySetup(kind){
+    if(kind==="wall")return {preset:"l1",id:"level1",amps:12};
+    if(kind==="fast")return {preset:"dc",dc:true};
+    return null;   /* home is the saved charger, untouched */
+  }
+  function renderEasy(){
+    var x=easyLast; if(!x)return;
+    var car=x.car,from=x.from,to=x.to,s=x.s,kind=easyKind(x.setup);
+    $("easyCarLogo").innerHTML=brandMark(car.make);
+    $("easyCarName").textContent=car.make+" "+modelNameOf(car);
+    $("easyCar").setAttribute("aria-label",
+      "Your car is a "+car.year+" "+car.make+" "+modelNameOf(car)+". Tap to change car");
+    $("easyPct").textContent=from;
+    $("easyMi").textContent="about "+x.rangeFrom+" miles";
+    if(+$("easySoc").value!==from)$("easySoc").value=from;
+    var cs=getComputedStyle(document.documentElement);
+    paint($("easySoc"),from<12?cs.getPropertyValue("--red").trim()
+      :from<25?cs.getPropertyValue("--amber").trim():null);
+    document.querySelectorAll("#easyTargets button").forEach(function(b){
+      var t=+b.dataset.easyT;
+      b.disabled=t<=from;
+      b.classList.toggle("on",t===to&&t>from);
+      b.setAttribute("aria-pressed",t===to&&t>from?"true":"false");});
+    if(!x.needed){
+      $("easyAnswer").innerHTML=
+        '<p class="easy-ready">You are all set.</p>'+
+        "<p>The battery is already at <b>"+from+"%</b> — about <b>"+
+        x.rangeFrom+" miles</b>. Nothing to plug in for.</p>";
+    }else{
+      var tip="";
+      if(kind!=="fast")tip=x.go
+        ? '<p class="easy-tip">Good time to plug in. Waiting would not save you money.</p>'
+        : '<p class="easy-tip">Cheaper if you wait until '+fmtTime(x.best.at)+" "+
+          dayNote(x.now,x.best.at)+" — you would save "+money(x.extra)+".</p>";
+      $("easyAnswer").innerHTML=
+        '<p class="easy-ready">Ready by '+fmtTime(s.end)+" "+dayNote(x.now,s.end)+".</p>"+
+        "<p>That is <b>"+plainDur(s.hours)+"</b> of charging, to <b>"+to+"%</b>.</p>"+
+        "<p>Costs about <b>"+money(s.cost)+"</b>"+
+        (kind==="fast"?" at home prices — a fast charger usually costs more.":".")+"</p>"+
+        "<p>Adds about <b>"+(x.rangeAt-x.rangeFrom)+" miles</b>, for <b>"+
+        x.rangeAt+" miles</b> in all.</p>"+tip;
+    }
+    var row=EASY_CHARGERS.filter(function(c){return c.kind===kind})[0];
+    $("easyChargerName").textContent=row.name;
+    $("easyChargerSub").textContent=row.sub;
+    /* Weather: three words, with the number behind them said out loud */
+    var temp=x.temp,near=temp<45?30:temp<=72?60:85;
+    document.querySelectorAll("#easyWeather button").forEach(function(b){
+      var on=+b.dataset.easyTemp===near;
+      b.classList.toggle("on",on); b.setAttribute("aria-pressed",on?"true":"false");});
+    $("easyWeatherWhy").textContent="Right now we are counting on "+temp+
+      "°F. Cold weather means fewer miles, so this changes the miles we show you.";
+    if($("easy-sheet-charger").classList.contains("on"))renderEasyChargers();
+  }
+
+  /* One picture, one sentence. Five things, and then she knows. */
+  function easyCarArt(x,y,scale){
+    return '<g transform="translate('+x+" "+y+") scale("+(scale||1)+')" fill="none" '+
+      'stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+
+      '<path d="M8 62c2-12 10-18 26-20l16-16c4-4 9-6 16-6h44c8 0 13 3 19 9l13 13c18 3 27 8 29 20"/>'+
+      '<path d="M6 62h168M50 42l14-15h22v15M92 27h18c6 0 10 2 14 7l7 8"/>'+
+      '<circle cx="44" cy="66" r="13" fill="var(--soft)"/><circle cx="44" cy="66" r="5"/>'+
+      '<circle cx="138" cy="66" r="13" fill="var(--soft)"/><circle cx="138" cy="66" r="5"/></g>';
+  }
+  function easyBattery(x,y,w,h,pct,label){
+    return '<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="14" fill="none" '+
+      'stroke="currentColor" stroke-width="3.2"/>'+
+      '<path d="M'+(x+w+6)+" "+(y+h*.32)+"v"+(h*.36)+'" stroke="currentColor" stroke-width="7" stroke-linecap="round"/>'+
+      '<rect x="'+(x+7)+'" y="'+(y+7)+'" width="'+Math.max(0,(w-14)*pct/100)+'" height="'+(h-14)+
+      '" rx="9" fill="var(--green2)"/>'+
+      (label?'<text x="'+(x+w/2)+'" y="'+(y+h/2+9)+'" text-anchor="middle" font-size="27" '+
+        'font-weight="850" fill="var(--panel)" font-family="Manrope,system-ui,sans-serif">'+label+"</text>":"")+"</g>";
+  }
+  var EASY_CARDS=[
+    {say:"Plug in at night. Wake up ready to go.",
+     art:'<path d="M262 22a26 26 0 1 0 14 44 30 30 0 0 1-14-44z" fill="var(--amber)" opacity=".85"/>'+
+       '<g stroke="var(--amber)" stroke-width="3" stroke-linecap="round"><path d="M52 26v12M46 32h12M118 16v10M113 21h10M198 34v10M193 39h10"/></g>'+
+       '<g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+
+       '<path d="M22 92 58 60l36 32M32 84v58h52V84"/><rect x="50" y="108" width="18" height="34" rx="3"/></g>'+
+       '<path d="M84 118c26 14 34-6 56 4" fill="none" stroke="var(--green2)" stroke-width="3.5" stroke-linecap="round"/>'+
+       easyCarArt(132,66,.98)+
+       '<path d="M18 158h288" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>'},
+    {say:"80% is enough most days. Save 100% for trips.",
+     art:easyBattery(38,34,220,74,80,"80%")+
+       '<g stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M214 122v14"/></g>'+
+       '<text x="214" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="var(--muted)" font-family="Manrope,system-ui,sans-serif">everyday</text>'+
+       '<text x="292" y="162" text-anchor="middle" font-size="16" font-weight="800" fill="var(--muted)" font-family="Manrope,system-ui,sans-serif">trip</text>'},
+    {say:"Fast charging slows down when the battery is nearly full.",
+     art:'<g stroke="var(--green2)" stroke-width="5" stroke-linecap="round">'+
+       '<path d="M18 52h54M18 78h40M18 104h26"/></g>'+
+       easyBattery(96,34,190,74,92,"")+
+       '<g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round">'+
+       '<circle cx="160" cy="146" r="22"/><path d="M160 132v14l10 7"/></g>'},
+    {say:"Cold days mean fewer miles. That is normal, not broken.",
+     art:'<g stroke="var(--blue)" stroke-width="3" stroke-linecap="round">'+
+       [40,110,180,252].map(function(x,i){var y=i%2?34:20;
+         return '<path d="M'+x+" "+y+"v26M"+(x-11)+" "+(y+6)+"l22 14M"+(x+11)+" "+(y+6)+'l-22 14"/>';}).join("")+'</g>'+
+       easyCarArt(52,66,1.05)+
+       '<path d="M18 158h288" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>'+
+       '<g stroke="var(--blue)" stroke-width="3" stroke-linecap="round"><path d="M60 168h34M150 168h44M240 168h30"/></g>'},
+    {say:"Charging at home is usually the cheapest way.",
+     art:'<g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+
+       '<path d="M30 82 82 36l52 46M44 74v68h76V74"/><rect x="72" y="104" width="22" height="38" rx="3"/></g>'+
+       '<path d="M120 118c22 12 30-4 48 4" fill="none" stroke="var(--green2)" stroke-width="3.5" stroke-linecap="round"/>'+
+       easyCarArt(164,72,.86)+
+       '<circle cx="82" cy="66" r="19" fill="var(--green2)"/>'+
+       '<text x="82" y="75" text-anchor="middle" font-size="24" font-weight="850" fill="var(--panel)" font-family="Manrope,system-ui,sans-serif">$</text>'+
+       '<path d="M18 158h288" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" opacity=".45"/>'}
+  ];
+  function renderEasyCard(){
+    var c=EASY_CARDS[easyCard];
+    $("easyArt").innerHTML='<svg viewBox="0 0 320 180" role="img" aria-label="'+esc(c.say)+'">'+c.art+"</svg>";
+    $("easySay").textContent=c.say;
+    $("easyDots").innerHTML=EASY_CARDS.map(function(_,i){
+      return '<i class="'+(i===easyCard?"on":"")+'"></i>';}).join("");
+    $("easyLearnBack").disabled=easyCard===0;
+    $("easyLearnNext").textContent=easyCard===EASY_CARDS.length-1?"Start over":"Next";
+    $("easyLearnCard").setAttribute("aria-label","Tip "+(easyCard+1)+" of "+EASY_CARDS.length);
+  }
+  function easyGoCard(i){
+    easyCard=Math.max(0,Math.min(EASY_CARDS.length-1,i)); renderEasyCard();
+  }
+
+  /* Sheets */
+  function easyOpenSheet(id){
+    easyCloseSheets();
+    $("easyScrim").classList.add("on"); $(id).classList.add("on");
+  }
+  function easyCloseSheets(){
+    $("easyScrim").classList.remove("on");
+    document.querySelectorAll(".easy-sheet").forEach(function(x){x.classList.remove("on")});
+  }
+  function easyCarRow(c){
+    return '<button class="easy-row'+(c===st.car?" cur":"")+'" type="button" data-easy-car="'+c.i+'">'+
+      '<span class="easy-logo">'+brandMark(c.make,"sm")+"</span>"+
+      '<span><span class="t">'+esc(c.make+" "+modelNameOf(c))+"</span>"+
+      '<span class="d">'+c.year+" · about "+c.range+' miles when full</span></span>'+
+      (c===st.car?'<span class="r">✓</span>':"")+"</button>";
+  }
+  function renderEasyCars(){
+    var q=$("easyCarSearch").value.trim().toLowerCase();
+    if(!q){
+      var picks=quickCars();
+      if(picks.indexOf(st.car)<0)picks=[st.car].concat(picks.filter(function(c){
+        return modelKeyCar(c)!==modelKeyCar(st.car);}));
+      $("easyCarList").innerHTML='<p class="easy-list-title">Quick picks</p>'+
+        picks.map(easyCarRow).join("")+
+        '<p class="easy-none">Not here? Type the name above.</p>';
+      return;
+    }
+    var words=q.split(/\s+/),byModel={};
+    CARS.forEach(function(c){
+      var hay=(c.year+" "+c.make+" "+c.model+" "+modelNameOf(c)).toLowerCase();
+      if(!words.every(function(w){return hay.indexOf(w)>=0}))return;
+      var k=modelKeyCar(c); (byModel[k]=byModel[k]||[]).push(c);});
+    var hits=Object.keys(byModel).map(function(k){return bestCar(byModel[k])})
+      .sort(function(a,b){return (a.make+modelNameOf(a)).localeCompare(b.make+modelNameOf(b))})
+      .slice(0,14);
+    $("easyCarList").innerHTML=hits.length?hits.map(easyCarRow).join("")
+      :'<p class="easy-none">No car by that name here. Try just the model, like “Optiq” or “Model Y”.</p>';
+  }
+  function renderEasyChargers(){
+    var x=easyLast; if(!x)return;
+    var kind=easyKind(x.setup);
+    $("easyChargerList").innerHTML=EASY_CHARGERS.map(function(c){
+      var off=c.kind==="fast"&&!x.car.dc,
+          setup=c.kind==="home"?{preset:"mine",id:st.charger,amps:st.amps}:easySetup(c.kind),
+          s=off||!x.needed?null:session(st.plan,x.now,x.from,x.to,x.car,setup);
+      return '<button class="easy-row'+(c.kind===kind?" cur":"")+'" type="button" data-easy-charger="'+
+        c.kind+'"'+(off?" disabled":"")+' aria-pressed="'+(c.kind===kind)+'">'+
+        '<span class="easy-logo" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">'+
+        (c.kind==="fast"?'<path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z" fill="currentColor" stroke="none"/>'
+          :c.kind==="home"?'<path d="m3.5 10.5 8.5-7 8.5 7M5.5 9v11h13V9"/>'
+          :'<path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v5"/>')+"</svg></span>"+
+        '<span><span class="t">'+c.name+"</span>"+
+        '<span class="d">'+(off?"Not listed for this car yet.":c.sub)+"</span></span>"+
+        (s?'<span class="r">'+plainDur(s.hours)+"</span>":"")+"</button>";
+    }).join("")+
+    '<p class="easy-none">This only changes the answer on the first screen. It does not change anything at your house.</p>';
+  }
+
+  /* Wiring */
+  $("easyPill").addEventListener("click",function(){setEasy(true)});
+  $("easySetting").addEventListener("click",function(){
+    closeSheets();
+    if(navCurrent&&navCurrent.layers.length)navCloseTop();
+    setEasy(!easyMode);
+  });
+  $("easyFullTop").addEventListener("click",function(){setEasy(false)});
+  $("easyFull").addEventListener("click",function(){setEasy(false)});
+  $("easyHelp").addEventListener("click",function(){
+    showEasyTab("charge"); startTour("easy");
+  });
+  document.querySelectorAll("#easyNav button").forEach(function(b){
+    b.addEventListener("click",function(){showEasyTab(b.dataset.easyTab)});
+  });
+  $("easySoc").addEventListener("input",function(){
+    var from=+this.value;
+    $("socStart").value=from;
+    /* Keep an answer on screen: if the battery just passed the goal,
+       the goal steps up to the next plain choice. */
+    if(+$("socTarget").value<=from)
+      $("socTarget").value=[80,90,100].filter(function(t){return t>from})[0]||100;
+    queueRender();
+  });
+  document.querySelectorAll("#easyTargets button").forEach(function(b){
+    b.addEventListener("click",function(){
+      $("socTarget").value=b.dataset.easyT; render();});
+  });
+  $("easyCar").addEventListener("click",function(){
+    $("easyCarSearch").value=""; renderEasyCars(); easyOpenSheet("easy-sheet-cars");
+  });
+  $("easyCarSearch").addEventListener("input",renderEasyCars);
+  $("easyCarList").addEventListener("click",function(e){
+    var row=e.target.closest("[data-easy-car]"); if(!row)return;
+    st.car=CARS[+row.dataset.easyCar]; st.pickPreview=st.car;
+    rememberCar(st.car); easyCloseSheets(); render();
+  });
+  $("easyCharger").addEventListener("click",function(){
+    renderEasyChargers(); easyOpenSheet("easy-sheet-charger");
+  });
+  $("easyChargerList").addEventListener("click",function(e){
+    var row=e.target.closest("[data-easy-charger]"); if(!row||row.disabled)return;
+    st.chargeWith=easySetup(row.dataset.easyCharger);
+    easyCloseSheets(); render();
+  });
+  $("easyScrim").addEventListener("click",easyCloseSheets);
+  document.querySelectorAll("[data-easy-close]").forEach(function(b){
+    b.addEventListener("click",easyCloseSheets);});
+  $("easyLearnBack").addEventListener("click",function(){easyGoCard(easyCard-1)});
+  $("easyLearnNext").addEventListener("click",function(){
+    easyGoCard(easyCard>=EASY_CARDS.length-1?0:easyCard+1);});
+  (function(){
+    var x0=null;
+    $("easyLearnCard").addEventListener("touchstart",function(e){
+      x0=e.changedTouches[0].clientX;},{passive:true});
+    $("easyLearnCard").addEventListener("touchend",function(e){
+      if(x0===null)return;
+      var dx=e.changedTouches[0].clientX-x0; x0=null;
+      if(dx<-44)easyGoCard(easyCard+1); else if(dx>44)easyGoCard(easyCard-1);
+    },{passive:true});
+  })();
+  document.querySelectorAll("#easyWeather button").forEach(function(b){
+    b.addEventListener("click",function(){setTemp(+b.dataset.easyTemp,"custom")});
+  });
+  $("easyShare").addEventListener("click",function(){
+    var data={title:"EV Charging",
+      text:"See when the car will be ready, what it costs, and how many miles you get.",
+      url:APP_URL};
+    if(navigator.share){
+      navigator.share(data).catch(function(e){
+        if(!e||e.name!=="AbortError")$("easyShareStatus").textContent="Sharing did not open here.";});
+      return;
+    }
+    $("easyShareStatus").textContent=APP_URL;
+  });
+  renderEasyCard();
+  document.body.classList.toggle("easy",easyMode);
+  $("easyApp").hidden=!easyMode;
+  easyReady=true;
+
+
+  /* Install as an app: the browser tells us when the page is
+     installable, and Settings shows the taps in the page itself —
+     no browser dialog is opened from here. */
+  var installable=false;
   var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
   var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   if(!standalone&&ios){
@@ -7522,17 +8112,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("installNote").textContent="Put it on your Home Screen: tap Share, then Add to Home Screen. Its own icon, full screen, no browser bars.";
     $("installNote").style.marginTop="0";
   }
-  window.addEventListener("beforeinstallprompt",function(e){
-    e.preventDefault();
+  window.addEventListener("beforeinstallprompt",function(){
     if(standalone)return;
-    installPrompt=e; $("installBox").hidden=false; $("installBtn").hidden=false;
+    installable=true; $("installBox").hidden=false; $("installBtn").hidden=false;
   });
   $("installBtn").addEventListener("click",function(){
-    if(!installPrompt)return;
-    var p=installPrompt; installPrompt=null; p.prompt();
-    if(p.userChoice)p.userChoice.then(function(c){ if(c&&c.outcome==="accepted")$("installBox").hidden=true; });
+    if(!installable)return;
+    $("installNote").textContent="Open your browser menu (the three dots) and choose Install app, or Add to Home screen. Its own icon in your app list, full screen, no browser bars.";
   });
-  window.addEventListener("appinstalled",function(){$("installBox").hidden=true;installPrompt=null;});
+  window.addEventListener("appinstalled",function(){$("installBox").hidden=true;installable=false;});
 
   /* Updates: the deployed shell registers sw.js after this script, so
      listen for the controller now and attach to the registration when
@@ -7545,22 +8133,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     var toast=$("updateToast"), registration=null;
     var hadController=!!sw.controller, dismissed=false, reloading=false, lastCheck=0;
-    var appScope="", appWorker="";
-    try{
-      appScope=new URL("./",location.href).href;
-      appWorker=new URL("sw.js",location.href).href;
-    }catch(e){}
-
+    /* The deployed worker is known by its public path; this page's
+       own address is not read for it (inside a shell there is no
+       update toast to raise anyway). */
     function pathOf(url){
       try{return new URL(url).pathname;}catch(e){return "";}
     }
     function isAppWorker(worker){
-      return !!worker&&(worker.scriptURL===appWorker||/\/ev-charging\/sw\.js$/.test(pathOf(worker.scriptURL)));
+      return !!worker&&/\/ev-charging\/sw\.js$/.test(pathOf(worker.scriptURL));
     }
     function isAppRegistration(reg){
       var workers=[reg.active,reg.waiting,reg.installing].filter(Boolean);
       if(workers.length)return workers.some(isAppWorker);
-      return reg.scope===appScope||/\/ev-charging\/$/.test(pathOf(reg.scope));
+      return /\/ev-charging\/$/.test(pathOf(reg.scope));
     }
     function showUpdate(){
       if(!dismissed&&!reloading)toast.hidden=false;
