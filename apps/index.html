@@ -351,6 +351,42 @@ function evReconcile(frames,id,key){
     var lp=w.querySelector('.lv-lp'),ph=w.querySelector('.lv-ph');
     if(lp&&lp.parentElement){var r=lp.parentElement.getBoundingClientRect();lp.style.width='1280px';lp.style.height='800px';lp.style.transform='scale('+(r.width/1280)+')';}
     if(ph&&ph.parentElement){var r2=ph.parentElement.getBoundingClientRect();ph.style.width='390px';ph.style.height='844px';ph.style.transform='scale('+(r2.width/390)+')';} }
+  /* start/stop were referenced by every hover/tap/focus handler below but never
+     defined, so hovering threw and the tile never animated. Same cadence and
+     reconcile pattern as the portfolio showcase: 3.6s per screen, retries at
+     180/500/1100ms, 900ms watchdog, storage snapshot restored by evReconcile. */
+  function liveStep(c){
+    liveId=LIVE[liveK%LIVE.length];
+    liveKey='apps:'+(++liveGen)+':'+liveId;
+    var id=liveId,key=liveKey;
+    evSnapshot();
+    evReconcile(liveFrames(c),id,key);
+    liveRetries=[180,500,1100].map(function(ms){
+      return setTimeout(function(){ if(active===c&&liveKey===key)evReconcile(liveFrames(c),id,key); },ms);
+    });
+  }
+  function start(c){
+    if(still.matches||active===c)return;
+    if(active)stop(active);
+    active=c;
+    fitLive(c);
+    liveK=0;
+    liveStep(c);
+    liveTimer=setInterval(function(){ liveK++; liveStep(c); },3600);
+    liveWatch=setInterval(function(){ if(active===c&&liveId)evReconcile(liveFrames(c),liveId,liveKey); },900);
+  }
+  function stop(c){
+    if(active!==c)return;
+    active=null;
+    if(liveTimer){clearInterval(liveTimer);liveTimer=null;}
+    if(liveWatch){clearInterval(liveWatch);liveWatch=null;}
+    liveRetries.forEach(function(t){clearTimeout(t);});
+    liveRetries=[];
+    liveId=null;liveKey=null;
+    /* back to the Charge still, in the same devices */
+    evSnapshot();
+    evReconcile(liveFrames(c),'charge','apps:stop:'+(++liveGen));
+  }
   cards.forEach(function(c){ fitLive(c); c.querySelectorAll('iframe[data-live]').forEach(function(fr){fr.addEventListener('load',function(){fitLive(c)})});
     c.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') start(c); });
     c.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse'&&active===c) stop(c); });
