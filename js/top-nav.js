@@ -64,3 +64,10 @@
     window.parent.postMessage({ mfRoad: { href: u.href } }, location.origin);
   }, true);
 })();
+/* Dec 18: hover help on laptops, one shared file (js/tips.js) for every page that loads this one */
+(function () {
+  var s = document.currentScript && document.currentScript.src;
+  if (!s || window.__mfTips) return;
+  var t = document.createElement('script'); t.src = s.replace(/top-nav\.js[^/]*$/, 'tips.js?v=1'); t.defer = true;
+  document.head.appendChild(t);
+})();
