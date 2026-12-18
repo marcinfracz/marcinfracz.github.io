@@ -24,6 +24,7 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const screenEl = $("#screen"), ui = $("#ui"), below = $("#below"), openEl = $("#open"), openBody = $("#openBody");
 { const dk = document.getElementById("dockFixed"); const dockSet = () => { const end = innerHeight + scrollY >= document.documentElement.scrollHeight - 3; dk.classList.toggle("docked", end); }; addEventListener("scroll", dockSet, {passive:true}); addEventListener("resize", dockSet); }
 const HEAD = "/assets/office/head.webp";
+const PUBIMG = {"cio-light": "/assets/office/pubs/cio-light.webp?v=1", "hbr-light": "/assets/office/pubs/hbr-light.webp?v=1", "hn-light": "/assets/office/pubs/hn-light.webp?v=1", "mittr-dark": "/assets/office/pubs/mittr-dark.webp?v=1", "pe-light": "/assets/office/pubs/pe-light.webp?v=1", "sb-dark": "/assets/office/pubs/sb-dark.webp?v=1", "sb-light": "/assets/office/pubs/sb-light.webp?v=1", "sloan-light": "/assets/office/pubs/sloan-light.webp?v=1"};
 const QS = new URLSearchParams(location.search);
 let entry = QS.get("entry") || (() => { try { return localStorage.getItem("mfEntry"); } catch(_){ return null; } })() || "scroll";
 if (!["tap","scroll"].includes(entry)) entry = "scroll";
@@ -412,7 +413,7 @@ function build3D(){
     const d = add(new T.CircleGeometry(.04, 20), M.downlight, x, TR.y - .004, z, {cast:false, recv:false}); d.rotation.x = Math.PI/2; pins.push(d);
   });
   // floor-to-ceiling glass: mullions, sill, head
-  const mullX = []; for (let x = XL + 1.22; x < XR; x += 1.45) mullX.push(x);
+  const mullX = [-2.3, -1.2, 1.2, 2.4]; // posts kept clear of the display's edges as seen from the chair, so they never shimmer along them
   mullX.forEach(x => box(.05, CEIL, .14, M.frame, x, CEIL/2, WINZ, {recv:false}));
   box(XR - XL, .06, .3, M.frame, (XL + XR)/2, .03, WINZ, {cast:false});
   box(XR - XL, .12, .3, M.frame, (XL + XR)/2, CEIL - .06, WINZ, {cast:false});
@@ -539,8 +540,42 @@ function build3D(){
   const screenLight = new T.PointLight(0xcfdcff, 0, 1.2, 2); screenLight.position.set(0, MCY - .02, MZ + .16); scene.add(screenLight);
 
   // keyboard, mouse, mug, notebook, pen
-  box(.29, .009, .115, M.kbBase, -.02, DY + .0045, DZ + .2);
-  add(new T.PlaneGeometry(.278, .104), M.keys, -.02, DY + .0095, DZ + .2, {cast:false}).rotation.x = -Math.PI/2;
+  // keyboards with real keycaps: one instanced mesh of rounded caps per keyboard, legends printed on top
+  const rrect = (w, h, r) => { const s = new T.Shape(), x = -w/2, y = -h/2; s.moveTo(x + r, y); s.lineTo(x + w - r, y); s.quadraticCurveTo(x + w, y, x + w, y + r); s.lineTo(x + w, y + h - r); s.quadraticCurveTo(x + w, y + h, x + w - r, y + h); s.lineTo(x + r, y + h); s.quadraticCurveTo(x, y + h, x, y + h - r); s.lineTo(x, y + r); s.quadraticCurveTo(x, y, x + r, y); return s; };
+  const slab = (w, d, t, r, bev = .0012) => { const g = new T.ExtrudeGeometry(rrect(w - bev*2, d - bev*2, Math.max(.0004, r - bev)), {depth:Math.max(.0001, t - bev*2), bevelEnabled:true, bevelThickness:bev, bevelSize:bev, bevelSegments:3, curveSegments:6}); g.rotateX(-Math.PI/2); g.translate(0, bev, 0); return g; };
+  const KB_ROWS = [
+    [["esc",1.5],["F1"],["F2"],["F3"],["F4"],["F5"],["F6"],["F7"],["F8"],["F9"],["F10"],["F11"],["F12"],["",1]],
+    [["`"],["1"],["2"],["3"],["4"],["5"],["6"],["7"],["8"],["9"],["0"],["-"],["="],["delete",1.5]],
+    [["tab",1.5],["Q"],["W"],["E"],["R"],["T"],["Y"],["U"],["I"],["O"],["P"],["["],["]"],["\\"]],
+    [["caps",1.75],["A"],["S"],["D"],["F"],["G"],["H"],["J"],["K"],["L"],[";"],["'"],["return",1.75]],
+    [["shift",2.25],["Z"],["X"],["C"],["V"],["B"],["N"],["M"],[","],["."],["/"],["shift",2.25]],
+    [["fn"],["ctrl"],["opt"],["cmd",1.25],["",5],["cmd",1.25],["opt"],["◀"],["▲▼"],["▶"]]
+  ];
+  function keyboard(u, gap, capH, capMat, legendHex){
+    const grp = new T.Group(), keys = []; let z = -2.775*u;
+    KB_ROWS.forEach((row, ri) => { const rh = ri === 0 ? .55 : 1; let x = -7.25*u;
+      row.forEach(([lab, w = 1]) => {
+        if (lab === "▲▼"){ keys.push([x + w*u/2, z + rh*u*.25, w, rh*.5, "▲"]); keys.push([x + w*u/2, z + rh*u*.75, w, rh*.5, "▼"]); }
+        else if (lab === "◀" || lab === "▶") keys.push([x + w*u/2, z + rh*u*.75, w, rh*.5, lab]);
+        else keys.push([x + w*u/2, z + rh*u/2, w, rh, lab]);
+        x += w*u; });
+      z += rh*u; });
+    const kg = slab(u - gap, u - gap, capH, .0026*u/.0185, Math.min(.0008, capH*.38));
+    const im = new T.InstancedMesh(kg, capMat, keys.length), m4 = new T.Matrix4();
+    keys.forEach(([x, kz, w, h], i) => im.setMatrixAt(i, m4.makeScale((w*u - gap)/(u - gap), 1, (h*u - gap)/(u - gap)).setPosition(x, 0, kz)));
+    im.castShadow = false; im.receiveShadow = true; grp.add(im);
+    const PX = 64, cw = Math.round(14.5*PX), ch = Math.round(5.55*PX);
+    const tex = canvasTex(cw*2, ch*2, g => { g.scale(2, 2); g.fillStyle = "#fff"; g.textBaseline = "middle"; g.textAlign = "center";
+      keys.forEach(([x, kz, w, h, lab]) => { if (!lab) return; const cx = (x/u + 7.25)*PX, cy = (kz/u + 2.775)*PX, one = [...lab].length === 1;
+        g.font = `500 ${one ? (h < 1 ? 11 : 17) : 9.5}px ${FONT}`; g.fillText(lab, cx, cy + (one ? 0 : h*PX*.22)); }); });
+    const legend = new T.MeshStandardMaterial({map:tex, color:legendHex, roughness:.5, transparent:true, depthWrite:false});
+    const lp = add(new T.PlaneGeometry(14.5*u, 5.55*u), legend, 0, capH + .00012, 0, {to:grp, cast:false, recv:false}); lp.rotation.x = -Math.PI/2;
+    return {grp, legend};
+  }
+  M.keycap = new T.MeshStandardMaterial({color:0xf5f5f6, roughness:.42});
+  const deskKb = new T.Group(); deskKb.position.set(-.02, DY + .0016, DZ + .2); deskKb.rotation.x = .028; scene.add(deskKb);
+  add(slab(.287, .114, .0055, .007, .0014), M.kbBase, 0, 0, 0, {to:deskKb});
+  const KB = keyboard(.0185, .0029, .0036, M.keycap, 0x3b3d42); KB.grp.position.set(0, .0052, .0015); deskKb.add(KB.grp);
   const mouse = add(new T.SphereGeometry(.05, 24, 12), M.white, .25, DY + .009, DZ + .21); mouse.scale.set(.5, .22, 1); const mouseDark = new T.MeshStandardMaterial({color:0x2b2d31, roughness:.45, metalness:.1});
   const mug = new T.Group(); mug.position.set(.52, DY, DZ + .05); scene.add(mug);
   add(new T.LatheGeometry([[0,0],[.036,0],[.04,.005],[.042,.09],[.039,.092],[.036,.012],[0,.012]].map(p => new T.Vector2(p[0], p[1])), 40), M.ceramic, 0, 0, 0, {to:mug});
@@ -612,76 +647,145 @@ function build3D(){
     homeOnly.push(box(.08, .08, .015, arm, 0, MCY, MZ - .022));
     const bar = add(new T.CylinderGeometry(.007, .007, .36, 16), arm, 0, MCY + PANEL_H/2 + .014, MZ + .004); bar.rotation.z = Math.PI/2; homeOnly.push(bar);
     homeOnly.push(box(.03, .02, .024, arm, 0, MCY + PANEL_H/2 + .008, MZ - .014)); }
-  // a blue steel coffee mug with a white deer mark (a nod to the Luckin cups he got in Shanghai)
+  // his blue enamel camp mug from Shanghai (plain, no wordmark): rolled rim, black-edged strap handle, glossy enamel
   const lmug = new T.Group(); lmug.position.set(.2, DY, DZ - .02); lmug.rotation.y = -.27; scene.add(lmug); homeOnly.push(lmug);
-  { const enamel = new T.MeshStandardMaterial({color:0x1d4ba3, roughness:.32, metalness:.35}), steel = new T.MeshStandardMaterial({color:0xd5d8dd, roughness:.22, metalness:.95});
-    add(new T.CylinderGeometry(.04, .038, .092, 40, 1, true), enamel, 0, .046, 0, {to:lmug}).material.side = T.DoubleSide;
-    add(new T.CircleGeometry(.038, 32), enamel, 0, .001, 0, {to:lmug, cast:false}).rotation.x = Math.PI/2;
-    add(new T.TorusGeometry(.04, .0035, 8, 40), steel, 0, .092, 0, {to:lmug}).rotation.x = Math.PI/2;
-    add(new T.CircleGeometry(.037, 32), M.coffee, 0, .078, 0, {to:lmug, cast:false}).rotation.x = -Math.PI/2;
-    add(new T.TorusGeometry(.024, .0045, 10, 24, Math.PI*1.25), steel, .043, .052, 0, {to:lmug}).rotation.z = -Math.PI*.62;
-    const deer = canvasTex(256, 256, (g, w, h) => { g.clearRect(0, 0, w, h); g.strokeStyle = g.fillStyle = "#fff"; g.lineWidth = 9; g.lineCap = g.lineJoin = "round";
-      g.beginPath(); g.moveTo(112, 150); g.bezierCurveTo(96, 118, 98, 86, 84, 60); g.moveTo(98, 104); g.lineTo(70, 92); g.moveTo(92, 82); g.lineTo(104, 58);
-      g.moveTo(146, 150); g.bezierCurveTo(162, 118, 160, 86, 174, 60); g.moveTo(160, 104); g.lineTo(188, 92); g.moveTo(166, 82); g.lineTo(154, 58); g.stroke();
-      g.beginPath(); g.moveTo(104, 150); g.quadraticCurveTo(129, 140, 154, 150); g.quadraticCurveTo(156, 186, 132, 214); g.quadraticCurveTo(129, 218, 126, 214); g.quadraticCurveTo(102, 186, 104, 150); g.fill();
-      g.beginPath(); g.ellipse(92, 152, 16, 7, -.5, 0, Math.PI*2); g.ellipse(166, 152, 16, 7, .5, 0, Math.PI*2); g.fill(); });
-    const lm = new T.MeshStandardMaterial({map:deer, transparent:true, roughness:.4, depthWrite:false});
-    add(new T.CylinderGeometry(.0404, .0384, .06, 24, 1, true, -.55, 1.1), lm, 0, .046, 0, {to:lmug, cast:false}); }
+  { const blue = new T.MeshPhysicalMaterial({color:0x112b7c, roughness:.26, metalness:.06, clearcoat:1, clearcoatRoughness:.04}),
+      ink = new T.MeshPhysicalMaterial({color:0x0b0d12, roughness:.32, metalness:.2, clearcoat:1, clearcoatRoughness:.12});
+    const MH = .088, r0 = .0448, r1 = .0506, th = .0011, rAt = y => r0 + (r1 - r0)*y/MH;
+    const prof = [[0, .0028], [r0 - .006, .0028], [r0 - .0022, .0012], [r0 - .0004, .0012], [r0, .0032], [r1, MH - .0016], [r1 - th, MH - .0016], [rAt(.006) - th, .0062], [0, .0062]];
+    add(new T.LatheGeometry(prof.map(p => new T.Vector2(p[0], p[1])), 72), blue, 0, 0, 0, {to:lmug});
+    add(new T.TorusGeometry(r1 - th/2, .0021, 12, 72), blue, 0, MH - .0012, 0, {to:lmug}).rotation.x = Math.PI/2;              // rolled rim
+    add(new T.TorusGeometry(r0 - .0008, .0011, 8, 72), ink, 0, .0016, 0, {to:lmug, cast:false}).rotation.x = Math.PI/2;          // dark steel showing at the base edge
+    add(new T.CircleGeometry(rAt(.074) - th - .0004, 48), M.coffee, 0, .074, 0, {to:lmug, cast:false}).rotation.x = -Math.PI/2;
+    // strap handle: a flat enamel band, rolled black edges, riveted to the wall
+    const hp = [[rAt(.071) - .001, .071], [.07, .07], [.084, .061], [.088, .045], [.082, .029], [.067, .021], [rAt(.021) - .001, .021]].map(p => new T.Vector3(p[0], p[1], 0));
+    const curve = new T.CatmullRomCurve3(hp, false, "centripetal");
+    const band = new T.Shape(); band.moveTo(-.0013, -.0058); band.lineTo(.0013, -.0058); band.lineTo(.0013, .0058); band.lineTo(-.0013, .0058); band.lineTo(-.0013, -.0058);
+    add(new T.ExtrudeGeometry(band, {steps:64, extrudePath:curve, bevelEnabled:false}), blue, 0, 0, 0, {to:lmug});
+    for (const zz of [-.0059, .0059]) add(new T.TubeGeometry(new T.CatmullRomCurve3(hp.map(v => v.clone().setZ(zz)), false, "centripetal"), 64, .0012, 8), ink, 0, 0, 0, {to:lmug});
+    for (const p of [hp[0], hp[hp.length - 1]]) add(new T.SphereGeometry(.0036, 16, 10), blue, p.x + .0008, p.y, 0, {to:lmug}).scale.set(.6, 1, 1.4); }
   // a small model crossover with a black roof next to the office monitor
   const toy = new T.Group(); toy.position.set(.44, DY, DZ - .27); toy.rotation.y = -.5; toy.scale.setScalar(.8); scene.add(toy); officeOnly.push(toy);
   { const red = new T.MeshPhysicalMaterial({color:0x9a1c22, roughness:.25, clearcoat:1, clearcoatRoughness:.1}), gl = new T.MeshStandardMaterial({color:0x1b2430, roughness:.1, metalness:.4});
-    add(new T.BoxGeometry(.15, .034, .062), red, 0, .029, 0, {to:toy}); add(new T.BoxGeometry(.095, .028, .056), gl, -.008, .058, 0, {to:toy}); add(new T.BoxGeometry(.1, .006, .058), M.black, -.008, .074, 0, {to:toy});
-    for (const [x, z] of [[-.048, .031], [.048, .031], [-.048, -.031], [.048, -.031]]){ const w = add(new T.CylinderGeometry(.016, .016, .012, 20), M.black, x, .016, z, {to:toy}); w.rotation.x = Math.PI/2; } }
-  // laptop on a stand beside the display (two screens at home)
+    add(slab(.15, .062, .032, .013, .007), red, 0, .013, 0, {to:toy});                                  // rounded body
+    add(slab(.094, .054, .03, .011, .007), gl, -.008, .04, 0, {to:toy});                                // glasshouse
+    add(slab(.098, .057, .006, .012, .0025), new T.MeshPhysicalMaterial({color:0x0c0d0f, roughness:.35, metalness:0, clearcoat:1, clearcoatRoughness:.2}), -.008, .068, 0, {to:toy});                       // black roof
+    const rim = new T.MeshStandardMaterial({color:0xb9bcc1, roughness:.3, metalness:.9});
+    for (const [x, z] of [[-.048, .031], [.048, .031], [-.048, -.031], [.048, -.031]]){ const w = add(new T.CylinderGeometry(.0165, .0165, .013, 24), M.black, x, .0165, z, {to:toy}); w.rotation.x = Math.PI/2;
+      const r = add(new T.CylinderGeometry(.0095, .0095, .0012, 20), rim, x, .0165, z + Math.sign(z)*.0067, {to:toy, cast:false}); r.rotation.x = Math.PI/2; } }
+  // laptop on an aluminum stand beside the display (two screens at home): thin unibody, real keys,
+  // and on its screen the home page of one strategy or tech publication, picked at random; click it to open that site
   const lap = new T.Group(); lap.position.set(-.5, DY, DZ - .04); lap.rotation.y = .42; scene.add(lap); homeOnly.push(lap);
-  { const silver = new T.MeshStandardMaterial({color:0xb9bcc2, roughness:.3, metalness:.9});
-    const base = add(new T.BoxGeometry(.3, .012, .21), silver, 0, .085, 0, {to:lap}); base.rotation.x = .22;
-    add(new T.BoxGeometry(.012, .11, .16), silver, -.1, .04, .02, {to:lap}); add(new T.BoxGeometry(.012, .11, .16), silver, .1, .04, .02, {to:lap});
-    const lid = new T.Group(); lid.position.set(0, .107, -.1); lid.rotation.x = -.18; lap.add(lid);
-    add(new T.BoxGeometry(.3, .2, .007), silver, 0, .1, 0, {to:lid});
-    add(new T.PlaneGeometry(.28, .18), new T.MeshBasicMaterial({map:codeTex, toneMapped:false}), 0, .1, .0041, {to:lid, cast:false}); }
+  let lapScreen;
+  const lapCv = document.createElement("canvas"); lapCv.width = 1024; lapCv.height = 665;
+  const lapTex = new T.CanvasTexture(lapCv); lapTex.encoding = T.sRGBEncoding; lapTex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+  { const silver = new T.MeshStandardMaterial({color:0xc6c9ce, roughness:.3, metalness:1}), standM = new T.MeshStandardMaterial({color:0xaeb1b6, roughness:.36, metalness:1});
+    const wedge = new T.Shape(); wedge.moveTo(.1, 0); wedge.lineTo(-.12, 0); wedge.lineTo(-.12, .087); wedge.quadraticCurveTo(-.12, .094, -.113, .093); wedge.lineTo(.094, .046); wedge.quadraticCurveTo(.1, .044, .1, .038); wedge.lineTo(.1, 0);
+    const wg = new T.ExtrudeGeometry(wedge, {depth:.006, bevelEnabled:true, bevelThickness:.0012, bevelSize:.0012, bevelSegments:2, curveSegments:8});
+    for (const x of [-.11, .11]) add(wg, standM, x + .003, 0, 0, {to:lap}).rotation.y = -Math.PI/2;
+    box(.226, .006, .012, standM, 0, .004, .094, {to:lap}); box(.226, .006, .012, standM, 0, .004, -.115, {to:lap});
+    const lb = new T.Group(); lb.position.set(0, .0712, -.008); lb.rotation.x = .2236; lap.add(lb);
+    add(slab(.304, .214, .0105, .011, .0016), silver, 0, 0, 0, {to:lb});
+    const well = add(new T.PlaneGeometry(.2475, .0955), new T.MeshStandardMaterial({color:0x0b0c0e, roughness:.7}), 0, .01062, -.036, {to:lb, cast:false}); well.rotation.x = -Math.PI/2;
+    const LK = keyboard(.0168, .0027, .0011, new T.MeshStandardMaterial({color:0x121316, roughness:.55}), 0xb9bec6); LK.grp.position.set(0, .0099, -.036); lb.add(LK.grp);
+    add(slab(.126, .078, .0005, .0065, .0002), new T.MeshStandardMaterial({color:0xb8bbc0, roughness:.22, metalness:1}), 0, .0104, .056, {to:lb, cast:false});
+    add(new T.CylinderGeometry(.0056, .0056, .262, 20), new T.MeshStandardMaterial({color:0x2a2b2e, roughness:.4, metalness:.7}), 0, .0062, -.1035, {to:lb}).rotation.z = Math.PI/2;
+    const lid = new T.Group(); lid.position.set(0, .0075, -.1065); lid.rotation.x = -.345; lb.add(lid);
+    const LW = .304, LH = .212, LT = .005;
+    const lg = new T.ExtrudeGeometry(rrect(LW - .002, LH - .002, .0105), {depth:LT - .002, bevelEnabled:true, bevelThickness:.001, bevelSize:.001, bevelSegments:2, curveSegments:8});
+    lg.translate(0, LH/2, -(LT - .001)); add(lg, silver, 0, 0, 0, {to:lid});
+    add(new T.ShapeGeometry(rrect(LW - .0034, LH - .0034, .0092), 8), M.bezel, 0, LH/2, .0003, {to:lid, cast:false});
+    const SW = .288, SH = .187, SY = .016 + SH/2;
+    lapScreen = add(new T.PlaneGeometry(SW, SH), new T.MeshBasicMaterial({map:lapTex, toneMapped:false}), 0, SY, .0006, {to:lid, cast:false, recv:false});
+    add(new T.PlaneGeometry(SW, SH), new T.MeshStandardMaterial({color:0x000000, roughness:.06, metalness:1, transparent:true, opacity:.09, depthWrite:false}), 0, SY, .0009, {to:lid, cast:false, recv:false});
+    add(new T.CircleGeometry(.0011, 12), new T.MeshBasicMaterial({color:0x1d2330}), 0, LH - .0046, .0007, {to:lid, cast:false, recv:false}); }
+  const PUBS = [
+    {n:"Harvard Business Review", u:"https://hbr.org/", d:"hbr.org", L:"hbr-light"},
+    {n:"MIT Sloan Management Review", u:"https://sloanreview.mit.edu/", d:"sloanreview.mit.edu", L:"sloan-light"},
+    {n:"strategy+business", u:"https://www.strategy-business.com/", d:"strategy-business.com", L:"sb-light", D:"sb-dark"},
+    {n:"MIT Technology Review", u:"https://www.technologyreview.com/", d:"technologyreview.com", D:"mittr-dark"},
+    {n:"The Pragmatic Engineer", u:"https://newsletter.pragmaticengineer.com/", d:"newsletter.pragmaticengineer.com", L:"pe-light"},
+    {n:"CIO", u:"https://www.cio.com/", d:"cio.com", L:"cio-light"},
+    {n:"Hacker News", u:"https://news.ycombinator.com/", d:"news.ycombinator.com", L:"hn-light"}
+  ].filter(p => (p.L && PUBIMG[p.L]) || (p.D && PUBIMG[p.D]));
+  let lapPub = null, lapKey = "";
+  function lapDraw(img){
+    const g = lapCv.getContext("2d"), w = 1024, h = 665, TB = 44, dark = lapKey.endsWith("-dark");
+    g.fillStyle = dark ? "#1d1f23" : "#ebedf0"; g.fillRect(0, 0, w, h);
+    ["#ff5f57", "#febc2e", "#28c840"].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(24 + i*20, TB/2, 6, 0, Math.PI*2); g.fill(); });
+    g.fillStyle = dark ? "#2c2f35" : "#fff"; g.beginPath(); g.roundRect ? g.roundRect(262, 8, 500, 28, 14) : g.rect(262, 8, 500, 28); g.fill();
+    g.fillStyle = dark ? "#c8ccd3" : "#40444b"; g.font = `500 15px ${FONT}`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(lapPub ? lapPub.d : "", 512, TB/2 + 1); g.textAlign = "left"; g.textBaseline = "alphabetic";
+    g.fillStyle = dark ? "#121316" : "#fff"; g.fillRect(0, TB, w, h - TB);
+    if (img){ const s = Math.max(w/img.width, (h - TB)/img.height); g.drawImage(img, 0, TB, img.width*s, img.height*s); }
+    lapTex.needsUpdate = true; wake && wake();
+  }
+  // a page is picked once per visit; at night it shows the site's dark version, or a site that has one
+  function lapPick(){
+    if (!PUBS.length) return;
+    const dark = state.t === "night";
+    if (!lapPub || (dark && !lapPub.D)){ const pool = PUBS.filter(p => !dark || p.D); lapPub = pool[(Math.random()*pool.length)|0]; }
+    const key = dark ? lapPub.D : (lapPub.L || lapPub.D); if (key === lapKey) return; lapKey = key;
+    lapDraw(null);
+    const im = new Image(); im.decoding = "async"; im.onload = () => { if (lapKey === key) lapDraw(im); }; im.src = PUBIMG[key];
+  }
   // headphones on the desk
   const cans = new T.Group(); cans.position.set(-.6, DY, DZ + .24); cans.rotation.set(0, .5, 0); scene.add(cans); homeOnly.push(cans);
-  { const band = add(new T.TorusGeometry(.075, .009, 10, 32, Math.PI), M.fabric, 0, .075, 0, {to:cans}); for (const x of [-.075, .075]){ const cup = add(new T.CylinderGeometry(.038, .038, .03, 28), M.fabric, x, .04, 0, {to:cans}); cup.rotation.z = Math.PI/2; } }
+  { const shellH = new T.MeshPhysicalMaterial({color:0x2b2d31, roughness:.45, clearcoat:.5, clearcoatRoughness:.3}), cush = new T.MeshStandardMaterial({color:0x1b1c1f, roughness:.95}), steel = new T.MeshStandardMaterial({color:0x9aa0a8, roughness:.3, metalness:.9});
+    add(new T.TorusGeometry(.08, .0035, 10, 48, Math.PI), steel, 0, .046, 0, {to:cans});                                   // steel headband
+    add(new T.TorusGeometry(.076, .008, 12, 40, Math.PI*.6), cush, 0, .046, 0, {to:cans}).rotation.z = Math.PI*.2;         // padding under it
+    for (const x of [-.08, .08]){ const cup = new T.Group(); cup.position.set(x, .042, 0); cup.rotation.z = Math.PI/2; cans.add(cup);
+      add(new T.SphereGeometry(.04, 28, 16), shellH, 0, 0, 0, {to:cup}).scale.set(1, .42, 1.2);                             // oval ear cup
+      add(new T.TorusGeometry(.03, .011, 12, 32), cush, 0, Math.sign(x)*.015, 0, {to:cup}).rotation.x = Math.PI/2; } }       // cushion facing in
   // desk chair at home: oak legs, cream cushion
   const chair2 = new T.Group(); chair2.position.set(1.3, 0, .3); chair2.rotation.y = -1.1; scene.add(chair2); homeOnly.push(chair2);
   { const wood = new T.MeshStandardMaterial({map:lightOak, roughness:.5}), cream = new T.MeshStandardMaterial({color:0xe6dccb, roughness:.95});
     for (const [x, z] of [[-.19, -.18], [.19, -.18], [-.19, .18], [.19, .18]]){ const l = add(new T.CylinderGeometry(.018, .013, .46, 10), wood, x, .23, z, {to:chair2}); l.rotation.set(z*.4, 0, -x*.4); }
     add(new T.BoxGeometry(.5, .07, .46), cream, 0, .49, 0, {to:chair2});
     const bk = add(new T.CylinderGeometry(.3, .3, .26, 32, 1, true, -.9, 1.8), cream, 0, .76, .06, {to:chair2}); bk.material = cream.clone(); bk.material.side = T.DoubleSide; }
-  // the electric unicycle (EUC): a LeaperKim Sherman S style wheel, parked on its kickstand and tilted back
+  // the electric unicycle (EUC): a modern 20 inch wheel with a tall matte shell, leg pads, pedals folded up, resting on its kickstand
   const euc = new T.Group(); euc.position.set(1.3, 0, -1.78); euc.rotation.y = -.55; scene.add(euc); homeOnly.push(euc);
-  { const rubber = new T.MeshStandardMaterial({color:0x141516, roughness:.9}), shell = new T.MeshPhysicalMaterial({color:0x1f2226, roughness:.38, clearcoat:.5}), trim = new T.MeshStandardMaterial({color:0x5b6068, roughness:.35, metalness:.7}),
-      metal = new T.MeshStandardMaterial({color:0x9aa0a7, roughness:.3, metalness:.9}), pad = new T.MeshStandardMaterial({color:0x2a2c30, roughness:.7, metalness:.4}), glow = new T.MeshBasicMaterial({color:0x7fc4ff, toneMapped:false});
-    const R = .255, AX = R + .008;                       // 20 inch knobby tire, axle height
-    // tire with chunky off-road knobs
-    add(new T.TorusGeometry(R - .04, .04, 16, 56), rubber, 0, AX, 0, {to:euc});
-    { const kg = new T.BoxGeometry(.012, .02, .03); for (let i = 0; i < 64; i++){ const t = i/64*Math.PI*2, k = add(kg, rubber, Math.cos(t)*(R - .004), AX + Math.sin(t)*(R - .004), (i % 2 ? .018 : -.018), {to:euc, cast:false}); k.rotation.z = t; } }
-    add(new T.CylinderGeometry(R - .07, R - .07, .066, 40), metal, 0, AX, 0, {to:euc}).rotation.x = Math.PI/2;
-    add(new T.CylinderGeometry(.09, .09, .074, 32), pad, 0, AX, 0, {to:euc}).rotation.x = Math.PI/2;
-    // body pivots on the axle and leans back onto the kickstand
-    const body = new T.Group(); body.position.set(0, AX, 0); body.rotation.z = .24; euc.add(body);
-    const side = new T.Shape(), a0 = .12, a1 = Math.PI - .12, SR = .29;
-    side.moveTo(Math.cos(a0)*SR, Math.sin(a0)*SR); side.absarc(0, 0, SR, a0, a1, false);
-    side.quadraticCurveTo(-.17, .0, -.075, -.06); side.lineTo(-.06, -.17); side.quadraticCurveTo(0, -.19, .06, -.17); side.lineTo(.075, -.06); side.quadraticCurveTo(.17, .0, Math.cos(a0)*SR, Math.sin(a0)*SR);
-    const sideG = new T.ExtrudeGeometry(side, {depth:.03, bevelEnabled:true, bevelThickness:.01, bevelSize:.012, bevelSegments:3, curveSegments:28});
-    const inset = new T.Shape(); inset.absarc(0, 0, .21, .35, Math.PI - .35, false); inset.quadraticCurveTo(-.1, .03, -.04, -.03); inset.lineTo(.04, -.03); inset.quadraticCurveTo(.1, .03, Math.cos(.35)*.21, Math.sin(.35)*.21);
-    const insetG = new T.ShapeGeometry(inset, 24);
-    for (const z of [.058, -.088]){ add(sideG, shell, 0, 0, z, {to:body});
-      const ins = add(insetG, trim, 0, 0, z > 0 ? z + .041 : z - .011, {to:body, cast:false}); if (z < 0) ins.rotation.y = Math.PI; }
-    // top cover joining the two sides, headlight at the front, tail light at the back
-    const topG = new T.CylinderGeometry(SR + .012, SR + .012, .176, 40, 1, false, Math.PI - .85, 1.7);
-    const top = add(topG, shell, 0, 0, 0, {to:body}); top.rotation.x = Math.PI/2; top.rotation.y = 0;
-    add(new T.BoxGeometry(.008, .022, .09), new T.MeshBasicMaterial({color:0xfff4dc, toneMapped:false}), .243, .2, 0, {to:body, cast:false}).rotation.z = -.75;
-    add(new T.BoxGeometry(.008, .014, .09), new T.MeshBasicMaterial({color:0xff3b30, toneMapped:false}), -.243, .2, 0, {to:body, cast:false}).rotation.z = .75;
-    add(new T.TorusGeometry(.235, .003, 6, 48, Math.PI - .9), glow, 0, 0, .101, {to:body, cast:false}).rotation.z = .45; add(new T.TorusGeometry(.235, .003, 6, 48, Math.PI - .9), glow, 0, 0, -.101, {to:body, cast:false}).rotation.z = .45;
-    // big spiked pedals folded up against each side
-    for (const z of [.11, -.11]){ box(.11, .2, .012, pad, 0, -.08, z, {to:body}); for (let i = 0; i < 8; i++) add(new T.CylinderGeometry(.003, .003, .008, 6), metal, (i % 2 ? .03 : -.03), -.16 + (i >> 1)*.05, z + Math.sign(z)*.009, {to:body}).rotation.x = Math.PI/2; box(.05, .03, .016, metal, 0, -.175, z*.92, {to:body}); }
-    // trolley handle pulled up from the back of the top cover
-    add(new T.CylinderGeometry(.012, .012, .34, 12), metal, -.06, SR + .17, 0, {to:body});
-    add(new T.CylinderGeometry(.016, .016, .13, 12), rubber, -.06, SR + .34, 0, {to:body}).rotation.x = Math.PI/2;
-    // kickstand from the back of the shell down to the floor
-    const ks = add(new T.CylinderGeometry(.008, .008, .14, 8), metal, -.26, AX - .2, -.1, {to:euc}); ks.rotation.z = -.65; }
+  { const R = .262;
+    const tread = canvasTex(1024, 128, (g, w, h) => { g.fillStyle = "#9a9a9a"; g.fillRect(0, 0, w, h); g.strokeStyle = "#1a1a1a"; g.lineWidth = 7; g.lineCap = "round";
+      for (let i = 0; i < 48; i++){ const x = i*w/48; g.beginPath(); g.moveTo(x, h*.80); g.lineTo(x + 9, h); g.moveTo(x + 9, 0); g.lineTo(x, h*.2); g.stroke(); } }, false);
+    tread.wrapS = tread.wrapT = T.RepeatWrapping; tread.repeat.set(2, 1);
+    const rubber = new T.MeshStandardMaterial({color:0x1a1b1d, roughness:.9, bumpMap:tread, bumpScale:.004});
+    const shellM = new T.MeshPhysicalMaterial({color:0x101113, roughness:.55, metalness:.05, clearcoat:.35, clearcoatRoughness:.4});
+    const panelM = new T.MeshPhysicalMaterial({color:0x1d2025, roughness:.32, metalness:.3, clearcoat:.9, clearcoatRoughness:.12}), pedM = new T.MeshStandardMaterial({color:0x26282c, roughness:.6, metalness:.5});
+    const padM = new T.MeshStandardMaterial({color:0x2a2c2f, roughness:.95});
+    const metal = new T.MeshStandardMaterial({color:0x7d8188, roughness:.35, metalness:.9});
+    const body = new T.Group(); body.rotation.x = .075; euc.add(body);          // leans a little onto the kickstand
+    const tire = add(new T.TorusGeometry(R - .04, .04, 24, 120), rubber, 0, R, 0, {to:body}); tire.scale.z = .9;
+    add(new T.CylinderGeometry(R - .07, R - .07, .05, 48), metal, 0, R, 0, {to:body}).rotation.x = Math.PI/2;
+    // side panels: a tall rounded shell above the axle that narrows around the hub, so the tire shows front and back below it
+    const prof = k => { const sh = new T.Shape(), X = .235*k, Y0 = .3, Y1 = .69 - (1 - k)*.12, c = .11*k, hy = .262 - .13*k;
+      sh.moveTo(X, Y0); sh.lineTo(X, Y1 - c); sh.quadraticCurveTo(X, Y1, X - c, Y1); sh.lineTo(-X + c, Y1); sh.quadraticCurveTo(-X, Y1, -X, Y1 - c); sh.lineTo(-X, Y0);
+      sh.quadraticCurveTo(-X*.62, Y0 - .06*k, -.12*k, hy + .055*k); sh.quadraticCurveTo(0, hy - .02*k, .12*k, hy + .055*k); sh.quadraticCurveTo(X*.62, Y0 - .06*k, X, Y0); return sh; };
+    const sideG = new T.ExtrudeGeometry(prof(1), {depth:.02, bevelEnabled:true, bevelThickness:.008, bevelSize:.008, bevelSegments:4, curveSegments:24});
+    const insetG = new T.ExtrudeGeometry(prof(.84), {depth:.002, bevelEnabled:true, bevelThickness:.0015, bevelSize:.0015, bevelSegments:2, curveSegments:20});
+    insetG.translate(0, .045, 0);
+    const pad = slab(.17, .1, .014, .03, .005); pad.rotateX(Math.PI/2);
+    for (const s of [1, -1]){
+      const zIn = .05*s;
+      add(sideG, shellM, 0, 0, s > 0 ? zIn : zIn - .02, {to:body});
+      add(insetG, panelM, 0, 0, s > 0 ? zIn + .028 : zIn - .03, {to:body});
+      // rubber leg pad up high, where the calves rest
+      add(pad, padM, 0, .56, s > 0 ? zIn + .031 : zIn - .031 - .014, {to:body});
+      // pedal folded up against the hub cover, grip pins on its face
+      const ped = new T.Group(); ped.position.set(0, .115, (zIn + .03*s + .004*s)); body.add(ped);
+      add(slab(.11, .17, .008, .012, .002).rotateX(Math.PI/2).translate(0, .085, s > 0 ? 0 : -.008), pedM, 0, 0, 0, {to:ped});
+      for (let i = 0; i < 12; i++) add(new T.CylinderGeometry(.0022, .0022, .004, 6), metal, -.036 + (i % 3)*.036, .03 + (i/3|0)*.038, .009*s, {to:ped, cast:false}).rotation.x = Math.PI/2;
+    }
+    // top cover joining the two sides above the tire
+    const top = new T.Shape(); top.moveTo(.235, .46); top.lineTo(.235, .58); top.quadraticCurveTo(.235, .69, .125, .69); top.lineTo(-.125, .69); top.quadraticCurveTo(-.235, .69, -.235, .58); top.lineTo(-.235, .46); top.lineTo(.235, .46);
+    add(new T.ExtrudeGeometry(top, {depth:.1, bevelEnabled:true, bevelThickness:.004, bevelSize:.004, bevelSegments:3, curveSegments:24}), shellM, 0, 0, -.05, {to:body});
+    // carry handle on top, headlight in front, tail light at the back (both off)
+    for (const x of [-.07, .07]) box(.016, .03, .03, padM, x, .7, 0, {to:body});
+    const grip = add(new T.CylinderGeometry(.013, .013, .16, 16), padM, 0, .716, 0, {to:body}); grip.rotation.z = Math.PI/2;
+    const lens = new T.MeshPhysicalMaterial({color:0xd9dde2, roughness:.08, metalness:.2, clearcoat:1});
+    const hl = add(new T.PlaneGeometry(.1, .026), lens, .2445, .6, 0, {to:body, cast:false}); hl.rotation.y = Math.PI/2; hl.rotation.x = 0;
+    const tl = add(new T.PlaneGeometry(.09, .012), new T.MeshStandardMaterial({color:0x6e1712, roughness:.2}), -.2445, .6, 0, {to:body, cast:false}); tl.rotation.y = -Math.PI/2;
+    // kickstand
+    const ks = add(new T.CylinderGeometry(.006, .005, .13, 10), metal, -.1, .06, .1, {to:body}); ks.rotation.set(.5, 0, -.35); }
   // helmet on the floor next to it
   const helmet = new T.Group(); helmet.position.set(1.85, 0, -1.15); helmet.rotation.y = .8; scene.add(helmet); homeOnly.push(helmet);
   { const hm = new T.MeshPhysicalMaterial({color:0xf2f0ea, roughness:.3, clearcoat:.8}); add(new T.SphereGeometry(.15, 28, 16, 0, Math.PI*2, 0, Math.PI/2), hm, 0, 0, 0, {to:helmet}).scale.set(1, 1.05, 1.15);
@@ -706,6 +810,8 @@ function build3D(){
     M.legs.color.setHex(home ? 0xf1efea : 0x18191b); M.legs.metalness = home ? .1 : .75;
     M.monBody.color.setHex(home ? 0x2e3034 : 0xc9ccd1); M.kbBase.color.setHex(home ? 0x3a3c41 : 0xc9ccd1); M.stand.color.setHex(home ? 0x303236 : 0x8b8e94);
     M.keys.map = home ? keysTex2 : M.keysA; M.keys.needsUpdate = true;
+    M.keycap.color.setHex(home ? 0x2a2c30 : 0xf5f5f6); KB.legend.color.setHex(home ? 0xc9ccd2 : 0x3b3d42);
+    if (home) lapPick();
     M.rug.map = home ? rugTex2 : M.rugA; M.rug.needsUpdate = true;
     M.art.map = home ? metroArt : art; M.art.needsUpdate = true;
     mouse.material = home ? mouseDark : M.white;
@@ -869,11 +975,13 @@ function build3D(){
     else { // a tap: the screen opens, the lamp switches on and off
       ndc.set(e.clientX/W*2 - 1, -(e.clientY/H)*2 + 1); ray.setFromCamera(ndc, camera);
       if (isTex() && ray.intersectObject(disp).length){ if (isTap()) openEntry(); else below.scrollIntoView({behavior: reduce ? "auto" : "smooth"}); }
+      else if (lap.visible && lapPub && ray.intersectObject(lapScreen).length) window.open(lapPub.u, "_blank", "noopener");
       else if (ray.intersectObject(lamp, true).length){ const curOn = lampOverride === null ? (state.lights && state.t !== "day") : lampOverride; lampOverride = !curOn; look(); }
     }
     lastTouch = !pd.m; pd = null; lastI = t;
   };
-  canvas.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || (pd && pd.on)) return; if (!isTex()){ canvas.style.cursor = ""; return; } ndc.set(e.clientX/W*2 - 1, -(e.clientY/H)*2 + 1); ray.setFromCamera(ndc, camera); canvas.style.cursor = ray.intersectObject(disp).length ? "pointer" : ""; }, {passive:true});
+  canvas.addEventListener("pointermove", e => { if (e.pointerType !== "mouse" || (pd && pd.on)) return; ndc.set(e.clientX/W*2 - 1, -(e.clientY/H)*2 + 1); ray.setFromCamera(ndc, camera); const onLap = lap.visible && lapPub && ray.intersectObject(lapScreen).length > 0; canvas.style.cursor = ((isTex() && ray.intersectObject(disp).length) || onLap) ? "pointer" : ""; if (onLap !== lapHover){ lapHover = onLap; if (onLap){ canvas.dataset.tip = "Open " + lapPub.n + " in a new tab"; canvas.dispatchEvent(new MouseEvent("mouseover", {bubbles:true, clientX:e.clientX, clientY:e.clientY})); } else { delete canvas.dataset.tip; canvas.dispatchEvent(new MouseEvent("mouseout", {bubbles:true})); } } }, {passive:true});
+  let lapHover = false;
   canvas.addEventListener("pointerup", up); canvas.addEventListener("pointercancel", up);
   addEventListener("scroll", () => { sc = Math.min(1, Math.max(0, scrollY/(H*.85))); wake(); }, {passive:true});
 
@@ -957,7 +1065,8 @@ function build3D(){
     for (let i = 0; i < NDUST; i++){ const s = dSeed[i]; dPos[i*3] = s[0] + Math.sin(t*.13 + s[3])*.12*still; dPos[i*3+1] = s[1] + Math.sin(t*.09 + s[3]*2)*.1*still; dPos[i*3+2] = s[2] + Math.cos(t*.11 + s[3])*.12*still; }
     dGeo.attributes.position.needsUpdate = true; dust.material.opacity = cur.dust;
     // steam over the coffee
-    steam.forEach(s => { const k = (s.userData.k + t*.11*still) % 1; s.position.set(mug.position.x + Math.sin(k*6 + s.userData.k*9)*.02, DY + .09 + k*.26, mug.position.z + Math.cos(k*5)*.01); const sz = .035 + k*.09; s.scale.set(sz, sz, 1); s.material.opacity = Math.sin(k*Math.PI)*.16*(state.t === "night" ? .7 : 1); });
+    const cup = state.room === 1 ? lmug : mug;
+    steam.forEach(s => { const k = (s.userData.k + t*.11*still) % 1; s.position.set(cup.position.x + Math.sin(k*6 + s.userData.k*9)*.02, DY + .09 + k*.26, cup.position.z + Math.cos(k*5)*.01); const sz = .035 + k*.09; s.scale.set(sz, sz, 1); s.material.opacity = Math.sin(k*Math.PI)*.16*(state.t === "night" ? .7 : 1); });
     // plants move a little
     fronds.forEach((f, i) => f.rotation.x = Math.sin(t*.7 + i)*.025*still);
     sprig.rotation.y = Math.sin(t*.4)*.04*still;
