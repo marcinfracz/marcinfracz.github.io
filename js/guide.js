@@ -16,9 +16,10 @@
   css.textContent =
     '.gd-q{position:relative}' +
     '.gd-q svg{display:block}' +
-    '#ctl .gd-q{position:relative}#ctl .gd-q.gd-hi::after{border-color:#8cc2ff;border-radius:13px}' +
-    '.gd-q.gd-hi::after{content:"";position:absolute;inset:-3px;border-radius:999px;border:2px solid #2563eb;animation:gdPing 1.6s ease-out 3;pointer-events:none}' +
-    '@keyframes gdPing{0%{transform:scale(.8);opacity:.9}100%{transform:scale(1.7);opacity:0}}' +
+    '#ctl .gd-q{position:relative}#ctl .gd-q.gd-hi::after{border-color:rgba(170,210,255,.9);border-radius:13px}' +
+    /* Dec 18: a soft ring now and then (4 times, about 9 s apart) for first-time visitors; it rests at opacity 0, so nothing stays lit */
+    '.gd-q.gd-hi::after{content:"";position:absolute;inset:-2px;border-radius:999px;border:1.5px solid rgba(37,99,235,.75);opacity:0;animation:gdPing 9s ease-out 2s 4;pointer-events:none}' +
+    '@keyframes gdPing{0%{transform:scale(.92);opacity:0}5%{opacity:.8}22%,100%{transform:scale(1.3);opacity:0}}' +
     '.gd-in{position:absolute;top:16px;right:62px;width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;z-index:3;padding:0}' +
     '.gd-in:hover{background:var(--surface2)}' +
     '@media (max-width:767px){.gd-in{top:12px;right:58px}}' +
@@ -97,17 +98,18 @@
       { el: function () { return first(['#screen .tourBox']); }, t: 'Have a few minutes?', d: 'Take the tour and drive my whole career, stop by stop.' },
       { el: function () { return first(['#screen nav']); }, t: 'More ways in', d: 'Who I am, every role on one line, and the tools I built.' },
       { el: function () { return first(['#screen .dock a[data-contact]', '#screen .dock']); }, t: 'Ready to talk?', d: 'Send me a quick message or find me on LinkedIn.' },
-      { el: hour, also: hourAll, t: 'Pick the hour', d: 'The room starts at the real time in Shanghai. Try day, dusk or night.' },
-      { el: lr, also: lrAll, t: 'Lights and view', d: 'Switch the lights, or move to the room with the sky view. Explore in any order you like.' }
+      { el: hour, also: hourAll, t: 'Pick the hour', d: 'The room opens in daylight. Try dusk or night too.' },
+      { el: lr, also: lrAll, t: 'Lights and view', d: 'Switch the lights, or move from my office to my apartment above the clouds.' },
+      { el: function () { return first(['#menuBtn']); }, t: 'Everything in one place', d: 'The menu lists every page, plus the time of day, lights and room. Explore in any order you like.' }
     ];
     return [
       { el: function () { return first(['#cue']); }, t: 'Welcome to my office', d: 'Scroll down to see my work. Swipe the room to look around.', r: 999 },
-      { el: function () { return first(['#dockFixed']); }, t: 'Quick links', d: 'The Road, a short video about me, my CV and a way to reach me.' },
-      { el: hour, also: hourAll, t: 'Pick the hour', d: 'The room starts at the real time in Shanghai. Try day, dusk or night.' },
-      { el: lr, also: lrAll, t: 'Lights and view', d: 'Switch the lights, or move to the room with the sky view.' },
-      { el: function () { return first(['#below .lever']); }, also: function () { return first(['#below .cards']); }, t: 'Short on time?', d: 'Pick what you need. Each card shows the problem, what I did and the result.' },
-      { el: function () { return first(['#below .tourRow']); }, t: 'Have a few minutes?', d: 'Take the tour and drive my whole career, stop by stop.' },
-      { el: function () { return first(['#below .links']); }, t: 'More ways in', d: 'Who I am, every role on one line, and the tools I built. Explore in any order you like.' }
+      { el: function () { return first(['#dockFixed']); }, t: 'Quick links', d: 'Everything is one tap away: about me, my timeline, The Road, a short video, my portfolio, my CV and a way to reach me.' },
+      { el: hour, also: hourAll, t: 'Pick the hour', d: 'The room opens in daylight. Try dusk or night too.' },
+      { el: lr, also: lrAll, t: 'Lights and view', d: 'Switch the lights, or move from my office to my apartment above the clouds.' },
+      { el: function () { return first(['#menuBtn']); }, t: 'Everything in one place', d: 'The menu lists every page, plus the time of day, lights and room.' },
+      { el: function () { return first(['#below .lever']); }, also: function () { return first(['#below .cards']); }, t: 'Short on time?', d: 'Pick what you need. Each card shows the problem and the result. Tap one for the story.' },
+      { el: function () { return first(['#below .tourRow']); }, t: 'Have a few minutes?', d: 'Take the tour and drive my whole career, stop by stop. Explore in any order you like.' }
     ];
   }
   function timelineSteps() {
