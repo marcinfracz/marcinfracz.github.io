@@ -2890,8 +2890,8 @@
       </button>
     </div>
     <div class="slider-wrap">
-      <input type="range" id="socStart" min="0" max="100" step="1" value="30" aria-label="Starting charge, percent">
-      <div class="ticks" id="startTicks" aria-hidden="true"><span data-tick="0" style="left:0">0</span><span data-tick="25" style="left:25%">25</span><span data-tick="50" style="left:50%">50</span><span data-tick="75" style="left:75%">75</span><span data-tick="100" style="left:100%">100</span></div>
+      <input type="range" autocomplete="off" id="socStart" min="0" max="100" step="1" value="30" aria-label="Starting charge, percent">
+      <div class="ticks" id="startTicks" aria-hidden="true"><span data-tick="0" style="left:0">0</span><span data-tick="25" style="left:calc(25% + 7.5px)">25</span><span data-tick="50" style="left:50%">50</span><span data-tick="75" style="left:calc(75% - 7.5px)">75</span><span data-tick="100" style="left:100%">100</span></div>
     </div>
 
     </div>
@@ -2911,8 +2911,8 @@
     </div>
     <div class="slider-wrap">
       <div class="detents" id="detents" aria-hidden="true"><i data-d="80" style="left:calc(80% - 9px)"></i><i data-d="90" style="left:calc(90% - 12px)"></i><i data-d="100" style="left:calc(100% - 15px)"></i></div>
-      <input type="range" id="socTarget" min="0" max="100" step="1" value="80" aria-label="Charge target, percent. Snaps to 80, 90 and 100.">
-      <div class="ticks" id="targetTicks" aria-hidden="true"><span data-tick="0" style="left:0">0</span><span data-tick="50" style="left:50%">50</span><span data-tick="80" style="left:80%">80</span><span data-tick="90" style="left:90%">90</span><span data-tick="100" style="left:100%">100</span></div>
+      <input type="range" autocomplete="off" id="socTarget" min="0" max="100" step="1" value="80" aria-label="Charge target, percent. Snaps to 80, 90 and 100.">
+      <div class="ticks" id="targetTicks" aria-hidden="true"><span data-tick="0" style="left:0">0</span><span data-tick="50" style="left:50%">50</span><span data-tick="80" style="left:calc(80% - 9px)">80</span><span data-tick="90" style="left:calc(90% - 12px)">90</span><span data-tick="100" style="left:100%">100</span></div>
     </div>
 
     </div>
@@ -2963,7 +2963,7 @@
       <div id="curveSvg"></div>
       <div class="scrub-row" id="curveScrubRow">
         <span class="sk">Scrub</span>
-        <input type="range" class="thin" id="curveScrub" min="0" max="100" step="1" value="50" aria-label="Read the curve at a battery percent">
+        <input type="range" autocomplete="off" class="thin" id="curveScrub" min="0" max="100" step="1" value="50" aria-label="Read the curve at a battery percent">
         <span id="curveRead">—</span>
       </div>
       <div class="legend" id="curveLegend"></div>
@@ -3056,10 +3056,10 @@
       </button>
       <div id="customCtl" style="display:none">
         <div class="ctl-head"><p class="label">Its mpg</p><output id="oCustom">23</output></div>
-        <input type="range" class="thin" id="customMpg" min="12" max="50" step="1" value="23" aria-label="Gas car miles per gallon">
+        <input type="range" autocomplete="off" class="thin" id="customMpg" min="12" max="50" step="1" value="23" aria-label="Gas car miles per gallon">
       </div>
       <div class="ctl-head"><p class="label">Miles a year</p><output id="oMiles">12,000</output></div>
-      <input type="range" class="thin" id="annualMiles" min="2000" max="25000" step="500" value="12000" aria-label="Miles a year">
+      <input type="range" autocomplete="off" class="thin" id="annualMiles" min="2000" max="25000" step="500" value="12000" aria-label="Miles a year">
       <p class="label">You charge</p>
       <div class="seg" id="habit"></div>
       <div class="gasprice">
@@ -3090,7 +3090,7 @@
       </div>
       <div id="homeBackupCtl">
         <div class="ctl-head"><p class="label">Keep to drive</p><output id="oReserve">20%</output></div>
-        <input type="range" class="thin" id="homeReserve" min="0" max="50" step="5" value="20" aria-label="Battery reserve percent">
+        <input type="range" autocomplete="off" class="thin" id="homeReserve" min="0" max="50" step="5" value="20" aria-label="Battery reserve percent">
         <p class="mini-label">House load</p>
         <div class="seg home-seg" id="homeLoadSeg" role="group" aria-label="House load">
           <button data-load="1">Essentials<small>1 kW</small></button><button data-load="2">Normal<small>2 kW</small></button><button data-load="4">Heavy<small>4 kW</small></button>
@@ -3101,7 +3101,7 @@
     <div id="backupSection">
       <p class="label" style="margin-top:28px">If the power goes out</p>
       <div class="ctl-head" style="margin-top:0"><span id="backupCarLabel" style="color:var(--muted);font-size:13.5px;font-weight:700">Battery</span><output id="oBackup">80%</output></div>
-      <input type="range" class="thin" id="backupSoc" min="25" max="100" step="1" value="80" aria-label="Vehicle battery for backup">
+      <input type="range" autocomplete="off" class="thin" id="backupSoc" min="25" max="100" step="1" value="80" aria-label="Vehicle battery for backup">
       <div id="backupBars"></div>
     </div>
     <div id="homeNote"></div>
@@ -3270,7 +3270,7 @@
   <p class="label">Vehicle list text</p>
   <div class="detail-seg" id="detailSegSettings" role="group" aria-label="How much text on vehicle rows"></div>
   <div class="ctl-head"><p class="label">Outside</p><output id="oTemp">31°F</output></div>
-  <input type="range" class="thin" id="temp" min="-10" max="110" step="1" value="31" aria-label="Outside temperature">
+  <input type="range" autocomplete="off" class="thin" id="temp" min="-10" max="110" step="1" value="31" aria-label="Outside temperature">
   <p class="note" style="margin-top:4px">31°F when checked Dec 16, 2026 — a snapshot, not live weather. The temperature chip on Charge sets the same thing. Cold cuts range and slows charging — a little on Level 2, a lot on DC if the battery isn't preconditioned.</p>
   <p class="label">Utility plan</p>
   <button class="pickrow" id="openPlans" aria-haspopup="dialog">
@@ -3322,7 +3322,7 @@
   <div class="ctl-head"><p class="label">Installed amps</p><output id="oAmps">80 A</output></div>
   <div class="chips" id="ampsChips" style="margin-top:8px"></div>
   <div id="customAmpsWrap" hidden>
-    <input type="range" class="thin" id="customAmps" min="12" max="80" step="1" value="48" aria-label="Custom charger amps at 240 volts">
+    <input type="range" autocomplete="off" class="thin" id="customAmps" min="12" max="80" step="1" value="48" aria-label="Custom charger amps at 240 volts">
     <div class="ticks"><span style="left:0">12 A</span><span style="left:29.4%">32</span><span style="left:52.9%">48</span><span style="left:100%">80 A</span></div>
   </div>
   <p class="note" id="ampsNote"></p>
@@ -3389,7 +3389,7 @@
   <div class="temp-presets" role="group" aria-label="Temperature presets">
     <button type="button" data-temp-p="20">20°</button><button type="button" data-temp-p="32">32°</button><button type="button" data-temp-p="50">50°</button><button type="button" data-temp-p="70">70°</button><button type="button" data-temp-p="90">90°</button>
   </div>
-  <input type="range" id="tempCustom" min="-10" max="110" step="1" value="31" aria-label="Custom outside temperature, degrees Fahrenheit">
+  <input type="range" autocomplete="off" id="tempCustom" min="-10" max="110" step="1" value="31" aria-label="Custom outside temperature, degrees Fahrenheit">
   <div class="temp-scale" aria-hidden="true"><span>−10°F</span><span>32°</span><span>70°</span><span>110°F</span></div>
   <p class="temp-impact" id="tempImpact"></p>
   <button id="tempReset" type="button" hidden>Back to the Dec snapshot · 31°F</button>
@@ -3439,7 +3439,7 @@
     <div id="easyNow">
       <h2 class="easy-q">How full is the battery now?</h2>
       <div class="easy-big"><span class="pct"><span id="easyPct">30</span><small>%</small></span><span class="mi" id="easyMi">—</span></div>
-      <input type="range" id="easySoc" min="0" max="100" step="1" value="30" aria-label="How full the battery is now, percent">
+      <input type="range" autocomplete="off" id="easySoc" min="0" max="100" step="1" value="30" aria-label="How full the battery is now, percent">
       <div class="easy-scale" aria-hidden="true"><span>Empty</span><span>Half</span><span>Full</span></div>
     </div>
 
@@ -5800,7 +5800,86 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function paint(el,color){
     var p=(el.value-el.min)/(el.max-el.min)*100;
     var cs=getComputedStyle(document.documentElement);
-    el.style.background="linear-gradient(to right,"+(color||cs.getPropertyValue("--green2").trim())+" "+p+"%,"+cs.getPropertyValue("--track").trim()+" "+p+"%)";
+    /* A native thumb centre is not at p% of the track: the thumb
+       stays wholly inside it, so the centre is p% shifted by half
+       a thumb at 0, nothing at 50, minus half a thumb at 100.
+       Ending the fill at the raw percent left the shading visibly
+       short of (or past) the thumb. Calc keeps this exact at any
+       width, hidden or shown, with no measuring. Thumb widths are
+       the CSS ones above: 42 Easy, 25 thin, 30 the rest. */
+    var thumb=el.id==="easySoc"?42:el.classList.contains("thin")?25:30,
+        off=thumb/2-p/100*thumb,
+        stop="calc("+p+"% "+(off<0?"- "+(-off).toFixed(2):"+ "+off.toFixed(2))+"px)";
+    el.style.background="linear-gradient(to right,"+(color||cs.getPropertyValue("--green2").trim())+" "+stop+","+cs.getPropertyValue("--track").trim()+" "+stop+")";
+  }
+
+  /* The Charge thumbs must never disagree with the numbers. They
+     could: on a reload (the update toast especially) a browser
+     can restore a range control to a value from the old page, or
+     leave its native thumb painted stale, after this script has
+     already rendered 30% and without firing an input event. That
+     is the 30% label and fill with the thumb sitting at 50.
+     autocomplete=off on every range stops the restoration, the
+     opening values are set explicitly below, and this is the
+     belt to their braces. The
+     values the app opened with (defaults, or a shared setup link)
+     are re-asserted after first paint, load, fonts and pageshow
+     unless the person has already touched a slider or a target,
+     and the thumbs are re-seated and repainted on resize, on
+     returning to the tab, and on every tab or mode change, so a
+     stale native thumb paint can never survive being shown. */
+  var sliderBoot=null,sliderTouched=false,sliderSyncQueued=false;
+  function seatSlider(el,v){
+    /* Setting the value it already has is a no-op in Blink and
+       leaves a stale thumb where it was; step off it and back,
+       synchronously, so the control really re-lays-out. No input
+       event fires for a scripted change. */
+    el.value=v>=+el.max?v-1:v+1;
+    void el.offsetWidth;
+    el.value=v;
+  }
+  function syncChargeSliders(reassert){
+    var from=+$("socStart").value,to=+$("socTarget").value,changed=false;
+    if(reassert&&sliderBoot&&!sliderTouched){
+      changed=from!==sliderBoot.from||to!==sliderBoot.to;
+      from=sliderBoot.from; to=sliderBoot.to;
+    }
+    if(to<from)to=from;
+    seatSlider($("socStart"),from);
+    seatSlider($("socTarget"),to);
+    seatSlider($("easySoc"),from);
+    if(changed){render();return;}
+    var cs=getComputedStyle(document.documentElement),
+        warn=from<12?cs.getPropertyValue("--red").trim()
+          :from<25?cs.getPropertyValue("--amber").trim():null;
+    paint($("socStart"),warn); paint($("socTarget")); paint($("easySoc"),warn);
+  }
+  function queueSliderSync(){
+    if(sliderSyncQueued)return;
+    sliderSyncQueued=true;
+    requestAnimationFrame(function(){sliderSyncQueued=false;syncChargeSliders(false);});
+  }
+  function initChargeSliders(){
+    sliderBoot={from:+$("socStart").value,to:+$("socTarget").value};
+    ["socStart","socTarget","easySoc"].forEach(function(id){
+      ["pointerdown","input","keydown"].forEach(function(ev){
+        $(id).addEventListener(ev,function(){sliderTouched=true;},{passive:true});
+      });
+    });
+    [$("targets"),$("easyTargets")].forEach(function(el){
+      if(el)el.addEventListener("click",function(){sliderTouched=true;},true);
+    });
+    function again(){syncChargeSliders(true);}
+    requestAnimationFrame(function(){requestAnimationFrame(again);});
+    [0,150,600].forEach(function(ms){setTimeout(again,ms);});
+    window.addEventListener("load",again);
+    window.addEventListener("pageshow",again);
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(again).catch(function(){});
+    window.addEventListener("resize",queueSliderSync);
+    window.addEventListener("orientationchange",queueSliderSync);
+    document.addEventListener("visibilitychange",function(){
+      if(document.visibilityState==="visible")queueSliderSync();
+    });
   }
   var BOLT='<span class="bolt"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>';
 
@@ -6729,7 +6808,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div class="hose-meter"><span>Hose</span><i class="hose-line" id="curveHose"></i><span id="curveHoseLabel">Wide</span></div>'+
         telemetry([["—","To 80%","curveTo80"],["—","80 to 100%","curveLast"],[c.dc+" kW","Peak"]])+'</div>',
       controls:'<div class="lesson-slider"><div class="lesson-slider-head"><span>Battery</span><b id="curveSliderOut">'+soc+'%</b></div>'+
-        '<input type="range" id="curveLessonSlider" min="10" max="100" step="1" value="'+soc+'" aria-label="Battery percent"></div>',
+        '<input type="range" autocomplete="off" id="curveLessonSlider" min="10" max="100" step="1" value="'+soc+'" aria-label="Battery percent"></div>',
       bind:function(){
         function update(){
           var s=learnState.curveSoc,p=dcPower(c,s),pt=$("curveLessonPoint");
@@ -6790,7 +6869,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           return '<i data-night-bar="'+hours[i]+'" class="'+p.kind+'" style="height:'+(14+28*p.cents/max).toFixed(0)+'px" title="'+fmtHour(hours[i]%24)+' · '+esc(p.label)+'"></i>';
         }).join("")+'</div><div class="night-labels"><span>5 PM</span><span>9 PM</span><span>1 AM</span><span>6 AM</span></div></div></div>',
       controls:'<div class="lesson-slider"><div class="lesson-slider-head"><span>Plug in</span><b id="nightOut">—</b></div>'+
-        '<input type="range" id="nightSlider" min="17" max="30" step="1" value="'+learnState.nightHour+'" aria-label="Plug-in hour"></div>',
+        '<input type="range" autocomplete="off" id="nightSlider" min="17" max="30" step="1" value="'+learnState.nightHour+'" aria-label="Plug-in hour"></div>',
       bind:function(){
         function update(){
           var h=learnState.nightHour,start=new Date(base.getTime()+(h-17)*3600000);
@@ -6861,7 +6940,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<div class="cold-meter" style="position:relative;left:auto;right:auto;bottom:auto"><div class="cold-track"><i id="coldFill"></i></div></div>'+
         telemetry([[car.range+" mi","EPA"],["—","Today","coldToday"],[learnState.preheat?"Warm":"Cold","Cabin"]])+'</div>',
       controls:'<div class="lesson-slider"><div class="lesson-slider-head"><span>Outside</span><b id="coldOut">'+temp+'°F</b></div>'+
-        '<input type="range" id="coldSlider" min="0" max="80" step="1" value="'+temp+'" aria-label="Outside temperature"></div>'+
+        '<input type="range" autocomplete="off" id="coldSlider" min="0" max="80" step="1" value="'+temp+'" aria-label="Outside temperature"></div>'+
         '<div class="choice-row c2" style="margin-top:8px">'+
         '<button class="choice'+(learnState.preheat?" on":"")+'" data-preheat="1">Preheat plugged in</button>'+
         '<button class="choice'+(!learnState.preheat?" on":"")+'" data-preheat="0">Heat from battery</button></div>',
@@ -8404,6 +8483,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     /* The tour is a history entry like any other view, so Android
        Back and desktop Back close it before touching the tab under it. */
     if(state.tour)openTour(state.tour); else closeTourUI();
+    /* A screen that was display:none can come back with a native
+       thumb painted where an old layout left it. */
+    queueSliderSync();
   }
   function navSnapshot(){
     var state=navClone(navCurrent),
@@ -9482,6 +9564,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if(isFinite(+gp.customMpg))$("customMpg").value=Math.max(12,Math.min(50,+gp.customMpg));
       }
     }catch(e){}
+    /* The app, not browser form restoration, owns the opening
+       charge: 30 to 80, unless a shared setup link below says
+       otherwise. */
+    $("socStart").value=30; $("socTarget").value=80; $("easySoc").value=30;
     var p;
     try{p=new URLSearchParams(location.hash.replace(/^#/,""));}catch(e){return;}
     var v=p.get("v");
@@ -9519,6 +9605,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   rivalList();
   setTheme("light");
   navInit();   /* after the setup hash above, so it becomes the root entry */
+  initChargeSliders();   /* the opening 30 / 80, or the setup link's, is now the truth */
   tourPromptInit();
   setInterval(render,60000);
 })();
