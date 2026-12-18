@@ -457,10 +457,9 @@ function build3D(){
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
     const P = 430, px = 120, tx = px + P + 80, maxW = w - tx - 100;
     g.font = `760 130px ${FONT}`; let nameSize = 130; while (g.measureText("Marcin Fracz").width > maxW && nameSize > 80){ nameSize -= 4; g.font = `760 ${nameSize}px ${FONT}`; }
-    g.font = `500 50px ${FONT}`;
-    const tag = wrap(g, "Automotive product, strategy and transformation executive", maxW), yrs = wrap(g, "20+ years in the U.S., Mexico and China", maxW);
+    const FACTS = [["20+ years", " in automotive"], ["Product, strategy", " and transformation"], ["U.S., Mexico", " and China"]];
     const tap = isTap(), hint = tap ? (mode === "desk" ? "Click to see my work" : "Tap to see my work") : "Scroll down to see my work";
-    const blockH = nameSize*1.02 + 34 + (tag.length + yrs.length)*64 + 22 + 96;
+    const blockH = nameSize*1.02 + 34 + 64 + 12 + FACTS.length*66 + 30 + 96;
     let y = (h - blockH)/2;
     // photo
     const py = (h - P)/2;
@@ -470,9 +469,15 @@ function build3D(){
     // name and lines
     g.textBaseline = "alphabetic"; g.fillStyle = ink; g.font = `760 ${nameSize}px ${FONT}`;
     y += nameSize*.86; g.fillText("Marcin Fracz", tx - 4, y); y += nameSize*.16 + 34;
-    g.fillStyle = mute; g.font = `500 50px ${FONT}`;
-    for (const l of tag){ y += 50; g.fillText(l, tx, y); y += 14; }
-    for (const l of yrs){ y += 50; g.fillText(l, tx, y); y += 14; }
+    g.fillStyle = ink; g.font = `620 56px ${FONT}`; y += 54; g.fillText("Automotive executive", tx, y); y += 22;
+    let fs = 46; const fw = () => Math.max(...FACTS.map(([b, r]) => { g.font = `720 ${fs}px ${FONT}`; const w1 = g.measureText(b).width; g.font = `500 ${fs}px ${FONT}`; return w1 + g.measureText(r).width; }));
+    while (fw() > maxW - 44 && fs > 34) fs -= 2;
+    for (const [b, r] of FACTS){
+      y += 66; g.fillStyle = acc; g.beginPath(); g.arc(tx + 9, y - 16, 9, 0, Math.PI*2); g.fill();
+      g.fillStyle = ink; g.font = `720 ${fs}px ${FONT}`; g.fillText(b, tx + 40, y); const bw = g.measureText(b).width;
+      g.fillStyle = mute; g.font = `500 ${fs}px ${FONT}`; g.fillText(r, tx + 40 + bw, y);
+    }
+    y += 8;
     // the way in
     y += 22; g.font = `650 42px ${FONT}`; const hw = g.measureText(hint).width + 120;
     g.fillStyle = tap ? acc : (dark ? "#2a2e36" : "#e8e9ed"); g.beginPath(); g.roundRect ? g.roundRect(tx, y, hw, 84, 42) : g.rect(tx, y, hw, 84); g.fill();
@@ -540,7 +545,7 @@ function build3D(){
   M.art = new T.MeshStandardMaterial({map:art, roughness:.9});
   add(new T.PlaneGeometry(.76, .96), M.art, 0, 0, .016, {to:pf, cast:false});
   // office chair, pushed back to the right
-  const chair = new T.Group(); chair.position.set(1.15, 0, .1); chair.rotation.y = -1.1; scene.add(chair);
+  const chair = new T.Group(); chair.position.set(1.3, 0, .3); chair.rotation.y = -1.1; scene.add(chair);
   add(new T.CylinderGeometry(.025, .025, .3, 12), M.alu, 0, .3, 0, {to:chair});
   for (let i = 0; i < 5; i++){ const a = i/5*Math.PI*2; const leg = add(new T.BoxGeometry(.03, .025, .3), M.alu, Math.sin(a)*.15, .07, Math.cos(a)*.15, {to:chair}); leg.rotation.y = a; add(new T.SphereGeometry(.025, 10, 8), M.black, Math.sin(a)*.3, .025, Math.cos(a)*.3, {to:chair}); }
   const seat = add(new T.BoxGeometry(.48, .08, .46), M.fabric, 0, .47, 0, {to:chair});
@@ -595,7 +600,7 @@ function build3D(){
   const cans = new T.Group(); cans.position.set(-.6, DY, DZ + .24); cans.rotation.set(0, .5, 0); scene.add(cans); homeOnly.push(cans);
   { const band = add(new T.TorusGeometry(.075, .009, 10, 32, Math.PI), M.fabric, 0, .075, 0, {to:cans}); for (const x of [-.075, .075]){ const cup = add(new T.CylinderGeometry(.038, .038, .03, 28), M.fabric, x, .04, 0, {to:cans}); cup.rotation.z = Math.PI/2; } }
   // desk chair at home: oak legs, cream cushion
-  const chair2 = new T.Group(); chair2.position.set(1.15, 0, .1); chair2.rotation.y = -1.1; scene.add(chair2); homeOnly.push(chair2);
+  const chair2 = new T.Group(); chair2.position.set(1.3, 0, .3); chair2.rotation.y = -1.1; scene.add(chair2); homeOnly.push(chair2);
   { const wood = new T.MeshStandardMaterial({map:lightOak, roughness:.5}), cream = new T.MeshStandardMaterial({color:0xe6dccb, roughness:.95});
     for (const [x, z] of [[-.19, -.18], [.19, -.18], [-.19, .18], [.19, .18]]){ const l = add(new T.CylinderGeometry(.018, .013, .46, 10), wood, x, .23, z, {to:chair2}); l.rotation.set(z*.4, 0, -x*.4); }
     add(new T.BoxGeometry(.5, .07, .46), cream, 0, .49, 0, {to:chair2});
@@ -762,7 +767,7 @@ function build3D(){
     cssSize();
   }
   const ease = k => k < .5 ? 4*k*k*k : 1 - Math.pow(-2*k + 2, 3)/2;
-  let t = 0, introT = (reduce || /[?&]skip/.test(location.search)) ? 9 : 0, INTRO = 4.6;
+  let t = 0, introT = (reduce || /[?&]skip/.test(location.search)) ? 9 : 0, INTRO = 2.6;
   let px = 0, py = 0, tx = 0, ty = 0, hoverScreen = 0, steady = 0;
   let uaz = 0, uel = 0, vaz = 0, lastI = -99, pd = null, sc = 0;
   let trans = null; // room change
@@ -778,7 +783,7 @@ function build3D(){
     const i = Math.min(1, introT / INTRO), e = ease(i);
     px += (tx - px)*Math.min(1, dt*2); py += (ty - py)*Math.min(1, dt*2);
     steady += ((hoverScreen ? 1 : 0) - steady)*Math.min(1, dt*1.5);
-    if (!pd || !pd.on){ uaz += vaz*dt; vaz *= Math.exp(-dt*3); if (t - lastI > (lastTouch ? 1.4 : 3.5)){ uaz *= Math.exp(-dt*(lastTouch ? 1.6 : .8)); uel *= Math.exp(-dt*.9); } }
+    if (!pd || !pd.on){ uaz += vaz*dt; vaz *= Math.exp(-dt*3); if (Math.abs(uaz) > .62){ uaz = Math.sign(uaz)*.62; vaz = 0; } if (t - lastI > (lastTouch ? 1.4 : 3.5)){ uaz *= Math.exp(-dt*(lastTouch ? 1.6 : .8)); uel *= Math.exp(-dt*.9); } }
     const amp = reduce ? 0 : 1 - steady*.85;
     const sway = (Math.sin(t*2*Math.PI/34)*.055 + Math.sin(t*2*Math.PI/13)*.012)*amp;
     const bob = Math.sin(t*2*Math.PI/23)*.012*amp;
