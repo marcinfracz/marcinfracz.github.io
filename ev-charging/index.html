@@ -2705,6 +2705,45 @@
   .about-card.easy .about-link{min-height:50px;padding:9px 18px;font-size:15.5px}
 
   .share-row{grid-template-columns:1fr}
+
+  /* Wireframe vehicle profiles and utility marks: same ink line as
+     the brand and charger emblems. Profiles share one scale and
+     ground line in every container. */
+  .chiclet.car-profile{width:88px;height:42px;border-radius:12px;background:var(--panel2)}
+  .chiclet.car-profile svg{width:84px;height:auto;display:block}
+  .pf-b{stroke-width:2.55}.pf-g{stroke-width:1.95;fill:currentColor;fill-opacity:.055}
+  .pf-d{stroke-width:1.28}.pf-s{stroke-width:1.1;opacity:.42}
+  .pf-f{stroke-width:1.05;opacity:.28}.pf-w{stroke-width:2.35}
+  .pf-ground{stroke-width:1.2;opacity:.16}
+  .model-art .chiclet.car-profile{width:126px;height:auto;background:transparent}
+  .model-art .chiclet.car-profile svg{width:126px}
+  .type-art .chiclet.car-profile{background:transparent}
+  .type-art .chiclet.car-profile svg{width:100%}
+  .pd-sil .chiclet.car-profile{width:100%;height:auto;background:transparent}
+  .pd-sil .chiclet.car-profile svg{width:100%}
+  .race-car .chiclet.car-profile{width:62px;height:auto;background:transparent}
+  .race-car .chiclet.car-profile svg{width:62px}
+  .race-car .chiclet svg *{stroke-width:inherit}
+  .vs-profile{display:block;margin:2px 0 0;color:var(--ink)}
+  .vs-profile .chiclet.car-profile{width:100%;height:auto;background:transparent;border-radius:0}
+  .vs-profile .chiclet.car-profile svg{width:100%;max-width:190px}
+  .vs-car .vs-logo{height:26px}
+  .util-logo{position:relative;flex:none;width:46px;height:32px;display:grid;place-items:center;color:var(--ink)}
+  .utilmark{width:46px;height:32px;color:var(--ink);display:block}
+  .util-logo.sm,.util-logo.sm .utilmark{width:38px;height:26px}
+  #planList .opt{gap:10px}
+  #planList .opt .plan-text{flex:1;min-width:0}
+  #planLabel{display:flex;align-items:center;gap:9px}
+  #planLabel .util-logo{width:34px;height:23px}
+  @media (min-width:768px){#windows{margin-top:70px!important}}
+  .map-choice-list .util-logo{width:40px;height:28px}
+  .map-choice-list .utilmark{width:40px;height:28px}
+  .kpi-plan{display:flex;align-items:center;gap:9px}
+  @media (max-width:380px){
+    .util-logo,.utilmark{width:40px;height:28px}
+    #planList .opt{gap:7px;padding:12px 6px}
+    .model-art .chiclet.car-profile,.model-art .chiclet.car-profile svg{width:112px}
+  }
 </style>
 </head>
 <body data-screen="charge">
@@ -2757,6 +2796,19 @@
 <symbol id="ch-nema" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="13"/><path d="M22 8v1a2 2 0 0 0 4 0V8M17.5 12.5v6M30.5 12.5v6M24 20.5v5"/></g></symbol>
 <symbol id="ch-wall" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="15" height="21" rx="3.5"/><path d="M19.5 7.5 15.5 14h3l-1.3 5.5 4.8-6.8h-3.2z"/><rect x="27" y="6" width="6.5" height="12" rx="3"/><path d="M18.5 24v2c0 3 2.5 4.5 5.5 4.5s6.2-1.5 6.2-4.5v-8"/></g></symbol>
 <symbol id="ch-custom" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M11 10h15M32 10h5M11 22h5M22 22h15"/><circle cx="29" cy="10" r="3"/><circle cx="19" cy="22" r="3"/></g></symbol>
+<symbol id="ut-dte" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 4c-4 0-6.5 3-6.2 7.5.2 2.5 1.2 4 2.4 5.5l-.8 4h5.1l-.5-2.8c2.2-.4 3.8-1.7 4.5-3.7l1.7-1.1-1.4-1.4c.4-1 .4-2 0-3l.8-1.8C22.4 5 20.4 4 18 4z"/><path d="M12 7C8.5 5.5 5.5 6 3 8.5M11.8 11C8 10.5 5 11.5 3 14M12.5 15c-3.2.2-5.7 1.7-7.2 4.2M13.5 19c-2.7 1-4.5 3-5.2 5.7"/><path d="M27 5l6-3M28.5 8.5l7-1.5M29 12h7.5M28.5 15.5l7 1.5M27 19l6 3.2M24.5 22l4 4.5M21 24l1.8 5M17 24.5l-.3 5M13.5 23.5l-2 4.5"/><circle cx="19.5" cy="10.5" r=".7" fill="currentColor" stroke="none"/></g></symbol>
+<symbol id="ut-consumers" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5C14 4.5 34 3.8 43 8c4 1.9 4 6.8 0 9.8-9 6.7-27 7.7-36 4.7"/><path d="M35 5.8c6 1.2 10.5 4.2 10.2 8.2-.3 4.2-5 7.5-12 8.8"/></g></symbol>
+<symbol id="ut-pge" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="32" height="28" rx="1.5"/><path d="M28 2 19 19M33.5 2 25.5 19M8 19h32"/><text x="11" y="28.5" font-family="Manrope,system-ui,sans-serif" font-size="9.5" font-weight="850" fill="none" stroke="currentColor" stroke-width=".65" letter-spacing=".4">PG&amp;E</text></g></symbol>
+<symbol id="ut-sce" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="2" width="28" height="28"/><path d="M34.5 2v24.5H10M16 24 12 5M16 24l3-19.5M16 24l9-19.5M16 24l15-17M16 24l17-10M16 24h17M16 24l-4-8"/></g></symbol>
+<symbol id="ut-sdge" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><text x="1" y="21" font-family="Manrope,system-ui,sans-serif" font-size="15" font-weight="850" fill="none" stroke="currentColor" stroke-width=".65" font-style="italic" letter-spacing="-1">SDGE</text><path d="M36 9.5 45 4l-1.8 7.2-8.2 1zM3 25c11 3 24 2.2 31-2l-2 5c-10 2.2-22 2.2-30 0z"/></g></symbol>
+<symbol id="ut-comed" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><text x="0" y="22" font-family="Manrope,system-ui,sans-serif" font-size="14.5" font-weight="850" fill="none" stroke="currentColor" stroke-width=".65" letter-spacing="-1">ComEd</text><path d="M32 8.5v8M28 12.5h8M29.2 9.7l5.6 5.6M34.8 9.7l-5.6 5.6"/></g></symbol>
+<symbol id="ut-xcel" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M36 8C30 3 19 3 13.5 8 8 13 9 22 15 26c6 4 16 3 22-2"/><path d="M14 25c8-2 15-8 18-15 1.5-3.5-.5-6-4.5-5.5C23 5 19.5 9 20 13.5c.5 4.5 4 7 8.5 6.5 3.5-.4 6.5-2.5 8.5-6"/></g></symbol>
+<symbol id="ut-aps" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 16c-4-6-4-10.5 0-13.5 5 1.5 8.5 5.5 9 10.5-3.5-1-6.5 0-9 3z"/><path d="M24 16c-4-6-4-10.5 0-13.5 5 1.5 8.5 5.5 9 10.5-3.5-1-6.5 0-9 3z" transform="rotate(120 24 16)"/><path d="M24 16c-4-6-4-10.5 0-13.5 5 1.5 8.5 5.5 9 10.5-3.5-1-6.5 0-9 3z" transform="rotate(240 24 16)"/></g></symbol>
+<symbol id="ut-srp" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><text x="4" y="26" font-family="Manrope,system-ui,sans-serif" font-size="17" font-weight="850" fill="none" stroke="currentColor" stroke-width=".65" font-style="italic" letter-spacing="-1">SRP</text><path d="M24 13V4M19 13.5 14.5 6M29 13.5 33.5 6M15 15l-6.5-3.5M33 15l6.5-3.5"/></g></symbol>
+<symbol id="ut-duke" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3c5 3 6.5 9 4.5 15-1.8 5.5-6 9.5-11 10.5-4-4-5-11-2-17 2-4.5 5-7.5 8.5-8.5z"/><path d="M6 20c6 6 18 9 28 6 6-1.8 9.5-6.5 8-11-3.5 5-11.5 8-21 7C13 21 8 17 8.5 11.5"/></g></symbol>
+<symbol id="ut-georgia" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3 41 27H7z"/><path d="M16.5 16.5h17M16.5 16.5 24 27M7 27l6.5-6h7"/></g></symbol>
+<symbol id="ut-fpl" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="13.5"/><path d="M13 22.5 17.5 10l4 7.5L25 8.5l4 8.5 6.5-5.5"/><path d="M13.5 25.5l4-8.5 4 5.5 3.5-7 4 6.5 6-4"/></g></symbol>
+<symbol id="ut-dominion" viewBox="0 0 48 32"><g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M15 3 11 29h9c10 0 17-5.5 17-13S30 3 20 3z"/><path d="M13.8 9.5h20M13 16h24M12.2 22.5h21"/></g></symbol>
 </defs></svg>
 <section id="widget" aria-label="Charging right now">
   <div class="w-tag" id="wTag">Optiq</div>
@@ -2930,14 +2982,14 @@
     <p class="takeaway" id="compareTakeaway">—</p>
     <div class="vs-cars">
       <button class="vs-car" id="openCarA" aria-haspopup="dialog" aria-label="Change the first vehicle">
-        <span class="vs-logo" id="carALogo"></span>
+        <span class="vs-logo" id="carALogo"></span><span class="vs-profile" id="carAProfile"></span>
         <span class="vs-name"><i></i><span id="carAName">—</span></span>
         <span class="vs-spec" id="carASpec">—</span>
         <span class="vs-change">Change ›</span>
       </button>
       <span class="vs-mid">vs</span>
       <button class="vs-car b" id="openCarB" aria-haspopup="dialog" aria-label="Change the second vehicle">
-        <span class="vs-logo" id="carBLogo"></span>
+        <span class="vs-logo" id="carBLogo"></span><span class="vs-profile" id="carBProfile"></span>
         <span class="vs-name"><i></i><span id="carBName">—</span></span>
         <span class="vs-spec" id="carBSpec">—</span>
         <span class="vs-change">Change ›</span>
@@ -3038,7 +3090,7 @@
         <li><b>Cold:</b> range from Recurrent's study of 59,000+ U.S. EVs — about 78% of best range at 32°F, 69% at 20°F. Charge time carries a modeled cold-battery derate for a pack that isn't preconditioned: at 32°F about 3% longer on Level 2, 14% on Level 1 (battery heating eats a real share of 1.4 kW) and 33% on DC, deepening above 80% and below freezing. Idaho National Laboratory fleet sessions held about a third less charge after 30 DC minutes at 32°F; a garage, a drive or nav preconditioning beat the model. Session kWh is EPA wall energy, so charging losses are already in the time — an Optiq's 20–30% is 10.3 kWh from the wall for 8.5 kWh into the pack, about 54 minutes warm at 11.5 kW, 55 at 31°F.</li>
         <li><b>Utility plans:</b> a December 2026 snapshot of published residential EV and time-of-use tariffs — DTE (all-in with fuel, surcharges and 4% tax), Consumers Energy Smart Hours (surcharges and fuel in, before tax), PG&amp;E EV2-A (Schedule EV2 total bundled, Jun 1, 2026), SCE TOU-D-PRIME (SCE's rounded published totals, Oct 1, 2026), SDG&amp;E EV-TOU-5 (total rates, Aug 1, 2026), ComEd Time of Day (supply + delivery, before monthly adjustments and tax), Xcel Colorado RE-TOU (riders in, before city fees and tax), Xcel Minnesota Time of Use (energy charge only, before fuel and riders), APS TOU-E (tariff energy, before adjustors), SRP E-28 (published totals, Nov 2026 cycle), Duke Energy Carolinas and Progress EV overnight pilots in North Carolina (base energy, before fuel and riders), Georgia Power Overnight Advantage TOU-OA-15 (energy + fuel + riders, before franchise fee and tax), FPL EVolution Home RS-2EV (charger kWh only; the $27–36 monthly program charge is not in a session), and Dominion Virginia Off-Peak Plan 1G (Dominion's posted all-in prices, before tax). Each plan in Settings says exactly what its cents include. Fixed monthly charges are left out everywhere, weekday holidays are priced as weekdays, and rates change — your bill is the final word. Con Edison and Austin Energy are not listed: Con Ed publishes delivery only with market supply on top, and Austin's time-of-use rate is a 100-meter pilot. Use Custom plan for those, or anywhere else.</li>
         <li><b>Snapshot:</b> gas and 31°F weather checked Dec 16, 2026; utility rates as published then. The clock is live, in the selected utility's time zone. DTE Time of Day 3–7 p.m. is the default — change it in settings.</li>
-        <li><b>Brand marks:</b> monochrome line versions of the real emblems — Simple Icons, Cardog Icons and Wikimedia Commons artwork, with the Fisker badge redrawn in line form from the Wikimedia original. Lucid is its wide wordmark and Dodge its twin stripes, the marks those brands put on the cars. Charger rows carry the same line treatment: GM, Tesla, Rivian and Ford reuse or redraw the real emblem, ChargePoint is its dash-and-c, Emporia its e and leaf, Wallbox its plug, Grizzl-E its claw marks and Autel its A. JuiceBox has only a wordmark, so it gets a plain monogram rather than an invented logo. Trademarks belong to their owners; nothing here is endorsed by them.</li>
+        <li><b>Brand marks and car profiles:</b> brand emblems are monochrome line versions of the real emblems — Simple Icons, Cardog Icons and Wikimedia Commons artwork, with the Fisker badge redrawn in line form from the Wikimedia original. Lucid is its wide wordmark and Dodge its twin stripes, the marks those brands put on the cars. Vehicle side profiles are original wireframe drawings made for this app, one per model and material body variant, all facing the same way on one scale and ground line. No single licensable source covers this U.S. catalog in one uniform side view, so the drawings are built from published length, height and wheelbase — OpenEV Data where it carries the car, manufacturer figures for U.S.-only and newer models — plus each car’s roofline, glass, overhangs and signature cues. They are not traced photos or Carsized, Autohome or Dongchedi artwork, and a few dimensions are representative where trims or suspension move the figure. Charger rows carry the same line treatment: GM, Tesla, Rivian and Ford reuse or redraw the real emblem, ChargePoint is its dash-and-c, Emporia its e and leaf, Wallbox its plug, Grizzl-E its claw marks and Autel its A. JuiceBox has only a wordmark, so it gets a plain monogram rather than an invented logo. Utility rows redraw the real marks in one ink line: DTE’s Spirit of Detroit sunburst, PG&amp;E’s wedged square, SCE’s sunburst, Xcel’s ribbon, APS’s pinwheel, Duke’s orbit, Georgia Power’s triangle, FPL’s zigzag circle and Dominion’s striped D. Consumers Energy has no standalone icon, so its open swoosh stands alone; SDG&amp;E, ComEd and SRP are their lettering with the flag, spark and sunburst. Trademarks belong to their owners; nothing here is endorsed by them.</li>
         <li><b>Home chargers:</b> max amps are the manufacturers' figures, checked Dec 16, 2026 — Tesla, Rivian and Ford Connected 48 A, Ford Charge Station Pro and GM PowerShift 80 A, ChargePoint and Autel 50 A, Grizzl-E 40 A. Installed amps is yours to set, because the same charger derates on a smaller breaker; the breaker shown is amps × 1.25 rounded up to a standard size, and a plug-in NEMA 14-50 caps at 40 A. Qmerit is an installer network, not a charger brand, so it isn't in the list — pick the charger they installed.</li>
         <li><b>Not connected to the car yet.</b> Set the battery slider yourself; live state of charge is next.</li>
       </ul>
@@ -3194,7 +3246,7 @@
   <p class="note" style="margin-top:4px">31°F when checked Dec 16, 2026 — a snapshot, not live weather. The temperature chip on Charge sets the same thing. Cold cuts range and slows charging — a little on Level 2, a lot on DC if the battery isn't preconditioned.</p>
   <p class="label">Utility plan</p>
   <button class="pickrow" id="openPlans" aria-haspopup="dialog">
-    <span><span class="t" id="planName">—</span><br><span class="d" id="planMeta">—</span></span>
+    <span id="planMark"></span><span><span class="t" id="planName">—</span><br><span class="d" id="planMeta">—</span></span>
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
   </button>
   <div class="charger" id="planInfo"></div>
@@ -3765,13 +3817,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      Celestiq as a wagon. Those are corrected by model, and a model name
      that says (SUV) or Turismo wins over the class. */
   var SEGMENTS=[
-    ["suv","SUV / crossover","SUV","M2 13V5.2A1.7 1.7 0 0 1 3.7 3.5h13.8L22 7.2l7 1.3V13h-2.6M9.4 13h9.2M2 13h2.6"],
-    ["truck","Truck / pickup","Truck","M2 13V8.2h13V4h6.5l3 4.2 5.5.8v4h-2.6M9.4 13h9.2M2 13h2.6M15 8.2V13"],
-    ["sedan","Sedan / car","Sedan","M1.5 13l.8-3 5.2-1L12 5.2h6.5L23 8.8l6.5 1.2 1 3h-2.7M9.6 13h9.2M1.5 13h3.3"],
-    ["hatch","Hatchback","Hatch","M3.5 13V7L6.5 4.5h11L21.5 8l6.5 1.8V13h-2.4M9.8 13h8.4M3.5 13h2.1"],
-    ["wagon","Wagon","Wagon","M2 13V6.8L5 5h13.5L23 8.8l6.5 1.2 1 3h-2.7M9.6 13h9.2M2 13h2.8"],
-    ["van","Van","Van","M2 13V5.5A1.5 1.5 0 0 1 3.5 4h17l5 4.8 4.5 1V13h-2.6M9.4 13h9.2M2 13h2.6"],
-    ["sports","Sports & coupe","Sports","M1.5 13l1.5-3.2 6-1.3 4.5-3h5L23 8.8l7 1.7.5 2.5h-2.7M9.6 13h9.2M1.5 13h3.3"]
+    ["suv","SUV / crossover","SUV","M2.5 13V7c0-2 1.2-3.2 3.5-3.5h10c3 0 5 1 7 3.5l5.5 1.2c1 .3 1.5 1 1.5 2.3V13h-2.8M10.2 13h10.6M2.5 13h2.7"],
+    ["truck","Truck / pickup","Truck","M2 13V8.5h9.5V5c0-.8.6-1.2 1.5-1.2h6c2 0 3.5 1.2 4.8 3.7l5 .8c.8.2 1.2.8 1.2 1.7v3h-2.8M10.2 13h10.6M2 13h3.2M11.5 8.5V13"],
+    ["sedan","Sedan / car","Sedan","M1.8 13c.2-2.2 1.5-3.4 4.2-4l3.5-.7C11.5 5.8 14 4.5 17 4.5c3.2 0 5.5 1.3 7.5 3.8l4 .9c1.2.3 1.8 1.2 1.7 3.8h-3M10.2 13h10.6M1.8 13h3.4"],
+    ["hatch","Hatchback","Hatch","M3 13V7.5C3 5.5 4.5 4.2 7 4h8.5c3 0 5.2 1.3 7.2 4l5.3 1.4c1 .3 1.5 1.1 1.5 3.6h-2.3M10.2 13h10.6M3 13h2.2"],
+    ["wagon","Wagon","Wagon","M2.2 13V7c0-1.8 1.2-2.8 3.3-3h11c3 0 5.2 1.3 7.2 4l4.8 1.1c1 .3 1.5 1 1.5 3.9h-2.8M10.2 13h10.6M2.2 13h3"],
+    ["van","Van","Van","M2.5 13V5.5C2.5 4 3.5 3.2 5.5 3.2h14c3.5 0 6.5 2 8.5 5.3l1.2 1c.6.5.8 1.2.8 3.5h-2.8M10.2 13h10.6M2.5 13h2.7"],
+    ["sports","Sports & coupe","Sports","M1.8 13c.5-2.5 2.5-3.8 6-4.5C10 6 13 5 16.5 5.2c3.5.2 6 1.5 8.5 3.3l4.5 1.2c.8.3 1.2 1.2 1 3.3h-3.3M10.2 13h10.6M1.8 13h3.4"]
   ];
   var SEG={}; SEGMENTS.forEach(function(s,i){SEG[s[0]]={id:s[0],label:s[1],short:s[2],path:s[3],ord:i}});
   var SEG_BY_BASE={
@@ -3799,24 +3851,360 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     c.seg=s; return s;
   }
   function segIcon(id){
-    return '<svg class="segic" viewBox="0 0 32 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+SEG[id].path+'"/><circle cx="7" cy="13" r="2.4"/><circle cx="21.2" cy="13" r="2.4"/></g></svg>';
+    return '<svg class="segic" viewBox="0 0 32 18" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="'+SEG[id].path+'"/><circle cx="7.7" cy="13" r="2.5"/><circle cx="23.3" cy="13" r="2.5"/></g></svg>';
   }
-  /* Uniform silhouettes: one drawn set, no mixed photos. Body, glass
-     and wheels in the same treatment for all seven body styles. */
-  var SIL={
-    suv:["M8 30V16C8 10 11 6 18 5h42c8 0 14 3 18 9l9 4c3 1 4 5 3 12z","M14 15V11c0-2 2-3 5-3h12v7zM35 8h13v7H35zM52 8h7c5 0 9 2 12 7H52z"],
-    truck:["M5 30V18c0-2 2-3 5-3h23l3-7c1-3 3-4 7-4h14c5 0 9 3 12 8l2 3h15c3 0 5 3 5 15z","M40 15l2-6c0-1 1-2 3-2h6v8zM55 7h3c4 0 7 3 9 8H55z"],
-    sedan:["M5 30c-1-6 2-9 10-11l13-2C34 10 42 7 52 7c10 0 16 4 22 9l12 3c4 1 6 5 5 11z","M34 16C38 11 43 9 48 9v7zM52 9c7 0 12 3 16 7H52z"],
-    hatch:["M10 30C8 19 12 8 23 6h29c9 0 15 4 20 10l12 3c4 1 6 5 5 11z","M17 16c1-5 4-7 9-7h7v7zM37 9h12v7H37zM53 9c6 0 10 3 13 7H53z"],
-    wagon:["M6 30V16c0-5 3-8 9-9h43c8 0 13 3 18 8l12 3c3 1 4 5 3 12z","M12 15v-3c0-2 1-2 4-2h13v5zM33 10h13v5H33zM50 10h7c6 0 10 2 13 5H50z"],
-    van:["M7 30V10c0-4 3-6 8-6h50c8 0 14 4 18 10l5 4c2 2 3 6 2 12z","M13 15V9c0-1 1-2 3-2h13v8zM33 7h14v8H33zM51 7h13c6 0 10 3 13 8H51z"],
-    sports:["M4 30c1-6 6-9 16-11C30 12 40 9 50 10c10 1 16 4 22 7l16 3c3 1 5 5 4 10z","M31 17c6-4 11-5 16-5v5zM51 12c6 1 10 3 14 5H51z"]
+  /* Vehicle side profiles: original wireframe drawings, one per
+     nameplate and material body variant. No single licensable source
+     covers this U.S. catalog in one uniform side view, so these are
+     drawn in code from published length, height and wheelbase
+     (OpenEV Data where it carries the car, manufacturer figures for
+     the U.S.-only and newer models) plus each car's roofline, glass,
+     overhangs and signature cues. They are not traced photos or
+     Carsized/Autohome artwork. Every car faces right on the same
+     scale and ground line, so a 500e really is smaller than a
+     Silverado EV. Columns: length, height, wheelbase, rear overhang,
+     wheel diameter and sill height in mm; body kind; cues; then
+     tail height, roof rear, roof front, cowl x, cowl height, nose
+     height, belt height, glass rear and B-pillar as fractions. */
+  var CAR_PROFILE={
+    "Acura|ZDX":[5022,1636,3094,950,780,185,"coupeSuv","spoiler",.82,.24,.58,.75,.68,.61,.67,.10,.48],
+    "Audi|Q4 e-tron":[4588,1632,2764,900,750,185,"suv","",.90,.15,.58,.75,.69,.63,.68,.08,.48],
+    "Audi|Q4 e-tron|Sportback":[4588,1632,2764,900,750,185,"coupeSuv","spoiler",.82,.25,.58,.75,.69,.63,.68,.11,.48],
+    "Audi|Q6 e-tron":[4771,1648,2899,920,770,190,"suv","flush",.90,.15,.58,.75,.70,.63,.68,.08,.48],
+    "Audi|Q6 e-tron|Sportback":[4771,1648,2899,920,770,190,"coupeSuv","flush spoiler",.82,.25,.58,.75,.70,.63,.68,.11,.48],
+    "Audi|SQ6 e-tron":[4771,1648,2899,920,780,185,"suv","flush cladding",.90,.15,.58,.75,.70,.63,.68,.08,.48],
+    "Audi|SQ6 e-tron|Sportback":[4771,1648,2899,920,780,185,"coupeSuv","flush spoiler cladding",.82,.25,.58,.75,.70,.63,.68,.11,.48],
+    "Audi|Q8 e-tron":[4915,1616,2928,980,780,190,"suv","",.89,.16,.58,.75,.70,.64,.68,.085,.48],
+    "Audi|Q8 e-tron|Sportback":[4915,1616,2928,980,780,190,"coupeSuv","spoiler",.82,.25,.58,.75,.70,.64,.68,.11,.48],
+    "Audi|SQ8 e-tron":[4915,1616,2928,980,790,185,"suv","cladding",.89,.16,.58,.75,.70,.64,.68,.085,.48],
+    "Audi|SQ8 e-tron|Sportback":[4915,1616,2928,980,790,185,"coupeSuv","spoiler cladding",.82,.25,.58,.75,.70,.64,.68,.11,.48],
+    "Audi|e-tron":[4901,1629,2928,970,780,195,"suv","",.89,.16,.58,.75,.70,.64,.68,.085,.48],
+    "Audi|e-tron|Sportback":[4901,1629,2928,970,780,195,"coupeSuv","spoiler",.82,.25,.58,.75,.70,.64,.68,.11,.48],
+    "Audi|e-tron S":[4901,1629,2928,970,790,190,"suv","cladding",.89,.16,.58,.75,.70,.64,.68,.085,.48],
+    "Audi|e-tron S|Sportback":[4901,1629,2928,970,790,190,"coupeSuv","spoiler cladding",.82,.25,.58,.75,.70,.64,.68,.11,.48],
+    "Audi|e-tron GT":[4990,1410,2900,1040,740,150,"gt","fender",.74,.32,.56,.72,.66,.55,.68,.20,.48],
+    "Audi|RS e-tron GT":[4990,1410,2900,1040,750,145,"gt","fender cladding",.74,.32,.56,.72,.66,.55,.68,.20,.48],
+    "Audi|S e-tron":[4990,1410,2900,1040,750,145,"gt","fender",.74,.32,.56,.72,.66,.55,.68,.20,.48],
+    "Audi|RS e-tron":[4990,1410,2900,1040,750,145,"gt","fender cladding",.74,.32,.56,.72,.66,.55,.68,.20,.48],
+    "BMW|i4":[4783,1448,2856,950,720,155,"fastback","flush",.75,.31,.59,.74,.68,.58,.68,.19,.49],
+    "BMW|i5":[5060,1515,2995,1020,740,165,"sedan","flush",.76,.30,.60,.75,.69,.60,.69,.19,.49],
+    "BMW|i7":[5391,1544,3215,1070,760,170,"sedan","flush multi",.77,.28,.60,.74,.70,.62,.70,.17,.48],
+    "BMW|iX":[4953,1696,2984,980,790,200,"suv","flush",.90,.15,.58,.75,.71,.66,.69,.08,.48],
+    "Bugatti Rimac|Nevera":[4750,1208,2745,1000,720,125,"sports","twoDoor intake",.72,.35,.52,.68,.625,.50,.68,.25,.46],
+    "Cadillac|Celestiq":[5517,1453,3110,1180,770,155,"fastback","vertical multi",.74,.30,.55,.72,.69,.625,.69,.175,.47],
+    "Cadillac|Escalade IQ":[5687,1933,3469,1080,850,215,"boxy","vertical rails",.955,.075,.58,.75,.74,.71,.695,.055,.49],
+    "Cadillac|Escalade IQL":[5804,1933,3460,1200,850,215,"boxy","vertical rails",.955,.07,.57,.74,.74,.71,.695,.05,.48],
+    "Cadillac|Lyriq":[4996,1623,3094,930,790,185,"coupeSuv","vertical spoiler",.805,.26,.57,.75,.685,.61,.67,.115,.47],
+    "Cadillac|Optiq":[4820,1644,2954,920,770,180,"coupeSuv","vertical spoiler",.85,.18,.58,.75,.69,.62,.675,.085,.48],
+    "Cadillac|Vistiq":[5222,1806,3094,1060,800,195,"suv","vertical rails",.93,.10,.57,.74,.715,.675,.70,.065,.48],
+    "Chevrolet|Blazer":[4884,1650,3094,880,780,185,"coupeSuv","spoiler cladding",.84,.21,.58,.75,.69,.62,.68,.09,.48],
+    "Chevrolet|Bolt EUV":[4306,1616,2675,800,700,175,"hatch","cladding",.90,.15,.57,.74,.69,.62,.68,.08,.48],
+    "Chevrolet|Bolt EV":[4166,1595,2601,780,680,165,"hatch","",.89,.16,.56,.73,.68,.60,.67,.09,.47],
+    "Chevrolet|Equinox":[4840,1640,2950,930,760,185,"suv","",.89,.16,.58,.75,.69,.62,.68,.08,.48],
+    "Chevrolet|Silverado":[5928,1994,3747,1090,880,250,"sail","truck vertical",.755,.33,.61,.745,.755,.705,.69,.355,.475],
+    "Dodge|Charger":[5248,1497,3074,1189,760,160,"coupe","twoDoor",.76,.30,.57,.715,.68,.60,.68,.19,.47],
+    "Fiat|500e":[3632,1527,2322,650,630,150,"hatch","twoDoor",.87,.17,.56,.74,.675,.59,.67,.105,.47],
+    "Fisker|Ocean":[4774,1629,2921,900,770,190,"suv","cladding",.89,.16,.58,.75,.69,.62,.68,.08,.48],
+    "Ford|F-150 Lightning":[5911,1994,3696,1100,860,270,"truck","truck",.755,.32,.605,.74,.76,.725,.69,.345,.47],
+    "Ford|Mustang Mach-E":[4743,1613,2984,880,750,180,"coupeSuv","spoiler cladding",.805,.27,.58,.75,.685,.605,.675,.13,.48],
+    "GMC|Hummer EV|Pickup":[5507,2009,3445,1020,900,330,"truck","truck cladding",.76,.31,.60,.73,.76,.73,.69,.335,.47],
+    "GMC|Hummer EV|SUV":[5180,1976,3218,980,900,330,"boxy","truck cladding spare",.97,.07,.59,.74,.76,.73,.695,.06,.48],
+    "GMC|Sierra":[5929,1999,3700,1100,880,255,"sail","truck vertical",.76,.33,.61,.745,.76,.71,.69,.355,.475],
+    "Genesis|G80":[5005,1475,3010,980,730,160,"sedan","multi",.76,.30,.60,.75,.68,.59,.68,.19,.49],
+    "Genesis|GV60":[4515,1580,2900,800,750,180,"coupeSuv","flush spoiler",.82,.24,.58,.75,.68,.60,.67,.11,.48],
+    "Genesis|GV70":[4715,1630,2875,900,760,190,"suv","",.89,.16,.58,.75,.70,.63,.68,.08,.48],
+    "Honda|Prologue":[4877,1643,3094,880,770,195,"suv","",.90,.14,.58,.75,.70,.63,.68,.075,.48],
+    "Hyundai|Ioniq 5":[4655,1605,3000,820,750,180,"hatch","angular pixel aero cladding",.885,.15,.58,.75,.685,.615,.675,.08,.48],
+    "Hyundai|Ioniq 6":[4855,1495,2950,950,720,165,"fastback","duck pixel aero",.74,.33,.57,.73,.675,.60,.68,.185,.49],
+    "Hyundai|Ioniq 9":[5060,1790,3130,960,790,205,"suv","rails aero pixel",.94,.10,.58,.75,.72,.67,.70,.065,.48],
+    "Hyundai|Kona":[4355,1580,2660,820,700,180,"suv","angular cladding pixel",.90,.14,.57,.75,.69,.62,.68,.075,.48],
+    "Hyundai|Kona|old":[4206,1555,2600,780,680,175,"suv","cladding",.89,.16,.57,.74,.69,.62,.68,.085,.48],
+    "Jaguar|I-Pace":[4682,1565,2990,830,760,185,"coupeSuv","flush spoiler",.82,.24,.58,.76,.68,.60,.67,.11,.48],
+    "Jeep|Recon":[4910,1875,2868,1000,820,280,"boxy","truck cladding spare",.97,.07,.58,.73,.75,.72,.695,.065,.48],
+    "Jeep|Wagoneer":[4887,1646,2870,1000,780,190,"coupeSuv","spoiler",.83,.22,.58,.74,.70,.63,.68,.10,.48],
+    "Kia|EV6":[4695,1550,2900,900,750,175,"coupeSuv","spoiler aero cladding",.79,.27,.58,.75,.675,.585,.665,.125,.48],
+    "Kia|EV9":[5015,1780,3100,960,790,200,"boxy","angular rails aero",.95,.085,.58,.74,.73,.69,.695,.06,.49],
+    "Kia|Niro":[4420,1570,2720,830,700,180,"suv","cladding",.89,.16,.58,.75,.69,.62,.68,.085,.48],
+    "Kia|Niro|old":[4375,1560,2700,820,680,175,"suv","cladding",.89,.17,.57,.74,.69,.62,.68,.09,.48],
+    "Lexus|ES":[5140,1560,2950,1080,740,165,"sedan","flush",.76,.30,.60,.75,.69,.60,.69,.19,.49],
+    "Lexus|RZ":[4805,1635,2850,960,770,200,"coupeSuv","cladding spoiler",.83,.22,.58,.75,.69,.62,.68,.10,.48],
+    "Lordstown|Endurance":[5842,1941,3713,1050,850,260,"truck","truck",.75,.32,.60,.74,.75,.71,.69,.345,.47],
+    "Lucid|Air":[4973,1410,2960,1000,730,150,"fastback","aero flush",.75,.31,.60,.755,.67,.575,.68,.195,.49],
+    "Lucid|Gravity":[5035,1690,3035,980,780,195,"suv","aero flush",.91,.13,.58,.76,.69,.61,.68,.07,.48],
+    "MINI|Cooper":[3850,1432,2495,650,640,145,"hatch","twoDoor",.88,.16,.56,.74,.69,.62,.68,.10,.47],
+    "MINI|Countryman":[4433,1656,2670,870,720,195,"suv","cladding",.92,.12,.58,.75,.71,.65,.69,.07,.48],
+    "Maserati|Grancabrio":[4966,1353,2929,1020,740,145,"coupe","twoDoor softTop",.75,.34,.57,.71,.66,.56,.68,.24,.47],
+    "Maserati|Granturismo":[4966,1353,2929,1020,740,145,"coupe","twoDoor",.75,.33,.56,.71,.66,.56,.68,.22,.47],
+    "Maserati|Grecale":[4846,1670,2901,960,780,200,"suv","",.89,.16,.58,.75,.70,.63,.68,.08,.48],
+    "Mazda|MX-30":[4395,1555,2655,850,700,180,"coupeSuv","cladding",.84,.20,.57,.74,.69,.61,.68,.10,.48],
+    "Mercedes-Benz|CLA-Class":[4723,1468,2790,950,720,155,"fastback","flush aero",.75,.31,.59,.74,.68,.58,.68,.20,.49],
+    "Mercedes-Benz|EQB":[4684,1667,2829,910,740,190,"suv","rails",.92,.12,.58,.75,.71,.65,.69,.07,.48],
+    "Mercedes-Benz|EQE":[4946,1512,3122,900,740,165,"fastback","flush aero",.76,.30,.60,.76,.68,.59,.68,.19,.49],
+    "Mercedes-Benz|EQE|SUV":[4863,1680,3030,900,770,190,"suv","flush",.90,.15,.58,.76,.70,.63,.68,.08,.48],
+    "Mercedes-Benz|EQS":[5216,1512,3210,990,760,165,"fastback","flush aero multi",.76,.30,.60,.76,.68,.59,.68,.18,.48],
+    "Mercedes-Benz|EQS|SUV":[5125,1718,3210,940,790,200,"suv","flush rails",.91,.13,.58,.76,.70,.63,.68,.07,.48],
+    "Mercedes-Benz|G-Class":[4875,1975,2890,980,820,280,"boxy","spare truck",.98,.065,.58,.72,.77,.75,.695,.075,.47],
+    "Nissan|Ariya":[4595,1655,2775,900,750,190,"coupeSuv","flush spoiler",.84,.20,.58,.75,.69,.62,.68,.09,.48],
+    "Nissan|Leaf":[4490,1540,2700,880,680,160,"hatch","",.86,.19,.57,.74,.68,.59,.67,.11,.48],
+    "Nissan|Leaf|2026":[4405,1557,2690,850,710,170,"coupeSuv","flush spoiler",.83,.22,.58,.75,.68,.60,.67,.11,.48],
+    "Polestar|2":[4606,1479,2735,920,720,170,"fastback","cladding",.78,.29,.59,.74,.69,.60,.69,.18,.49],
+    "Polestar|3":[4900,1627,2985,940,780,210,"suv","flush",.89,.16,.58,.75,.69,.62,.68,.08,.48],
+    "Polestar|4":[4839,1544,2999,900,770,180,"coupeSuv","flush spoiler",.81,.26,.58,.76,.68,.60,.67,.13,.48],
+    "Porsche|Cayenne":[4985,1674,3023,980,790,200,"suv","",.90,.15,.58,.75,.70,.63,.68,.08,.48],
+    "Porsche|Cayenne|Coupe":[4985,1650,3023,980,790,200,"coupeSuv","spoiler",.82,.24,.58,.75,.70,.63,.68,.11,.48],
+    "Porsche|Macan":[4784,1623,2893,930,770,195,"coupeSuv","spoiler",.84,.21,.58,.75,.69,.62,.68,.09,.48],
+    "Porsche|Taycan":[4963,1379,2900,1030,740,145,"gt","fender flush",.74,.32,.56,.72,.65,.525,.675,.205,.48],
+    "Porsche|Taycan|Turismo":[4963,1409,2900,1030,740,165,"wagon","fender flush cladding",.90,.12,.56,.72,.66,.54,.68,.07,.48],
+    "Rivian|R1S":[5100,1820,3075,1010,850,300,"boxy","cladding rails truck",.955,.075,.60,.76,.75,.72,.695,.06,.49],
+    "Rivian|R1T":[5475,1815,3450,1010,860,300,"truck","cladding truck gear",.74,.305,.60,.73,.745,.705,.69,.33,.465],
+    "Rolls-Royce|Spectre":[5453,1559,3210,1100,800,170,"coupe","twoDoor multi",.77,.29,.58,.73,.70,.63,.69,.18,.47],
+    "Subaru|Solterra":[4690,1650,2850,920,740,210,"suv","cladding",.89,.16,.58,.75,.69,.62,.68,.08,.48],
+    "Subaru|Trailseeker":[4846,1674,2850,980,750,220,"wagon","cladding rails",.91,.13,.58,.75,.70,.63,.68,.07,.48],
+    "Subaru|Uncharted":[4516,1621,2751,870,730,210,"coupeSuv","cladding spoiler",.85,.19,.58,.75,.69,.62,.68,.09,.48],
+    "Tesla|Cybertruck":[5683,1791,3624,1030,890,310,"cyber","angular cyber",.70,.47,.47,.82,.58,.52,.68,.18,.47],
+    "Tesla|Model 3":[4720,1441,2875,920,710,155,"fastback","flush aero",.725,.33,.59,.74,.665,.54,.67,.21,.49],
+    "Tesla|Model S":[5021,1431,2960,1030,730,150,"fastback","flush aero",.735,.32,.58,.735,.67,.555,.675,.20,.48],
+    "Tesla|Model X":[5057,1680,2965,1040,770,190,"coupeSuv","flush aero spoiler",.80,.26,.58,.735,.66,.56,.655,.125,.47],
+    "Tesla|Model Y":[4790,1624,2890,940,750,185,"coupeSuv","flush aero spoiler",.78,.27,.59,.745,.655,.545,.65,.135,.48],
+    "Toyota|C-HR":[4519,1621,2751,870,730,205,"coupeSuv","cladding spoiler",.85,.19,.58,.75,.69,.62,.68,.09,.48],
+    "Toyota|bZ":[4690,1650,2850,920,740,205,"suv","cladding",.89,.16,.58,.75,.69,.62,.68,.08,.48],
+    "Toyota|bZ|Woodland":[4831,1674,2850,970,750,220,"wagon","cladding rails",.91,.13,.58,.75,.70,.63,.68,.07,.48],
+    "Toyota|bZ4X":[4690,1650,2850,920,740,205,"suv","cladding",.89,.16,.58,.75,.69,.62,.68,.08,.48],
+    "Vinfast|VF 6":[4238,1594,2730,740,700,185,"suv","",.89,.16,.58,.75,.69,.62,.68,.085,.48],
+    "Vinfast|VF 7":[4545,1636,2840,830,740,190,"coupeSuv","spoiler",.84,.20,.58,.75,.69,.62,.68,.09,.48],
+    "Vinfast|VF 8":[4750,1660,2950,880,760,200,"suv","",.90,.15,.58,.75,.70,.63,.68,.08,.48],
+    "Vinfast|VF 9":[5120,1721,3150,970,790,205,"suv","rails",.92,.12,.58,.75,.71,.65,.69,.07,.48],
+    "Volkswagen|ID. Buzz":[4887,1928,3239,850,770,190,"van","twoTone aero",.965,.08,.57,.84,.625,.545,.665,.06,.48],
+    "Volkswagen|ID.4":[4584,1642,2765,900,740,195,"suv","aero",.90,.14,.57,.74,.70,.65,.69,.075,.48],
+    "Volvo|C40":[4440,1591,2702,850,740,190,"coupeSuv","spoiler cladding",.82,.24,.58,.75,.69,.62,.68,.11,.48],
+    "Volvo|EC40":[4440,1591,2702,850,740,190,"coupeSuv","spoiler cladding",.82,.24,.58,.75,.69,.62,.68,.11,.48],
+    "Volvo|EX30":[4233,1555,2650,770,720,185,"suv","cladding",.89,.16,.58,.75,.69,.62,.68,.085,.48],
+    "Volvo|EX40":[4440,1652,2702,850,740,200,"suv","cladding rails",.91,.13,.58,.75,.70,.64,.69,.07,.48],
+    "Volvo|EX90":[5037,1747,2985,1020,790,210,"suv","rails",.93,.11,.58,.74,.72,.675,.705,.065,.48],
+    "Volvo|XC40":[4440,1652,2702,850,740,200,"suv","cladding rails",.91,.13,.58,.75,.70,.64,.69,.07,.48]
   };
-  function chiclet(seg){
-    var a=SIL[seg]||SIL.sedan;
-    function wheel(x){return '<circle class="glass" cx="'+x+'" cy="31" r="8"/><circle cx="'+x+'" cy="31" r="6.2" fill="currentColor"/><circle class="glass" cx="'+x+'" cy="31" r="2.4"/>'}
-    return '<span class="chiclet" aria-hidden="true"><svg viewBox="0 0 96 40"><path d="'+a[0]+'" fill="currentColor"/><path class="glass" d="'+a[1]+'"/>'+wheel(23)+wheel(73)+'</svg></span>';
+  var SEG_PROFILE={
+    suv:[4780,1660,2900,930,760,195,"suv","",.90,.15,.58,.75,.70,.63,.68,.08,.48],
+    truck:[5750,1960,3650,1080,860,270,"truck","truck",.755,.32,.605,.74,.76,.725,.69,.345,.47],
+    sedan:[4920,1480,2980,970,730,160,"sedan","aero",.76,.30,.60,.75,.68,.59,.68,.19,.49],
+    hatch:[4380,1570,2680,840,700,175,"hatch","",.89,.16,.57,.74,.69,.61,.68,.09,.48],
+    wagon:[4920,1520,2980,970,740,180,"wagon","rails",.91,.12,.58,.74,.68,.59,.68,.07,.48],
+    van:[4920,1900,3200,870,760,195,"van","aero",.965,.08,.57,.83,.64,.56,.67,.06,.48],
+    sports:[4820,1320,2860,1020,740,140,"coupe","twoDoor",.74,.33,.56,.71,.66,.55,.68,.22,.47]
+  };
+  function profileKeyOf(c){
+    var k=c.make+"|"+c.base;
+    if(c.make==="GMC"&&c.base==="Hummer EV")return k+(/Pickup/.test(c.model)?"|Pickup":"|SUV");
+    if(/Sportback/.test(c.model)&&CAR_PROFILE[k+"|Sportback"])return k+"|Sportback";
+    if(/\(SUV\)/.test(c.model)&&CAR_PROFILE[k+"|SUV"])return k+"|SUV";
+    if(c.base==="Taycan"&&/Turismo|GTS ST\b/.test(c.model))return k+"|Turismo";
+    if(c.base==="Cayenne"&&/Coupe/.test(c.model))return k+"|Coupe";
+    if(c.base==="bZ"&&/Woodland/.test(c.model))return k+"|Woodland";
+    if(c.base==="Leaf"&&c.year>=2026)return k+"|2026";
+    if(c.base==="Kona"&&c.year<=2023)return k+"|old";
+    if(c.base==="Niro"&&c.year<=2022)return k+"|old";
+    return k;
   }
+  function profileInner(a,ground){
+    var L=a[0],H=a[1],WB=a[2],ro=a[3],wd=a[4],sill=a[5],kind=a[6],cues=a[7],
+      tailH=a[8],rr=a[9],rf=a[10],cowl=a[11],hood=a[12],nose=a[13],belt=a[14],
+      glassRear=a[15],bx=a[16];
+    var s=.0395,gy=88,x0=(248-L*s)/2;
+    function X(f){return x0+f*L*s}
+    function Y(h){return gy-h*s}
+    function Yf(f){return Y(f*H)}
+    function n(v){return Math.round(v*10)/10}
+    function cue(t){return (" "+cues+" ").indexOf(" "+t+" ")>=0}
+    var rearAxle=ro/L,frontAxle=(ro+WB)/L,wr=wd/2;
+    function spline(pts,tension){
+      var d="",i;
+      for(i=0;i<pts.length-1;i++){
+        var p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],
+          p3=pts[Math.min(pts.length-1,i+2)];
+        d+="C"+n(p1[0]+(p2[0]-p0[0])/6*tension)+" "+n(p1[1]+(p2[1]-p0[1])/6*tension)+
+          " "+n(p2[0]-(p3[0]-p1[0])/6*tension)+" "+n(p2[1]-(p3[1]-p1[1])/6*tension)+
+          " "+n(p2[0])+" "+n(p2[1])+" ";
+      }
+      return d;
+    }
+    function arch(ax,r){
+      r=r||wr+38;
+      var dy=sill-wr,half=Math.sqrt(Math.max(1000,r*r-dy*dy))/L;
+      return {l:ax-half,r:ax+half,rad:n(r*s)};
+    }
+    var A1=arch(rearAxle),A2=arch(frontAxle),upper="",pts;
+    if(kind==="cyber"){
+      upper="M"+n(X(.012))+" "+n(Y(sill))+" L"+n(X(.014))+" "+n(Yf(.695))+
+        " L"+n(X(.47))+" "+n(Yf(1))+" L"+n(X(.982))+" "+n(Yf(.545))+
+        " L"+n(X(.992))+" "+n(Y(sill+70))+" L"+n(X(.968))+" "+n(Y(sill));
+    }else if(kind==="truck"||kind==="sail"){
+      pts=[[X(.018),Y(sill)],[X(.008),Yf(.42)],[X(.012),Yf(tailH)]];
+      if(kind==="sail")pts.push([X(rr-.10),Yf(tailH+.035)],[X(rr-.025),Yf(.90)]);
+      else pts.push([X(rr-.018),Yf(tailH)],[X(rr-.004),Yf(.90)]);
+      pts.push([X(rr+.018),Yf(.992)],[X((rr+rf)/2),Yf(1)],[X(rf),Yf(.992)],
+        [X(rf+(cowl-rf)*.55),Yf((.992+hood)/2+.008)],[X(cowl),Yf(hood)],
+        [X(.90),Yf((hood+nose)/2+.006)],[X(.978),Yf(nose)],[X(.996),Yf(nose-.14)],
+        [X(.982),Y(sill+80)],[X(.962),Y(sill)]);
+      upper="M"+n(pts[0][0])+" "+n(pts[0][1])+" "+spline(pts,.72);
+    }else{
+      var rrY={coupeSuv:.952,fastback:.962,gt:.958,sports:.95,coupe:.96,sedan:.968,
+        suv:.982,hatch:.978,wagon:.985,boxy:.994,van:.994}[kind]||.975;
+      pts=[[X(.030),Y(sill)],[X(.010),Y(sill+120)],
+        [X(.007),Yf(Math.min(.44,tailH-.20))],[X(.016),Yf(tailH)]];
+      if(kind==="sedan")pts.push([X(Math.max(.075,rr-.12)),Yf(tailH+.016)],
+        [X(rr-.05),Yf(.905)],[X(rr),Yf(rrY)]);
+      else if(kind==="boxy"||kind==="van")pts.push([X(rr-.015),Yf(.990)],[X(rr+.025),Yf(.998)]);
+      else pts.push([X(.016+(rr-.016)*.48),Yf(tailH+(rrY-tailH)*.58)],[X(rr),Yf(rrY)]);
+      pts.push([X(Math.min(rf-.055,Math.max(rr+.07,.465))),Yf(1)],[X(rf),Yf(.986)],
+        [X(rf+(cowl-rf)*.52),Yf((.986+hood)/2+.012)],[X(cowl),Yf(hood)],
+        [X(cowl+(.978-cowl)*.55),Yf(hood+(nose-hood)*.58+.006)],[X(.978),Yf(nose)],
+        [X(.996),Yf(nose-.12)],[X(.986),Y(sill+85)],[X(.958),Y(sill)]);
+      upper="M"+n(pts[0][0])+" "+n(pts[0][1])+" "+spline(pts,cue("angular")||kind==="boxy"?.5:.92);
+    }
+    var body=upper+"L"+n(X(A2.r))+" "+n(Y(sill))+" A"+A2.rad+" "+A2.rad+" 0 0 0 "+
+      n(X(A2.l))+" "+n(Y(sill))+" L"+n(X(A1.r))+" "+n(Y(sill))+" A"+A1.rad+" "+A1.rad+
+      " 0 0 0 "+n(X(A1.l))+" "+n(Y(sill))+" Z";
+    var beltY=belt*H+18,topY=H-58,glass="",pillars="";
+    if(kind==="cyber"){
+      glass="M"+n(X(.175))+" "+n(Y(beltY))+" L"+n(X(.20))+" "+n(Y(beltY+95))+
+        " L"+n(X(.455))+" "+n(Y(topY))+" L"+n(X(.715))+" "+n(Y(beltY+70))+
+        " L"+n(X(.675))+" "+n(Y(beltY))+" Z";
+      pillars="M"+n(X(.47))+" "+n(Y(topY+8))+" L"+n(X(.47))+" "+n(Y(beltY));
+    }else{
+      var isTruck=kind==="truck"||kind==="sail",
+        gr=isTruck?rr+.028:glassRear,gf=cowl-.028,
+        tr=isTruck?rr+.035:Math.max(gr+.025,rr+.012),tf=rf-.006;
+      pts=[[X(gr),Y(beltY+12)]];
+      if(isTruck||kind==="boxy"||kind==="van"||kind==="suv"||kind==="wagon")
+        pts.push([X(gr+.008),Y(beltY+(topY-beltY)*.55)],[X(tr+.010),Y(topY-8)]);
+      else pts.push([X(gr+(tr-gr)*.48),Y(beltY+(topY-beltY)*.58)],
+        [X(tr),Y(topY-((kind==="coupeSuv"||kind==="fastback"||kind==="gt")?42:14))]);
+      pts.push([X(Math.min(tf-.04,Math.max(tr+.05,.465))),Y(topY+12)],[X(tf),Y(topY)],
+        [X(tf+(gf-tf)*.55),Y((topY+beltY)/2+12)],[X(gf),Y(beltY-5)]);
+      glass="M"+n(pts[0][0])+" "+n(pts[0][1])+" "+spline(pts,isTruck||kind==="boxy"?.6:.95)+
+        "C"+n(X(.62))+" "+n(Y(beltY+2))+" "+n(X(.35))+" "+n(Y(beltY+10))+" "+
+        n(X(gr))+" "+n(Y(beltY+12))+" Z";
+      pillars="M"+n(X(bx))+" "+n(Y(topY+4))+" L"+n(X(bx-.003))+" "+n(Y(beltY+4));
+      if(["suv","boxy","coupeSuv","wagon","van","hatch"].indexOf(kind)>=0&&!cue("twoDoor")){
+        var cx=Math.min(bx-.125,gr+.155);
+        if(cx>gr+.065)pillars+=" M"+n(X(cx))+" "+n(Y(topY-2))+" L"+n(X(cx-.007))+" "+n(Y(beltY+8));
+      }
+    }
+    var doors="",details="",doorTop=belt*H-8,doorBot=sill+42;
+    function shut(x,lean){
+      lean=lean||0;
+      return "M"+n(X(x))+" "+n(Y(doorTop))+" C"+n(X(x+lean))+" "+n(Y((doorTop+doorBot)/2))+
+        " "+n(X(x+lean+.003))+" "+n(Y(doorBot+65))+" "+n(X(x+lean+.008))+" "+n(Y(doorBot))+" ";
+    }
+    if(kind==="cyber")doors=shut(.20)+shut(.47)+shut(.735,.018);
+    else if(kind==="truck"||kind==="sail"){
+      doors=shut(rr+.018)+shut(bx)+shut(cowl-.028,.008);
+      if(cue("gear"))doors+="M"+n(X(rr-.072))+" "+n(Y(tailH*H-45))+" L"+n(X(rr-.072))+" "+n(Y(doorBot+25))+" ";
+      if(kind==="truck")doors+="M"+n(X(.018))+" "+n(Y(tailH*H-38))+" L"+n(X(rr-.02))+" "+n(Y(tailH*H-38))+" ";
+    }else if(cue("twoDoor"))doors=shut(Math.max(A1.r+.02,bx-.14),.006)+shut(cowl-.032,.008);
+    else doors=shut(Math.max(A1.r+.016,glassRear+.10),.005)+shut(bx)+shut(cowl-.030,.008);
+    if(kind==="van")doors+="M"+n(X(.16))+" "+n(Y(belt*H-55))+" L"+n(X(.40))+" "+n(Y(belt*H-55))+" ";
+    if(!cue("flush")&&kind!=="cyber"){
+      var hy=Y(belt*H-62),hw=n(105*s);
+      details+='<path class="pf-d" d="M'+n(X(bx-.052))+" "+n(hy)+" h"+hw+
+        " M"+n(X(bx+.038))+" "+n(hy)+" h"+hw+'"/>';
+    }
+    if(kind!=="cyber"&&kind!=="van"){
+      details+='<path class="pf-f" d="M'+n(X(.045))+" "+n(Y(belt*H-92))+
+        " C"+n(X(.16))+" "+n(Y(belt*H-68))+" "+n(X(.30))+" "+n(Y(belt*H-76))+" "+n(X(.42))+" "+n(Y(belt*H-88))+
+        " M"+n(X(.66))+" "+n(Y(belt*H-86))+" C"+n(X(.78))+" "+n(Y(belt*H-70))+" "+
+        n(X(.88))+" "+n(Y(Math.min(nose*H-48,belt*H-52)))+" "+n(X(.94))+" "+n(Y(nose*H-42))+'"/>';
+      details+='<path class="pf-f" d="M'+n(X(A1.r+.012))+" "+n(Y(sill+62))+
+        " C"+n(X(.42))+" "+n(Y(sill+48))+" "+n(X(.60))+" "+n(Y(sill+48))+" "+
+        n(X(A2.l-.012))+" "+n(Y(sill+62))+'"/>';
+    }
+    if(cue("cladding"))[rearAxle,frontAxle].forEach(function(ax){
+      var q=arch(ax,wr+102);
+      details+='<path class="pf-d" d="M'+n(X(q.l))+" "+n(Y(sill))+" A"+q.rad+" "+q.rad+
+        " 0 0 1 "+n(X(q.r))+" "+n(Y(sill))+'"/>';
+    });
+    if(cue("vertical"))
+      details+='<path class="pf-d" d="M'+n(X(.938))+" "+n(Y(nose*H-28))+" L"+n(X(.986))+" "+n(Y(nose*H-38))+
+        " L"+n(X(.982))+" "+n(Y(nose*H-330))+" M"+n(X(.018))+" "+n(Y(tailH*H-30))+
+        " L"+n(X(.014))+" "+n(Y(tailH*H-340))+'"/>';
+    else if(kind==="cyber")
+      details+='<path class="pf-d" d="M'+n(X(.895))+" "+n(Yf(.565))+" L"+n(X(.978))+" "+n(Yf(.548))+
+        " M"+n(X(.016))+" "+n(Yf(.68))+" L"+n(X(.095))+" "+n(Yf(.715))+'"/>';
+    else
+      details+='<path class="pf-d" d="M'+n(X(.918))+" "+n(Y(nose*H-38))+
+        " C"+n(X(.950))+" "+n(Y(nose*H-48))+" "+n(X(.976))+" "+n(Y(nose*H-58))+" "+n(X(.990))+" "+n(Y(nose*H-72))+
+        " M"+n(X(.014))+" "+n(Y(tailH*H-78))+" L"+n(X(.078))+" "+n(Y(tailH*H-64))+'"/>';
+    if(cue("pixel"))
+      details+='<path class="pf-d" d="M'+n(X(.942))+" "+n(Y(nose*H-118))+" h3 M"+n(X(.964))+" "+n(Y(nose*H-118))+
+        " h3 M"+n(X(.026))+" "+n(Y(tailH*H-150))+" h3 M"+n(X(.047))+" "+n(Y(tailH*H-150))+' h3"/>';
+    if(cue("spoiler"))
+      details+='<path class="pf-d" d="M'+n(X(.010))+" "+n(Y(tailH*H+18))+
+        " C"+n(X(.035))+" "+n(Y(tailH*H+34))+" "+n(X(.075))+" "+n(Y(tailH*H+30))+" "+
+        n(X(.105))+" "+n(Y(tailH*H+12))+'"/>';
+    if(cue("duck"))
+      details+='<path class="pf-d" d="M'+n(X(.008))+" "+n(Y(tailH*H+24))+
+        " C"+n(X(.035))+" "+n(Y(tailH*H+40))+" "+n(X(.078))+" "+n(Y(tailH*H+22))+" "+
+        n(X(.112))+" "+n(Y(tailH*H+5))+'"/>';
+    if(cue("rails"))
+      details+='<path class="pf-d" d="M'+n(X(rr+.045))+" "+n(Y(H+18))+" L"+n(X(rf-.035))+" "+n(Y(H+18))+'"/>';
+    if(cue("twoTone"))
+      details+='<path class="pf-d" d="M'+n(X(.014))+" "+n(Y(belt*H-28))+
+        " C"+n(X(.35))+" "+n(Y(belt*H-18))+" "+n(X(.70))+" "+n(Y(belt*H-18))+" "+
+        n(X(.986))+" "+n(Y(belt*H-55))+'"/>';
+    if(cue("spare"))
+      details+='<rect class="pf-d" x="'+n(X(-.014))+'" y="'+n(Yf(.80))+'" width="'+n(145*s)+
+        '" height="'+n(540*s)+'" rx="2.5"/>';
+    if(cue("intake"))
+      details+='<path class="pf-d" d="M'+n(X(.255))+" "+n(Y(belt*H-35))+
+        " C"+n(X(.305))+" "+n(Y(belt*H-145))+" "+n(X(.312))+" "+n(Y(sill+145))+" "+
+        n(X(.275))+" "+n(Y(sill+55))+'"/>';
+    if(cue("softTop"))
+      details+='<path class="pf-f" d="M'+n(X(.30))+" "+n(Y(topY-20))+" C"+n(X(.38))+" "+n(Y(topY+8))+
+        " "+n(X(.48))+" "+n(Y(topY+8))+" "+n(X(.56))+" "+n(Y(topY-12))+'"/>';
+    if(kind!=="cyber"){
+      var mx=X(cowl-.040),my=Y(beltY+42);
+      details+='<path class="pf-d" d="M'+n(mx)+" "+n(my)+" c"+n(55*s)+" "+n(-42*s)+" "+
+        n(125*s)+" "+n(-42*s)+" "+n(150*s)+" "+n(-8*s)+" c"+n(-18*s)+" "+n(42*s)+" "+
+        n(-82*s)+" "+n(58*s)+" "+n(-150*s)+" "+n(38*s)+'"/>';
+    }
+    function wheel(ax){
+      var cx=X(ax),cy=Y(wr),r=wr*s,rim=wr*.63*s,out=
+        '<circle class="pf-w" cx="'+n(cx)+'" cy="'+n(cy)+'" r="'+n(r)+'"/>'+
+        '<circle class="pf-d" cx="'+n(cx)+'" cy="'+n(cy)+'" r="'+n(rim)+'"/>';
+      if(cue("cyber")){
+        var pp=[],i;
+        for(i=0;i<7;i++){var t=-Math.PI/2+i*2*Math.PI/7;
+          pp.push(n(cx+Math.cos(t)*rim)+","+n(cy+Math.sin(t)*rim));}
+        out+='<polygon class="pf-d" points="'+pp.join(" ")+'"/>';
+      }else{
+        var cnt=cue("multi")?10:cue("truck")?6:5,d="",j;
+        for(j=0;j<cnt;j++){
+          var base=-Math.PI/2+j*2*Math.PI/cnt+(cue("truck")?.25:0),
+            offs=(cnt===5&&!cue("aero"))?[-.10,.10]:[0];
+          offs.forEach(function(o){
+            var t=base+o,r1=wr*.14*s,r2=(cue("aero")?wr*.47:wr*.60)*s;
+            d+="M"+n(cx+Math.cos(base)*r1)+" "+n(cy+Math.sin(base)*r1)+
+              " L"+n(cx+Math.cos(t)*r2)+" "+n(cy+Math.sin(t)*r2)+" ";
+          });
+        }
+        out+='<path class="pf-d" d="'+d+'"/>';
+        if(cue("aero"))out+='<circle class="pf-f" cx="'+n(cx)+'" cy="'+n(cy)+'" r="'+n(wr*.50*s)+'"/>';
+      }
+      return out+'<circle class="pf-d" cx="'+n(cx)+'" cy="'+n(cy)+'" r="'+n(wr*.12*s)+'"/>';
+    }
+    return '<g class="pf" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">'+
+      (ground===false?"":'<path class="pf-ground" d="M'+n(X(-.015))+' 88.6 H'+n(X(1.015))+'"/>')+
+      '<path class="pf-b" d="'+body+'"/><path class="pf-g" d="'+glass+'"/>'+
+      '<path class="pf-d" d="'+pillars+'"/><path class="pf-s" d="'+doors+'"/>'+
+      details+wheel(rearAxle)+wheel(frontAxle)+"</g>";
+  }
+  function carProfile(x,ground){
+    var a=(x&&typeof x==="object")?(CAR_PROFILE[profileKeyOf(x)]||SEG_PROFILE[segmentOf(x)])
+      :(SEG_PROFILE[x]||SEG_PROFILE.sedan);
+    return '<span class="chiclet car-profile" aria-hidden="true"><svg viewBox="0 0 248 92">'+
+      profileInner(a,ground)+"</svg></span>";
+  }
+  function chiclet(x){return carProfile(x)}
   /* Paired bars: [label, a, b, aText, bText, better] — better 1 higher,
      -1 lower, 0 neither. Scaled to the larger of the two. */
   function pairedBars(metrics,clsB){
@@ -3886,6 +4274,25 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var m=CHARGER_MARK[id]; if(!m)return "";
     return '<span class="ch-logo" aria-hidden="true"><svg class="chmark"><use href="#'+m+'"></use></svg>'+
       (sel?'<i class="ch-tick">✓</i>':"")+'</span>';
+  }
+
+  /* Utility marks in the same wireframe language, checked against
+     each utility's real logo: DTE's Spirit of Detroit sunburst,
+     Consumers' open swoosh (the logo has no standalone icon),
+     PG&E's wedged square, SCE's sunburst, SDG&E and ComEd and SRP
+     as their lettering with flag, spark and sunburst, Xcel's ribbon,
+     APS's pinwheel, Duke's orbit, Georgia Power's triangle, FPL's
+     zigzag circle and Dominion's striped D. */
+  var UTILITY_MARK={"DTE":"ut-dte","Consumers Energy":"ut-consumers",
+    "PG&E":"ut-pge","SCE":"ut-sce","SDG&E":"ut-sdge","ComEd":"ut-comed",
+    "Xcel Energy":"ut-xcel","APS":"ut-aps","SRP":"ut-srp",
+    "Duke Energy Carolinas":"ut-duke","Duke Energy Progress":"ut-duke",
+    "Georgia Power":"ut-georgia","FPL":"ut-fpl","Dominion Energy":"ut-dominion",
+    "Custom":"ch-custom"};
+  function utilityMark(pl,cls,sel){
+    var m=UTILITY_MARK[typeof pl==="string"?pl:pl.utility]; if(!m)return "";
+    return '<span class="util-logo '+(cls||"")+'" aria-hidden="true"><svg class="utilmark"><use href="#'+m+'"></use></svg>'+
+      (sel?'<i class="ch-tick">✓</i>':"")+"</span>";
   }
   var CHARGERS={};
   CHARGER_GROUPS.forEach(function(g){g[1].forEach(function(c){
@@ -4128,6 +4535,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function fmtWindow(a,b){return a===0&&b===24?"All day":fmtHour(a%24)+"–"+fmtHour(b%24)}
   function renderPlanSettings(now){
     var pl=planOf(st.plan),per=periodAt(st.plan,now),prices=planPrices(st.plan,now);
+    $("planMark").innerHTML=utilityMark(pl);
     $("planName").textContent=planTitle(pl);
     $("planMeta").textContent=(pl.state?pl.state+" · ":"")+pl.peak+" · "+pl.basis;
     $("planInfo").innerHTML='<span class="nowchip'+(per.kind==="peak"?" peak":"")+'"><i></i>'+
@@ -4172,8 +4580,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           return a.concat(se.wd.concat(se.we||[]).filter(function(x){return x[0]!==x[1]}).map(function(x){return x[3]*(pl.tax||1)}));
         },[]));
         return '<button class="opt'+(pl.id===st.plan?" on":"")+'" data-plan="'+pl.id+'">'+
-          '<span class="tick">'+(pl.id===st.plan?"✓":"")+'</span>'+
-          '<span><span class="t">'+esc(planTitle(pl))+'</span><br><span class="d">'+
+          utilityMark(pl,"",pl.id===st.plan)+
+          '<span class="plan-text"><span class="t">'+esc(planTitle(pl))+'</span><br><span class="d">'+
           esc((pl.state?pl.state+" · ":"")+pl.peak+" · "+pl.basis)+'</span></span>'+
           '<span class="r">'+cents(cheap/100)+'<small>cheapest</small></span></button>';
       }).join("");
@@ -4441,10 +4849,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (ch.body?'<p>'+esc(ch.body)+'</p>':"")+
         (ch.plans.length?'<div class="map-choice-list">'+ch.plans.map(function(id){
           if(id==="custom")return '<button data-map-pick="custom" class="'+
-            (st.plan==="custom"?"on":"")+'"><span class="ct">Custom plan</span>'+
+            (st.plan==="custom"?"on":"")+'">'+utilityMark("Custom")+'<span class="ct">Custom plan</span>'+
             '<span class="cc">Your rates</span></button>';
           var d=data[id];
-          return '<button data-map-pick="'+id+'" class="'+(st.plan===id?"on":"")+'">'+
+          return '<button data-map-pick="'+id+'" class="'+(st.plan===id?"on":"")+'">'+utilityMark(d.pl)+
             '<span class="ct">'+esc(planTitle(d.pl))+(st.plan===id?" ✓":"")+'</span>'+
             '<span class="cc">'+cents(d.cheap/100)+'<small>cheapest</small></span></button>';
         }).join("")+'</div>':"")+'</div>';
@@ -5177,7 +5585,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       byLabel[x[2]].wins.push(fmtWindow(x[0],x[1]));
     });
     order.sort(function(a,b){return b.cents-a.cents});
-    $("planLabel").textContent=planTitle(pl)+" · "+day.season.n+" · "+DAYS[now.getUTCDay()];
+    $("planLabel").innerHTML=utilityMark(pl,"sm")+"<span>"+esc(planTitle(pl)+" · "+day.season.n+" · "+DAYS[now.getUTCDay()])+"</span>";
     $("windows").innerHTML=order.map(function(w){
       return '<div class="row"><span class="sw" style="background:'+
         (w.kind==="peak"?"var(--amber)":w.kind==="part"?"var(--blue)":"var(--green2)")+'"></span>'+
@@ -5259,6 +5667,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function renderCompare(car,from,to,temp,f,now){
     var b=st.carB;
     $("carALogo").innerHTML=brandMark(car.make,"sm");$("carBLogo").innerHTML=brandMark(b.make,"sm");
+    $("carAProfile").innerHTML=carProfile(car);$("carBProfile").innerHTML=carProfile(b);
     $("carAName").textContent=car.base; $("carASpec").textContent=car.year+" "+car.make+" "+car.model;
     $("carBName").textContent=b.base;   $("carBSpec").textContent=b.year+" "+b.make+" "+b.model;
     $("compareCtlSummary").textContent=from+"→"+to+"% · "+
@@ -5663,7 +6072,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         rows.map(function(r){
           return '<div class="race-lane"><div class="race-name"><b>'+r.name+'</b><span>'+r.where+'</span></div>'+
             '<div class="race-track"><i class="race-fill" data-race-fill="'+r.id+'"></i>'+
-            '<span class="race-car" data-race-car="'+r.id+'">'+chiclet(segmentOf(car))+'</span></div>'+
+            '<span class="race-car" data-race-car="'+r.id+'">'+carProfile(car,false)+'</span></div>'+
             '<div class="race-miles"><span data-race-miles="'+r.id+'">0</span><small>miles</small></div></div>';
         }).join("")+
         '<button class="scene-action" id="racePlay">Start race</button></div>',
@@ -6496,7 +6905,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var yrTxt=yrs.length>1?Math.min.apply(null,yrs)+"–"+Math.max.apply(null,yrs):yrs[0];
         var x='<div class="tree-model"><button class="tree-model-head'+(m.open?" open":"")+'" data-model-node="'+si+'.'+mi+'" aria-expanded="'+!!m.open+'" aria-label="'+
           esc(m.name+", up to "+m.max+" miles")+'">'+
-          '<span class="mg-top">'+chiclet(m.seg)+
+          '<span class="mg-top">'+carProfile(m.years[0].cars[0])+ 
           '<span class="mg-title">'+esc(m.name)+'<span class="yrs">'+yrTxt+'</span></span>'+
           '<span class="mg-max">'+m.max+'<small> mi</small></span>'+PICK_CHEV+'</span>';
         if(!m.open)x+='<span class="mg-under">'+spanBar(m.min,m.max)+'</span>';
@@ -6512,7 +6921,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var h='<div class="mgroup'+(g.open?"":" closed")+'">'+
       '<button class="mg-head'+(g.open?" open":"")+'" data-group="'+g.idx+'" aria-expanded="'+!!g.open+'" aria-label="'+
       esc(g.year+" "+g.make+" "+g.name+", "+span+", "+g.blocks.length+(g.blocks.length===1?" trim":" trims"))+'">'+
-      '<span class="mg-top">'+(g.treeYear?"":chiclet(g.seg))+
+      '<span class="mg-top">'+(g.treeYear?"":carProfile(g.cars[0]))+
       (g.treeYear?'<span class="mg-title">'+g.year+'</span>'
         :'<span class="mg-title"><span class="yr">'+g.year+'</span> '+(PICK.showBrand?esc(g.make)+" ":"")+esc(g.name)+'</span>')+
       '<span class="mg-max">'+(PICK.metric==="range"?g.max+'<small> mi</small>':metricText(g.blocks[0].cars[0]))+'</span>'+PICK_CHEV+'</span>';
@@ -6535,7 +6944,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var seg=segmentOf(c);
     $("pickerDetail").innerHTML=
       '<div class="pd-scroll"><div class="pd-brand">'+brandMark(c.make,"sm")+'<span>'+esc(c.make)+' · '+esc(SEG[seg].label)+'</span></div>'+
-      '<div class="pd-sil">'+chiclet(seg)+'</div>'+
+      '<div class="pd-sil">'+carProfile(c)+'</div>'+
       '<h3 class="pd-title">'+c.year+' '+esc(modelNameOf(c))+'</h3>'+
       '<p class="pd-trim">'+esc(trimLabel(c))+(trimInfo(c).tag?' · '+esc(trimInfo(c).tag):"")+
         (trimLabel(c).indexOf(c.drive)>=0?"":' · '+esc(c.drive))+'</p>'+
@@ -6738,7 +7147,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return '<div class="pick-card fast-model'+(cur?" cur":"")+'">'+
       '<button class="fast-main" data-fast-car="'+c.i+'" aria-label="Select '+c.year+' '+esc(c.make)+' '+esc(x.name)+'">'+
       (cur?'<span class="pick-check" aria-hidden="true">✓</span>':"")+
-      '<span class="model-art">'+chiclet(seg)+'</span><span class="fast-copy">'+
+      '<span class="model-art">'+carProfile(c)+'</span><span class="fast-copy">'+
       (showBrand?'<span class="pick-meta">'+esc(c.make)+'</span>':"")+
       '<h4>'+esc(x.name)+'</h4><span class="pick-meta">'+c.year+' · '+esc(trimLabel(c))+'</span>'+
       '<span class="pick-range" style="display:block">'+c.range+' mi</span>'+metricChip(x.cars)+
@@ -6799,7 +7208,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           var models=uniqueCount(x.cars,modelKeyCar),makes=uniqueCount(x.cars,function(c){return c.make});
           return '<button class="pick-card type-card'+(st[st.pickFor]&&segmentOf(st[st.pickFor])===x.id?" cur":"")+
             '" data-pick-type="'+x.id+'">'+cardArrow()+
-            '<span class="type-art">'+chiclet(x.id)+'</span><h4>'+x.name+'</h4>'+
+            '<span class="type-art">'+carProfile(x.id)+'</span><h4>'+x.name+'</h4>'+
             '<span class="pick-meta">'+models+(models===1?" model":" models")+' · '+makes+(makes===1?" brand":" brands")+'</span>'+
             '<span class="pick-range">Up to '+rangeInfo(x.cars).max+' mi</span>'+metricChip(x.cars)+'</button>';
         }).join("")+'</div>';
@@ -8175,12 +8584,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   /* One picture, one sentence. Five things, and then she knows. */
   function easyCarArt(x,y,scale){
-    return '<g transform="translate('+x+" "+y+") scale("+(scale||1)+')" fill="none" '+
-      'stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">'+
-      '<path d="M8 62c2-12 10-18 26-20l16-16c4-4 9-6 16-6h44c8 0 13 3 19 9l13 13c18 3 27 8 29 20"/>'+
-      '<path d="M6 62h168M50 42l14-15h22v15M92 27h18c6 0 10 2 14 7l7 8"/>'+
-      '<circle cx="44" cy="66" r="13" fill="var(--soft)"/><circle cx="44" cy="66" r="5"/>'+
-      '<circle cx="138" cy="66" r="13" fill="var(--soft)"/><circle cx="138" cy="66" r="5"/></g>';
+    return '<g transform="translate('+x+" "+y+") scale("+((scale||1)*.74)+')">'+
+      profileInner(SEG_PROFILE.suv,false)+"</g>";
   }
   function easyBattery(x,y,w,h,pct,label){
     return '<g><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="14" fill="none" '+
