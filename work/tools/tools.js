@@ -1169,38 +1169,50 @@ function exEv(body,setNote){
 }
 
 /* ================= China talk: five screens from the live talk on a laptop ================= */
-/* Dec 18: full 1280x800 screens of the talk (16:10, so the glass is filled), a soft crossfade between
-   slides and a slow drift on the slide that is showing; one slide every 6.5 s. */
+/* Dec 18: 16:10 screen recordings of the talk fill the glass, with a soft crossfade between slides. */
 function exChina(body,setNote){
   var T=[['trip','The trip','Detroit to Shanghai: about 7,000 miles. The audience guesses the flight time first.'],
          ['fancy','New luxury','Then: chrome, leather and a big engine. Now, in China: screens, voice and updates overnight.'],
          ['cars','The cars','Eight Chinese cars, from a tiny city EV to a supercar. Tap one to see what it does.'],
          ['shows','Auto shows','Shanghai\u2019s show floor is about five Detroit shows, drawn to scale.'],
          ['vote','The vote','Twelve features, and the room votes on which ones to bring to the US.']];
-  var P=ROOT+'assets/portfolio/china/lp-',V='';
+  /* Dec 18: each slide is a short screen recording of the real talk running at its normal speed
+     (plane flying, cars turning, Detroits filling the hall, feature videos playing). Plays in turn, then moves on. */
+  var P=ROOT+'assets/portfolio/china/lp-',V='?v=2';
   var w=H('div',{class:'evx cnx'},body),dv=H('div',{class:'evx-dev'},w),lp=H('div',{class:'evx-lp'},dv),sc=H('div',{class:'evx-scr'},lp),gl=H('div',{class:'evx-gl'},sc);
-  var L=[0,1].map(function(){return H('img',{alt:'',width:'1280',height:'800',decoding:'async'},gl)});
+  var L=[0,1].map(function(){var v=H('video',{muted:'',playsinline:'','webkit-playsinline':'',preload:'none','aria-hidden':'true',width:'1280',height:'800'},gl);v.muted=true;v.playsInline=true;return v});
   H('div',{class:'evx-base'},lp);
   var side=H('div',{class:'evx-s'},w),tb=H('div',{class:'evx-t',role:'group','aria-label':'Slides'},side),bs=[];
-  T.forEach(function(t,i){var b=H('button',{type:'button','aria-pressed':String(i===0)},tb,esc(t[1]));bs.push(b);b.onclick=function(){stop();show(i)}});
+  T.forEach(function(t,i){var b=H('button',{type:'button','aria-pressed':String(i===0)},tb,esc(t[1]));bs.push(b);b.onclick=function(){auto=false;show(i)}});
   var cap=H('p',{class:'evx-c'},side,'');
   H('a',{class:'evx-go',href:ROOT+'talks/china/?ref=portfolio',target:'_blank',rel:'noopener'},side,'Open the talk');
-  T.forEach(function(t){var p=new Image();p.src=P+t[0]+'.webp'+V});
-  var k=0,tm=null,cur=0,gen=0;
-  function swap(nx,old){
-    nx.classList.remove('drift');void nx.offsetWidth;
-    nx.classList.add('on');if(!reduce)nx.classList.add('drift');
-    if(old!==nx){old.classList.remove('on');later(function(){if(!old.classList.contains('on'))old.classList.remove('drift')},1000)}
-  }
+  var k=0,cur=0,gen=0,auto=!reduce,vis=true,fb=null;
+  function next(){if(auto)show((k+1)%T.length)}
   function show(i){
-    k=i;var g=++gen,src=P+T[i][0]+'.webp'+V,old=L[cur],nx=L[1-cur];cur=1-cur;
+    k=i;var g=++gen,old=L[cur],nx=L[1-cur];cur=1-cur;
     bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});cap.textContent=T[i][2];
-    function done(){if(g===gen)swap(nx,old)}
-    nx.onload=done;nx.src=src;if(nx.complete&&nx.naturalWidth){nx.onload=null;done()}
+    if(fb){clearTimeout(fb);fb=null}
+    nx.onended=null;nx.onloadeddata=null;nx.loop=!auto;
+    nx.poster=P+T[i][0]+'.webp'+V;
+    function on(){if(g!==gen)return;nx.classList.add('on');if(old!==nx){old.classList.remove('on');later(function(){if(!old.classList.contains('on'))old.pause()},1000)}}
+    if(reduce){nx.removeAttribute('src');nx.load();on();return}
+    nx.onended=function(){if(g===gen)next()};
+    nx.src=P+T[i][0]+'.mp4'+V;
+    nx.onloadeddata=on;
+    try{nx.currentTime=0}catch(e){}
+    play(nx,g);
+    if(nx.readyState>=2)on();
   }
-  function stop(){if(tm){clearInterval(tm);tm=null}}
+  function play(v,g){
+    if(!vis)return;
+    var pr=v.play();
+    if(pr&&pr.catch)pr.catch(function(){ /* autoplay blocked: keep the still frame, move on at the clip's length */
+      if(g!==gen)return;v.classList.add('on');L[1-cur].classList.remove('on');fb=setTimeout(function(){if(g===gen)next()},8600)});
+  }
+  if('IntersectionObserver' in window&&!reduce){
+    new IntersectionObserver(function(es){vis=es[0].isIntersecting;var v=L[cur];if(vis){if(v.src&&v.paused)play(v,gen)}else v.pause()},{threshold:.15}).observe(gl);
+  }
   show(0);setNote('Slides from the live talk. Brand count: AlixPartners via Reuters, July 2025.');
-  if(!reduce)tm=every(function(){show((k+1)%T.length)},6500);
 }
 
 })();
