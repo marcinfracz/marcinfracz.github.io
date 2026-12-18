@@ -1022,7 +1022,7 @@ function exSite(body,setNote){
   var L=[['Live','What makes it real',[['marcinfracz.ai','my own domain'],['GitHub Pages','hosting'],['Analytics','Cloudflare and Clarity']]],
          ['Code','Saved and shipped',[['GitHub','every change saved'],['HTML, CSS, JS','no framework'],['Three.js','the 3D drive']]],
          ['AI tools','What I learned to use',[['Claude','builds and reviews'],['Copilot','code help'],['Grok','first drafts'],['ElevenLabs','the voiceovers']]],
-         ['What you see','The pages',[['Desktop'],['The Road'],['Meet Marcin','animated reel'],['Career timeline'],['Portfolio'],['Games','4 game modes',1]]]];
+         ['What you see','The pages',[['Home'],['The Road'],['Meet Marcin','animated reel'],['Career timeline'],['Portfolio'],['Games','4 game modes',1]]]];
   var NOTE=['The foundation: a domain in my name, hosting and analytics, all set up myself.','Every change is saved in GitHub, so any version can come back in seconds.','The AI tools do the typing. The brief, the judgment and the approval are mine.','What a visitor sees: the career story, the tools, and a game I built for fun.'];
   var st=H('div',{class:'stk'},body),rows=[];
   for(var i=L.length-1;i>=0;i--){var l=L[i];
