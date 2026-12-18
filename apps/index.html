@@ -156,11 +156,15 @@ a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .thumb{position:relative;overflow:hidden}
 .thumb video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s ease}
 .thumb video.on{opacity:1}
-.thumb .livewrap{position:absolute;inset:0;opacity:0;transition:opacity .3s ease;background:#dcebe2;pointer-events:none;overflow:hidden}
-.thumb .livewrap.on{opacity:1}
-.thumb .livewrap iframe{position:absolute;border:0;transform-origin:0 0;background:#e4eae5}
-.thumb .livewrap .lv-lp{left:4%;top:7%;width:1280px;height:800px;border-radius:14px;box-shadow:0 0 0 6px #111316,0 18px 44px rgba(0,0,0,.28)}
-.thumb .livewrap .lv-ph{right:3%;bottom:5%;width:390px;height:844px;border-radius:36px;transform-origin:100% 100%;box-shadow:0 0 0 7px #111316,0 24px 50px rgba(0,0,0,.4)}
+/* EV tile: the still and the animation are the same two devices. The live app sits inside
+   laptop/phone bezels from first paint; hover/tap only cycles its screens, nothing swaps. */
+.thumb .livewrap{position:absolute;inset:0;opacity:1;background:linear-gradient(160deg,#e6f2e9,#d2e6d8);pointer-events:none;overflow:hidden}
+.thumb .livewrap .dev-lp{position:absolute;left:8%;top:13%;width:66%}
+.thumb .livewrap .dev-lp .scr{position:relative;aspect-ratio:1280/800;border:7px solid #121514;border-bottom-width:9px;border-radius:12px 12px 0 0;background:#121514;overflow:hidden;box-shadow:0 18px 44px rgba(0,0,0,.25)}
+.thumb .livewrap .dev-lp .base{height:9px;margin:0 -4.5%;border-radius:0 0 10px 10px;background:linear-gradient(#cfd3d6,#9ea4a8);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.thumb .livewrap .dev-lp .base::before{content:"";display:block;width:16%;height:4px;margin:0 auto;border-radius:0 0 6px 6px;background:#878d91}
+.thumb .livewrap .dev-ph{position:absolute;right:5%;bottom:7%;width:19.5%;aspect-ratio:390/844;border:6px solid #121514;border-radius:26px;background:#121514;overflow:hidden;box-shadow:0 20px 44px rgba(0,0,0,.35)}
+.thumb .livewrap iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#e4eae5}
 .cw{position:relative;display:flex;min-width:0}
 .cw>.card{flex:1}
 .cw .share{position:absolute;right:16px;bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--accent);font:600 14px 'Inter',system-ui,sans-serif;cursor:pointer}
@@ -210,7 +214,7 @@ dialog.qrd::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-we
       <div class="grid">
         <div class="cw">
         <a class="card" href="../ev-charging/">
-          <div class="thumb ev" style="background-image:url(ev.jpg)" role="img" aria-label="The EV Charging app on a laptop and on a phone: battery now 30 percent, charge to 80 percent, cost and charge time"><span class="livewrap" aria-hidden="true"><iframe class="lv-lp" data-live src="../ev-charging/" title="" tabindex="-1" loading="lazy"></iframe><iframe class="lv-ph" data-live src="../ev-charging/" title="" tabindex="-1" loading="lazy"></iframe></span></div>
+          <div class="thumb ev" role="img" aria-label="The EV Charging app on a laptop and on a phone: battery now 30 percent, charge to 80 percent, cost and charge time"><span class="livewrap" aria-hidden="true"><span class="dev-lp"><span class="scr" style="display:block"><iframe class="lv-lp" data-live src="../ev-charging/" title="" tabindex="-1" loading="lazy"></iframe></span><span class="base" style="display:block"></span></span><span class="dev-ph"><iframe class="lv-ph" data-live src="../ev-charging/" title="" tabindex="-1" loading="lazy"></iframe></span></span></div>
           <div class="info">
             <span class="meta">App 1 &middot; Home EV charging</span>
             <h2>EV Charging</h2>
@@ -343,33 +347,11 @@ function evReconcile(frames,id,key){
   var liveTimer=null, liveWatch=null, liveRetries=[], liveK=0, liveGen=0, liveId=null, liveKey=null,
       LIVE=['charge','curves','when','compare','learn','home','easy'];
   function liveFrames(c){ return [].slice.call(c.querySelectorAll('iframe[data-live]')); }
-  function fitLive(c){ var w=c.querySelector('.livewrap'); if(!w)return; var r=w.getBoundingClientRect();
+  function fitLive(c){ var w=c.querySelector('.livewrap'); if(!w)return;
     var lp=w.querySelector('.lv-lp'),ph=w.querySelector('.lv-ph');
-    if(lp)lp.style.transform='scale('+(r.width*0.76/1280)+')';
-    if(ph)ph.style.transform='scale('+(r.height*0.90/844)+')'; }
-  /* one authoritative step for both frames, reconciled until they agree (see ev-preview-driver above) */
-  function driveLive(c){ var id=LIVE[liveK%LIVE.length]; liveK++; liveGen++;
-    var g=liveGen, key='apps'+g+':'+id; liveId=id; liveKey=key;
-    evReconcile(liveFrames(c),id,key);
-    [180,500,1100].forEach(function(ms){ liveRetries.push(setTimeout(function(){
-      if(active===c&&g===liveGen)evReconcile(liveFrames(c),id,key); },ms)); }); }
-  function stop(c){ var v=vid(c); if(v){v.classList.remove('on'); if(v.src){ v.pause(); try{ v.currentTime=0; }catch(e){} }} var w=c.querySelector('.livewrap'); if(w)w.classList.remove('on'); if(liveTimer){clearInterval(liveTimer);liveTimer=null} if(liveWatch){clearInterval(liveWatch);liveWatch=null} liveRetries.forEach(clearTimeout); liveRetries=[]; evRestore(); if(active===c) active=null; }
-  function start(c){
-    if(still.matches) return;
-    if(active&&active!==c) stop(active);
-    var v=vid(c); active=c;
-    var w=c.querySelector('.livewrap');
-    if(w){ evSnapshot(); liveK=0; fitLive(c); w.classList.add('on'); driveLive(c);
-      if(liveTimer)clearInterval(liveTimer); liveTimer=setInterval(function(){driveLive(c)},2600);
-      if(liveWatch)clearInterval(liveWatch);
-      liveWatch=setInterval(function(){ if(active===c&&liveId)evReconcile(liveFrames(c),liveId,liveKey); },900);
-      return; }
-    if(!v.src){ v.src=v.getAttribute('data-src'); v.addEventListener('playing',function(){ if(active===c) v.classList.add('on'); }); }
-    else if(!v.paused) { v.classList.add('on'); }
-    var p=v.play(); if(p&&p.catch) p.catch(function(){});
-    if(v.readyState>2) v.classList.add('on');
-  }
-  cards.forEach(function(c){
+    if(lp&&lp.parentElement){var r=lp.parentElement.getBoundingClientRect();lp.style.width='1280px';lp.style.height='800px';lp.style.transform='scale('+(r.width/1280)+')';}
+    if(ph&&ph.parentElement){var r2=ph.parentElement.getBoundingClientRect();ph.style.width='390px';ph.style.height='844px';ph.style.transform='scale('+(r2.width/390)+')';} }
+  cards.forEach(function(c){ fitLive(c); c.querySelectorAll('iframe[data-live]').forEach(function(fr){fr.addEventListener('load',function(){fitLive(c)})});
     c.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') start(c); });
     c.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse'&&active===c) stop(c); });
     c.addEventListener('pointerdown',function(e){ downType=e.pointerType; wasActive=(active===c); });
@@ -384,6 +366,7 @@ function evReconcile(frames,id,key){
     fr.addEventListener('load',function(){ if(active&&liveId)evReconcile(liveFrames(active),liveId,liveKey); }); });
   window.addEventListener('resize',function(){ if(active)fitLive(active); });
   window.addEventListener('pagehide',evRestore);
+  window.addEventListener('resize',function(){cards.forEach(fitLive)});
   /* a tap outside the playing card stops it */
   document.addEventListener('pointerdown',function(e){ if(active&&!active.contains(e.target)&&e.pointerType!=='mouse') stop(active); },true);
   /* a clip that scrolls off the screen stops */
