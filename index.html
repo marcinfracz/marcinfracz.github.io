@@ -200,7 +200,7 @@ p,dd,li,.tag,.pr,.rs,.tourBox span,.tt span,.miniHero span,.pick{text-wrap:prett
 #cue{position:fixed;z-index:5;cursor:pointer;left:50%;bottom:calc(92px + env(safe-area-inset-bottom));transform:translateX(-50%);pointer-events:auto;display:flex;align-items:center;gap:8px;padding:11px 18px;border-radius:999px;background:rgba(15,18,26,.5);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.18);color:#fff;font-size:14px;font-weight:600;text-decoration:none;opacity:0;transition:opacity .8s}
 #cue.on{opacity:1}
 #cue.on.gone{opacity:0;pointer-events:none}
-body.opened.desk:not(.tex):not(.leaving) #deskBack{display:flex}
+body.opened.desk:not(.tex):not(.leaving) #deskBack,body.opened.desk:not(.tex):not(.leaving) #deskGuide{display:flex}
 body.tap{overflow:hidden;height:100%}
 body.tap #spacer,body.tap #below{display:none}
 body.tex #css3d{display:none}
@@ -215,9 +215,14 @@ body.tex #css3d{display:none}
 .miniHero img{width:66px;height:66px;border-radius:15px;object-fit:cover;flex:none}
 .miniHero b{display:block;font-size:23px;letter-spacing:-.02em;line-height:1.1}
 .miniHero span{display:block;font-size:13.5px;color:var(--mute);line-height:1.35;margin-top:3px}
-body.opened #ctl,body.opened #cmp,body.opened #cue{opacity:0!important;pointer-events:none}
-#deskBack{display:none;position:fixed;z-index:7;left:max(16px,env(safe-area-inset-left));top:max(14px,env(safe-area-inset-top));align-items:center;gap:6px;padding:9px 14px 9px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(14,17,24,.55);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);color:#fff;font:600 13.5px/1 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer}
-#deskBack svg{width:15px;height:15px}
+body.opened #ctl,body.opened #cmp,body.opened #cue,body.opened #roomName,body.opened #hint{opacity:0!important;pointer-events:none}
+#deskBack,#deskGuide{display:none;position:fixed;z-index:7;top:max(14px,env(safe-area-inset-top));align-items:center;gap:7px;height:38px;box-sizing:border-box;padding:0 15px 0 11px;border-radius:999px;border:0;background:rgba(18,22,30,.82);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 18px -6px rgba(0,0,0,.55);color:#fff;font:600 13.5px/1 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#deskBack{left:max(16px,env(safe-area-inset-left))}
+#deskGuide{right:max(16px,env(safe-area-inset-right))}
+#deskBack:hover,#deskGuide:hover{background:rgba(30,36,48,.9)}
+#deskBack:focus,#deskGuide:focus{outline:none}
+#deskBack:focus-visible,#deskGuide:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+#deskBack svg{width:15px;height:15px}#deskGuide svg{width:17px;height:17px}
 #open.inscreen{border-radius:5px;transition:opacity .35s ease,background .8s,color .8s}
 #open.inscreen .openIn{padding-top:14px;padding-bottom:90px}
 /* compare switch (preview only) */
@@ -356,6 +361,7 @@ body:not(.desk) #hint,body:not(.desk) #roomName{display:none}
   <div id="openBody" class="pg"></div>
 </div></div>
 <button id="deskBack" type="button" aria-label="Back to the desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back to the desk</button>
+<button id="deskGuide" type="button" aria-label="How this page works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4.1"/><path d="M12 17.4h.01" stroke-width="2.6"/></svg>Guide</button>
 <div id="cmp" role="group" aria-label="Compare ways in"><span>Compare</span><button data-e="tap">Tap screen</button><button data-e="scroll">Scroll</button></div>
 
 <template id="tDesk">
@@ -479,8 +485,8 @@ body:not(.desk) #hint,body:not(.desk) #roomName{display:none}
 <div id="fade"></div>
 
 <script src="/assets/office/three.min.js?v=149" defer></script>
-<script src="/assets/office/office.js?v=10" defer></script>
-<script src="/js/guide.js?v=5" defer></script>
+<script src="/assets/office/office.js?v=11" defer></script>
+<script src="/js/guide.js?v=6" defer></script>
 <!-- Cloudflare Web Analytics --><script>if (!window.__mfMe) { (function () { var s = document.createElement("script"); s.type = "module"; s.src = "https://static.cloudflareinsights.com/beacon.min.js"; s.setAttribute("data-cf-beacon", '{"token": "18aafd4fcbc5429e9148c50c5ca2d470"}'); document.body.appendChild(s); })(); }</script><!-- End Cloudflare Web Analytics -->
 </body>
 </html>

@@ -93,7 +93,10 @@ function fromHash(){
 addEventListener("hashchange", fromHash);
 
 /* ---------- tap the screen: the screen opens to the whole page ---------- */
-let isOpen = false;
+let isOpen = false, afterOpen = null, afterClose = null;
+/* move focus to Back to the desk only for keyboard visitors, so a mouse click leaves no ring on it */
+let kbd = false; addEventListener("keydown", () => { kbd = true; }, true); addEventListener("pointerdown", () => { kbd = false; }, true);
+const runAfter = k => { const f = k === "o" ? afterOpen : afterClose; if (k === "o") afterOpen = null; else afterClose = null; if (f) f(); };
 function clipTo(r){ openEl.style.clipPath = r ? `inset(${r.t.toFixed(1)}px ${(innerWidth - r.r).toFixed(1)}px ${(innerHeight - r.b).toFixed(1)}px ${r.l.toFixed(1)}px round 3px)` : "inset(0px 0px 0px 0px round 0px)"; }
 const flatRect = () => { const b = screenEl.getBoundingClientRect(); return {l:b.left, t:b.top, r:b.right, b:b.bottom}; };
 /* in a wide window the page is used right on the screen, close up; in a tall one the camera goes into the screen */
@@ -101,7 +104,7 @@ const inScreen = () => !document.body.classList.contains("tex") || (innerWidth/i
 function placeIn(r){ openEl.style.inset = `${Math.max(0, r.t).toFixed(1)}px ${Math.max(0, innerWidth - r.r).toFixed(1)}px ${Math.max(0, innerHeight - r.b).toFixed(1)}px ${Math.max(0, r.l).toFixed(1)}px`; }
 function openEntry(){
   if (isOpen || !isTap()) return; isOpen = true; document.body.classList.remove("leaving"); document.body.classList.add("opened");
-  if (!isTex()){ if (api) api.setOpen(1, () => { try { $("#deskBack").focus({preventScroll:true}); } catch(_){} }); return; }
+  if (!isTex()){ if (api) api.setOpen(1, () => { if (kbd) try { $("#deskBack").focus({preventScroll:true}); } catch(_){} runAfter("o"); }); else runAfter("o"); return; }
   if (inScreen() && api){
     api.setOpen(1, () => {
       openEl.scrollTop = 0; openEl.style.transition = "none"; openEl.classList.add("inscreen"); openEl.style.clipPath = "none"; placeIn(api.screenRect()); void openEl.offsetWidth; openEl.style.transition = "";
@@ -120,7 +123,7 @@ function openEntry(){
 }
 function closeEntry(instant){
   if (!isOpen) return;
-  if (!isTex()){ isOpen = false; const b = document.body.classList; b.add("leaving"); const back = () => b.remove("opened", "leaving"); if (api) api.setOpen(0, back, instant); else back(); return; }
+  if (!isTex()){ isOpen = false; const b = document.body.classList; b.add("leaving"); const back = () => { b.remove("opened", "leaving"); runAfter("c"); }; if (api) api.setOpen(0, back, instant); else back(); return; }
   if (openEl.classList.contains("inscreen")){
     const fin = () => { openEl.classList.remove("show", "inscreen"); openEl.style.inset = ""; openEl.style.clipPath = ""; isOpen = false; const b = document.body.classList; b.add("leaving"); const back = () => b.remove("opened", "leaving"); if (api) api.setOpen(0, back, instant); else back(); };
     openEl.classList.remove("full"); openEl.style.opacity = "0";
@@ -136,6 +139,9 @@ function closeEntry(instant){
 }
 $("#openBack").onclick = () => closeEntry();
 $("#deskBack").onclick = () => closeEntry();
+$("#deskGuide").onclick = () => { window.mfGuide && window.mfGuide.open(); };
+/* the guide clicks the screen for the visitor, then walks them back out (laptop only) */
+window.mfOffice = { open(cb){ if (isOpen || !isTap()){ cb && cb(); return; } afterOpen = cb || null; openEntry(); }, close(cb){ if (!isOpen){ cb && cb(); return; } afterClose = cb || null; closeEntry(); } };
 /* on the laptop the first click on the screen sits you down at it */
 ui.addEventListener("click", e => { if (!isOpen && !isTex() && isTap()){ e.preventDefault(); e.stopPropagation(); openEntry(); } }, true);
 addEventListener("keydown", e => { if (e.key === "Escape" && isOpen && !sheet.classList.contains("open")) closeEntry(); });

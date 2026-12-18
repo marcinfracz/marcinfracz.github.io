@@ -92,6 +92,31 @@
     var desk = document.body.classList.contains('desk') && !document.body.classList.contains('tex');
     var hour = function () { return first(['#ctl [data-t="day"]']); }, hourAll = function () { return first(['#ctl [data-t="night"]']); };
     var lr = function () { return first(['#lightBtn']); }, lrAll = function () { return first(['#roomBtn']); };
+    /* Dec 18: on the laptop the guide clicks the screen for the visitor, explains it close up, then walks back out to the room */
+    var O = window.mfOffice, B = document.body.classList;
+    var walk = desk && O && B.contains('tap');
+    if (desk && walk) {
+      var scr = [
+        { el: function () { return first(['#screen .lever']); }, also: function () { return first(['#screen .cards']); }, t: 'Short on time?', d: 'Pick what you need. Each card shows the problem, what I did and the result.' },
+        { el: function () { return first(['#screen .tourBox']); }, t: 'Have a few minutes?', d: 'Take the tour and drive my whole career, stop by stop.' },
+        { el: function () { return first(['#screen nav']); }, t: 'More ways in', d: 'Who I am, every role on one line, and the tools I built.' },
+        { el: function () { return first(['#screen .dock a[data-contact]', '#screen .dock']); }, t: 'Ready to talk?', d: 'Send me a quick message or find me on LinkedIn.' }
+      ];
+      var room = [
+        { el: hour, also: hourAll, t: 'Pick the hour', d: 'The room opens in daylight. Try dusk or night too.' },
+        { el: lr, also: lrAll, t: 'Lights and view', d: 'Switch the lights, or move from my office to my apartment above the clouds.' },
+        { el: function () { return first(['#menuBtn']); }, t: 'Everything in one place', d: 'The menu lists every page, plus the time of day, lights and room. Explore in any order you like.' }
+      ];
+      var backEl = function () { return first(['#deskBack']); };
+      if (B.contains('opened')) return scr.concat([
+        { el: backEl, keep: true, t: 'Back to the desk', d: 'Click here to leave the screen and look around the room, where you can pick the hour, switch the lights and change rooms.', r: 999 }
+      ]);
+      return [
+        { el: function () { return first(['#screen']); }, t: 'Welcome to my office', d: 'My site lives on this screen. Click it to sit down and look closer. Drag anywhere else to look around the room.', next: 'Click the screen', act: function (done) { O.open(done); } }
+      ].concat(scr, [
+        { el: backEl, keep: true, t: 'Back to the desk', d: 'When you are done here, click Back to the desk to return to the room.', r: 999, next: 'Back to the desk', act: function (done) { O.close(done); } }
+      ], room);
+    }
     if (desk) return [
       { el: function () { return first(['#screen']); }, t: 'Welcome to my office', d: 'My site lives on this screen. Click it to sit down and look closer. Drag anywhere else to look around the room.' },
       { el: function () { return first(['#screen .lever']); }, also: function () { return first(['#screen .cards']); }, t: 'Short on time?', d: 'Pick what you need. Each card shows the problem, what I did and the result.' },
@@ -156,12 +181,12 @@
     ['wheel', 'touchmove'].forEach(function (ev) { catcher.addEventListener(ev, function (e) { e.preventDefault(); }, { passive: false }); });
     tip.querySelector('.gd-x').addEventListener('click', close);
     tip.querySelector('.gd-back').addEventListener('click', function () { go(idx - 1); });
-    tip.querySelector('.gd-next').addEventListener('click', function () { if (idx >= steps.length - 1) close(); else go(idx + 1); });
+    tip.querySelector('.gd-next').addEventListener('click', next);
   }
 
   function open() {
     var list = isHome ? homeSteps() : isOffice ? officeSteps() : (modalOpen() ? roleSteps() : timelineSteps());
-    steps = list.filter(function (s) { return s.el(); });
+    steps = list.filter(function (s) { return s.keep || s.el(); });
     if (!steps.length) return;
     if (!catcher) build();
     lastFocus = document.activeElement;
@@ -186,7 +211,7 @@
     if (!active) return;
     var k = e.key;
     if (k === 'Escape') { e.preventDefault(); e.stopImmediatePropagation(); close(); return; }
-    if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); e.stopImmediatePropagation(); if (idx < steps.length - 1) go(idx + 1); return; }
+    if (k === 'ArrowRight' || k === 'ArrowDown') { e.preventDefault(); e.stopImmediatePropagation(); if (idx < steps.length - 1 || steps[idx].act) next(); return; }
     if (k === 'ArrowLeft' || k === 'ArrowUp') { e.preventDefault(); e.stopImmediatePropagation(); if (idx > 0) go(idx - 1); return; }
     if (k === 'Tab') { /* keep focus inside the guide card */
       var f = [].filter.call(tip.querySelectorAll('button'), function (b) { return !b.hidden; });
@@ -197,6 +222,24 @@
       return;
     }
     if (k !== 'Enter' && k !== ' ') { e.stopImmediatePropagation(); }
+  }
+
+  var busy = false;
+  function next() {
+    if (busy) return;
+    var s = steps[idx];
+    if (s && s.act) {
+      busy = true; spot.style.visibility = 'hidden'; tip.style.visibility = 'hidden';
+      var fired = false, cont = function () {
+        if (fired) return; fired = true; busy = false;
+        spot.style.visibility = ''; tip.style.visibility = '';
+        if (!active) return;
+        if (idx >= steps.length - 1) close(); else go(idx + 1, true);
+      };
+      s.act(cont); setTimeout(cont, 5000);
+      return;
+    }
+    if (idx >= steps.length - 1) close(); else go(idx + 1);
   }
 
   function go(n, firstTime) {
@@ -215,8 +258,8 @@
     tip.querySelector('.gd-t').textContent = s.t;
     tip.querySelector('.gd-d').textContent = s.d;
     tip.querySelector('.gd-dots').innerHTML = steps.map(function (_, i) { return '<i' + (i === n ? ' class="on"' : '') + '></i>'; }).join('');
-    tip.querySelector('.gd-back').hidden = n === 0;
-    tip.querySelector('.gd-next').textContent = n === steps.length - 1 ? 'Got it' : 'Next';
+    tip.querySelector('.gd-back').hidden = n === 0 || !!steps[n - 1].act;
+    tip.querySelector('.gd-next').textContent = s.next || (n === steps.length - 1 ? 'Got it' : 'Next');
     tip.classList.remove('gd-pop'); void tip.offsetWidth; tip.classList.add('gd-pop');
     if (firstTime) { spot.style.transition = 'none'; tip.style.transition = 'none'; place(); void spot.offsetWidth; spot.style.transition = ''; tip.style.transition = ''; }
     else place();
