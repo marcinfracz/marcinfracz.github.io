@@ -688,7 +688,7 @@ function thChina(body,w,h){
 function thEv(body,w,h){
   var P=ROOT+'assets/portfolio/ev/';
   var g=H('div',{class:'ev-th'+(w/h>2?' wide':''),style:'height:'+h+'px'},body);
-  H('img',{class:'lp',src:P+'lp-charge.webp',alt:''},g);H('img',{class:'ph',src:P+'charge.webp',alt:''},g);var fr=H('iframe',{class:'ev-live',src:ROOT+'ev-charging/',title:'',tabindex:'-1','aria-hidden':'true',loading:'lazy'},g);fr.addEventListener('load',function(){try{var d=fr.contentDocument,t=d&&d.querySelector('[data-s="when"]');if(t)t.click()}catch(e){}});
+  H('img',{class:'lp',src:P+'lp-charge.webp',alt:''},g);H('img',{class:'ph',src:P+'charge.webp',alt:''},g);var fr=H('iframe',{class:'ev-live',src:ROOT+'ev-charging/',title:'',tabindex:'-1','aria-hidden':'true',loading:'lazy'},g);fr.addEventListener('load',function(){evSnapshot();evReconcile([fr],'when','thumb');setTimeout(function(){evReconcile([fr],'when','thumb')},600)});
   if(w/h>2)H('img',{class:'ph p2',src:P+'curves.webp',alt:''},g);
 }
 var CASES=[
@@ -1037,6 +1037,76 @@ function exSite(body,setNote){
   else pick(3);
 }
 
+/* ev-preview-driver:start -- shared by the portfolio showcase and the apps tile.
+   One authoritative step drives both frames. A single fire-and-forget click is not
+   enough: leaving Easy re-renders the app asynchronously, so the tab click can land
+   on a stale or not-yet-mounted element and the frame stays on Easy while the
+   caption moves on. So each step is reconciled (mode first, then the tab, re-queried
+   fresh) on retries and a watchdog until both frames agree with the step.
+   Safeguard: storage is snapshotted before the preview clicks anything and rolled
+   back after every reconcile, so previewing never changes the visitor's saved
+   Easy/Full preference (or anything else the app saves), whatever key or write
+   style the app uses. Site/analytics keys are left alone. */
+var evSnap=null;
+function evSkip(k){return /^(mf[-_]|clarity|cloudflare|cf[-_]|_ga|analytics)/i.test(k)}
+function evSnapshot(){if(evSnap)return;evSnap={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&!evSkip(k))evSnap[k]=localStorage.getItem(k)}}catch(e){}}
+function evRestore(){if(!evSnap)return;try{var ks=[],i,k;for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k)ks.push(k)}
+  ks.forEach(function(k){if(evSkip(k))return;if(!(k in evSnap))localStorage.removeItem(k);else if(localStorage.getItem(k)!==evSnap[k])localStorage.setItem(k,evSnap[k])});
+  Object.keys(evSnap).forEach(function(k){if(localStorage.getItem(k)!==evSnap[k])localStorage.setItem(k,evSnap[k])})}catch(e){}}
+function evBtn(d){
+  var all=[].slice.call(d.querySelectorAll('button')),exact=[],near=[];
+  all.forEach(function(b){var t=(b.textContent||'').replace(/\s+/g,' ').trim();
+    if(/^(easy|full app)$/i.test(t))exact.push(b);
+    else if(/^(easy|full app)\b/i.test(t)&&t.length<=24)near.push(b)});
+  function vis(b){try{var r=b.getBoundingClientRect();return r.width>0&&r.height>0}catch(e){return false}}
+  var pool=exact.length?exact:near;
+  return pool.filter(vis)[0]||pool[0]||null;
+}
+function evSel(el){
+  var a=el.getAttribute&&el.getAttribute('aria-selected');
+  if(a!==null&&a!==undefined)return a==='true';
+  if(el.getAttribute&&el.getAttribute('aria-current'))return true;
+  if(/(^|\s)(on|active|sel|selected|cur|current)(\s|$)/.test(el.className||''))return true;
+  return null;
+}
+function evDrive(fr,id,key){
+  try{
+    var d=fr.contentDocument;if(!d||!d.body)return;
+    var b=evBtn(d);if(!b)return;
+    var inEasy=/full app/i.test(b.textContent||'');
+    if(id==='easy'){if(!inEasy)b.click();return}
+    var settled=!inEasy;
+    if(inEasy)b.click();
+    var tab=d.querySelector('[data-s="'+id+'"]');
+    if(tab){tab.click();
+      if(settled){fr.__pvTab=key;
+        if(id==='charge'){var ranges=d.querySelectorAll('input[type=range]');
+          if(ranges.length){var r0=ranges[0];r0.value=30;
+            r0.dispatchEvent(new fr.contentWindow.Event('input',{bubbles:true}));
+            r0.dispatchEvent(new fr.contentWindow.Event('change',{bubbles:true}))}}}}
+  }catch(e){}
+}
+function evNeeds(fr,id,key){
+  try{
+    var d=fr.contentDocument;if(!d||!d.body)return false;
+    var b=evBtn(d);if(!b)return true;
+    var inEasy=/full app/i.test(b.textContent||'');
+    if(id==='easy')return !inEasy;
+    if(inEasy)return true;
+    if(fr.__pvTab!==key)return true;
+    var tab=d.querySelector('[data-s="'+id+'"]');if(!tab)return true;
+    if(evSel(tab)===false)return true;
+    if(evSel(tab)===null){var tabs=d.querySelectorAll('[data-s]');
+      for(var i=0;i<tabs.length;i++){if(tabs[i]!==tab&&evSel(tabs[i])===true)return true}}
+    return false;
+  }catch(e){return false}
+}
+function evReconcile(frames,id,key){
+  frames.forEach(function(fr){if(evNeeds(fr,id,key))evDrive(fr,id,key)});
+  evRestore();
+}
+/* ev-preview-driver:end */
+
 /* ================= EV charging app: the live app itself in laptop + phone frames, cycling screens ================= */
 function exEv(body,setNote){
   var T=[['charge','Charge','Cost, time and miles for tonight\u2019s charge, at the DTE off-peak rate.'],
@@ -1053,35 +1123,40 @@ function exEv(body,setNote){
   T.forEach(function(t,i){var b=H('button',{type:'button','aria-pressed':String(i===0)},tb,esc(t[1]));bs.push(b);b.onclick=function(){stop();show(i)}});
   var cap=H('p',{class:'evx-c'},side,'');
   H('a',{class:'evx-go',href:ROOT+'ev-charging/',target:'_blank',rel:'noopener'},side,'Open the live app');
+  /* fit inside the bezel (the frame's border), centred, so the app's bottom nav is never under the laptop base or phone edge */
   function fit(){
     [[sc,il,1280,800],[ph,im,390,844]].forEach(function(a){
-      var box=a[0],fr=a[1],W=a[2],Hh=a[3],r=box.getBoundingClientRect();
-      if(!r.width)return;var k=r.width/W;
-      fr.style.width=W+'px';fr.style.height=Hh+'px';fr.style.transform='scale('+k+')';
+      var box=a[0],fr=a[1],W=a[2],Hh=a[3],w=box.clientWidth,h=box.clientHeight;
+      if(!w||!h)return;var k=Math.min(w/W,h/Hh);
+      fr.style.width=W+'px';fr.style.height=Hh+'px';
+      fr.style.left=Math.round((w-W*k)/2)+'px';fr.style.top=Math.round((h-Hh*k)/2)+'px';
+      fr.style.transform='scale('+k+')';
     });
   }
-  function drive(fr,id){
-    try{
-      var d=fr.contentDocument;if(!d)return;try{if(!fr.contentWindow.__pvGuard){fr.contentWindow.__pvGuard=1;var ls=fr.contentWindow.localStorage,orig=ls.setItem.bind(ls);ls.setItem=function(k,v){if(/easy|mode|tab|screen/i.test(k))return;orig(k,v)}}}catch(e){}
-      var easy=[].slice.call(d.querySelectorAll('button')).filter(function(b){return /^\s*(Easy|Full app)\s*$/.test(b.textContent)})[0];
-      if(id==='easy'){if(easy&&/Easy/.test(easy.textContent))easy.click();return}
-      if(easy&&/Full app/.test(easy.textContent))easy.click();
-      var tab=d.querySelector('[data-s="'+id+'"]');if(tab)tab.click();
-      if(id==='charge'){
-        var ranges=d.querySelectorAll('input[type=range]');
-        if(ranges.length){var r0=ranges[0];r0.value=30;r0.dispatchEvent(new fr.contentWindow.Event('input',{bubbles:true}));r0.dispatchEvent(new fr.contentWindow.Event('change',{bubbles:true}))}
-      }
-    }catch(e){}
+  /* one authoritative step: bubble, caption and both frames are set together in show(),
+     then reconciled until the frames agree (see ev-preview-driver above).
+     Tapping a bubble jumps both frames there and stops the auto-cycle; the watchdog
+     keeps that chosen screen in both frames. */
+  var k=0,tm=null,gen=0,started=false;
+  function show(i){
+    k=i;gen++;var g=gen,id=T[i][0],key=g+':'+id;
+    bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});
+    cap.textContent=T[i][2];
+    evReconcile([il,im],id,key);
+    [180,500,1100].forEach(function(ms){later(function(){if(g===gen)evReconcile([il,im],id,key)},ms)});
   }
-  var k=0,tm=null;
-  function show(i){k=i;bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});cap.textContent=T[i][2];drive(il,T[i][0]);drive(im,T[i][0])}
   function stop(){if(tm){clearInterval(tm);tm=null}}
-  il.addEventListener('load',function(){fit();show(k)});im.addEventListener('load',function(){fit();show(k)});
+  function startCycle(){if(started||reduce)return;started=true;tm=every(function(){show((k+1)%T.length)},3600)}
+  il.addEventListener('load',function(){fit();show(k);startCycle()});
+  im.addEventListener('load',function(){fit();show(k);startCycle()});
   if(window.ResizeObserver)new ResizeObserver(fit).observe(dv);
   window.addEventListener('resize',fit);
+  window.addEventListener('pagehide',evRestore);
+  evSnapshot();
   show(0);fit();
+  every(function(){evReconcile([il,im],T[k][0],gen+':'+T[k][0])},900);
+  later(startCycle,4000);
   setNote('That is the live app itself, running in both frames and cycling its screens. It does not connect to the car yet: that is on the roadmap. Some battery sizes are estimated.');
-  if(!reduce)tm=every(function(){show((k+1)%T.length)},3600);
 }
 
 /* ================= China talk (Dec 17 draft): five slides from the live talk on a laptop ================= */

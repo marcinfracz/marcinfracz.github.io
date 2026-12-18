@@ -159,8 +159,8 @@ a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 .thumb .livewrap{position:absolute;inset:0;opacity:0;transition:opacity .3s ease;background:#dcebe2;pointer-events:none;overflow:hidden}
 .thumb .livewrap.on{opacity:1}
 .thumb .livewrap iframe{position:absolute;border:0;transform-origin:0 0;background:#e4eae5}
-.thumb .livewrap .lv-lp{left:4%;top:6%;width:1280px;height:800px;border-radius:14px;box-shadow:0 18px 44px rgba(0,0,0,.28)}
-.thumb .livewrap .lv-ph{right:3%;bottom:-16%;width:390px;height:844px;border-radius:36px;box-shadow:0 0 0 7px #111316,0 24px 50px rgba(0,0,0,.4)}
+.thumb .livewrap .lv-lp{left:4%;top:7%;width:1280px;height:800px;border-radius:14px;box-shadow:0 0 0 6px #111316,0 18px 44px rgba(0,0,0,.28)}
+.thumb .livewrap .lv-ph{right:3%;bottom:5%;width:390px;height:844px;border-radius:36px;transform-origin:100% 100%;box-shadow:0 0 0 7px #111316,0 24px 50px rgba(0,0,0,.4)}
 .cw{position:relative;display:flex;min-width:0}
 .cw>.card{flex:1}
 .cw .share{position:absolute;right:16px;bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--accent);font:600 14px 'Inter',system-ui,sans-serif;cursor:pointer}
@@ -264,30 +264,106 @@ dialog.qrd::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-we
 (function(){ var el=document.getElementById('clock'); function t(){ try{ el.textContent=new Date().toLocaleString([], {weekday:'short',hour:'numeric',minute:'2-digit'}); }catch(e){} } t(); setInterval(t,30000); })();
 </script>
 <script>
+/* ev-preview-driver:start -- shared by the portfolio showcase and the apps tile.
+   One authoritative step drives both frames. A single fire-and-forget click is not
+   enough: leaving Easy re-renders the app asynchronously, so the tab click can land
+   on a stale or not-yet-mounted element and the frame stays on Easy while the
+   caption moves on. So each step is reconciled (mode first, then the tab, re-queried
+   fresh) on retries and a watchdog until both frames agree with the step.
+   Safeguard: storage is snapshotted before the preview clicks anything and rolled
+   back after every reconcile, so previewing never changes the visitor's saved
+   Easy/Full preference (or anything else the app saves), whatever key or write
+   style the app uses. Site/analytics keys are left alone. */
+var evSnap=null;
+function evSkip(k){return /^(mf[-_]|clarity|cloudflare|cf[-_]|_ga|analytics)/i.test(k)}
+function evSnapshot(){if(evSnap)return;evSnap={};try{for(var i=0;i<localStorage.length;i++){var k=localStorage.key(i);if(k&&!evSkip(k))evSnap[k]=localStorage.getItem(k)}}catch(e){}}
+function evRestore(){if(!evSnap)return;try{var ks=[],i,k;for(i=0;i<localStorage.length;i++){k=localStorage.key(i);if(k)ks.push(k)}
+  ks.forEach(function(k){if(evSkip(k))return;if(!(k in evSnap))localStorage.removeItem(k);else if(localStorage.getItem(k)!==evSnap[k])localStorage.setItem(k,evSnap[k])});
+  Object.keys(evSnap).forEach(function(k){if(localStorage.getItem(k)!==evSnap[k])localStorage.setItem(k,evSnap[k])})}catch(e){}}
+function evBtn(d){
+  var all=[].slice.call(d.querySelectorAll('button')),exact=[],near=[];
+  all.forEach(function(b){var t=(b.textContent||'').replace(/\s+/g,' ').trim();
+    if(/^(easy|full app)$/i.test(t))exact.push(b);
+    else if(/^(easy|full app)\b/i.test(t)&&t.length<=24)near.push(b)});
+  function vis(b){try{var r=b.getBoundingClientRect();return r.width>0&&r.height>0}catch(e){return false}}
+  var pool=exact.length?exact:near;
+  return pool.filter(vis)[0]||pool[0]||null;
+}
+function evSel(el){
+  var a=el.getAttribute&&el.getAttribute('aria-selected');
+  if(a!==null&&a!==undefined)return a==='true';
+  if(el.getAttribute&&el.getAttribute('aria-current'))return true;
+  if(/(^|\s)(on|active|sel|selected|cur|current)(\s|$)/.test(el.className||''))return true;
+  return null;
+}
+function evDrive(fr,id,key){
+  try{
+    var d=fr.contentDocument;if(!d||!d.body)return;
+    var b=evBtn(d);if(!b)return;
+    var inEasy=/full app/i.test(b.textContent||'');
+    if(id==='easy'){if(!inEasy)b.click();return}
+    var settled=!inEasy;
+    if(inEasy)b.click();
+    var tab=d.querySelector('[data-s="'+id+'"]');
+    if(tab){tab.click();
+      if(settled){fr.__pvTab=key;
+        if(id==='charge'){var ranges=d.querySelectorAll('input[type=range]');
+          if(ranges.length){var r0=ranges[0];r0.value=30;
+            r0.dispatchEvent(new fr.contentWindow.Event('input',{bubbles:true}));
+            r0.dispatchEvent(new fr.contentWindow.Event('change',{bubbles:true}))}}}}
+  }catch(e){}
+}
+function evNeeds(fr,id,key){
+  try{
+    var d=fr.contentDocument;if(!d||!d.body)return false;
+    var b=evBtn(d);if(!b)return true;
+    var inEasy=/full app/i.test(b.textContent||'');
+    if(id==='easy')return !inEasy;
+    if(inEasy)return true;
+    if(fr.__pvTab!==key)return true;
+    var tab=d.querySelector('[data-s="'+id+'"]');if(!tab)return true;
+    if(evSel(tab)===false)return true;
+    if(evSel(tab)===null){var tabs=d.querySelectorAll('[data-s]');
+      for(var i=0;i<tabs.length;i++){if(tabs[i]!==tab&&evSel(tabs[i])===true)return true}}
+    return false;
+  }catch(e){return false}
+}
+function evReconcile(frames,id,key){
+  frames.forEach(function(fr){if(evNeeds(fr,id,key))evDrive(fr,id,key)});
+  evRestore();
+}
+/* ev-preview-driver:end */
+
 /* preview clips: a card shows its still and plays its clip only while hovered with a mouse or focused from the keyboard; on touch, the first tap plays it and the second opens it; one clip at a time; reduced motion keeps the still */
 (function(){
   var cards=[].slice.call(document.querySelectorAll('a.card')).filter(function(c){ return c.querySelector('.thumb video[data-src], .thumb .livewrap'); });
   var still=matchMedia('(prefers-reduced-motion: reduce)');
   var active=null, downType='', wasActive=false;
   function vid(c){ return c.querySelector('.thumb video'); }
-  var liveTimer=null, liveK=0, LIVE=['charge','when','curves','compare','learn','easy'];
+  var liveTimer=null, liveWatch=null, liveRetries=[], liveK=0, liveGen=0, liveId=null, liveKey=null,
+      LIVE=['charge','curves','when','compare','learn','home','easy'];
+  function liveFrames(c){ return [].slice.call(c.querySelectorAll('iframe[data-live]')); }
   function fitLive(c){ var w=c.querySelector('.livewrap'); if(!w)return; var r=w.getBoundingClientRect();
     var lp=w.querySelector('.lv-lp'),ph=w.querySelector('.lv-ph');
-    if(lp)lp.style.transform='scale('+(r.width*0.74/1280)+')';
-    if(ph)ph.style.transform='scale('+(r.height*1.18/844)+')'; }
-  function driveLive(c){ var id=LIVE[liveK%LIVE.length]; liveK++;
-    c.querySelectorAll('iframe[data-live]').forEach(function(fr){ try{ var d=fr.contentDocument; if(!d)return; try{if(!fr.contentWindow.__pvGuard){fr.contentWindow.__pvGuard=1;var ls=fr.contentWindow.localStorage,orig=ls.setItem.bind(ls);ls.setItem=function(k,v){if(/easy|mode|tab|screen/i.test(k))return;orig(k,v)}}}catch(e){}
-      var easy=[].slice.call(d.querySelectorAll('button')).filter(function(b){return /^\s*(Easy|Full app)\s*$/.test(b.textContent)})[0];
-      if(id==='easy'){ if(easy&&/Easy/.test(easy.textContent))easy.click(); return; }
-      if(easy&&/Full app/.test(easy.textContent))easy.click();
-      var t=d.querySelector('[data-s="'+id+'"]'); if(t)t.click(); }catch(e){} }); }
-  function stop(c){ var v=vid(c); if(v){v.classList.remove('on'); if(v.src){ v.pause(); try{ v.currentTime=0; }catch(e){} }} var w=c.querySelector('.livewrap'); if(w)w.classList.remove('on'); if(liveTimer){clearInterval(liveTimer);liveTimer=null} if(active===c) active=null; }
+    if(lp)lp.style.transform='scale('+(r.width*0.76/1280)+')';
+    if(ph)ph.style.transform='scale('+(r.height*0.90/844)+')'; }
+  /* one authoritative step for both frames, reconciled until they agree (see ev-preview-driver above) */
+  function driveLive(c){ var id=LIVE[liveK%LIVE.length]; liveK++; liveGen++;
+    var g=liveGen, key='apps'+g+':'+id; liveId=id; liveKey=key;
+    evReconcile(liveFrames(c),id,key);
+    [180,500,1100].forEach(function(ms){ liveRetries.push(setTimeout(function(){
+      if(active===c&&g===liveGen)evReconcile(liveFrames(c),id,key); },ms)); }); }
+  function stop(c){ var v=vid(c); if(v){v.classList.remove('on'); if(v.src){ v.pause(); try{ v.currentTime=0; }catch(e){} }} var w=c.querySelector('.livewrap'); if(w)w.classList.remove('on'); if(liveTimer){clearInterval(liveTimer);liveTimer=null} if(liveWatch){clearInterval(liveWatch);liveWatch=null} liveRetries.forEach(clearTimeout); liveRetries=[]; evRestore(); if(active===c) active=null; }
   function start(c){
     if(still.matches) return;
     if(active&&active!==c) stop(active);
     var v=vid(c); active=c;
     var w=c.querySelector('.livewrap');
-    if(w){ fitLive(c); w.classList.add('on'); driveLive(c); if(liveTimer)clearInterval(liveTimer); liveTimer=setInterval(function(){driveLive(c)},2600); return; }
+    if(w){ evSnapshot(); liveK=0; fitLive(c); w.classList.add('on'); driveLive(c);
+      if(liveTimer)clearInterval(liveTimer); liveTimer=setInterval(function(){driveLive(c)},2600);
+      if(liveWatch)clearInterval(liveWatch);
+      liveWatch=setInterval(function(){ if(active===c&&liveId)evReconcile(liveFrames(c),liveId,liveKey); },900);
+      return; }
     if(!v.src){ v.src=v.getAttribute('data-src'); v.addEventListener('playing',function(){ if(active===c) v.classList.add('on'); }); }
     else if(!v.paused) { v.classList.add('on'); }
     var p=v.play(); if(p&&p.catch) p.catch(function(){});
@@ -304,6 +380,10 @@ dialog.qrd::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-we
       if((t==='touch'||t==='pen')&&!still.matches&&!wasActive){ e.preventDefault(); start(c); }
     });
   });
+  document.querySelectorAll('iframe[data-live]').forEach(function(fr){
+    fr.addEventListener('load',function(){ if(active&&liveId)evReconcile(liveFrames(active),liveId,liveKey); }); });
+  window.addEventListener('resize',function(){ if(active)fitLive(active); });
+  window.addEventListener('pagehide',evRestore);
   /* a tap outside the playing card stops it */
   document.addEventListener('pointerdown',function(e){ if(active&&!active.contains(e.target)&&e.pointerType!=='mouse') stop(active); },true);
   /* a clip that scrolls off the screen stops */
