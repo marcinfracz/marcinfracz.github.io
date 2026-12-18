@@ -2664,6 +2664,46 @@
     .easy-learn-card .easy-say{min-height:0;font-size:22px}
   }
 
+
+  /* Charger rows: one small wireframe mark per brand, same ink line
+     as the vehicle emblems. The tick keeps its own column, so the
+     selected charger still reads at a glance. */
+  #chargerList .opt{gap:11px;padding:11px 8px}
+  #chargerList .ch-text{flex:1;min-width:0}
+  .ch-logo{position:relative;flex:none;width:42px;height:32px;display:grid;place-items:center;color:var(--ink)}
+  .chmark{width:42px;height:32px;color:var(--ink)}
+  /* The check rides on the mark instead of holding an empty column
+     open on every row, so long charger names keep their line. */
+  .ch-tick{position:absolute;right:-3px;bottom:-5px;width:17px;height:17px;
+    border-radius:50%;background:var(--green);color:#fff;font-style:normal;
+    font-size:10.5px;font-weight:850;line-height:17px;text-align:center;
+    box-shadow:0 0 0 2px var(--sheet,var(--bg))}
+  html[data-theme="dark"] .ch-tick{color:#06130d}
+  @media (max-width:380px){
+    #chargerList .opt{gap:8px;padding:11px 6px}
+    .ch-logo,.chmark{width:38px;height:27px}
+    #chargerList .opt .t{font-size:14.5px}
+  }
+
+  /* About: who made it, and where the rest of the work lives. */
+  .about-card{display:flex;gap:14px;align-items:flex-start;background:var(--panel);
+    border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+  .about-card img{width:44px;height:44px;border-radius:11px;flex:none}
+  .about-card .about-text{flex:1;min-width:0}
+  .about-card .t{font-weight:850;font-size:15.5px;letter-spacing:-.01em;line-height:1.3}
+  .about-card .d{color:var(--muted);font-size:13px;font-weight:600;line-height:1.55;margin-top:3px}
+  .about-card .src{color:var(--faint);font-size:12px;font-weight:600;line-height:1.55;margin-top:7px}
+  .about-link{display:inline-flex;align-items:center;gap:6px;margin-top:11px;
+    min-height:40px;padding:7px 15px;border:1.5px solid var(--green);border-radius:999px;
+    color:var(--green);font-size:13.5px;font-weight:850;text-decoration:none}
+  .about-link:active{background:var(--soft,var(--panel2))}
+  .about-card.easy{border-width:1.5px;border-radius:18px;padding:18px 19px;margin-top:10px}
+  .about-card.easy img{width:50px;height:50px;border-radius:13px}
+  .about-card.easy .t{font-size:18.5px}
+  .about-card.easy .d{font-size:15px;font-weight:650}
+  .about-card.easy .src{font-size:13.5px}
+  .about-card.easy .about-link{min-height:50px;padding:9px 18px;font-size:15.5px}
+
   .share-row{grid-template-columns:1fr}
 </style>
 </head>
@@ -2706,6 +2746,17 @@
 <symbol id="lg-vinfast" viewBox="70.52 61.52 370.96 388.96"><path d="M431.903 69.5616C425.415 66.3652 415.819 77.8025 412.575 79.0012C402.883 81.0836 393.921 86.1026 386.713 93.4853C374.193 106.97 295.692 235.978 276.866 259.952C266.814 272.788 258.589 284.225 256.03 284.225C253.472 284.225 245.247 272.788 235.194 259.952C216.369 235.928 137.777 106.97 125.302 93.4853C118.094 86.1026 109.132 81.0836 99.44 79.0012C96.1958 77.8025 86.6459 66.3652 80.1118 69.5616C75.1311 72.0589 80.5231 83.5962 80.5231 83.5962C82.762 90.7882 110.087 161.061 137.411 226.189C162.085 284.924 185.297 335.568 194.39 355.347C230.945 434.659 251.05 442.9 255.939 443C260.828 443 281.162 434.709 317.488 355.347C326.626 335.369 349.838 284.924 374.513 226.189C401.929 161.261 429.344 90.7882 431.309 83.5962C431.446 83.5962 436.884 72.0589 431.903 69.5616ZM422.765 85.9436C410.747 100.877 325.758 293.765 306.567 329.425C287.376 365.086 262.884 409.337 256.076 409.337C249.313 408.988 225.05 365.236 205.814 329.425C186.577 293.615 101.496 100.877 89.4789 85.9436C86.3261 81.898 78.5583 74.0067 81.3455 72.3086C85.4122 69.8613 95.0535 81.6483 100.719 83.2465C108.651 84.5784 115.95 88.761 121.464 95.1334C131.745 105.822 150.616 139.485 183.972 193.875C204.808 227.937 222.172 254.158 231.904 267.544C244.013 284.325 252.375 292.516 256.03 292.516C259.686 292.516 268.002 284.475 280.111 267.544C289.843 254.208 307.207 227.987 328.043 193.875C361.399 139.485 380.224 105.822 390.597 95.1334C396.104 88.7517 403.406 84.5673 411.341 83.2465C417.099 81.6483 426.648 69.8613 430.669 72.3086C433.594 74.0067 425.826 81.898 422.582 85.9436H422.765Z" fill="none" stroke="currentColor" stroke-width="12.65" stroke-linejoin="round"/><path d="M403.482 96.4293C398.913 104.62 381.092 142.878 358.337 188.028C333.069 238.523 302.866 295.61 296.834 306.747C285.548 327.574 263.067 363.085 256.03 363.335C249.039 363.035 226.558 327.574 215.272 306.697C209.286 295.61 179.266 238.523 153.815 188.028C130.968 143.078 112.965 104.62 108.67 96.4293C104.375 88.2384 105.7 85.4414 114.61 96.4293C127.907 113.261 159.801 173.894 159.801 173.894C159.801 173.894 214.815 274.183 223.405 287.469C231.996 300.754 249.588 325.577 255.939 325.826C262.382 325.577 280.385 300.055 288.518 287.469C296.652 274.882 352.214 173.894 352.214 173.894C352.214 173.894 384.2 113.411 397.496 96.729C406.406 85.4414 407.823 87.5391 403.482 96.4293Z" fill="none" stroke="currentColor" stroke-width="12.65" stroke-linejoin="round"/></symbol>
 <symbol id="lg-volkswagen" viewBox="-0.36 -0.36 24.72 24.72"><path d="M12 0C5.36 0 0 5.36 0 12S5.36 24 12 24 24 18.64 24 12 18.64 0 12 0M12 1.41C13.2 1.41 14.36 1.63 15.43 2L12.13 9.13C12.09 9.17 12.09 9.26 12 9.26S11.91 9.17 11.87 9.13L8.57 2C9.64 1.63 10.8 1.42 12 1.42M6.9 2.74L10.72 10.97C10.8 11.14 10.89 11.19 11 11.19H13C13.12 11.19 13.2 11.14 13.29 10.97L17.06 2.74C18.64 3.64 20 4.93 20.96 6.47L15.6 16.84C15.56 16.93 15.5 16.97 15.47 16.97C15.39 16.97 15.39 16.89 15.34 16.84L13.29 12.3C13.2 12.13 13.12 12.09 13 12.09H11C10.89 12.09 10.8 12.13 10.71 12.3L8.66 16.84C8.61 16.89 8.62 16.97 8.53 16.97C8.44 16.97 8.44 16.89 8.4 16.84L3 6.47C3.94 4.93 5.32 3.64 6.9 2.74M2.06 8.53L8.23 20.53C8.31 20.7 8.4 20.83 8.62 20.83C8.83 20.83 8.91 20.7 9 20.53L11.87 14.14C11.91 14.06 11.96 14 12 14C12.09 14 12.09 14.1 12.13 14.14L15.04 20.53C15.13 20.7 15.21 20.83 15.43 20.83C15.64 20.83 15.73 20.7 15.81 20.53L22 8.53C22.37 9.6 22.59 10.76 22.59 12C22.54 17.79 17.79 22.59 12 22.59C6.21 22.59 1.46 17.79 1.46 12C1.46 10.8 1.67 9.65 2.06 8.53Z" fill="none" stroke="currentColor" stroke-width=".72" stroke-linejoin="round"/></symbol>
 <symbol id="lg-volvo" viewBox="-0.36 -0.36 24.72 24.72"><path d="M10.873 12.584h.49l-.001-1.452h-.489v-.322h1.94v.322h-.483v1.451h.449c.415 0 .687-.274.687-.646h.32v.972h-2.913v-.325zm4.313.327h1.134l.962-1.779h.482v-.322h-1.45v.322h.419l-.701 1.295-.71-1.295h.51l-.002-.322h-2.104v.322h.482l.978 1.779zM5.073 10.81H2.968v.322h.481l.98 1.779h1.133l.962-1.779h.482v-.322h-1.45v.322h.418l-.7 1.295-.71-1.295h.509v-.322zm3.707-.044c.975 0 1.498.486 1.498 1.096 0 .618-.494 1.111-1.493 1.111-.999 0-1.497-.493-1.497-1.111 0-.61.517-1.096 1.492-1.096zm.017.33c-.333-.005-.527.348-.534.753-.006.39.15.784.506.79.366.007.524-.39.53-.772.008-.405-.168-.764-.502-.77zm10.738-.33c.974 0 1.497.486 1.497 1.096 0 .618-.493 1.111-1.492 1.111-1 0-1.498-.493-1.498-1.111 0-.61.518-1.096 1.493-1.096zm-.517 1.083c-.007.39.15.784.506.79.366.007.524-.39.53-.772.008-.405-.168-.764-.502-.77-.333-.006-.527.347-.534.752zm2.857-6.667L20.656 6.4A10.26 10.26 0 0 1 22.308 12c0 5.693-4.615 10.308-10.308 10.308S1.692 17.693 1.692 12 6.307 1.692 12 1.692c2.07 0 3.996.61 5.611 1.66l1.219-1.219A11.944 11.944 0 0 0 12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12c0-2.533-.785-4.882-2.125-6.818zM18.036.472v.337c.728.394 1.413.859 2.047 1.382l-1.71 1.71a10.29 10.29 0 0 1 1.735 1.732l1.708-1.708c.524.636.989 1.322 1.384 2.038h.328V.473h-5.492z" fill="none" stroke="currentColor" stroke-width=".72" stroke-linejoin="round"/></symbol>
+<symbol id="ch-gm" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="10" y="2.5" width="28" height="27" rx="6"/><path d="M20.5 12.2c-.7-1.2-1.9-1.8-3.2-1.8-2.3 0-3.8 1.7-3.8 4.1s1.5 4.1 3.8 4.1c1.3 0 2.5-.6 3.2-1.8"/><path d="M20.5 10.4v10.2c0 2-1.2 3.1-3 3.1h-2.6"/><path d="M23.5 18.6V10.4M23.5 13c.6-1.6 1.6-2.4 2.9-2.4 1.5 0 2.4 1 2.4 2.9v5.1M28.8 13c.6-1.6 1.6-2.4 2.9-2.4 1.5 0 2.4 1 2.4 2.9v5.1M23.5 23.7h10.6"/></g></symbol>
+<symbol id="ch-chargepoint" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="26" height="26" rx="7.5"/><path d="M14 16h6.5M33 11.8c-1.2-1.9-3.2-2.9-5.5-2.9-4.2 0-7 3-7 7.1s2.8 7.1 7 7.1c2.3 0 4.3-1 5.5-2.9"/></g></symbol>
+<symbol id="ch-emporia" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M29 7.5c.4-3.2 2.8-5.2 6.5-5.5-.2 3.4-2.4 5.6-6.5 5.5z"/><path d="M15.5 17.5H30M30 17.5c.2-5-2.6-8-7-8-4.6 0-7.5 3.4-7.5 8.3 0 5.2 3 8.2 7.7 8.2 3.2 0 5.8-1.5 7-4"/></g></symbol>
+<symbol id="ch-wallbox" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M15 13V9.5C15 5 19 2.5 24 2.5S33 5 33 9.5V13H15z"/><path d="M19.5 13v5M28.5 13v5"/><path d="M15 20.5c3 2.5 6.5 2.5 9 0 2.5 2.5 6 2.5 9 0 0 5-4 9-9 9s-9-4-9-9z"/></g></symbol>
+<symbol id="ch-juicebox" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="13" y="4" width="22" height="24" rx="4"/><path d="M22.5 9.5H31M27 9.5v9c0 3.2-1.8 4.8-4.6 4.8-2.4 0-4.2-1.3-4.8-3.5"/></g></symbol>
+<symbol id="ch-grizzle" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M15.5 4.5c-2 4-3.8 8-5 12.5 3-2.8 4.8-7 5-12.5z"/><path d="M23 3c-2.5 6-4.8 12-6.5 19 3.8-4 6-10.5 6.5-19z"/><path d="M30.5 4c-2.5 6-4.8 12-6.5 19 3.8-4 6-10.5 6.5-19z"/><path d="M38 6.5c-2 4.5-3.8 9-5 14 3-3.2 4.8-8 5-14z"/></g></symbol>
+<symbol id="ch-autel" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M13 27 19.5 7c.6-1.8 1.8-2.6 3.7-2.6h4.6c1.9 0 3.1.8 3.7 2.6L35 27"/><path d="M16.5 19.5h11"/></g></symbol>
+<symbol id="ch-outlet" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="15" y="3" width="18" height="26" rx="5"/><path d="M20.5 10v5M27.5 10v5M22.2 19.5v1.2a1.8 1.8 0 0 0 3.6 0v-1.2"/></g></symbol>
+<symbol id="ch-nema" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><circle cx="24" cy="16" r="13"/><path d="M22 8v1a2 2 0 0 0 4 0V8M17.5 12.5v6M30.5 12.5v6M24 20.5v5"/></g></symbol>
+<symbol id="ch-wall" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><rect x="11" y="3" width="15" height="21" rx="3.5"/><path d="M19.5 7.5 15.5 14h3l-1.3 5.5 4.8-6.8h-3.2z"/><rect x="27" y="6" width="6.5" height="12" rx="3"/><path d="M18.5 24v2c0 3 2.5 4.5 5.5 4.5s6.2-1.5 6.2-4.5v-8"/></g></symbol>
+<symbol id="ch-custom" viewBox="6 0 36 32"><g fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round"><path d="M11 10h15M32 10h5M11 22h5M22 22h15"/><circle cx="29" cy="10" r="3"/><circle cx="19" cy="22" r="3"/></g></symbol>
 </defs></svg>
 <section id="widget" aria-label="Charging right now">
   <div class="w-tag" id="wTag">Optiq</div>
@@ -2987,7 +3038,7 @@
         <li><b>Cold:</b> range from Recurrent's study of 59,000+ U.S. EVs — about 78% of best range at 32°F, 69% at 20°F. Charge time carries a modeled cold-battery derate for a pack that isn't preconditioned: at 32°F about 3% longer on Level 2, 14% on Level 1 (battery heating eats a real share of 1.4 kW) and 33% on DC, deepening above 80% and below freezing. Idaho National Laboratory fleet sessions held about a third less charge after 30 DC minutes at 32°F; a garage, a drive or nav preconditioning beat the model. Session kWh is EPA wall energy, so charging losses are already in the time — an Optiq's 20–30% is 10.3 kWh from the wall for 8.5 kWh into the pack, about 54 minutes warm at 11.5 kW, 55 at 31°F.</li>
         <li><b>Utility plans:</b> a December 2026 snapshot of published residential EV and time-of-use tariffs — DTE (all-in with fuel, surcharges and 4% tax), Consumers Energy Smart Hours (surcharges and fuel in, before tax), PG&amp;E EV2-A (Schedule EV2 total bundled, Jun 1, 2026), SCE TOU-D-PRIME (SCE's rounded published totals, Oct 1, 2026), SDG&amp;E EV-TOU-5 (total rates, Aug 1, 2026), ComEd Time of Day (supply + delivery, before monthly adjustments and tax), Xcel Colorado RE-TOU (riders in, before city fees and tax), Xcel Minnesota Time of Use (energy charge only, before fuel and riders), APS TOU-E (tariff energy, before adjustors), SRP E-28 (published totals, Nov 2026 cycle), Duke Energy Carolinas and Progress EV overnight pilots in North Carolina (base energy, before fuel and riders), Georgia Power Overnight Advantage TOU-OA-15 (energy + fuel + riders, before franchise fee and tax), FPL EVolution Home RS-2EV (charger kWh only; the $27–36 monthly program charge is not in a session), and Dominion Virginia Off-Peak Plan 1G (Dominion's posted all-in prices, before tax). Each plan in Settings says exactly what its cents include. Fixed monthly charges are left out everywhere, weekday holidays are priced as weekdays, and rates change — your bill is the final word. Con Edison and Austin Energy are not listed: Con Ed publishes delivery only with market supply on top, and Austin's time-of-use rate is a 100-meter pilot. Use Custom plan for those, or anywhere else.</li>
         <li><b>Snapshot:</b> gas and 31°F weather checked Dec 16, 2026; utility rates as published then. The clock is live, in the selected utility's time zone. DTE Time of Day 3–7 p.m. is the default — change it in settings.</li>
-        <li><b>Brand marks:</b> monochrome line versions of the real emblems — Simple Icons, Cardog Icons and Wikimedia Commons artwork, with the Fisker badge redrawn in line form from the Wikimedia original. Lucid is its wide wordmark and Dodge its twin stripes, the marks those brands put on the cars. Trademarks belong to their owners; nothing here is endorsed by them.</li>
+        <li><b>Brand marks:</b> monochrome line versions of the real emblems — Simple Icons, Cardog Icons and Wikimedia Commons artwork, with the Fisker badge redrawn in line form from the Wikimedia original. Lucid is its wide wordmark and Dodge its twin stripes, the marks those brands put on the cars. Charger rows carry the same line treatment: GM, Tesla, Rivian and Ford reuse or redraw the real emblem, ChargePoint is its dash-and-c, Emporia its e and leaf, Wallbox its plug, Grizzl-E its claw marks and Autel its A. JuiceBox has only a wordmark, so it gets a plain monogram rather than an invented logo. Trademarks belong to their owners; nothing here is endorsed by them.</li>
         <li><b>Home chargers:</b> max amps are the manufacturers' figures, checked Dec 16, 2026 — Tesla, Rivian and Ford Connected 48 A, Ford Charge Station Pro and GM PowerShift 80 A, ChargePoint and Autel 50 A, Grizzl-E 40 A. Installed amps is yours to set, because the same charger derates on a smaller breaker; the breaker shown is amps × 1.25 rounded up to a standard size, and a plug-in NEMA 14-50 caps at 40 A. Qmerit is an installer network, not a charger brand, so it isn't in the list — pick the charger they installed.</li>
         <li><b>Not connected to the car yet.</b> Set the battery slider yourself; live state of charge is next.</li>
       </ul>
@@ -3225,6 +3276,16 @@
     <button class="installbtn" id="installBtn">Install EV Charging</button>
     <p class="note" id="installNote">Its own icon in your app list, full screen, no browser bars.</p>
   </div>
+  <p class="label" style="margin-top:30px">About</p>
+  <div class="about-card">
+    <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADXklEQVR4nO3cwW3bQBRF0XGQClxlesjaPaTKbGzvs5Dh2LJMkXykqJl/TgUD6OJpRBB6eHl9brDWj6MPQN8ERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAS0wOPTr8enX0ef4r4IaK5TOn9//zn6IPdFQEQENItvru8I6Dr1TBDQFeqZJiAiAppifq4S0LfUM4eALlPPTAJawFPErwR0gfmZT0Dn1LOIgD5Rz1ICIiKg/8zPCgJ6o551BNSaegICIiIg8xOpHpB6QtUDIlQ6IPOTqxuQejZRNCD1bKVoQGylYkDmZ0PlAlLPtmoFpJ7N1QqIzRUKKJwfL0RfVCUgX147KRGQevZTIiD2M35A5mdXgweknr2NHJB6bmDkgLiBYQMyP7cxZkDquZmfRx+gG3tH2emT7gEXqMf56bSeNl5A6rmxoQLqsZ7eDRVQj7qenzZSQD3OT+/1tGECUs9RRghIPQcaISAO1H1A5udYfQeknsN1HJB67kHHAXVnvHpavwH1OD9D6jKgHusZcn5ajwGp5670F1B3Bq6ndRdQd/Mzdj2tuzcSb/B5dNfosTpboL4MPz9NQGc2nJ8K9TQB7aRIPU1Ae6hTTxMQIQFtrNT8NAF9lN+gq9XTBLShgvU0AW2lZj1NQIQEtIGy89MElKtcTxPQu3U/wYrX0wRESEDrmZ8moNXUcyKgNdTzTkCtLbxBq+cjARER0DLm54yAFlDPVwKaSz0XCWjWDVo93xEQEQFdZ34mCOgK9UwT0BT1XFU9oIkbtHrmqB4QIQFdZn5mEtAF6plPQOfUs4iAPlHPUqUD8mdkudIBnTE/KwjojXrWEVBr6gkISD2RugG5QW+ibkAn5idUNKDT/Kgn9/Dy+nz0GehY0QViKwIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAi/wAHaKY4eSGSMQAAAABJRU5ErkJggg==" alt="">
+    <div class="about-text">
+      <div class="t">Made by Marcin Fracz with Muse</div>
+      <div class="d">What home charging costs, how long it takes and how many miles it adds, for any EV, priced on your utility plan.</div>
+      <div class="src">Data: EPA / FuelEconomy.gov, manufacturer and EVKX figures, published utility tariffs, December 2026. Full notes in Home &rsaquo; Where the data comes from.</div>
+      <a class="about-link" href="https://marcinfracz.ai/" target="_blank" rel="noopener">marcinfracz.ai <span aria-hidden="true">&#8599;</span></a>
+    </div>
+  </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
   <div class="grab"></div>
@@ -3355,6 +3416,17 @@
       <span><span class="t">Full app</span><span class="d">Charts, prices by the hour, and every number. You can come back any time.</span></span>
       <span class="switch" aria-hidden="true"><i></i></span>
     </button>
+
+    <h3 class="easy-q">Who made this?</h3>
+    <div class="about-card easy">
+      <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADXklEQVR4nO3cwW3bQBRF0XGQClxlesjaPaTKbGzvs5Dh2LJMkXykqJl/TgUD6OJpRBB6eHl9brDWj6MPQN8ERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAS0wOPTr8enX0ef4r4IaK5TOn9//zn6IPdFQEQENItvru8I6Dr1TBDQFeqZJiAiAppifq4S0LfUM4eALlPPTAJawFPErwR0gfmZT0Dn1LOIgD5Rz1ICIiKg/8zPCgJ6o551BNSaegICIiIg8xOpHpB6QtUDIlQ6IPOTqxuQejZRNCD1bKVoQGylYkDmZ0PlAlLPtmoFpJ7N1QqIzRUKKJwfL0RfVCUgX147KRGQevZTIiD2M35A5mdXgweknr2NHJB6bmDkgLiBYQMyP7cxZkDquZmfRx+gG3tH2emT7gEXqMf56bSeNl5A6rmxoQLqsZ7eDRVQj7qenzZSQD3OT+/1tGECUs9RRghIPQcaISAO1H1A5udYfQeknsN1HJB67kHHAXVnvHpavwH1OD9D6jKgHusZcn5ajwGp5670F1B3Bq6ndRdQd/Mzdj2tuzcSb/B5dNfosTpboL4MPz9NQGc2nJ8K9TQB7aRIPU1Ae6hTTxMQIQFtrNT8NAF9lN+gq9XTBLShgvU0AW2lZj1NQIQEtIGy89MElKtcTxPQu3U/wYrX0wRESEDrmZ8moNXUcyKgNdTzTkCtLbxBq+cjARER0DLm54yAFlDPVwKaSz0XCWjWDVo93xEQEQFdZ34mCOgK9UwT0BT1XFU9oIkbtHrmqB4QIQFdZn5mEtAF6plPQOfUs4iAPlHPUqUD8mdkudIBnTE/KwjojXrWEVBr6gkISD2RugG5QW+ibkAn5idUNKDT/Kgn9/Dy+nz0GehY0QViKwIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAi/wAHaKY4eSGSMQAAAABJRU5ErkJggg==" alt="">
+      <div class="about-text">
+        <div class="t">Made by Marcin Fracz with Muse</div>
+        <div class="d">When your car will be ready, what it costs, and how many miles you get.</div>
+        <div class="src">Car and price data from the EPA, car makers and electric companies.</div>
+        <a class="about-link" href="https://marcinfracz.ai/" target="_blank" rel="noopener">marcinfracz.ai <span aria-hidden="true">&#8599;</span></a>
+      </div>
+    </div>
   </section>
 
   <nav id="easyNav" aria-label="Easy">
@@ -3797,6 +3869,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        desc:"Something else, or an odd circuit. Slide to the amps it was installed at; the breaker it needs is shown below."}
     ]]
   ];
+  /* One wireframe mark per charger row, in the language of the
+     vehicle emblems. Tesla, Rivian and Ford reuse the car badges;
+     GM, ChargePoint, Emporia, Wallbox, Grizzl-E and Autel are their
+     real marks redrawn in one ink line (checked against the brands'
+     own logos). JuiceBox has only a wordmark, so a plain J in a box
+     stands in. Generic circuits get the hardware itself. */
+  var CHARGER_MARK={"gm-powershift":"ch-gm","tesla-wall":"lg-tesla",
+    "tesla-universal":"lg-tesla","rivian-wall":"lg-rivian","ford-pro":"lg-ford",
+    "ford-connected":"lg-ford","chargepoint-flex":"ch-chargepoint",
+    "emporia":"ch-emporia","wallbox-pulsar":"ch-wallbox","juicebox-48":"ch-juicebox",
+    "grizzl-e":"ch-grizzle","autel":"ch-autel","level1":"ch-outlet",
+    "nema-14-50":"ch-nema","hardwired-32":"ch-wall","hardwired-40":"ch-wall",
+    "hardwired-48":"ch-wall","hardwired-80":"ch-wall","custom":"ch-custom"};
+  function chargerMark(id,sel){
+    var m=CHARGER_MARK[id]; if(!m)return "";
+    return '<span class="ch-logo" aria-hidden="true"><svg class="chmark"><use href="#'+m+'"></use></svg>'+
+      (sel?'<i class="ch-tick">✓</i>':"")+'</span>';
+  }
   var CHARGERS={};
   CHARGER_GROUPS.forEach(function(g){g[1].forEach(function(c){
     c.volts=c.volts||240; CHARGERS[c.id]=c;});});
@@ -3883,9 +3973,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var d=ch.custom ? "12–80 A · 240 V · set it yourself"
           : ch.id==="level1" ? "120 V outlet · 12 A · 15 A breaker"
           : ch.max+" A max · "+breakerFor(ch.max)+" A breaker"+(ch.tag?" · "+ch.tag:"");
-        return '<button class="opt'+(ch.id===sel?" on":"")+'" data-ch="'+ch.id+'">'+
-          '<span class="tick">'+(ch.id===sel?"✓":"")+'</span>'+
-          '<span><span class="t">'+esc(ch.name)+'</span><br><span class="d">'+esc(d)+'</span></span>'+
+        return '<button class="opt'+(ch.id===sel?" on":"")+'" data-ch="'+ch.id+'" aria-pressed="'+(ch.id===sel)+'">'+
+          chargerMark(ch.id,ch.id===sel)+
+          '<span class="ch-text"><span class="t">'+esc(ch.name)+'</span><br><span class="d">'+esc(d)+'</span></span>'+
           '<span class="r">'+(ch.custom?"—":fmtKW(chargerKW(ch,ch.max)))+
           '<small>'+(ch.custom?"custom":"kW max")+'</small></span></button>';
       }).join("");
