@@ -138,12 +138,45 @@ function closeEntry(instant){
   setTimeout(done, reduce ? 0 : 600);
 }
 $("#openBack").onclick = () => closeEntry();
-$("#deskBack").onclick = () => closeEntry();
-$("#deskGuide").onclick = () => { window.mfGuide && window.mfGuide.open(); };
+$("#deskBack").onclick = () => { hideAbout(); closeEntry(); };
+$("#deskGuide").onclick = () => { hideAbout(); window.mfGuide && window.mfGuide.open(); };
 /* the guide clicks the screen for the visitor, then walks them back out (laptop only) */
 window.mfOffice = { open(cb){ if (isOpen || !isTap()){ cb && cb(); return; } afterOpen = cb || null; openEntry(); }, close(cb){ if (!isOpen){ cb && cb(); return; } afterClose = cb || null; closeEntry(); } };
+/* round 12: About opens inside the same screen on the laptop; on phone and tablet it slides up over the room.
+   about.html knows it is inside this page, hides its own top bar and sends its links here. */
+const ABOUT = /^(localhost|127\.0\.0\.1|(www\.)?marcinfracz\.ai)$/.test(location.hostname) ? "/about.html" : "https://marcinfracz.ai/about.html";
+const aboutSheet = $("#aboutSheet"), useSheet = () => isTex() || !isTap();
+const aboutFrame = () => { const f = document.createElement("iframe"); f.title = "About Marcin"; f.src = ABOUT; return f; };
+function showAbout(){
+  if (useSheet()){
+    if (!aboutSheet.querySelector("iframe")) aboutSheet.appendChild(aboutFrame());
+    aboutSheet.classList.add("on"); document.body.classList.add("abOn"); if (kbd) setTimeout(() => { try { aboutSheet.querySelector(".aboutHome").focus({preventScroll:true}); } catch(_){} }, 450);
+    return;
+  }
+  if (!isOpen){ window.mfOffice.open(showAbout); return; }
+  const dm = ui.querySelector(".deskmain"); if (!dm) return;
+  let v = dm.querySelector(".aboutView");
+  if (!v){ v = document.createElement("div"); v.className = "aboutView"; v.innerHTML = '<button class="aboutHome" type="button" aria-label="Back to Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Home</button>'; v.appendChild(aboutFrame()); v.querySelector(".aboutHome").onclick = hideAbout; dm.prepend(v); }
+  ui.classList.add("ab"); ui.querySelectorAll('.top nav a[href$="/about.html"]').forEach(a => a.classList.add("on"));
+}
+function hideAbout(){
+  aboutSheet.classList.remove("on"); document.body.classList.remove("abOn"); ui.classList.remove("ab"); ui.querySelectorAll(".top nav a.on").forEach(a => a.classList.remove("on"));
+}
+aboutSheet.querySelector(".aboutHome").onclick = hideAbout;
+document.addEventListener("click", e => {
+  if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const a = e.target.closest && e.target.closest('a[href$="/about.html"]'); if (!a) return;
+  e.preventDefault(); if (typeof menuOpen === "function") menuOpen(false); showAbout();
+});
+addEventListener("keydown", e => { if (e.key === "Escape" && aboutSheet.classList.contains("on")) hideAbout(); });
+/* links clicked inside About: other pages open in a new tab as they do from Home, Contact opens the note here */
+addEventListener("message", e => {
+  if (e.origin !== location.origin || !e.data || !e.data.mfStart) return;
+  const m = e.data.mfStart;
+  if (m.act === "contact") openSheet(); else if (m.act === "desktop") hideAbout(); else if (m.href) window.open(m.href, "_blank", "noopener");
+});
 /* on the laptop the first click on the screen sits you down at it */
-ui.addEventListener("click", e => { if (!isOpen && !isTex() && isTap()){ e.preventDefault(); e.stopPropagation(); openEntry(); } }, true);
+ui.addEventListener("click", e => { if (!isOpen && !isTex() && isTap()){ e.preventDefault(); e.stopPropagation(); afterOpen = (e.target.closest && e.target.closest('a[href$="/about.html"]')) ? showAbout : null; openEntry(); } }, true);
 addEventListener("keydown", e => { if (e.key === "Escape" && isOpen && !sheet.classList.contains("open")) closeEntry(); });
 document.querySelectorAll("#cmp button").forEach(b => b.onclick = () => {
   if (entry === b.dataset.e) return;
@@ -179,7 +212,7 @@ function applyTheme(){
   const dark = state.t === "night"; tickClock();
   document.documentElement.style.background = dark ? "#0b0e14" : "#e6ebf1";
   { const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = dark ? "#0b0e14" : "#e6ebf1"; }
-  for (const el of [screenEl, below, sheet, $("#dockWrap"), openEl, $("#menu")]){ el.classList.toggle("L", !dark); el.classList.toggle("D", dark); }
+  for (const el of [screenEl, below, sheet, $("#dockWrap"), openEl, $("#menu"), $("#aboutSheet")]){ el.classList.toggle("L", !dark); el.classList.toggle("D", dark); }
   document.querySelectorAll("#ctl [data-t]").forEach(b => b.setAttribute("aria-pressed", b.dataset.t === state.t));
   $("#lightBtn").setAttribute("aria-pressed", state.lights);
   $("#roomName").textContent = ROOMS[state.room].name;

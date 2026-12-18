@@ -338,6 +338,21 @@ body:not(.desk) #hint,body:not(.desk) #roomName{display:none}
 #ctl #menuBtn[aria-expanded=true]{background:rgba(255,255,255,.2);color:#fff}
 @media (max-width:699px){#menu{left:10px;right:10px;width:auto;top:calc(max(10px,env(safe-area-inset-top)) + 54px)}}
 @media (prefers-reduced-motion:reduce){#menu{animation:none}.card{animation:none}#fade,#screen,#ctl,#cue,#open,#open .openIn{transition:none}#cue svg,.heroScr .live i{animation:none}}
+/* round 12: About opens inside the same screen; on phone and tablet it slides up over the room */
+.aboutView{position:absolute;inset:0;z-index:1;display:none;background:var(--bg)}
+#ui.ab .aboutView{display:block}
+#ui.ab .deskmain>*:not(.dock):not(.aboutView){visibility:hidden}
+.deskmain .dock{z-index:3}
+.aboutView iframe,#aboutSheet iframe{display:block;width:100%;height:100%;border:0;background:var(--bg)}
+.aboutHome{all:unset;box-sizing:border-box;cursor:pointer;position:absolute;z-index:2;top:12px;left:16px;display:inline-flex;align-items:center;gap:5px;height:34px;padding:0 14px 0 10px;border-radius:999px;background:rgba(18,22,30,.82);color:#fff;font:600 13px/1 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 18px -6px rgba(0,0,0,.45);-webkit-tap-highlight-color:transparent}
+.aboutHome:focus-visible{outline:2px solid #60a5fa;outline-offset:2px}
+.aboutHome svg{width:15px;height:15px}
+.top nav a.on{color:var(--ink);box-shadow:inset 0 -2px 0 var(--acc)}
+#aboutSheet{position:fixed;inset:0;z-index:4;background:var(--bg);transform:translateY(100%);visibility:hidden;transition:transform .42s cubic-bezier(.2,.8,.2,1),visibility 0s .42s}
+#aboutSheet.on{transform:none;visibility:visible;transition:transform .42s cubic-bezier(.2,.8,.2,1)}
+#aboutSheet .aboutHome{position:fixed;top:calc(10px + env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left))}
+@media (prefers-reduced-motion:reduce){#aboutSheet,#aboutSheet.on{transition:none}}
+body.abOn #ctl,body.abOn #cue,body.abOn #cmp,body.abOn #roomName,body.abOn #hint,body.abOn #menu,body.abOn #menuShade{opacity:0!important;pointer-events:none!important}
 </style>
 </head>
 <body>
@@ -362,6 +377,7 @@ body:not(.desk) #hint,body:not(.desk) #roomName{display:none}
 </div></div>
 <button id="deskBack" type="button" aria-label="Back to the desk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Back to the desk</button>
 <button id="deskGuide" type="button" aria-label="How this page works"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4 1c0 1.9-2.7 2.5-2.7 4.1"/><path d="M12 17.4h.01" stroke-width="2.6"/></svg>Guide</button>
+<div id="aboutSheet" class="L" role="dialog" aria-label="About Marcin"><button class="aboutHome" type="button" aria-label="Back to Home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>Home</button></div>
 <div id="cmp" role="group" aria-label="Compare ways in"><span>Compare</span><button data-e="tap">Tap screen</button><button data-e="scroll">Scroll</button></div>
 
 <template id="tDesk">
@@ -485,7 +501,7 @@ body:not(.desk) #hint,body:not(.desk) #roomName{display:none}
 <div id="fade"></div>
 
 <script src="/assets/office/three.min.js?v=149" defer></script>
-<script src="/assets/office/office.js?v=11" defer></script>
+<script src="/assets/office/office.js?v=12" defer></script>
 <script src="/js/guide.js?v=6" defer></script>
 <!-- Cloudflare Web Analytics --><script>if (!window.__mfMe) { (function () { var s = document.createElement("script"); s.type = "module"; s.src = "https://static.cloudflareinsights.com/beacon.min.js"; s.setAttribute("data-cf-beacon", '{"token": "18aafd4fcbc5429e9148c50c5ca2d470"}'); document.body.appendChild(s); })(); }</script><!-- End Cloudflare Web Analytics -->
 </body>

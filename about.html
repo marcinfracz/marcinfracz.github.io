@@ -134,6 +134,8 @@ html[data-theme="dark"] .sun,html:not([data-theme="dark"]) .moon{display:none}
   .bar.scrolled .brand img{display:block}
   .bar.scrolled .brand{gap:8px}
 }
+html.inOffice .bar{display:none!important}
+html.inOffice main.wrap{padding-top:58px!important;padding-bottom:110px}
 </style>
 <!-- Owner switch: ?me=1 keeps this browser out of analytics, ?me=0 turns it back on -->
 <script>
@@ -309,7 +311,7 @@ html[data-theme="dark"] .sun,html:not([data-theme="dark"]) .moon{display:none}
   </div>
   <script src="js/reel-src.js?v=66"></script>
 <script src="js/reel-player.js?v=62"></script>
-<p class="foot" id="foot">Prefer the whole picture? <a href="index.html" target="_top">Go to Home</a>. The desktop idea came from my friend <a href="https://zainhaseeb.com" target="_blank" rel="noopener" data-ext>Zain</a>. <a href="privacy.html" target="_top">Privacy</a></p>
+<p class="foot" id="foot">Prefer the whole picture? <a href="index.html" target="_top">Go to Home</a>. <a href="privacy.html" target="_top">Privacy</a></p>
 </main>
 <script>
   /* Inside the Desktop's browser window, site links open as new tabs there. */
@@ -318,8 +320,10 @@ html[data-theme="dark"] .sun,html:not([data-theme="dark"]) .moon{display:none}
     try { inDesk = window.parent !== window && window.parent.location.origin === location.origin && /\/(index\.html)?$/.test(window.parent.location.pathname); } catch (e) {}
     if (!inDesk) return;
     document.getElementById("foot").hidden = true;
+    /* inside Home's office screen: Home shows the way back, so this page drops its own top bar */
+    document.documentElement.classList.add("inOffice");
     document.addEventListener("click", function (e) {
-      var a = e.target.closest && e.target.closest("a[data-tab], a[data-act]");
+      var a = e.target.closest && e.target.closest("a[data-tab], a[data-act], a[href$='road.html']");
       if (!a || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
       e.preventDefault();
       var msg = a.getAttribute("data-act") === "contact" ? { act: "contact" } : { href: a.href, title: a.getAttribute("data-tab") || "" };
