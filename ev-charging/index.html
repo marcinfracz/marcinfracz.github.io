@@ -2,6 +2,8 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8" />
+<script>/* light or dark follows the one choice made anywhere on marcinfracz.ai (mf-site-prefs-v7); light until a pick */
+window.mfDark=function(){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");if(typeof p.dark==="boolean")return p.dark}catch(e){}return false};window.mfSaveDark=function(d){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");p.dark=!!d;localStorage.setItem("mf-site-prefs-v7",JSON.stringify(p))}catch(e){}};document.documentElement.setAttribute("data-theme",window.mfDark()?"dark":"light");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e4eae5" />
@@ -8144,10 +8146,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     render();
   }
   document.querySelectorAll("[data-theme-btn]").forEach(function(b){
-    b.addEventListener("click",function(){setTheme(document.documentElement.dataset.theme==="light"?"dark":"light")});
+    b.addEventListener("click",function(){setTheme(document.documentElement.dataset.theme==="light"?"dark":"light");window.mfSaveDark&&window.mfSaveDark(document.documentElement.dataset.theme==="dark")});
   });
   document.querySelectorAll("#themeSeg button").forEach(function(b){
-    b.addEventListener("click",function(){setTheme(b.dataset.th)});
+    b.addEventListener("click",function(){setTheme(b.dataset.th);window.mfSaveDark&&window.mfSaveDark(b.dataset.th==="dark")});
   });
 
   document.querySelectorAll("nav button[data-s]").forEach(function(b){
@@ -9701,7 +9703,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   syncGas();
   renderDetailControls();
   rivalList();
-  setTheme("light");
+  setTheme(window.mfDark&&window.mfDark()?"dark":"light");   /* the one light/dark choice shared across marcinfracz.ai */
+  addEventListener("pageshow",function(e){if(e.persisted&&window.mfDark)setTheme(window.mfDark()?"dark":"light")});
+  addEventListener("storage",function(e){if(e.key==="mf-site-prefs-v7"&&window.mfDark)setTheme(window.mfDark()?"dark":"light")});
   navInit();   /* after the setup hash above, so it becomes the root entry */
   initChargeSliders();   /* the opening 30 / 80, or the setup link's, is now the truth */
   tourPromptInit();
