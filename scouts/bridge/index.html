@@ -2,6 +2,9 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* light or dark follows the one choice made anywhere on marcinfracz.ai (mf-site-prefs-v7); light until a pick */
+window.mfDark=function(){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");if(typeof p.dark==="boolean")return p.dark}catch(e){}return false};window.mfSaveDark=function(d){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");p.dark=!!d;localStorage.setItem("mf-site-prefs-v7",JSON.stringify(p))}catch(e){}};(function(){var d=window.mfDark(),r=document.documentElement;r.setAttribute("data-theme",d?"dark":"light");r.classList.add(d?"td":"tl")})();</script>
+
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Pack 1034 Bridge Lab</title>
 <meta name="robots" content="noindex,nofollow">
@@ -73,7 +76,7 @@
       "display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border:1px solid var(--line);" +
       "border-radius:12px;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;" +
       "box-shadow:0 6px 24px rgba(20,30,40,.18)}" +
-      "@media (prefers-color-scheme:dark){#mf-consent{--bg:#1d252e;--fg:#e3e9ef;--mut:#9aabbb;--line:#33404d;--btn:#9fb6cc;--btnfg:#111820}}" +
+      "html[data-theme=dark] #mf-consent{--bg:#1d252e;--fg:#e3e9ef;--mut:#9aabbb;--line:#33404d;--btn:#9fb6cc;--btnfg:#111820}" +
       "#mf-consent p{margin:0;flex:1 1 220px}" +
       "#mf-consent a{color:var(--mut);text-decoration:underline}" +
       "#mf-consent .b{display:flex;gap:8px}" +
@@ -1517,9 +1520,10 @@ function drawBoardIfOpen(){if(!$('#boardSheet').hidden)drawBoard()}
 
 /* ---------------- theme ---------------- */
 const rootEl=document.documentElement;function applyTh(t){rootEl.classList.toggle('tl',t==='light');rootEl.classList.toggle('td',t==='dark')}
-applyTh(store.get('theme',null));
+applyTh(window.mfDark&&window.mfDark()?'dark':'light');   /* the one light/dark choice shared across marcinfracz.ai */
+addEventListener('pageshow',e=>{if(e.persisted&&window.mfDark){const t=window.mfDark()?'dark':'light';applyTh(t);rootEl.dataset.theme=t}});addEventListener('storage',e=>{if(e.key==='mf-site-prefs-v7'&&window.mfDark){const t=window.mfDark()?'dark':'light';applyTh(t);rootEl.dataset.theme=t}});
 const isDark=()=>{if(rootEl.classList.contains('td'))return true;if(rootEl.classList.contains('tl'))return false;const m=getComputedStyle(document.body).backgroundColor.match(/\d+/g);return m?(+m[0]+ +m[1]+ +m[2])<200:false};
-$('#theme').onclick=()=>{const t=isDark()?'light':'dark';applyTh(t);store.set('theme',t)};
+$('#theme').onclick=()=>{const t=isDark()?'light':'dark';applyTh(t);store.set('theme',t);rootEl.dataset.theme=t;window.mfSaveDark&&window.mfSaveDark(t==='dark')};
 
 $('#showPane').onclick=()=>setPane(false);document.querySelector('main').classList.toggle('hide',!!store.get('paneHide',false));
 render();syncFab();
