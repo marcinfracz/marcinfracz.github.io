@@ -35,7 +35,7 @@ button.rw-chip { cursor: pointer; }
 .bd-top li.me { background: var(--accent-soft); }
 .bd-top li.bd-empty, p.bd-empty { display: block; color: var(--ink-3); font-size: 13.5px; }
 .bd-map svg { width: 100%; height: auto; display: block; }
-.bd-land { fill: none; stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: .62; stroke-linecap: round; }
+.bd-land { fill: none; stroke: color-mix(in srgb, var(--ink) 30%, transparent); stroke-width: .66; stroke-linecap: round; }
 .bd-pins circle { fill: var(--accent); stroke: var(--surface); stroke-width: .35; }
 .bd-tot { margin: 6px 0 10px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
 .bd-inds { display: grid; gap: 6px; font-size: 12.5px; }
