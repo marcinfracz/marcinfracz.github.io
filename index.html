@@ -291,6 +291,9 @@ body.desk #spacer,body.desk #below,body.desk:not(.tex) #dockFixed{display:none}
 #cform .row{margin-top:4px;align-items:center}
 .sheet .box{max-height:calc(100dvh - 24px);overflow:auto}
 .sheet .calt{margin:14px 0 0;font-size:13px}.sheet .calt a{color:inherit}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#cform .btn:disabled{opacity:.7;cursor:default}
+.cstat{margin:0;font-size:14px;font-weight:600}.cstat[hidden]{display:none}.cstat.ok{color:light-dark(#047857,#34d399)}.cstat.err{color:light-dark(#b91c1c,#f87171)}
 
 /* room controls */
 #ctl{position:fixed;display:flex;align-items:center;gap:4px;padding:5px;border-radius:16px;background:rgba(14,17,24,.45);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.14);color:#fff;font-size:13px;top:14px;right:14px;opacity:0;transition:opacity .8s;z-index:6}
@@ -465,6 +468,8 @@ body.abOn #ctl,body.abOn #cue,body.abOn #cmp,body.abOn #roomName,body.abOn #hint
       <label>Email<input name="email" type="email" autocomplete="email" required></label>
       <label>Topic<select name="topic"><option>Job opportunity</option><option>Collaboration</option><option>Advisory</option><option>Speaking</option><option>Something else</option></select></label>
       <label>Message<textarea name="message" rows="4" required></textarea></label>
+      <div class="hp" aria-hidden="true"><label>Leave this empty<input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off"></label></div>
+      <p class="cstat" id="cstat" role="status" aria-live="polite" hidden></p>
       <div class="row"><button class="btn" type="submit">Send</button><a class="btn" style="background:var(--chip);color:var(--ink)" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn</a><button class="ghost" type="button" id="sheetClose">Close</button></div>
     </form>
     <p class="calt"><a href="mailto:marcin.fracz@gmail.com">Email me</a> · <a href="/privacy.html">Privacy</a></p>
@@ -501,7 +506,7 @@ body.abOn #ctl,body.abOn #cue,body.abOn #cmp,body.abOn #roomName,body.abOn #hint
 <div id="fade"></div>
 
 <script src="/assets/office/three.min.js?v=149" defer></script>
-<script src="/assets/office/office.js?v=16" defer></script>
+<script src="/assets/office/office.js?v=17" defer></script>
 <script src="/js/guide.js?v=6" defer></script>
 <script src="/js/tips.js?v=1" defer></script>
 <!-- Cloudflare Web Analytics --><script>if (!window.__mfMe) { (function () { var s = document.createElement("script"); s.type = "module"; s.src = "https://static.cloudflareinsights.com/beacon.min.js"; s.setAttribute("data-cf-beacon", '{"token": "18aafd4fcbc5429e9148c50c5ca2d470"}'); document.body.appendChild(s); })(); }</script><!-- End Cloudflare Web Analytics -->

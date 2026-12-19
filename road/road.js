@@ -352,6 +352,7 @@ document.addEventListener('click', e => {
 /* contact: a small sheet over the Road, so Contact never leaves the page */
 (function () {
   const EMAIL = UI.contactEmail || '', LI = UI.linkedin || '';
+  const W3F_KEY = '5430dadb-e2be-4640-b4b2-d33556548fb7';
   let veil = null, lastFocus = null;
   function build() {
     veil = document.createElement('div'); veil.className = 'rs-veil ct-veil'; veil.hidden = true;
@@ -363,20 +364,30 @@ document.addEventListener('click', e => {
       + `<label>Email<input name="email" type="email" autocomplete="email" required></label>`
       + `<label>Topic<select name="topic"><option>Job opportunity</option><option>Collaboration</option><option>Advisory</option><option>Speaking</option><option>Something else</option></select></label>`
       + `<label>Message<textarea name="message" rows="4" required></textarea></label>`
+      + `<div class="ct-hp" aria-hidden="true"><label>Leave this empty<input name="botcheck" type="checkbox" tabindex="-1" autocomplete="off"></label></div>`
       + `<p class="ct-err" hidden>Please add your name, a valid email and a message.</p>`
+      + `<p class="ct-ok" role="status" aria-live="polite" hidden></p>`
       + `<button class="ct-send" type="submit">Send</button></form>`
       + `<p class="ct-alt">Prefer email? <a href="mailto:${EMAIL}">${esc(EMAIL)}</a>${LI ? ` · <a href="${LI}" target="_blank" rel="noopener">LinkedIn</a>` : ''}</p></div></div>`;
     document.body.appendChild(veil);
     veil.addEventListener('click', e => { if (e.target === veil) close(); });
     veil.querySelector('.rs-x').addEventListener('click', close);
     const f = veil.querySelector('form');
-    f.addEventListener('submit', e => {
+    /* Dec 18: sends through Web3Forms, so messages land in Marcin's inbox without the visitor's mail app */
+    f.addEventListener('submit', async e => {
       e.preventDefault();
+      const err = f.querySelector('.ct-err'), okp = f.querySelector('.ct-ok'), btn = f.querySelector('.ct-send');
       const ok = f.name.value.trim() && /\S+@\S+\.\S+/.test(f.email.value) && f.message.value.trim();
-      f.querySelector('.ct-err').hidden = !!ok; if (!ok) return;
-      const subject = 'Website contact: ' + f.topic.value;
-      const body = 'Name: ' + f.name.value + '\nEmail: ' + f.email.value + '\n\n' + f.message.value;
-      location.href = 'mailto:' + EMAIL + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+      err.textContent = 'Please add your name, a valid email and a message.'; err.hidden = !!ok; okp.hidden = true; if (!ok) return;
+      if (f.botcheck.checked) { f.reset(); okp.textContent = 'Thanks, your message is on its way.'; okp.hidden = false; return; }
+      btn.disabled = true; btn.textContent = 'Sending\u2026';
+      try {
+        const r = await fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' }, body: JSON.stringify({ access_key: W3F_KEY, from_name: 'marcinfracz.ai', botcheck: false, subject: 'Website contact: ' + f.topic.value, name: f.name.value, email: f.email.value, topic: f.topic.value, message: f.message.value, page: 'road' }) });
+        const d = await r.json().catch(() => ({}));
+        if (!r.ok || !d.success) throw new Error(d.message || 'send failed');
+        f.reset(); btn.textContent = 'Sent'; okp.textContent = "Thanks, your message is on its way. I'll reply by email."; okp.hidden = false;
+        setTimeout(() => { btn.disabled = false; btn.textContent = 'Send'; }, 4000);
+      } catch (x) { btn.disabled = false; btn.textContent = 'Send'; err.textContent = "That didn't send. Please try again, or use the email link below."; err.hidden = false; }
     });
   }
   function open() {
