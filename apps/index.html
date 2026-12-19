@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>/* light or dark follows the one choice made anywhere on marcinfracz.ai (mf-site-prefs-v7); light until a pick */
+(function(){function ap(){var d=false;try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");if(typeof p.dark==="boolean")d=p.dark}catch(e){}document.documentElement.setAttribute("data-theme",d?"dark":"light")}ap();addEventListener("pageshow",function(e){if(e.persisted)ap()});addEventListener("storage",function(e){if(e.key==="mf-site-prefs-v7")ap()})})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Marcin's Apps</title>
 <meta name="robots" content="noindex,nofollow">
@@ -71,7 +73,7 @@
       "display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border:1px solid var(--line);" +
       "border-radius:12px;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;" +
       "box-shadow:0 6px 24px rgba(20,30,40,.18)}" +
-      "@media (prefers-color-scheme:dark){#mf-consent{--bg:#1d252e;--fg:#e3e9ef;--mut:#9aabbb;--line:#33404d;--btn:#9fb6cc;--btnfg:#111820}}" +
+      "html[data-theme=dark] #mf-consent{--bg:#1d252e;--fg:#e3e9ef;--mut:#9aabbb;--line:#33404d;--btn:#9fb6cc;--btnfg:#111820}" +
       "#mf-consent p{margin:0;flex:1 1 220px}" +
       "#mf-consent a{color:var(--mut);text-decoration:underline}" +
       "#mf-consent .b{display:flex;gap:8px}" +
@@ -212,6 +214,22 @@ dialog.qrd::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-we
 .pshare svg{width:15px;height:15px}
 .thumb.ev{background-color:#dcebe2}
 @media (min-width:701px){.titlebar{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.window.dragging .titlebar{cursor:grabbing}}
+
+/* dark look, used when the visitor picked dark anywhere on marcinfracz.ai */
+:root[data-theme=dark]{color-scheme:dark;--ink:#ecebe8;--ink-soft:#b9b4ae;--muted:#a19a93;--wall:#10141a;--paper:rgba(22,26,33,.88);--card:#1c2129;--accent:#7aa7ff;--line:rgba(255,255,255,.1);
+  --shadow:0 24px 70px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35)}
+:root[data-theme=dark] .wall::after{background:rgba(8,10,14,.6)}
+:root[data-theme=dark] .menubar{background:rgba(18,22,28,.62)}
+:root[data-theme=dark] .window{border-color:rgba(255,255,255,.08)}
+:root[data-theme=dark] .thumb{background-color:#262c35}
+:root[data-theme=dark] .soon .thumb{background:repeating-linear-gradient(135deg,#222830 0 14px,#1d2229 14px 28px)}
+:root[data-theme=dark] dialog.qrd,:root[data-theme=dark] .qrd .sh{background:#1c2129}
+:root[data-theme=dark] .qrd .x{color:#11151b}
+:root[data-theme=dark] .qrd .sh:hover,:root[data-theme=dark] .pshare:hover,:root[data-theme=dark] .cw .share:hover{background:#243149}
+:root[data-theme=dark] .hubs{background:rgba(255,255,255,.05)}
+:root[data-theme=dark] .hubs a:hover{background:rgba(255,255,255,.08)}
+:root[data-theme=dark] a.card:hover,:root[data-theme=dark] .more a:hover{box-shadow:0 14px 34px rgba(0,0,0,.45)}
+:root[data-theme=dark] .thumb.ev{background-color:#1f2c25}
 </style>
 </head>
 <body>

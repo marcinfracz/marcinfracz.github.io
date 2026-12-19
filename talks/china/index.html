@@ -2,6 +2,8 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
+<script>/* light or dark follows the one choice made anywhere on marcinfracz.ai (mf-site-prefs-v7); light until a pick */
+window.mfDark=function(){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");if(typeof p.dark==="boolean")return p.dark}catch(e){}return false};window.mfSaveDark=function(d){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");p.dark=!!d;localStorage.setItem("mf-site-prefs-v7",JSON.stringify(p))}catch(e){}};document.documentElement.setAttribute("data-theme",window.mfDark()?"dark":"light");</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shanghai and the cars of the future</title>
 <meta name="robots" content="noindex,nofollow">
@@ -65,7 +67,7 @@
       "display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;padding:12px 14px;border:1px solid var(--line);" +
       "border-radius:12px;background:var(--bg);color:var(--fg);font:14px/1.4 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;" +
       "box-shadow:0 6px 24px rgba(20,30,40,.18)}" +
-      "@media (prefers-color-scheme:dark){#mf-consent{--bg:#1d252e;--fg:#e3e9ef;--mut:#9aabbb;--line:#33404d;--btn:#9fb6cc;--btnfg:#111820}}" +
+      "html[data-theme=dark] #mf-consent{--bg:#1d252e;--fg:#e3e9ef;--mut:#9aabbb;--line:#33404d;--btn:#9fb6cc;--btnfg:#111820}" +
       "#mf-consent p{margin:0;flex:1 1 220px}" +
       "#mf-consent a{color:var(--mut);text-decoration:underline}" +
       "#mf-consent .b{display:flex;gap:8px}" +
@@ -2415,8 +2417,8 @@ const full=()=>{try{document.fullscreenElement?document.exitFullscreen():documen
  d.addEventListener('fullscreenchange',fc);d.addEventListener('webkitfullscreenchange',fc);
  let mt=0;addEventListener('mousemove',()=>{if(!H.classList.contains('pres'))return;H.classList.remove('idle');clearTimeout(mt);mt=setTimeout(()=>H.classList.add('idle'),2500)},{passive:true});}
 
-const root=document.documentElement;root.dataset.theme='light';try{if(window.top!==window)$('#bHome').target='_blank'}catch(e){$('#bHome').target='_blank'}
-$('#bTheme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';LS.s('theme',root.dataset.theme)};
+const root=document.documentElement;root.dataset.theme=window.mfDark&&window.mfDark()?'dark':'light';addEventListener('pageshow',e=>{if(e.persisted&&window.mfDark)root.dataset.theme=window.mfDark()?'dark':'light'});addEventListener('storage',e=>{if(e.key==='mf-site-prefs-v7'&&window.mfDark)root.dataset.theme=window.mfDark()?'dark':'light'});try{if(window.top!==window)$('#bHome').target='_blank'}catch(e){$('#bHome').target='_blank'}
+$('#bTheme').onclick=()=>{const dark=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;root.dataset.theme=dark?'light':'dark';LS.s('theme',root.dataset.theme);window.mfSaveDark&&window.mfSaveDark(root.dataset.theme==='dark')};
 function closeNp(){const o=$('.np31');if(o)o.remove();window.__npKey=null}
 function numPick(anchor,val,onPick){closeNp();const st=$('#stage');if(!st)return;const sr=st.getBoundingClientRect(),sc=sr.width/st.offsetWidth||1,br=anchor.getBoundingClientRect();
  const o=document.createElement('div');o.className='np31';o.setAttribute('role','dialog');o.setAttribute('aria-label','Pick the number of votes');
