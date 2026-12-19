@@ -1,0 +1,51 @@
+/* Raceway leaderboard and guest book (wave 2). Uses the Drive mode tokens from drive.css. */
+.bd-sign { margin: 4px 0 6px; padding: 12px 14px; border-radius: 12px; background: var(--accent-soft); }
+.bd-sign[hidden] { display: none; }
+.bd-line { margin: 0; font-size: 14px; color: var(--ink); }
+.bd-line b { font-weight: 800; }
+.bd-quiet { color: var(--ink-2); }
+.bd-ts:empty { display: none; }
+.bd-ts { margin-top: 8px; }
+.bd-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 12px; margin-top: 10px; }
+.bd-form label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; font-weight: 600; color: var(--ink-3); position: relative; }
+.bd-form .bd-wide { grid-column: 1 / -1; }
+.bd-form input, .bd-form select, .bd-form textarea { font: 500 14px Inter, system-ui, sans-serif; color: var(--ink); background: var(--surface); border: 1.5px solid var(--line); border-radius: 10px; padding: 8px 10px; resize: none; }
+.bd-form input:focus, .bd-form select:focus, .bd-form textarea:focus { outline: none; border-color: var(--accent); }
+.bd-count { position: absolute; right: 10px; bottom: 8px; font-size: 11px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+.bd-err { margin: 8px 0 0; font-size: 13px; font-weight: 600; color: #B4432F; }
+.bd-btns { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.bd-btns button { height: 38px; padding: 0 16px; border: 0; border-radius: 10px; cursor: pointer; font: 600 13.5px Inter, system-ui, sans-serif; color: var(--ink); background: var(--surface); }
+.bd-btns .primary { background: var(--accent); color: #1E2124; }
+.bd-btns button:disabled { opacity: .6; cursor: default; }
+button.rw-chip { cursor: pointer; }
+
+.bd-in { width: min(940px, 100%); }
+.bd-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.bd-head h1 { margin: 0; }
+.bd-x { height: 36px; padding: 0 14px; border: 0; border-radius: 10px; cursor: pointer; font: 600 13.5px Inter, system-ui, sans-serif; color: var(--ink); background: var(--surface-2); }
+.bd-filters { display: flex; gap: 10px; flex-wrap: wrap; margin: 14px 0 12px; }
+.bd-grid { display: grid; grid-template-columns: 1.25fr 1fr; gap: 18px; align-items: start; }
+.bd-top { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+.bd-top li { display: grid; grid-template-columns: 24px minmax(0, 1fr) auto; grid-template-areas: "r n t" "r w t"; column-gap: 10px; align-items: center; padding: 7px 10px; border-radius: 10px; background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.bd-top li b { grid-area: r; font-weight: 800; color: var(--ink-3); }
+.bd-top li:nth-child(1) b { color: #B98A1C; } .bd-top li:nth-child(2) b { color: #8E9AA6; } .bd-top li:nth-child(3) b { color: #A86A3D; }
+.bd-top .bd-nm { grid-area: n; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bd-top .bd-wh { grid-area: w; font-size: 12px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.bd-top .bd-tm { grid-area: t; font-weight: 800; }
+.bd-top li.me { background: var(--accent-soft); }
+.bd-top li.bd-empty, p.bd-empty { display: block; color: var(--ink-3); font-size: 13.5px; }
+.bd-map svg { width: 100%; height: auto; display: block; }
+.bd-land { fill: none; stroke: color-mix(in srgb, var(--ink) 22%, transparent); stroke-width: .62; stroke-linecap: round; }
+.bd-pins circle { fill: var(--accent); stroke: var(--surface); stroke-width: .35; }
+.bd-tot { margin: 6px 0 10px; font-size: 12.5px; font-weight: 600; color: var(--ink-3); }
+.bd-inds { display: grid; gap: 6px; font-size: 12.5px; }
+.bd-inds div { display: grid; grid-template-columns: 86px 1fr 34px; gap: 8px; align-items: center; }
+.bd-inds i { display: block; height: 6px; border-radius: 3px; background: var(--surface-2); overflow: hidden; }
+.bd-inds i i { background: var(--accent); }
+.bd-inds em { font-style: normal; color: var(--ink-3); text-align: right; font-variant-numeric: tabular-nums; }
+.bd-h2 { margin: 22px 0 10px; font-size: 16px; }
+.bd-book { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px 18px; }
+.bd-book figure { margin: 0; padding-left: 10px; border-left: 3px solid var(--accent); }
+.bd-book blockquote { margin: 0; font-size: 14px; color: var(--ink); overflow-wrap: anywhere; }
+.bd-book figcaption { margin-top: 3px; font-size: 12px; color: var(--ink-3); }
+@media (max-width: 860px) { .bd-grid { grid-template-columns: 1fr; } .bd-form { grid-template-columns: 1fr; } }
