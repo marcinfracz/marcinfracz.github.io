@@ -116,7 +116,7 @@ function boot() {
   function show(html) { panel.innerHTML = html; panel.hidden = false; }
   function signForm(res) {
     const where0 = res.region ? res.region : cname(res.country);
-    show(`<p class="bd-line"><b>#${res.rank}</b> on the ${esc(RIDES.find(r => r[0] === last.ride)[1])} · ${esc(DIFFS.find(d => d[0] === last.difficulty)[1])} leaderboard, as <b>${esc(res.name)}</b>${where0 ? ' from ' + esc(where0) : ''}.</p>
+    show(`<p class="bd-line">Your time is <b>#${res.rank}</b> on the ${esc(RIDES.find(r => r[0] === last.ride)[1])} · ${esc(DIFFS.find(d => d[0] === last.difficulty)[1])} leaderboard, saved as <b>${esc(res.name)}</b>${where0 ? ' from ' + esc(where0) : ''}.</p>
       <div class="bd-form">
         <label>Name on the leaderboard<input id="bd-name" maxlength="24" placeholder="${esc(res.name)}" autocomplete="nickname"></label>
         <label>Industry, optional<select id="bd-ind"><option value="">Pick one</option>${INDUSTRIES.map(i => `<option>${i}</option>`).join('')}</select></label>
