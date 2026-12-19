@@ -109,6 +109,13 @@ dialog.qrd::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-we
 .pshare svg{width:15px;height:15px}
 @media (min-width:701px){.titlebar{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}.window.dragging .titlebar{cursor:grabbing}}
 
+/* light/dark switch in the menu bar; same choice as the rest of marcinfracz.ai */
+.menubar .thm{all:unset;cursor:pointer;display:grid;place-items:center;width:26px;height:26px;margin-left:8px;border-radius:7px;color:var(--ink);-webkit-tap-highlight-color:transparent}
+.menubar .thm:hover{background:rgba(127,127,127,.18)}
+.menubar .thm:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.menubar .thm svg{width:17px;height:17px}
+.menubar .thm .su{display:none}:root[data-theme=dark] .menubar .thm .su{display:inline}:root[data-theme=dark] .menubar .thm .mo{display:none}
+:root[data-theme=dark] .thumb{filter:brightness(.7) saturate(.92)}
 /* dark look, used when the visitor picked dark anywhere on marcinfracz.ai */
 :root[data-theme=dark]{color-scheme:dark;--ink:#ecebe8;--ink-soft:#b9b4ae;--muted:#a19a93;--wall:#10141a;--paper:rgba(22,26,33,.88);--card:#1c2129;--accent:#7aa7ff;--line:rgba(255,255,255,.1);
   --shadow:0 24px 70px rgba(0,0,0,.55),0 2px 8px rgba(0,0,0,.35)}
@@ -213,7 +220,8 @@ dialog.qrd::backdrop{background:rgba(15,23,42,.45);backdrop-filter:blur(3px);-we
 </head>
 <body>
 <div class="wall" aria-hidden="true"></div>
-<div class="menubar"><b>Marcin Fracz</b><span>Scouts</span><span class="clock" id="clock"></span></div>
+<div class="menubar"><b>Marcin Fracz</b><span>Scouts</span><span class="clock" id="clock"></span><button class="thm" id="thm" type="button" aria-label="Switch to dark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path class="mo" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/><g class="su"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/></g></svg></button></div>
+<script>(function(){var b=document.getElementById("thm"),r=document.documentElement;function lab(){b.setAttribute("aria-label",r.getAttribute("data-theme")==="dark"?"Switch to light":"Switch to dark")}lab();b.addEventListener("click",function(){var d=r.getAttribute("data-theme")!=="dark";r.setAttribute("data-theme",d?"dark":"light");try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");p.dark=d;localStorage.setItem("mf-site-prefs-v7",JSON.stringify(p))}catch(e){}lab()});new MutationObserver(lab).observe(r,{attributes:true,attributeFilter:["data-theme"]})})();</script>
 <main>
   <section class="window" aria-labelledby="t">
     <div class="titlebar"><i></i><i></i><i></i><span>Scouts</span></div>
