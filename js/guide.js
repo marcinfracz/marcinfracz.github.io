@@ -109,7 +109,7 @@
       ];
       var room = [
         { el: hour, also: hourAll, t: 'Pick the hour', d: 'The room opens in daylight. Try dusk or night too.' },
-        { el: lr, also: lrAll, t: 'Lights and view', d: 'Switch the lights, or move from my office to my apartment above the clouds.' },
+        { el: lr, also: lrAll, t: 'Lights and view', d: 'Switch the lights, or move between my apartment above the clouds and my riverside office.' },
         { el: function () { return first(['#menuBtn']); }, t: 'Everything in one place', d: 'The menu lists every page, plus the time of day, lights and room. Explore in any order you like.' }
       ];
       var backEl = function () { return first(['#deskBack']); };
@@ -130,14 +130,14 @@
       { el: function () { return first(['#screen nav']); }, t: 'More ways in', d: 'Who I am, every role on one line, and the tools I built.' },
       { el: function () { return first(['#screen .dock a[data-contact]', '#screen .dock']); }, t: 'Ready to talk?', d: 'Send me a quick message or find me on LinkedIn.' },
       { el: hour, also: hourAll, t: 'Pick the hour', d: 'The room opens in daylight. Try dusk or night too.' },
-      { el: lr, also: lrAll, t: 'Lights and view', d: 'Switch the lights, or move from my office to my apartment above the clouds.' },
+      { el: lr, also: lrAll, t: 'Lights and view', d: 'Switch the lights, or move between my apartment above the clouds and my riverside office.' },
       { el: function () { return first(['#menuBtn']); }, t: 'Everything in one place', d: 'The menu lists every page, plus the time of day, lights and room. Explore in any order you like.' }
     ];
     return [
       { el: function () { return first(['#cue']); }, t: 'Welcome to my office', d: 'Scroll down to see my work. Swipe the room to look around.', r: 999 },
       { el: function () { return first(['#dockFixed']); }, t: 'Quick links', d: 'Everything is one tap away: about me, my timeline, The Road, a short video, my portfolio, my CV and a way to reach me.' },
       { el: hour, also: hourAll, t: 'Pick the hour', d: 'The room opens in daylight. Try dusk or night too.' },
-      { el: lr, also: lrAll, t: 'Lights and view', d: 'Switch the lights, or move from my office to my apartment above the clouds.' },
+      { el: lr, also: lrAll, t: 'Lights and view', d: 'Switch the lights, or move between my apartment above the clouds and my riverside office.' },
       { el: function () { return first(['#menuBtn']); }, t: 'Everything in one place', d: 'The menu lists every page, plus the time of day, lights and room.' },
       { el: function () { return first(['#below .lever']); }, also: function () { return first(['#below .cards']); }, t: 'Short on time?', d: 'Pick what you need. Each card shows the problem and the result. Tap one for the story.' },
       { el: function () { return first(['#below .tourRow']); }, t: 'Have a few minutes?', d: 'Take the tour and drive my whole career, stop by stop. Explore in any order you like.' }

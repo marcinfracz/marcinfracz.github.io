@@ -245,7 +245,7 @@ function tickClock(){
   $("#clock").textContent = (innerWidth < 700 ? "" : "Shanghai ") + ((h % 12) || 12) + ":" + m + (h % 24 < 12 ? " AM" : " PM");
 }
 const ROOMS = [{key:"river", name:"Riverside office · Huangpu River"}, {key:"sky", name:"Apartment · above the clouds"}];
-const state = {t: "day", lights: true, room: 0};
+const state = {t: "day", lights: true, room: 1};   /* round 23: the apartment (his EUC and Luckin mug) opens first; ?room=river opens the office */
 setInterval(tickClock, 30000);
 /* light or dark is one choice for the whole site (mf-site-prefs-v7.dark, shared with the Timeline, Portfolio and the Road):
    the office opens as the visitor last chose, here or on any other page, and saves what they pick here */
@@ -254,7 +254,7 @@ function prefT(){ try { const p = JSON.parse(localStorage.getItem(PREF_KEY) || "
   return p.dark ? "night" : (["day","dusk"].includes(p.officeT) ? p.officeT : "day"); } catch (e){ return null; } }
 function savePrefT(t){ try { const p = JSON.parse(localStorage.getItem(PREF_KEY) || "{}"); p.dark = t === "night"; p.officeT = t; localStorage.setItem(PREF_KEY, JSON.stringify(p)); } catch (e){} }
 const qt = new URLSearchParams(location.search).get("t"); if (["day","dusk","night"].includes(qt)) state.t = qt; else { const pt = prefT(); if (pt) state.t = pt; }
-const qr = new URLSearchParams(location.search).get("room"); if (qr === "sky") state.room = 1;
+const qr = new URLSearchParams(location.search).get("room"); if (qr === "sky") state.room = 1; else if (qr === "river") state.room = 0;
 state.lights = state.t !== "day"; /* room lights are for dusk and night; daylight opens with them off */
 let api = null;
 function applyTheme(){
