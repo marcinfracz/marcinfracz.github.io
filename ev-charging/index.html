@@ -2948,6 +2948,83 @@
     #s-compare #vsBars{display:block;padding:6px 24px 12px}
     #s-compare .gas-label{margin-top:34px!important}
   }
+
+  /* ---- Utility plan explainer (v45): tap a plan, see its day ---- */
+  :root{--tier-super:#067a5b;--tier-super-ink:#ffffff;--tier-off:#c4e4d3;--tier-off-ink:#123528;
+    --tier-part:#f0bd4a;--tier-part-ink:#3d2c00;--tier-peak:#c0392b;--tier-peak-ink:#ffffff;
+    --tier-flat:#8fb4d6;--tier-flat-ink:#12293d;--tier-sep:rgba(0,0,0,.16)}
+  html[data-theme="dark"]{--tier-super:#1d9e75;--tier-super-ink:#04150e;--tier-off:#2c5747;--tier-off-ink:#dff5ea;
+    --tier-part:#c9932f;--tier-part-ink:#1d1400;--tier-peak:#d9534a;--tier-peak-ink:#ffffff;
+    --tier-flat:#3d6a96;--tier-flat-ink:#eaf3fb;--tier-sep:rgba(255,255,255,.2)}
+  .plan-row{border-top:1px solid var(--line)}
+  .plan-row .opt{border-top:0}
+  .plan-chev{flex:none;color:var(--faint);display:grid;place-items:center;transition:transform .18s ease}
+  .plan-row.open .plan-chev{transform:rotate(90deg);color:var(--green)}
+  @media (prefers-reduced-motion:reduce){.plan-chev{transition:none}}
+  .plan-yours{display:inline-block;vertical-align:2px;margin-left:7px;padding:2px 8px;border-radius:999px;
+    background:var(--green);color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.02em}
+  html[data-theme="dark"] .plan-yours{color:#0c1712}
+  .plan-x{padding:0 6px 20px}
+  .plan-now{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
+  .plan-now .pn-cents{color:var(--green)}
+  .plan-now .pn-cents.peak{color:var(--red)}
+  .plan-now .pn-cents.part{color:var(--amber)}
+  .plan-now-sub{color:var(--muted);font-size:12.5px;font-weight:600;margin-top:2px;line-height:1.5}
+  .plan-toggles{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 2px}
+  .plan-seg{display:flex;flex:1 1 158px;background:var(--panel2);border-radius:12px;padding:3px;gap:3px}
+  .plan-seg button{flex:1;min-height:42px;border-radius:9px;font-weight:700;font-size:13px;color:var(--muted);
+    line-height:1.15;padding:4px 4px}
+  .plan-seg button small{display:block;font-size:10px;font-weight:700;color:var(--faint);margin-top:1px}
+  .plan-seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
+  .plan-seg button.on small{color:var(--green)}
+  .tier-wrap{position:relative;margin-top:24px}
+  .tier-bar{display:flex;height:48px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .tier-bar.mini{height:12px;border-radius:6px;margin-top:7px}
+  .tier-seg{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;
+    overflow:hidden;text-align:center;padding:0 2px}
+  .tier-seg+.tier-seg{border-left:1px solid var(--tier-sep)}
+  .tier-seg.super{background:var(--tier-super);color:var(--tier-super-ink)}
+  .tier-seg.off{background:var(--tier-off);color:var(--tier-off-ink)}
+  .tier-seg.part{background:var(--tier-part);color:var(--tier-part-ink)}
+  .tier-seg.peak{background:var(--tier-peak);color:var(--tier-peak-ink);
+    background-image:repeating-linear-gradient(45deg,transparent 0 7px,rgba(255,255,255,.18) 7px 14px)}
+  .tier-seg.flat{background:var(--tier-flat);color:var(--tier-flat-ink)}
+  .tier-seg .tl{font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
+  .tier-seg .tc{font-size:14.5px;font-weight:800;white-space:nowrap;line-height:1.2}
+  .tier-ticks{position:relative;height:18px;margin-top:5px;color:var(--faint);font-size:11px;font-weight:700}
+  .tier-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .tier-ticks span:first-child{transform:none}
+  .tier-ticks span:last-child{transform:translateX(-100%)}
+  .tier-now{position:absolute;top:-21px;height:69px;width:0;border-left:2.5px solid var(--ink);
+    transform:translateX(-1px);pointer-events:none;z-index:2}
+  .tier-now i{position:absolute;top:0;left:0;transform:translateX(-50%);font-style:normal;
+    background:var(--ink);color:var(--bg);font-size:10px;font-weight:800;letter-spacing:.04em;
+    padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .tier-now.edge-l i{transform:translateX(-12%)}
+  .tier-now.edge-r i{transform:translateX(-88%)}
+  .tier-legend{margin-top:9px;display:grid;gap:7px}
+  .tier-leg{display:flex;align-items:center;gap:9px;font-size:13px;min-width:0}
+  .tier-leg .sw{width:15px;height:15px;border-radius:5px;flex:none;border:1px solid var(--tier-sep)}
+  .tier-leg .sw.super{background:var(--tier-super)} .tier-leg .sw.off{background:var(--tier-off)}
+  .tier-leg .sw.part{background:var(--tier-part)} .tier-leg .sw.flat{background:var(--tier-flat)}
+  .tier-leg .sw.peak{background:var(--tier-peak);
+    background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(255,255,255,.25) 4px 8px)}
+  .tier-leg .ll{font-weight:800;white-space:nowrap}
+  .tier-leg .lw{color:var(--muted);font-weight:600;flex:1;min-width:0}
+  .tier-leg .lc{font-weight:800;white-space:nowrap}
+  .plan-src{color:var(--faint);font-size:12px;font-weight:600;line-height:1.55;margin-top:13px}
+  .plan-use{width:100%;min-height:50px;border-radius:14px;background:var(--green);color:#fff;
+    font-weight:800;font-size:15px;margin-top:14px}
+  html[data-theme="dark"] .plan-use{color:#0c1712}
+  .plan-use:disabled{background:var(--panel2);color:var(--muted);cursor:default}
+  .plan-sibs{margin-top:18px}
+  .plan-sibs .ps-h{font-size:11.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;
+    color:var(--faint);margin:0 0 2px}
+  .plan-sib{display:block;width:100%;text-align:left;padding:11px 2px 12px;border-top:1px solid var(--line)}
+  .plan-sib .ps-top{display:flex;align-items:baseline;gap:10px}
+  .plan-sib .ps-name{font-weight:800;font-size:13.5px;flex:1;min-width:0}
+  .plan-sib .ps-now{color:var(--muted);font-size:12px;font-weight:700;white-space:nowrap}
+  .plan-sib .ps-now b{color:var(--ink)}
 </style>
 </head>
 <body data-screen="charge">
@@ -3556,7 +3633,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v43 &middot; Updated Dec 2026</div>
+    <div class="about-version">v45 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -3599,7 +3676,7 @@
   <div class="grab"></div>
   <button class="backbtn" id="plansBack">‹ Back</button>
   <h2>Utility plan</h2>
-  <p class="sub">Published EV and time-of-use rates, December 2026. Not here? Custom plan at the bottom works anywhere.</p>
+  <p class="sub">Published EV and time-of-use rates, December 2026. Tap a plan to see what it charges, hour by hour. Not here? Custom plan at the bottom works anywhere.</p>
 <button class="whatis" data-learn="learn-rates"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>What is peak / off-peak?</button>
   <div class="plan-layout">
     <div class="panel map-panel" id="planMapPanel"></div>
@@ -4675,13 +4752,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function cents(v){return (v*100).toFixed(1)+"¢"}
   /* The clock lives where the meter does: a PG&E session is priced on
      Pacific time, a custom plan on this device's own time zone. */
-  function planNow(){
-    var p={},tz=planOf(st.plan).tz;
+  function nowInTz(tz){
+    var p={};
     new Intl.DateTimeFormat("en-US",{timeZone:tz,year:"numeric",month:"2-digit",day:"2-digit",
       hour:"2-digit",minute:"2-digit",second:"2-digit",hourCycle:"h23"})
       .formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});
     return new Date(Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second));
   }
+  function planNow(){return nowInTz(planOf(st.plan).tz)}
   var DAYS=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
   function fmtTime(d){var h=d.getUTCHours(),m=d.getUTCMinutes();return (h%12||12)+(m?":"+String(m).padStart(2,"0"):"")+" "+(h>=12?"PM":"AM")}
   function fmtHour(h){return (h%12||12)+" "+(h>=12?"PM":"AM")}
@@ -4782,6 +4860,143 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(document.activeElement!==$(x[0]))$(x[0]).value=x[1];});
     $("cpStart").value=c.start; $("cpEnd").value=c.end;
   }
+
+  /* ---- Utility plan explainer ----
+     One plan open at a time. Everything drawn comes straight from the
+     plan's own seasons/periods above (tax multiplier included, basis
+     line says what the cents cover) — the bar is the tariff, flattened
+     to one day: wrap-past-midnight periods split at 12 AM, adjacent
+     same-price pieces merge. Season and weekday/weekend toggles appear
+     only where the plan actually differs, and open on today in the
+     plan's own time zone, with a Now marker on that view. */
+  var planX={open:null,season:0,weekend:false};
+  var MONTHS=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  function monthsLabel(m){
+    if(m.length>=12)return "All year";
+    var start=m.filter(function(x){return m.indexOf(x===1?12:x-1)<0})[0]||m[0];
+    var end=start;
+    while(m.indexOf(end===12?1:end+1)>=0)end=end===12?1:end+1;
+    return start===end?MONTHS[start-1]:MONTHS[start-1]+"–"+MONTHS[end-1];
+  }
+  function planPieces(pl,season,weekend){
+    var periods=(weekend&&season.we)?season.we:season.wd,pieces=[];
+    periods.forEach(function(per){
+      if(per[0]===per[1])return;
+      var seg={label:per[2],cents:per[3]*(pl.tax||1),kind:per[4]};
+      if(per[1]>per[0])pieces.push(Object.assign({a:per[0],b:per[1]},seg));
+      else{pieces.push(Object.assign({a:0,b:per[1]},seg));
+           pieces.push(Object.assign({a:per[0],b:24},seg));}
+    });
+    pieces.sort(function(x,y){return x.a-y.a});
+    var out=[];
+    pieces.forEach(function(pc){
+      var last=out[out.length-1];
+      if(last&&last.b===pc.a&&last.label===pc.label&&last.cents===pc.cents&&last.kind===pc.kind)last.b=pc.b;
+      else out.push(pc);
+    });
+    return out;
+  }
+  function tierBarHtml(pl,season,weekend,mini,nowHour){
+    var pieces=planPieces(pl,season,weekend);
+    var segs=pieces.map(function(pc){
+      var w=(pc.b-pc.a)/24*100;
+      var inner="";
+      if(!mini&&w>=27)inner='<span class="tl">'+esc(pc.label)+'</span><span class="tc">'+cents(pc.cents/100)+'</span>';
+      else if(!mini&&w>=12.5)inner='<span class="tc">'+cents(pc.cents/100)+'</span>';
+      return '<div class="tier-seg '+esc(pc.kind)+'" style="width:'+w.toFixed(2)+'%" title="'+
+        esc(pc.label+" "+fmtWindow(pc.a,pc.b)+" · "+cents(pc.cents/100)+"/kWh")+'">'+inner+'</div>';
+    }).join("");
+    if(mini)return '<div class="tier-bar mini" aria-hidden="true">'+segs+'</div>';
+    var ticks=[[0,"12 AM"],[6,"6 AM"],[12,"12 PM"],[18,"6 PM"],[24,"12 AM"]].map(function(t){
+      return '<span style="left:'+(t[0]/24*100)+'%">'+t[1]+'</span>'}).join("");
+    var marker="";
+    if(nowHour!==null&&nowHour!==undefined){
+      var edge=nowHour<2?" edge-l":nowHour>22?" edge-r":"";
+      marker='<div class="tier-now'+edge+'" style="left:'+(nowHour/24*100).toFixed(2)+'%"><i>Now</i></div>';
+    }
+    var label=pieces.map(function(pc){
+      return pc.label+" "+fmtWindow(pc.a,pc.b)+", "+cents(pc.cents/100)+" per kWh"}).join("; ");
+    return '<div class="tier-wrap"><div class="tier-bar" role="img" aria-label="'+esc(label)+'">'+segs+
+      '</div>'+marker+'<div class="tier-ticks" aria-hidden="true">'+ticks+'</div></div>';
+  }
+  function tzAbbr(tz){
+    try{
+      var parts=new Intl.DateTimeFormat("en-US",{timeZone:tz,timeZoneName:"short"})
+        .formatToParts(new Date());
+      var hit=parts.filter(function(x){return x.type==="timeZoneName"})[0];
+      return hit?hit.value:"";
+    }catch(e){return ""}
+  }
+  function planExplainHtml(pl){
+    var now=nowInTz(pl.tz),per=periodAt(pl.id,now);
+    var curSeason=pl.seasons.indexOf(seasonOf(pl,now));
+    var curWeekend=!(now.getUTCDay()>=1&&now.getUTCDay()<=5);
+    var si=Math.min(planX.season,pl.seasons.length-1),season=pl.seasons[si];
+    var weekendDiffers=pl.seasons.some(function(se){
+      return se.we&&JSON.stringify(se.we)!==JSON.stringify(se.wd)});
+    var weekend=weekendDiffers&&planX.weekend;
+    var viewingNow=si===curSeason&&(!weekendDiffers||!season.we||weekend===curWeekend);
+    var nowHour=now.getUTCHours()+now.getUTCMinutes()/60;
+    var html='<div class="plan-x">';
+    html+='<p class="plan-now">Right now: <span class="pn-cents '+esc(per.kind)+'">'+
+      cents(per.cents/100)+'/kWh</span> · '+esc(per.label.toLowerCase())+'</p>';
+    html+='<p class="plan-now-sub">'+DAYS[now.getUTCDay()]+" "+fmtTime(now)+
+      (tzAbbr(pl.tz)?" "+tzAbbr(pl.tz):"")+" · "+esc(per.season)+" rates · "+esc(pl.basis)+
+      (viewingNow?"":"<br>Showing "+esc(season.n)+
+        (weekendDiffers?" · "+(weekend?"weekend":"weekday"):"")+
+        " below — the Now marker sits on today's view.")+'</p>';
+    if(pl.seasons.length>1||weekendDiffers){
+      html+='<div class="plan-toggles">';
+      if(pl.seasons.length>1)html+='<div class="plan-seg" role="group" aria-label="Season">'+
+        pl.seasons.map(function(se,i){
+          return '<button data-x-season="'+i+'" class="'+(i===si?"on":"")+'" aria-pressed="'+(i===si)+'">'+
+            esc(se.n)+'<small>'+esc(monthsLabel(se.m))+'</small></button>'}).join("")+'</div>';
+      if(weekendDiffers)html+='<div class="plan-seg" role="group" aria-label="Day type">'+
+        '<button data-x-day="wd" class="'+(!weekend?"on":"")+'" aria-pressed="'+(!weekend)+'">Weekday<small>Mon–Fri</small></button>'+
+        '<button data-x-day="we" class="'+(weekend?"on":"")+'" aria-pressed="'+weekend+'">Weekend<small>Sat–Sun</small></button></div>';
+      html+='</div>';
+      if(weekendDiffers&&weekend&&!season.we)
+        html+='<p class="plan-now-sub" style="margin-top:8px">Weekends price the same as weekdays in '+esc(season.n)+'.</p>';
+    }else{
+      html+='<p class="plan-now-sub" style="margin-top:10px">Same hours all year, every day.</p>';
+    }
+    html+=tierBarHtml(pl,season,weekend,false,viewingNow?nowHour:null);
+    var periods=(weekend&&season.we)?season.we:season.wd,seen={},legend=[];
+    periods.forEach(function(p2){
+      if(p2[0]===p2[1])return;
+      var key=p2[2]+"|"+p2[3];
+      if(!seen[key]){seen[key]={label:p2[2],cents:p2[3]*(pl.tax||1),kind:p2[4],windows:[]};legend.push(seen[key]);}
+      seen[key].windows.push(fmtWindow(p2[0],p2[1]));
+    });
+    legend.sort(function(a,b){return a.cents-b.cents});
+    html+='<div class="tier-legend">'+legend.map(function(l){
+      return '<div class="tier-leg"><span class="sw '+esc(l.kind)+'"></span><span class="ll">'+esc(l.label)+
+        '</span><span class="lw">'+esc(l.windows.join(" + "))+'</span><span class="lc">'+
+        cents(l.cents/100)+'/kWh</span></div>'}).join("")+'</div>';
+    var sibs=PLAN_LIST.filter(function(x){return x.utility===pl.utility&&x.id!==pl.id});
+    if(sibs.length){
+      html+='<div class="plan-sibs"><p class="ps-h">Other '+esc(pl.utility)+' plans · today</p>'+
+        sibs.map(function(sib){
+          var sNow=nowInTz(sib.tz),sPer=periodAt(sib.id,sNow);
+          var sWeekend=!(sNow.getUTCDay()>=1&&sNow.getUTCDay()<=5);
+          return '<button class="plan-sib" data-plan-jump="'+sib.id+'"><span class="ps-top">'+
+            '<span class="ps-name">'+esc(sib.name)+(sib.id===st.plan?" · your plan":"")+'</span>'+
+            '<span class="ps-now">now <b>'+cents(sPer.cents/100)+'</b> '+esc(sPer.label.toLowerCase())+'</span></span>'+
+            tierBarHtml(sib,seasonOf(sib,sNow),sWeekend,true,null)+'</button>'}).join("")+'</div>';
+    }
+    html+='<p class="plan-src">'+esc(pl.source)+
+      (pl.id==="custom"?" Edit these rates in Settings.":"")+'</p>';
+    html+=pl.id===st.plan
+      ? '<button class="plan-use" disabled>Your plan ✓</button>'
+      : '<button class="plan-use" data-plan-use="'+pl.id+'">Use this plan</button>';
+    return html+'</div>';
+  }
+  function openPlanExplain(id){
+    var pl=planOf(id),now=nowInTz(pl.tz);
+    planX.open=id;
+    planX.season=Math.max(0,pl.seasons.indexOf(seasonOf(pl,now)));
+    planX.weekend=!(now.getUTCDay()>=1&&now.getUTCDay()<=5);
+  }
   function renderPlanList(){
     var q=($("planSearch").value||"").toLowerCase().trim();
     var all=PLAN_LIST.concat([customPlanDef()]);
@@ -4800,11 +5015,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         var cheap=Math.min.apply(null,pl.seasons.reduce(function(a,se){
           return a.concat(se.wd.concat(se.we||[]).filter(function(x){return x[0]!==x[1]}).map(function(x){return x[3]*(pl.tax||1)}));
         },[]));
-        return '<button class="opt'+(pl.id===st.plan?" on":"")+'" data-plan="'+pl.id+'">'+
+        var open=planX.open===pl.id;
+        return '<div class="plan-row'+(open?" open":"")+'">'+
+          '<button class="opt'+(pl.id===st.plan?" on":"")+'" data-plan-toggle="'+pl.id+'" aria-expanded="'+open+'">'+
           utilityMark(pl,"",pl.id===st.plan)+
-          '<span class="plan-text"><span class="t">'+esc(planTitle(pl))+'</span><br><span class="d">'+
+          '<span class="plan-text"><span class="t">'+esc(planTitle(pl))+
+          (pl.id===st.plan?'<span class="plan-yours">Your plan</span>':"")+'</span><br><span class="d">'+
           esc((pl.state?pl.state+" · ":"")+pl.peak+" · "+pl.basis)+'</span></span>'+
-          '<span class="r">'+cents(cheap/100)+'<small>cheapest</small></span></button>';
+          '<span class="r">'+cents(cheap/100)+'<small>cheapest</small></span>'+
+          '<span class="plan-chev" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></span></button>'+
+          (open?planExplainHtml(pl):"")+'</div>';
       }).join("");
     }).join("");
     $("planList").innerHTML=html||
@@ -7966,9 +8186,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("plansBack").addEventListener("click",function(){navCloseTop()});
   $("planSearch").addEventListener("input",function(){renderPlanList();navSyncSoon()});
   $("planList").addEventListener("click",function(e){
-    var row=e.target.closest("[data-plan]"); if(!row)return;
-    setPlan(row.dataset.plan,true);
-    render(); navCloseTop();
+    var use=e.target.closest("[data-plan-use]");
+    if(use){setPlan(use.dataset.planUse,true); render(); navCloseTop(); return;}
+    var jump=e.target.closest("[data-plan-jump]");
+    if(jump){
+      openPlanExplain(jump.dataset.planJump); renderPlanList(); navSyncSoon();
+      var jr=$("planList").querySelector('[data-plan-toggle="'+jump.dataset.planJump+'"]');
+      if(jr)jr.scrollIntoView({block:"start",behavior:"smooth"});
+      return;
+    }
+    var seasonBtn=e.target.closest("[data-x-season]");
+    if(seasonBtn){planX.season=+seasonBtn.dataset.xSeason; renderPlanList(); navSyncSoon(); return;}
+    var dayBtn=e.target.closest("[data-x-day]");
+    if(dayBtn){planX.weekend=dayBtn.dataset.xDay==="we"; renderPlanList(); navSyncSoon(); return;}
+    var row=e.target.closest("[data-plan-toggle]"); if(!row)return;
+    if(planX.open===row.dataset.planToggle)planX.open=null;
+    else openPlanExplain(row.dataset.planToggle);
+    renderPlanList(); navSyncSoon();
+    if(planX.open){
+      var nr=$("planList").querySelector('[data-plan-toggle="'+planX.open+'"]');
+      if(nr)nr.scrollIntoView({block:"nearest",behavior:"smooth"});
+    }
   });
   function customChanged(){ st.habit=null; savePlan(); render(); }
   document.querySelectorAll("#customMode button").forEach(function(b){
