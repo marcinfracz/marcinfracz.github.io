@@ -10,6 +10,12 @@ function rng(seed){var s=seed%2147483647;if(s<=0)s+=2147483646;return function()
 var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 var phone=function(){return innerWidth<768};
 var root=document.documentElement;
+/* Dec 19: China talk pictures and clips come in a light and a dark take; img[data-dk] holds the path without -dark/.webp
+   and swaps when the shared light/dark choice changes. */
+function isDark(){return root.getAttribute('data-theme')==='dark'}
+function dkSrc(b){return b+(isDark()?'-dark':'')+'.webp'}
+var dkHooks=[];
+try{new MutationObserver(function(){[].forEach.call(document.querySelectorAll('img[data-dk]'),function(i){var n=dkSrc(i.getAttribute('data-dk'));if(i.getAttribute('src')!==n)i.src=n});dkHooks.forEach(function(f){try{f()}catch(e){}})}).observe(root,{attributes:true,attributeFilter:['data-theme']})}catch(e){}
 function grow(el,attr,to,delay){if(reduce){el.setAttribute(attr,to);return}el.style.transition=attr+' .55s '+(delay||0)+'ms cubic-bezier(.2,.7,.2,1)';requestAnimationFrame(function(){requestAnimationFrame(function(){el.setAttribute(attr,to)})})}
 function seg(labels,cur,on){var w=H('div',{class:'seg',role:'group'});labels.forEach(function(l,i){var b=H('button',{type:'button','aria-pressed':String(i===cur)},w,l);b.onclick=function(){[].forEach.call(w.children,function(x){x.setAttribute('aria-pressed',String(x===b))});on(i)}});return w}
 function chips(labels,cur,on){var w=H('div',{class:'chips',role:'group'});labels.forEach(function(l,i){var b=H('button',{type:'button','aria-pressed':String(i===cur)},w,l);b.onclick=function(){[].forEach.call(w.children,function(x){x.setAttribute('aria-pressed',String(x===b))});on(i)}});return w}
@@ -682,7 +688,7 @@ function thSite(body,w,h){
 function thChina(body,w,h){
   var P=ROOT+'assets/portfolio/china/';
   var g=H('div',{class:'cn-th'+(w/h>2?' wide':''),style:'height:'+h+'px'},body);
-  H('img',{src:P+'trip.webp',alt:''},g);if(w/h>2)H('img',{src:P+'cars.webp',alt:''},g);
+  H('img',{src:dkSrc(P+'trip'),'data-dk':P+'trip',alt:''},g);if(w/h>2)H('img',{src:dkSrc(P+'cars'),'data-dk':P+'cars',alt:''},g);
 }
 /* EV app: the laptop view with the phone app beside it */
 function thEv(body,w,h){
@@ -891,7 +897,7 @@ function themeBtn(){var b=$('#themeBtn');if(b)b.addEventListener('click',functio
 /* Dec 17: phone showcase strip. Swipes on its own, stops for good once touched. */
 function featStrip(motion){
   var F=ROOT+'assets/portfolio/',S=[
-    {h:WORK+'tools/china.html',k:'Live talk · Dec 2026',t:'Shanghai and the cars of the future',m:'<img src="'+F+'china/trip.webp" alt="" loading="lazy">'},
+    {h:WORK+'tools/china.html',k:'Live talk · Dec 2026',t:'Shanghai and the cars of the future',m:'<img src="'+dkSrc(F+'china/trip')+'" data-dk="'+F+'china/trip" alt="" loading="lazy">'},
     {h:ROOT+'reel.html',k:'Video · voiceover',t:'Meet Marcin: my story in one minute',m:'<video src="'+F+'feat/reel-clip.mp4" poster="'+F+'feat/reel.webp" muted loop playsinline preload="metadata"></video><em>'+MI.play+'</em>'},
     {h:ROOT+'road.html',k:'3D · interactive',t:'The Road: drive or fly through my career',m:'<img src="'+F+'feat/road.webp" alt="" loading="lazy">'},
     {h:WORK+'tools/ev.html',k:'Live app · installable',t:'EV charging: charge now or wait?',m:'<span class="fs-ev"><img class="lp" src="'+F+'ev/lp-charge.webp" alt="" loading="lazy"><img class="ph" src="'+F+'ev/charge.webp" alt="" loading="lazy"></span>'},
@@ -1198,11 +1204,12 @@ function exChina(body,setNote){
     bs.forEach(function(b,j){b.setAttribute('aria-pressed',String(j===i))});cap.textContent=T[i][2];
     if(fb){clearTimeout(fb);fb=null}
     nx.onended=null;nx.onloadeddata=null;nx.loop=!auto;
-    nx.poster=P+T[i][0]+'.webp'+V;
+    var D=isDark()?'-dark':'';nx.dataset.dk=D;
+    nx.poster=P+T[i][0]+D+'.webp'+V;
     function on(){if(g!==gen)return;nx.classList.add('on');if(old!==nx){old.classList.remove('on');later(function(){if(!old.classList.contains('on'))old.pause()},1000)}}
     if(reduce){nx.removeAttribute('src');nx.load();on();return}
     nx.onended=function(){if(g===gen)next()};
-    nx.src=P+T[i][0]+'.mp4'+V;
+    nx.src=P+T[i][0]+D+'.mp4'+V;
     nx.onloadeddata=on;
     try{nx.currentTime=0}catch(e){}
     play(nx,g);
@@ -1217,6 +1224,7 @@ function exChina(body,setNote){
   if('IntersectionObserver' in window&&!reduce){
     new IntersectionObserver(function(es){vis=es[0].isIntersecting;var v=L[cur];if(vis){if(v.src&&v.paused)play(v,gen)}else v.pause()},{threshold:.15}).observe(gl);
   }
+  dkHooks.push(function(){if(L[cur].dataset.dk!==(isDark()?'-dark':''))show(k)}); /* light/dark switch: same slide, other take */
   show(0);setNote('Slides from the live talk. Brand count: AlixPartners via Reuters, July 2025.');
 }
 
