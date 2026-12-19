@@ -4109,7 +4109,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     hatch:"nissan-leaf",wagon:"porsche-taycan-sport-turismo",van:"volkswagen-id-buzz",
     sports:"audi-e-tron-gt"};
   function segIcon(id){
-    return '<img class="segic pf-img" src="\'+PROFILE_IMG_DATA[(SEG_IMG[id]||SEG_IMG.suv)]+\'" alt="" loading="lazy" decoding="async" width="992" height="368" aria-hidden="true">';
+    return '<img class="segic pf-img" src="'+PROFILE_IMG_DATA[(SEG_IMG[id]||SEG_IMG.suv)]+'" alt="" loading="lazy" decoding="async" width="992" height="368" aria-hidden="true">';
   }
   /* Vehicle dimensions per nameplate and material body variant,
      from published length, height and wheelbase (OpenEV Data where
@@ -4409,7 +4409,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var k=(x&&typeof x==="object")?profileKeyOf(x):null,
       img=k?(PROFILE_IMG[k]||SEG_IMG[segmentOf(x)]):(SEG_IMG[x]||SEG_IMG.suv);
     return '<span class="chiclet car-profile has-img" aria-hidden="true">'+
-      '<img class="pf-img" src="\'+PROFILE_IMG_DATA[img]+\'" alt="" loading="lazy" decoding="async" width="992" height="368">'+
+      '<img class="pf-img" src="'+PROFILE_IMG_DATA[img]+'" alt="" loading="lazy" decoding="async" width="992" height="368">'+
       "</span>";
   }
   function chiclet(x){return carProfile(x)}
