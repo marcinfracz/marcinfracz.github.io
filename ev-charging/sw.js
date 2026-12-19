@@ -1,4 +1,4 @@
-const CACHE = "ev-charging-v39";
+const CACHE = "ev-charging-v40";
 const SHELL = ["/ev-charging/", "/ev-charging/index.html", "/ev-charging/manifest.webmanifest", "/ev-charging/icon.svg", "/ev-charging/icon-maskable.svg"];
 self.addEventListener("install", (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
