@@ -214,10 +214,14 @@
   .pickrow .t{font-weight:800;font-size:15.5px}.pickrow .d{color:var(--muted);font-size:12.5px;font-weight:600}
   .pickrow>svg{margin-left:auto;color:var(--faint);flex:none}
   .vs-table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:8px}
-  .vs-table th,.vs-table td{padding:10px 6px;border-top:1px solid var(--line);text-align:right;vertical-align:top}
-  .vs-table th:first-child,.vs-table td:first-child{text-align:left;color:var(--muted);font-weight:600}
+  .vs-table th,.vs-table td{padding:10px 6px;border-top:1px solid var(--line);vertical-align:top}
+  .vs-table th:first-child,.vs-table td:first-child{text-align:left;width:31%}
+  .vs-table th:last-child,.vs-table td:last-child{text-align:right;width:31%}
+  .vs-table th:nth-child(2),.vs-table td:nth-child(2){text-align:center;color:var(--muted);font-weight:600}
   .vs-table td{font-weight:800}.vs-table thead th{border-top:0;font-size:14px}
   .vs-table .win{color:var(--green)}
+  .vs-table .chk{display:inline-block;width:16px;color:var(--green);font-weight:800}
+  .vs-table td:last-child .chk{text-align:right}
   .ctl-head{display:flex;align-items:baseline;justify-content:space-between;margin:20px 0 2px;gap:10px}
   .ctl-head .label{margin:0}.ctl-head output{font-weight:800;font-size:16px}
   .gasprice{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 16px;margin-top:14px}
@@ -439,20 +443,51 @@
   .vs-swap{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:52px;min-height:52px;padding:6px 7px;border:1px solid var(--line);border-radius:14px;background:var(--bg);color:var(--green);font:inherit;font-size:10.5px;font-weight:800;letter-spacing:.02em;text-transform:none;cursor:pointer}
   .vs-swap:active{transform:scale(.96)}
   .vs-swap:focus-visible{outline:3px solid var(--green2);outline-offset:2px}
-  .vs-bars{padding:2px 18px 8px}
-  .vsm{padding:11px 0 10px;border-top:1px solid var(--line)}
-  .vsm:first-child{border-top:0}
-  .vsm-label{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
-  .vbar{display:grid;grid-template-columns:1fr 86px;gap:11px;align-items:center;margin-top:7px}
-  .vbar .track{height:9px;border-radius:99px;background:var(--track);overflow:hidden}
-  .vbar .track i{display:block;height:100%;border-radius:99px;background:var(--green2)}
-  .vbar.b .track i{background:var(--blue)}
-  .vbar.gas .track i{background:var(--amber)}
-  .vbar b{font-size:13.5px;font-weight:700;color:var(--muted);text-align:right;white-space:nowrap}
-  .vbar b.win{color:var(--ink);font-weight:800}
-  .vbar .chk{color:var(--green);font-weight:800}
-  .bar-legend{display:flex;flex-wrap:wrap;gap:6px 18px;color:var(--muted);font-size:12.5px;font-weight:700;padding:12px 0 2px}
-  .bar-legend i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px}
+  /* Left car on the left, right car on the right, in every row: the
+     figure sits on its car's side and the two bars grow out of a
+     center spine toward their figures, so position carries identity
+     and nobody has to remember which color is which car. Bar length
+     is the amount; the check marks the winner. */
+  .vs-bars{padding:2px 18px 10px}
+  .vs-head{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;padding:11px 0 3px;font-size:13.5px;font-weight:800;letter-spacing:-.01em}
+  .vs-head .ha{display:flex;align-items:center;gap:7px;min-width:0}
+  .vs-head .hb{display:flex;align-items:center;gap:7px;justify-content:flex-end;text-align:right;min-width:0}
+  .vs-head .ha span,.vs-head .hb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vs-head i{width:9px;height:9px;border-radius:50%;background:var(--green2);flex:none}
+  .vs-head .hb i{background:var(--blue)}
+  .vs-head.gas .hb i{background:var(--amber)}
+  .vs-head .hvs{color:var(--faint);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  .vsm{padding:11px 0 12px;border-top:1px solid var(--line)}
+  .vsm-label{font-size:12px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);text-align:center}
+  .vrow{display:grid;grid-template-columns:88px 1fr 88px;gap:8px;align-items:center;margin-top:7px}
+  .vfig{font-size:16px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .vfig.win{color:var(--ink);font-weight:800}
+  .vfig.b{text-align:right}
+  .vfig .chk{display:inline-block;width:17px;color:var(--green);font-weight:800}
+  .vfig.b .chk{text-align:right}
+  .vtug{position:relative;height:22px}
+  .vtug::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-50%);border-radius:2px;background:var(--line)}
+  .vtug .half{position:absolute;top:50%;transform:translateY(-50%);width:calc(50% - 6px);height:10px;border-radius:99px;background:var(--track);overflow:hidden}
+  .vtug .half.a{right:calc(50% + 6px)}
+  .vtug .half.b{left:calc(50% + 6px)}
+  .vtug .half i{display:block;height:100%;border-radius:99px;background:var(--green2)}
+  .vtug .half.a i{margin-left:auto}
+  .vtug .half.b i{background:var(--blue)}
+  .vtug.gas .half.b i{background:var(--amber)}
+  @media (max-width:380px){.vrow{grid-template-columns:79px 1fr 79px;gap:7px}.vfig{font-size:15px}.vs-bars{padding-left:14px;padding-right:14px}}
+  /* Sticky name pill: appears once the two cars scroll off, so the
+     left/right figures below always have names attached. */
+  .vs-sticky{position:sticky;top:8px;z-index:6;height:0}
+  .vs-sticky-in{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:8px 16px;box-shadow:0 8px 24px rgb(0 0 0 / .14);font-size:13.5px;font-weight:800;opacity:0;transform:translateY(-6px);pointer-events:none}
+  @media (prefers-reduced-motion:no-preference){.vs-sticky-in{transition:opacity .18s ease,transform .18s ease}}
+  .vs-sticky.show .vs-sticky-in{opacity:1;transform:none}
+  .vs-sticky .sa{display:flex;align-items:center;gap:7px;min-width:0}
+  .vs-sticky .sb{display:flex;align-items:center;gap:7px;justify-content:flex-end;min-width:0}
+  .vs-sticky .sa span,.vs-sticky .sb span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .vs-sticky i{width:9px;height:9px;border-radius:50%;background:var(--green2);flex:none}
+  .vs-sticky .sb i{background:var(--blue)}
+  .vs-sticky .svs{color:var(--faint);font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+  @media (min-width:1024px){.vs-sticky{display:none}}
 
   /* When: mark the current hour on the cost bars */
   .chart button{position:relative}
@@ -708,7 +743,8 @@
     #s-compare .vs-car{padding:18px 22px 15px}
     #s-compare .vs-name{font-size:21px}
     #vsBars{display:grid;grid-template-columns:1fr 1fr;gap:0 38px;padding:8px 22px 12px}
-    #vsBars .vsm:nth-child(2){border-top:0}
+    #vsBars .vs-head{grid-column:1/-1}
+    #vsBars .vsm:nth-child(-n+3){border-top:0}
     #s-compare .vs-table-card{grid-column:1;grid-row:6}
     #s-compare .vs-note{grid-column:1;grid-row:7}
     #s-compare .gas-label{grid-column:2;grid-row:6;margin-top:16px!important}
@@ -1007,7 +1043,7 @@
   .chips button,.quick button,.learn-jump button,.whatis,.trimchip,.delta,
   .specchip,.nowchip,.vs-mid{border-radius:3px}
   .bar,.mini-chart span,.day-strip span{border-radius:1px}
-  .rangebar,.rangebar i,.spanbar,.spanbar b,.spanbar i,.vbar .track,.vbar .track i,
+  .rangebar,.rangebar i,.spanbar,.spanbar b,.spanbar i,.vtug .half,.vtug .half i,
   .bk-row .track,.bk-row .track i,.level-row .track,.level-row .track i,
   .volt-row .track,.volt-row .track i,.cold-row .track,.cold-row .track i,
   .range-bar{border-radius:1px}
@@ -1035,7 +1071,7 @@
   .dot{border-radius:1px}
   .dot.peak{transform:rotate(45deg)}
   .sw{border-radius:1px}
-  .legend i,.bar-legend i{border-radius:1px}
+  .legend i{border-radius:1px}
   #updateToast{border-radius:5px;box-shadow:none}
   #updateRefresh{border-radius:3px}
 
@@ -3023,6 +3059,7 @@
         <span class="vs-change">Change ›</span>
       </button>
     </div>
+    <div class="vs-sticky" id="vsSticky" aria-hidden="true"><div class="vs-sticky-in"><span class="sa"><i></i><span id="stickyA">—</span></span><span class="svs">vs</span><span class="sb"><span id="stickyB">—</span><i></i></span></div></div>
     <button class="disclose compare-disclose" data-disclose="compareCtl" aria-expanded="false" aria-controls="compareCtl">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span class="sum" id="compareCtlSummary">—</span><span class="chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
     </button>
@@ -4765,18 +4802,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       profileInner(a,ground,k?profileStyleFor(k):"")+"</svg></span>";
   }
   function chiclet(x){return carProfile(x)}
-  /* Paired bars: [label, a, b, aText, bText, better] — better 1 higher,
-     -1 lower, 0 neither. Scaled to the larger of the two. */
-  function pairedBars(metrics,clsB){
-    return metrics.map(function(m){
+  /* Left vs. right rows: [label, a, b, aText, bText, better] — better
+     1 higher, -1 lower, 0 neither; a tie checks neither side. The left
+     figure is the left car, the right figure the right car, and the
+     bars grow out of a center spine toward their own figure, scaled
+     to the larger of the two. Length is the amount; the check beside
+     a figure marks the winner. */
+  function pairedBars(metrics,clsB,nameA,nameB){
+    var gas=clsB==="gas";
+    var head='<div class="vs-head'+(gas?" gas":"")+'"><span class="ha"><i></i><span>'+esc(nameA||"")+
+      '</span></span><span class="hvs">vs</span><span class="hb"><span>'+esc(nameB||"")+'</span><i></i></span></div>';
+    return head+metrics.map(function(m){
       var mx=Math.max(m[1],m[2]),wa=mx>0?m[1]/mx*100:0,wb=mx>0?m[2]/mx*100:0;
       var winA=m[5]&&((m[5]>0&&m[1]>m[2])||(m[5]<0&&m[1]<m[2]));
       var winB=m[5]&&((m[5]>0&&m[2]>m[1])||(m[5]<0&&m[2]<m[1]));
-      function bar(cls,w,txt,win){
-        return '<div class="vbar '+cls+'"><span class="track"><i style="width:'+(w>0?Math.max(2,w):0).toFixed(1)+'%"></i></span>'+
-          '<b class="'+(win?"win":"")+'">'+txt+(win?' <span class="chk">✓</span>':"")+'</b></div>';
+      function fig(cls,txt,win,side){
+        var chk='<span class="chk">'+(win?"✓":"")+'</span>';
+        return '<b class="vfig '+cls+(win?" win":"")+'">'+(side==="a"?chk+txt:txt+chk)+'</b>';
       }
-      return '<div class="vsm"><div class="vsm-label">'+m[0]+'</div>'+bar("",wa,m[3],winA)+bar(clsB||"b",wb,m[4],winB)+'</div>';
+      function half(cls,w){
+        return '<span class="half '+cls+'"><i style="width:'+(w>0?Math.max(2,w):0).toFixed(1)+'%"></i></span>';
+      }
+      return '<div class="vsm"><div class="vsm-label">'+m[0]+'</div><div class="vrow">'+
+        fig("a",m[3],winA,"a")+
+        '<span class="vtug'+(gas?" gas":"")+'" aria-hidden="true">'+half("a",wa)+half("b",wb)+'</span>'+
+        fig("b",m[4],winB,"b")+'</div></div>';
     }).join("");
   }
   /* Home chargers. Max amps are the manufacturers' figures, checked
@@ -6310,6 +6360,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("carAProfile").innerHTML=carProfile(car);$("carBProfile").innerHTML=carProfile(b);
     $("carAName").textContent=car.base; $("carASpec").textContent=car.year+" "+car.make+" "+car.model;
     $("carBName").textContent=b.base;   $("carBSpec").textContent=b.year+" "+b.make+" "+b.model;
+    $("stickyA").textContent=car.base;  $("stickyB").textContent=b.base;
     $("compareCtlSummary").textContent=from+"→"+to+"% · "+
       planTitle(planOf(st.plan))+
       " · "+fmtKW(chargerKW(charger(),st.amps))+" kW · "+temp+"°F";
@@ -6327,8 +6378,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     function dct(c){return c.dc?dcTime(c,10,80,dcGamma(c)):null}
     function kwhTxt(c){return (c.kwh%1?c.kwh.toFixed(1):c.kwh)+(c.kwhEst?" est.":"")+" kWh"}
     var sa=sess(car),sb=sess(b),da=dct(car),db=dct(b);
-    /* Content first: the six numbers people actually argue about, as bars.
-       Green is the first car, blue the second, matching the dots above. */
+    /* Content first: the numbers people actually argue about, left car
+       on the left and right car on the right in every row. */
     function mph(c){return homePower(c)/(c.combE/100)}
     $("vsBars").innerHTML=pairedBars([
       ["Cost per mile · "+st.habit.toLowerCase(),
@@ -6344,7 +6395,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ["Home "+from+"–"+to+"% · time",sa.hours,sb.hours,fmtDur(sa.hours),fmtDur(sb.hours),-1],
       ["That session, now · cost",sa.cost,sb.cost,money(sa.cost),money(sb.cost),-1],
       ["DC peak",car.dc||0,b.dc||0,car.dc?car.dc+" kW":"—",b.dc?b.dc+" kW":"—",1]
-    ]);
+    ],"b",car.base,b.base);
     var rows=[
       ["Battery",kwhTxt(car),kwhTxt(b),0,0,0],
       ["Range at "+temp+"°F",Math.round(car.range*f)+" mi",Math.round(b.range*f)+" mi",car.range,b.range,1],
@@ -6356,11 +6407,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ["Full charge, wall",car.wall.toFixed(0)+" kWh",b.wall.toFixed(0)+" kWh",0,0,0],
       ["Type",SEG[segmentOf(car)].short,SEG[segmentOf(b)].short,0,0,0]
     ];
-    $("vsTable").innerHTML="<thead><tr><th></th><th>"+esc(car.base)+"</th><th>"+esc(b.base)+"</th></tr></thead>"+
+    $("vsTable").innerHTML="<thead><tr><th>"+esc(car.base)+"</th><th></th><th>"+esc(b.base)+"</th></tr></thead>"+
       rows.map(function(r){
         var wa=r[5]&&((r[5]>0&&r[3]>r[4])||(r[5]<0&&r[3]<r[4]));
         var wb=r[5]&&((r[5]>0&&r[4]>r[3])||(r[5]<0&&r[4]<r[3]));
-        return "<tr><td>"+r[0]+'</td><td class="'+(wa?"win":"")+'">'+r[1]+'</td><td class="'+(wb?"win":"")+'">'+r[2]+"</td></tr>";
+        return '<tr><td class="'+(wa?"win":"")+'"><span class="chk">'+(wa?"✓":"")+"</span>"+r[1]+
+          "</td><td>"+r[0]+'</td><td class="'+(wb?"win":"")+'">'+r[2]+'<span class="chk">'+(wb?"✓":"")+"</span></td></tr>";
       }).join("");
 
     $("habit").innerHTML=prices.map(function(x){
@@ -6382,17 +6434,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       st.habit.toLowerCase()+" · "+money(gas)+"/gal";
     $("rivalName").textContent=rival.name;
     $("rivalSpec").textContent=mpg+" mpg · "+rival.spec;
-    $("gasBars").innerHTML='<div class="bar-legend"><span><i style="background:var(--green2)"></i>'+esc(car.base)+'</span>'+
-      '<span><i style="background:var(--amber)"></i>'+esc(rival.short)+'</span></div>'+
-      pairedBars([
+    $("gasBars").innerHTML=pairedBars([
         ["Cost per mile",evCpm,gasCpm,cents(evCpm),cents(gasCpm),-1],
         ["A year of fuel · "+annual.toLocaleString("en-US")+" mi",evYear,gasYear,money0(evYear),money0(gasYear),-1]
-      ],"gas");
-    $("gasTable").innerHTML="<thead><tr><th></th><th>"+esc(car.base)+"</th><th>"+esc(rival.short)+"</th></tr></thead>"+
-      [["Full / tank",money(car.wall*rate),rival.range?money(rival.range/mpg*gas):"—"],
-       ["Range",car.range+" mi",rival.range?rival.range+" mi":mpg+" mpg"],
-       ["At "+temp+"°F",cents(evCpm/f)+"/mi","—"]
-      ].map(function(r){return "<tr><td>"+r[0]+"</td><td>"+r[1]+"</td><td>"+r[2]+"</td></tr>"}).join("");
+      ],"gas",car.base,rival.short);
+    $("gasTable").innerHTML="<thead><tr><th>"+esc(car.base)+"</th><th></th><th>"+esc(rival.short)+"</th></tr></thead>"+
+      [["Full / tank",money(car.wall*rate),rival.range?money(rival.range/mpg*gas):"—",
+         car.wall*rate,rival.range?rival.range/mpg*gas:null,-1],
+       ["Range",car.range+" mi",rival.range?rival.range+" mi":mpg+" mpg",
+         car.range,rival.range||null,1],
+       ["At "+temp+"°F",cents(evCpm/f)+"/mi","—",null,null,0]
+      ].map(function(r){
+        var wa=r[5]&&r[3]!=null&&r[4]!=null&&((r[5]>0&&r[3]>r[4])||(r[5]<0&&r[3]<r[4]));
+        var wb=r[5]&&r[3]!=null&&r[4]!=null&&((r[5]>0&&r[4]>r[3])||(r[5]<0&&r[4]<r[3]));
+        return '<tr><td class="'+(wa?"win":"")+'"><span class="chk">'+(wa?"✓":"")+"</span>"+r[1]+
+          "</td><td>"+r[0]+'</td><td class="'+(wb?"win":"")+'">'+r[2]+'<span class="chk">'+(wb?"✓":"")+"</span></td></tr>";
+      }).join("");
     $("oMiles").textContent=annual.toLocaleString("en-US");
     $("oCustom").textContent=$("customMpg").value+" mpg";
     paint($("annualMiles"));paint($("customMpg"),getComputedStyle(document.documentElement).getPropertyValue("--amber").trim());
@@ -8008,6 +8065,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     saveCars(); render(); navSyncSoon();
     if(navigator.vibrate)navigator.vibrate(10);
   });
+  /* Sticky Compare names: show the pill once the two-car card has
+     scrolled off the top, and retire it when Electric vs. gas arrives
+     (there the right side is the gas car, named in its own header). */
+  (function(){
+    var scr=$("s-compare"),pill=$("vsSticky"),ticking=false;
+    function sync(){
+      ticking=false;
+      var top=scr.getBoundingClientRect().top;
+      var cars=scr.querySelector(".vs-cars").getBoundingClientRect();
+      var gas=scr.querySelector(".gas-label").getBoundingClientRect();
+      pill.classList.toggle("show",cars.bottom<top+8&&gas.top>top+64);
+    }
+    scr.addEventListener("scroll",function(){
+      if(!ticking){ticking=true;requestAnimationFrame(sync)}
+    },{passive:true});
+  })();
   $("goCharge").addEventListener("click",function(){
     document.querySelector('nav button[data-s="charge"]').click();
   });
@@ -8958,7 +9031,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(id==="compare")return [
       [".vs-cars","Two cars","Tap either car to change it, or Swap to make the right car the main vehicle. Same charge, same plan, same charger."],
       [".compare-disclose","The session","Change the charge, plan or charger behind these numbers."],
-      ["#vsBars .vsm","Bar by bar","Cost, speed and range, side by side. The check marks the winner."],
+      ["#vsBars .vsm","Left vs. right","Each figure sits on its car\u2019s side, bars grow from the center. The check marks the winner."],
       ["#rankPanel .rank-seg","The whole field","Rank every model like yours by cost, range or charging speed."]];
     if(id==="learn")return learnLesson?[
       [".lesson-copy","One idea","One scene, one idea, in plain words."],
