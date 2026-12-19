@@ -424,7 +424,7 @@ function evReconcile(frames,id,key){
     liveK=0;
     liveStep(c);
     liveTimer=setInterval(function(){ liveK++; liveStep(c,true); },4500);
-    liveWatch=setInterval(function(){ tintLive(c); if(active===c&&liveId&&!liveBusy)evReconcile(liveFrames(c),liveId,liveKey); },900);
+    liveWatch=setInterval(function(){ themeLive(c); if(active===c&&liveId&&!liveBusy)evReconcile(liveFrames(c),liveId,liveKey); },900);
   }
   function stop(c){
     if(active!==c)return;
@@ -441,8 +441,12 @@ function evReconcile(frames,id,key){
   }
   /* Dec 19: the glass (phone status-bar strip) takes the app's own page colour, dark or light */
   function tintLive(c){ c.querySelectorAll('iframe[data-live]').forEach(function(fr){ try{ var d=fr.contentDocument; if(!d||!d.body)return; var col=getComputedStyle(d.body).backgroundColor; if(!col||/rgba\(0, 0, 0, 0\)|transparent/.test(col))return; fr.style.backgroundColor=col; if(fr.closest('.gl'))fr.closest('.gl').style.backgroundColor=col; }catch(e){} }); }
-  try{ new MutationObserver(function(){ cards.forEach(function(c){ setTimeout(function(){tintLive(c)},250); setTimeout(function(){tintLive(c)},900); }); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']}); }catch(e){}
-  cards.forEach(function(c){ fitLive(c); c.querySelectorAll('iframe[data-live]').forEach(function(fr){fr.addEventListener('load',function(){fitLive(c);tintLive(c)})});
+  /* Dec 19: the preview screens follow this page's light or dark, set from here so it holds whatever the app file says */
+  function themeLive(c){ var want=document.documentElement.getAttribute('data-theme')==='dark'?'dark':'light';
+    c.querySelectorAll('iframe[data-live]').forEach(function(fr){ try{ var d=fr.contentDocument; if(!d||!d.documentElement||d.documentElement.getAttribute('data-theme')===want)return;
+      var b=d.querySelector('#themeSeg button[data-th="'+want+'"]'); if(b)b.click(); else d.documentElement.setAttribute('data-theme',want); }catch(e){} }); tintLive(c); }
+  try{ new MutationObserver(function(){ cards.forEach(function(c){ themeLive(c); setTimeout(function(){themeLive(c)},250); setTimeout(function(){themeLive(c)},900); }); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']}); }catch(e){}
+  cards.forEach(function(c){ fitLive(c); c.querySelectorAll('iframe[data-live]').forEach(function(fr){fr.addEventListener('load',function(){fitLive(c);themeLive(c);setTimeout(function(){themeLive(c)},400)})});
     c.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') start(c); });
     c.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse'&&active===c) stop(c); });
     c.addEventListener('pointerdown',function(e){ downType=e.pointerType; wasActive=(active===c); });
