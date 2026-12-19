@@ -46,6 +46,11 @@
     '.gd-b.pri{border-color:#2563eb;background:#2563eb;color:#fff}' +
     '.gd-b.pri:hover{background:#1d4ed8}' +
     '.gd-b[hidden]{display:none}' +
+    /* round 20: the hand that clicks the screen for the visitor */
+    '.gd-ptr{position:fixed;left:0;top:0;z-index:2147483003;width:34px;height:34px;margin:-5px 0 0 -9px;pointer-events:none;opacity:0;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45));transition:transform .9s cubic-bezier(.45,0,.2,1),opacity .25s}' +
+    '.gd-ptr svg{display:block;transition:transform .14s;transform-origin:30% 20%}.gd-ptr.on{opacity:1}.gd-ptr.dn svg{transform:scale(.8)}' +
+    '.gd-rip{position:fixed;z-index:2147483002;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;border:3px solid #60a5fa;pointer-events:none;animation:gdRip .6s ease-out forwards}' +
+    '@keyframes gdRip{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(4.2)}}' +
     '@media (prefers-reduced-motion:reduce){.gd-spot,.gd-tip{transition:none}.gd-spot::after,.gd-q.gd-hi::after{animation:none}.gd-tip.gd-pop{animation:none}}';
   document.head.appendChild(css);
 
@@ -112,7 +117,8 @@
         { el: backEl, keep: true, t: 'Back to the desk', d: 'Click here to leave the screen and look around the room, where you can pick the hour, switch the lights and change rooms.', r: 999 }
       ]);
       return [
-        { el: function () { return first(['#screen']); }, t: 'Welcome to my office', d: 'My site lives on this screen. Click it to sit down and look closer. Drag anywhere else to look around the room.', next: 'Click the screen', act: function (done) { O.open(done); } }
+        /* round 20: step 1 does itself: the hand moves to the screen, clicks it, the camera zooms in and the guide carries on there */
+        { el: function () { return first(['#screen']); }, t: 'Welcome to my office', d: 'My site lives on this screen. Watch: I\u2019ll click it for you to sit down and look closer. Later, drag anywhere else to look around the room.', next: 'Click the screen', auto: 2600, demo: true, act: function (done) { O.open(done); } }
       ].concat(scr, [
         { el: backEl, keep: true, t: 'Back to the desk', d: 'When you are done here, click Back to the desk to return to the room.', r: 999, next: 'Back to the desk', act: function (done) { O.close(done); } }
       ], room);
@@ -161,7 +167,26 @@
   }
 
   /* ---------- the guide ---------- */
-  var catcher, spot, tip, steps = [], idx = 0, raf = 0, active = false, curEl = null, curAlso = null, lastFocus = null;
+  var catcher, spot, tip, steps = [], idx = 0, raf = 0, active = false, curEl = null, curAlso = null, lastFocus = null, autoT = 0, ptr = null;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* a hand pointer glides from the guide card to the middle of el, presses, and a ring spreads where it clicked */
+  function demoClick(el, cb) {
+    if (!ptr) { ptr = document.createElement('div'); ptr.className = 'gd-ptr'; ptr.innerHTML = '<svg viewBox="0 0 24 24" width="34" height="34"><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V10m0-1.5a1.5 1.5 0 0 1 3 0V11m0-1a1.5 1.5 0 0 1 3 0v4.5a6 6 0 0 1-6 6h-1a6 6 0 0 1-4.6-2.2L4 16a1.6 1.6 0 0 1 2.4-2.1L9 16" fill="#fff" stroke="#111" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/></svg>'; }
+    document.body.appendChild(ptr);
+    var r = el.getBoundingClientRect(), b = tip.querySelector('.gd-next').getBoundingClientRect();
+    var tx = r.left + r.width * .5, ty = r.top + r.height * .45;
+    ptr.style.transition = 'none'; ptr.style.transform = 'translate(' + (b.left + b.width / 2) + 'px,' + (b.top + b.height / 2) + 'px)'; ptr.className = 'gd-ptr'; void ptr.offsetWidth; ptr.style.transition = '';
+    ptr.classList.add('on');
+    var t1 = calm ? 0 : 60, t2 = calm ? 200 : 1050;
+    setTimeout(function () { ptr.style.transform = 'translate(' + tx + 'px,' + ty + 'px)'; }, t1);
+    setTimeout(function () {
+      if (!active) { ptr.className = 'gd-ptr'; return; }
+      ptr.classList.add('dn');
+      var rip = document.createElement('div'); rip.className = 'gd-rip'; rip.style.left = tx + 'px'; rip.style.top = ty + 'px'; document.body.appendChild(rip);
+      setTimeout(function () { if (rip.parentNode) rip.parentNode.removeChild(rip); }, 700);
+      setTimeout(function () { ptr.classList.remove('dn'); cb(); setTimeout(function () { ptr.classList.remove('on'); }, 350); }, 180);
+    }, t2);
+  }
   function rectOf() {
     var r = curEl.getBoundingClientRect();
     if (!curAlso || curAlso === curEl || !shown(curAlso)) return r;
@@ -201,7 +226,7 @@
 
   function close() {
     if (!active) return;
-    active = false; cancelAnimationFrame(raf);
+    active = false; cancelAnimationFrame(raf); clearTimeout(autoT); if (ptr) ptr.className = 'gd-ptr';
     removeEventListener('keydown', onKey, true);
     [catcher, spot, tip].forEach(function (n) { if (n && n.parentNode) n.parentNode.removeChild(n); });
     if (lastFocus && lastFocus.focus) try { lastFocus.focus({ preventScroll: true }); } catch (e) {}
@@ -227,8 +252,18 @@
   var busy = false;
   function next() {
     if (busy) return;
+    clearTimeout(autoT);
     var s = steps[idx];
-    if (s && s.act) {
+    if (s && s.act && s.demo && !s.demoed) {
+      s.demoed = true; busy = true;
+      demoClick(curEl, function () { busy = false; s.demoed = false; if (active) runAct(s); });
+      return;
+    }
+    if (s && s.act) { runAct(s); return; }
+    if (idx >= steps.length - 1) close(); else go(idx + 1);
+  }
+  function runAct(s) {
+    {
       busy = true; spot.style.visibility = 'hidden'; tip.style.visibility = 'hidden';
       var fired = false, cont = function () {
         if (fired) return; fired = true; busy = false;
@@ -237,9 +272,7 @@
         if (idx >= steps.length - 1) close(); else go(idx + 1, true);
       };
       s.act(cont); setTimeout(cont, 5000);
-      return;
     }
-    if (idx >= steps.length - 1) close(); else go(idx + 1);
   }
 
   function go(n, firstTime) {
@@ -264,6 +297,7 @@
     if (firstTime) { spot.style.transition = 'none'; tip.style.transition = 'none'; place(); void spot.offsetWidth; spot.style.transition = ''; tip.style.transition = ''; }
     else place();
     try { tip.querySelector('.gd-next').focus({ preventScroll: true }); } catch (e) {}
+    clearTimeout(autoT); if (s.auto) autoT = setTimeout(function () { if (active && steps[idx] === s) next(); }, calm ? 1800 : s.auto);
   }
 
   function place() {
