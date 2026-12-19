@@ -1405,9 +1405,18 @@
     border-radius:50%;display:grid;place-items:center;background:var(--soft);color:var(--ink)}
   .type-card{min-height:158px;display:flex;flex-direction:column}
   .type-card:first-child{grid-column:1/-1;min-height:150px}
-  .type-art{height:80px;background:var(--panel2);border-radius:16px;
-    display:grid;place-items:center;color:var(--ink);margin:0 0 10px;padding:6px 12px}
-  .type-art .chiclet{width:min(190px,100%);height:auto;background:transparent;border-radius:0}
+  /* The grey box owns the picture: a definite grid column so the
+     percentage width cap resolves (in the wide SUV tile an auto
+     column let the car outgrow the box and drop its wheels below
+     the grey), the same 176px cap and padding on every tile, and
+     overflow clipped to the box. 176px on the shared 992x368
+     canvas is 65px tall inside the 68px content height, so the
+     ground line and wheels sit inside the grey. */
+  .type-art{height:80px;background:var(--panel2);border-radius:16px;overflow:hidden;
+    display:grid;grid-template-columns:minmax(0,1fr);place-items:center;
+    color:var(--ink);margin:0 0 10px;padding:6px 12px}
+  .type-art .chiclet{width:min(176px,100%);max-width:176px;height:auto;background:transparent;border-radius:0}
+  .type-art .chiclet .pf-img{max-width:100%}
   .type-art .chiclet svg{width:100%;height:auto}
   .type-art .chiclet .glass{fill:var(--raised)}
   .pick-card h4{margin:2px 0 3px;font-size:20px;line-height:1.1;letter-spacing:-.025em}
@@ -2830,7 +2839,7 @@
     .model-card{grid-template-columns:130px minmax(0,1fr)}
     .model-card .model-art .chiclet.car-profile,.model-card .model-art .chiclet.car-profile svg{width:126px}
   }
-  .type-art .chiclet.car-profile{width:min(190px,100%);height:auto;background:transparent}
+  .type-art .chiclet.car-profile{width:min(176px,100%);max-width:176px;height:auto;background:transparent}
   .type-art .chiclet.car-profile svg{width:100%}
   .pd-sil .chiclet.car-profile{width:100%;height:auto;background:transparent}
   .pd-sil .chiclet.car-profile svg{width:100%}
@@ -3633,7 +3642,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v45 &middot; Updated Dec 2026</div>
+    <div class="about-version">v46 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
