@@ -149,6 +149,14 @@ h1{margin:0;font-size:44px;line-height:1.04;letter-spacing:-.028em;font-weight:7
 .tag{margin:8px 0 0;font-size:16px;color:var(--mute);line-height:1.4}
 .head{margin:12px 0 0;font-size:23px;line-height:1.25;font-weight:620;letter-spacing:-.015em}
 .who{flex:1}
+/* round 23: "Exploring new opportunities" badge; a click opens the contact note */
+.nameLine{display:flex;align-items:center;flex-wrap:wrap;gap:8px 16px}
+.open{display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;font-size:13.5px;font-weight:650;line-height:1.2;color:var(--kr);background:color-mix(in srgb,var(--kr) 12%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--kr) 28%,transparent);text-decoration:none;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.open:hover{background:color-mix(in srgb,var(--kr) 18%,transparent)}
+.open:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.open i{width:8px;height:8px;border-radius:50%;background:currentColor;box-shadow:0 0 0 3px color-mix(in srgb,var(--kr) 22%,transparent);flex:none}
+.open span{margin-left:4px;padding-left:10px;border-left:1px solid color-mix(in srgb,var(--kr) 30%,transparent);color:var(--acc)}
+.pg .open{margin:0 0 14px}
 h1,h2,h3,.head,.miniHero b{text-wrap:balance}
 p,dd,li,.tag,.pr,.rs,.tourBox span,.tt span,.miniHero span,.pick{text-wrap:pretty}
 .role{margin:6px 0 0;font-size:18px;line-height:1.3;font-weight:620;letter-spacing:-.01em}
@@ -420,7 +428,7 @@ body.abOn #ctl,body.abOn #cue,body.abOn #cmp,body.abOn #roomName,body.abOn #hint
     <section class="hero">
       <span class="photo ph"><img class="ph-base" src="/assets/office/head.webp" alt="Marcin Fracz" draggable="false"><img class="ph-egg" alt="" aria-hidden="true" draggable="false"></span>
       <div class="who">
-        <h1>Marcin Fracz</h1>
+        <div class="nameLine"><h1>Marcin Fracz</h1><a class="open" data-contact role="button" tabindex="0" aria-label="Exploring new opportunities: send me a note"><i></i>Exploring new opportunities</a></div>
         <p class="role">Automotive executive</p>
         <ul class="facts"><li><span><b>20+ years in automotive</b></span></li><li><span><b>Product, strategy and transformation</b></span></li><li><span><b>U.S., Mexico and China</b></span></li></ul>
         <p class="head" data-headline></p>
@@ -461,6 +469,7 @@ body.abOn #ctl,body.abOn #cue,body.abOn #cmp,body.abOn #roomName,body.abOn #hint
 
 <template id="tBelow">
   <div class="nameRow"><img src="/assets/office/head.webp" alt=""><div><b>Marcin Fracz</b><span>Automotive executive · 20+ years</span></div></div>
+  <a class="open" data-contact role="button" tabindex="0" aria-label="Exploring new opportunities: send me a note"><i></i>Exploring new opportunities<span>Let's talk →</span></a>
   <h2 data-headline></h2>
   <div class="leverRow">
     <div class="lever" role="group" aria-label="What you need">
@@ -530,7 +539,7 @@ body.abOn #ctl,body.abOn #cue,body.abOn #cmp,body.abOn #roomName,body.abOn #hint
 <div id="fade"></div>
 
 <script src="/assets/office/three.min.js?v=149" defer></script>
-<script src="/assets/office/office.js?v=24" defer></script>
+<script src="/assets/office/office.js?v=25" defer></script>
 <script src="/js/guide.js?v=7" defer></script>
 <script src="/js/tips.js?v=1" defer></script>
 <!-- Cloudflare Web Analytics --><script>if (!window.__mfMe) { (function () { var s = document.createElement("script"); s.type = "module"; s.src = "https://static.cloudflareinsights.com/beacon.min.js"; s.setAttribute("data-cf-beacon", '{"token": "18aafd4fcbc5429e9148c50c5ca2d470"}'); document.body.appendChild(s); })(); }</script><!-- End Cloudflare Web Analytics -->

@@ -560,7 +560,7 @@ function build3D(){
     g.font = `760 130px ${FONT}`; let nameSize = 130; while (g.measureText("Marcin Fracz").width > maxW && nameSize > 80){ nameSize -= 4; g.font = `760 ${nameSize}px ${FONT}`; }
     const FACTS = [["20+ years", " in automotive"], ["Product, strategy", " and transformation"], ["U.S., Mexico", " and ", "China"]];   /* bold, regular, bold... */
     const tap = isTap(), hint = tap ? (mode === "desk" ? "Click to see my work" : "Tap to see my work") : "Scroll down to see my work";
-    const blockH = nameSize*1.02 + 34 + 64 + 12 + FACTS.length*66 + 30 + 96;
+    const blockH = nameSize*1.02 + 34 + 64 + 12 + 62 + FACTS.length*66 + 30 + 96;
     let y = (h - blockH)/2;
     // photo
     const py = (h - P)/2;
@@ -571,6 +571,8 @@ function build3D(){
     g.textBaseline = "alphabetic"; g.fillStyle = ink; g.font = `760 ${nameSize}px ${FONT}`;
     y += nameSize*.86; g.fillText("Marcin Fracz", tx - 4, y); y += nameSize*.16 + 34;
     g.fillStyle = ink; g.font = `620 56px ${FONT}`; y += 54; g.fillText("Automotive executive", tx, y); y += 22;
+    { const ok = dark ? "#4ade80" : "#15803d"; y += 58; g.fillStyle = ok; g.beginPath(); g.arc(tx + 10, y - 15, 10, 0, Math.PI*2); g.fill();
+      g.font = `680 44px ${FONT}`; g.fillText("Exploring new opportunities", tx + 40, y); y += 4; }
     let fs = 46; const fw = () => Math.max(...FACTS.map(parts => parts.reduce((a, t, i) => { g.font = `${i % 2 ? 500 : 720} ${fs}px ${FONT}`; return a + g.measureText(t).width; }, 0)));
     while (fw() > maxW - 44 && fs > 34) fs -= 2;
     for (const [b, r, ...rest] of FACTS){
