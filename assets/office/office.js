@@ -81,11 +81,24 @@ function closeSheet(){ if (!sheet.classList.contains("open")) return; sheet.clas
 $("#sheetClose").onclick = closeSheet;
 sheet.onclick = e => { if (e.target === sheet) closeSheet(); };
 addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
-/* the form opens your mail app with the message filled in, like the old home page did */
-$("#cform").onsubmit = e => {
-  e.preventDefault(); const f = e.target;
-  const subject = "Website contact: " + f.topic.value, text = "Name: " + f.name.value + "\nEmail: " + f.email.value + "\n\n" + f.message.value;
-  location.href = "mailto:marcin.fracz@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(text);
+/* Dec 18: the form sends through Web3Forms, so messages land in Marcin's inbox without the visitor's mail app */
+const W3F_KEY = "5430dadb-e2be-4640-b4b2-d33556548fb7";
+async function w3fSend(fields){
+  const r = await fetch("https://api.web3forms.com/submit", { method: "POST", headers: { "Content-Type": "application/json", "Accept": "application/json" }, body: JSON.stringify(Object.assign({ access_key: W3F_KEY, from_name: "marcinfracz.ai", botcheck: false }, fields)) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || !d.success) throw new Error(d.message || "send failed");
+}
+$("#cform").onsubmit = async e => {
+  e.preventDefault(); const f = e.target, btn = f.querySelector('button[type="submit"]'), st = $("#cstat");
+  const say = (t, k) => { st.textContent = t; st.className = "cstat " + (k || ""); st.hidden = !t; };
+  const subject = "Website contact: " + f.topic.value;
+  if (f.botcheck && f.botcheck.checked) { f.reset(); say("Thanks, your message is on its way.", "ok"); return; }
+  btn.disabled = true; btn.textContent = "Sending\u2026"; say("");
+  try {
+    await w3fSend({ subject, name: f.name.value, email: f.email.value, topic: f.topic.value, message: f.message.value, page: "home" });
+    f.reset(); btn.textContent = "Sent"; say("Thanks, your message is on its way. I'll reply by email.", "ok");
+    setTimeout(() => { btn.disabled = false; btn.textContent = "Send"; }, 4000);
+  } catch (err) { btn.disabled = false; btn.textContent = "Send"; say("That didn't send. Please try again, or use Email me below.", "err"); }
 };
 /* old links: #contact opens the form, #product / #strategy / #transformation pick the cards */
 function fromHash(){
