@@ -2846,6 +2846,100 @@
     .fast-main{grid-template-columns:118px minmax(0,1fr)}
     .model-card{grid-template-columns:118px minmax(0,1fr)}
   }
+
+  /* ================================================================
+     Dec 19 desktop fixes (v41). Six layout complaints, one pass:
+     header controls upper right on Charge too, no sheet edges
+     peeking at the bottom, a separator under the persistent
+     header, compact SoC sliders on When, Compare as one clear
+     column, and a ranked list with one line per row (the track).
+     ================================================================ */
+  /* A closed sheet must be fully off screen at any height: 105%
+     of a short sheet is less than its 24px desktop bottom offset,
+     so its top edge used to peek in as a stray white box. */
+  .sheet{transform:translate(-50%,calc(100% + 48px))}
+  .sheet.on{transform:translate(-50%,0)}
+  .easy-sheet{transform:translate(-50%,calc(100% + 48px))}
+
+  /* Ranked: the dot track is the only line in a row. */
+  .rank-rows{padding-top:6px}
+  .rank-row{border-top:0;padding:13px 0;min-height:58px}
+  .rank-gap{border-top:0;padding:10px 0 4px}
+  .rank-axis{padding-top:6px}
+
+  /* When: the same two sliders as Charge, compact, so the best
+     plug-in hour can be judged at the charge you actually have. */
+  .when-soc{display:grid;grid-template-columns:1fr 1fr;gap:10px 30px;
+    background:var(--panel);border:1px solid var(--line);border-radius:14px;
+    box-shadow:var(--card-shadow);padding:13px 18px 11px;margin-top:16px}
+  .when-soc .ws-head{display:flex;align-items:baseline;gap:10px}
+  .when-soc .ws-k{font-family:var(--mono);font-size:10px;font-weight:600;
+    letter-spacing:.11em;text-transform:uppercase;color:var(--muted)}
+  .when-soc output{margin-left:auto;font-size:19px;font-weight:850;letter-spacing:-.02em}
+  .when-soc input[type=range]{margin:9px 0 3px}
+  @media (max-width:480px){
+    .when-soc{gap:8px 20px;padding:12px 15px 10px}
+    .when-soc output{font-size:17px}
+  }
+
+  @media (min-width:768px){
+    /* The persistent header ends with air and a rule, so scrolled
+       content never slides straight under the stat boxes. */
+    body:not([data-screen="charge"]):not([data-screen="learn"]) #appHeader{
+      padding-bottom:16px;border-bottom:1px solid var(--line)}
+    /* Stat values and labels own their lines without the nested
+       padding that made the desktop header taller than its data. */
+    .specstrip .v{padding-top:4px;padding-bottom:0}
+    .specstrip .k{padding-top:3px;padding-bottom:4px}
+  }
+
+  @media (min-width:1024px){
+    /* Charge: the header spans both columns. Controls sit upper
+       right, aligned with the session card; car and stats stay
+       over the sliders. The header box overlaps the card's column
+       only where it is empty, so it takes no pointer events
+       except on its own controls. */
+    body[data-screen="charge"] #app{padding-bottom:40px}
+    body[data-screen="charge"] #appHeader{
+      grid-column:1/-1;grid-row:1;width:auto;margin:0;padding:22px 0 0;
+      display:grid;grid-template-columns:minmax(360px,1.05fr) minmax(330px,.95fr);
+      column-gap:38px;align-items:start;background:transparent;pointer-events:none}
+    body[data-screen="charge"] #appHeader .top{grid-column:1/-1;pointer-events:auto}
+    body[data-screen="charge"] #appHeader .carpick,
+    body[data-screen="charge"] #appHeader .specstrip{grid-column:1;pointer-events:auto}
+    body[data-screen="charge"] .charge-now{margin-top:20px}
+    body[data-screen="charge"] .charge-target{margin-top:24px}
+    body[data-screen="charge"] .charge-result{padding-top:76px}
+    body[data-screen="charge"] .charge-when{margin-top:26px}
+    body[data-screen="charge"] .mini-chart{height:104px}
+
+    /* When: sliders above the chart, plan card beside the chart. */
+    #s-when .when-soc{grid-column:1;grid-row:4}
+    #s-when #chart{grid-row:5}
+    #s-when .chart-x{grid-row:6}
+    #s-when .when-legend{grid-row:7}
+    #s-when .when-answer{grid-row:8}
+    #s-when #planLabel{grid-row:5}
+    #s-when #windows{grid-row:5}
+    #s-when #planNote{grid-row:6/8}
+    #s-when .when-learn{grid-row:8}
+
+    /* Compare: one column, in reading order. The metric bars are
+       a single list (left car left, right car right in every row,
+       named once at the top of the card), and the spec table and
+       Electric vs. gas stack full width instead of leaving dead
+       space beside each other. */
+    #s-compare.on{grid-template-columns:minmax(0,1fr)}
+    #s-compare.on>*{grid-column:1!important;grid-row:auto!important}
+    #s-compare #vsBars{display:block;width:min(920px,100%);justify-self:center;
+      padding:6px 24px 12px}
+    #s-compare .compare-disclose,#s-compare #compareCtl,
+    #s-compare .compare-learn,#s-compare .vs-table-card,#s-compare .vs-note,
+    #s-compare .gas-label,#s-compare .save,#s-compare #gasBars,
+    #s-compare .gas-table-card,#s-compare .gas-disclose,#s-compare #gasCtl{
+      width:min(920px,100%);justify-self:center}
+    #s-compare .gas-label{margin-top:34px!important}
+  }
 </style>
 </head>
 <body data-screen="charge">
@@ -3055,6 +3149,16 @@
     <h1 class="screen-title">When to plug in</h1>
     <p class="screen-sub" id="whenSub">—</p>
     <div class="take-row"><p class="takeaway" id="whenTakeaway">—</p><button class="map-open" id="whenMapBtn">Utility map</button></div>
+    <div class="when-soc" id="whenSoc">
+      <div>
+        <div class="ws-head"><span class="ws-k">Starting charge</span><output id="whenStartVal">30%</output></div>
+        <input type="range" autocomplete="off" class="thin" id="whenStart" min="0" max="100" step="1" value="30" aria-label="Starting charge, percent">
+      </div>
+      <div>
+        <div class="ws-head"><span class="ws-k">Charge to</span><output id="whenTargetVal">80%</output></div>
+        <input type="range" autocomplete="off" class="thin" id="whenTarget" min="0" max="100" step="1" value="80" aria-label="Charge target, percent. Snaps to 80, 90 and 100.">
+      </div>
+    </div>
     <div class="chart" id="chart" role="group" aria-label="Start time"></div>
     <div class="chart-x" aria-hidden="true">
       <span style="left:2%">12a</span><span style="left:27%">6a</span><span style="left:52%">12p</span><span style="left:77%">6p</span><span style="left:98%">11p</span>
@@ -3193,7 +3297,7 @@
         <li><b>Cold:</b> range from Recurrent's study of 59,000+ U.S. EVs — about 78% of best range at 32°F, 69% at 20°F. Charge time carries a modeled cold-battery derate for a pack that isn't preconditioned: at 32°F about 3% longer on Level 2, 14% on Level 1 (battery heating eats a real share of 1.4 kW) and 33% on DC, deepening above 80% and below freezing. Idaho National Laboratory fleet sessions held about a third less charge after 30 DC minutes at 32°F; a garage, a drive or nav preconditioning beat the model. Session kWh is EPA wall energy, so charging losses are already in the time — an Optiq's 20–30% is 10.3 kWh from the wall for 8.5 kWh into the pack, about 54 minutes warm at 11.5 kW, 55 at 31°F.</li>
         <li><b>Utility plans:</b> a December 2026 snapshot of published residential EV and time-of-use tariffs — DTE (all-in with fuel, surcharges and 4% tax), Consumers Energy Smart Hours (surcharges and fuel in, before tax), PG&amp;E EV2-A (Schedule EV2 total bundled, Jun 1, 2026), SCE TOU-D-PRIME (SCE's rounded published totals, Oct 1, 2026), SDG&amp;E EV-TOU-5 (total rates, Aug 1, 2026), ComEd Time of Day (supply + delivery, before monthly adjustments and tax), Xcel Colorado RE-TOU (riders in, before city fees and tax), Xcel Minnesota Time of Use (energy charge only, before fuel and riders), APS TOU-E (tariff energy, before adjustors), SRP E-28 (published totals, Nov 2026 cycle), Duke Energy Carolinas and Progress EV overnight pilots in North Carolina (base energy, before fuel and riders), Georgia Power Overnight Advantage TOU-OA-15 (energy + fuel + riders, before franchise fee and tax), FPL EVolution Home RS-2EV (charger kWh only; the $27–36 monthly program charge is not in a session), and Dominion Virginia Off-Peak Plan 1G (Dominion's posted all-in prices, before tax). Each plan in Settings says exactly what its cents include. Fixed monthly charges are left out everywhere, weekday holidays are priced as weekdays, and rates change — your bill is the final word. Con Edison and Austin Energy are not listed: Con Ed publishes delivery only with market supply on top, and Austin's time-of-use rate is a 100-meter pilot. Use Custom plan for those, or anywhere else.</li>
         <li><b>Snapshot:</b> AAA state and U.S. gas averages as of Dec 18, 2026, matched to the selected utility state (custom or unknown plans use the U.S. average); 31°F weather checked Dec 16, 2026; utility rates as published then. Gas prices are a baked-in snapshot, not fetched live, and change when the app data is refreshed. The clock is live, in the selected utility's time zone. DTE Time of Day 3–7 p.m. is the default — change it in settings.</li>
-        <li><b>Brand marks and car profiles:</b> brand emblems are monochrome line versions of the real emblems — Simple Icons, Cardog Icons and Wikimedia Commons artwork, with the Fisker badge redrawn in line form from the Wikimedia original. Lucid is its wide wordmark and Dodge its twin stripes, the marks those brands put on the cars. Vehicle side profiles all face right on one scale and ground line. Ninety-five of the 99 nameplates, in 91 images including both Hummer EV and Mercedes EQS bodies, are wireframe illustrations generated with Google Gemini for this app, then aligned to each car’s published length; a few renamed or hotter twins (Toyota bZ, Volvo EX40 and EC40, Audi RS e-tron GT, SQ6 and SQ8 e-tron) share their twin’s illustration. The rest are original wireframe drawings made for this app, one per model and material body variant. No single licensable source covers this U.S. catalog in one uniform side view, so those drawings are built from published length, height and wheelbase — OpenEV Data where it carries the car, manufacturer figures for U.S.-only and newer models — plus each car’s roofline, glass, overhangs and signature cues. Either way they are illustrations, not traced photos or Carsized, Autohome or Dongchedi artwork; small details can differ from a given trim, and a few dimensions are representative where trims or suspension move the figure. Charger rows carry the same line treatment: GM, Tesla, Rivian and Ford reuse or redraw the real emblem, ChargePoint is its dash-and-c, Emporia its e and leaf, Wallbox its plug, Grizzl-E its claw marks and Autel its A. JuiceBox has only a wordmark, so it gets a plain monogram rather than an invented logo. Utility rows redraw the real marks in one ink line: DTE’s Spirit of Detroit sunburst, PG&amp;E’s wedged square, SCE’s sunburst, Xcel’s ribbon, APS’s pinwheel, Duke’s orbit, Georgia Power’s triangle, FPL’s zigzag circle and Dominion’s striped D. Consumers Energy has no standalone icon, so its open swoosh stands alone; SDG&amp;E, ComEd and SRP are their lettering with the flag, spark and sunburst. Trademarks belong to their owners; nothing here is endorsed by them.</li>
+        <li><b>Brand marks and car profiles:</b> brand emblems are monochrome line versions of the real emblems — Simple Icons, Cardog Icons and Wikimedia Commons artwork, with the Fisker badge redrawn in line form from the Wikimedia original. Lucid is its wide wordmark and Dodge its twin stripes, the marks those brands put on the cars. Vehicle side profiles all face right on one scale and ground line. All 99 nameplates, in 92 images including both Hummer EV and Mercedes EQS bodies, are wireframe illustrations generated with Google Gemini for this app, then aligned to each car’s published length; a few renamed or hotter twins (Toyota bZ, Volvo EX40 and EC40, the Audi e-tron variants, Audi RS e-tron GT, SQ6 and SQ8 e-tron) share their twin’s illustration. No single licensable source covers this U.S. catalog in one uniform side view, so those drawings are built from published length, height and wheelbase — OpenEV Data where it carries the car, manufacturer figures for U.S.-only and newer models — plus each car’s roofline, glass, overhangs and signature cues. Either way they are illustrations, not traced photos or Carsized, Autohome or Dongchedi artwork; small details can differ from a given trim, and a few dimensions are representative where trims or suspension move the figure. Charger rows carry the same line treatment: GM, Tesla, Rivian and Ford reuse or redraw the real emblem, ChargePoint is its dash-and-c, Emporia its e and leaf, Wallbox its plug, Grizzl-E its claw marks and Autel its A. JuiceBox has only a wordmark, so it gets a plain monogram rather than an invented logo. Utility rows redraw the real marks in one ink line: DTE’s Spirit of Detroit sunburst, PG&amp;E’s wedged square, SCE’s sunburst, Xcel’s ribbon, APS’s pinwheel, Duke’s orbit, Georgia Power’s triangle, FPL’s zigzag circle and Dominion’s striped D. Consumers Energy has no standalone icon, so its open swoosh stands alone; SDG&amp;E, ComEd and SRP are their lettering with the flag, spark and sunburst. Trademarks belong to their owners; nothing here is endorsed by them.</li>
         <li><b>Home chargers:</b> max amps are the manufacturers' figures, checked Dec 16, 2026 — Tesla, Rivian and Ford Connected 48 A, Ford Charge Station Pro and GM PowerShift 80 A, ChargePoint and Autel 50 A, Grizzl-E 40 A. Installed amps is yours to set, because the same charger derates on a smaller breaker; the breaker shown is amps × 1.25 rounded up to a standard size, and a plug-in NEMA 14-50 caps at 40 A. Qmerit is an installer network, not a charger brand, so it isn't in the list — pick the charger they installed.</li>
         <li><b>Not connected to the car yet.</b> Set the battery slider yourself; live state of charge is next.</li>
       </ul>
@@ -3444,7 +3548,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v40 &middot; Updated Dec 2026</div>
+    <div class="about-version">v41 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -5970,11 +6074,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     seatSlider($("socStart"),from);
     seatSlider($("socTarget"),to);
     seatSlider($("easySoc"),from);
+    seatSlider($("whenStart"),from);
+    seatSlider($("whenTarget"),to);
     if(changed){render();return;}
     var cs=getComputedStyle(document.documentElement),
         warn=from<12?cs.getPropertyValue("--red").trim()
           :from<25?cs.getPropertyValue("--amber").trim():null;
     paint($("socStart"),warn); paint($("socTarget")); paint($("easySoc"),warn);
+    paint($("whenStart"),warn); paint($("whenTarget"));
   }
   function queueSliderSync(){
     if(sliderSyncQueued)return;
@@ -5983,7 +6090,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function initChargeSliders(){
     sliderBoot={from:+$("socStart").value,to:+$("socTarget").value};
-    ["socStart","socTarget","easySoc"].forEach(function(id){
+    ["socStart","socTarget","easySoc","whenStart","whenTarget"].forEach(function(id){
       ["pointerdown","input","keydown"].forEach(function(ev){
         $(id).addEventListener(ev,function(){sliderTouched=true;},{passive:true});
       });
@@ -6056,6 +6163,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var cs=getComputedStyle(document.documentElement);
     paint($("socStart"),from<12?cs.getPropertyValue("--red").trim():from<25?cs.getPropertyValue("--amber").trim():null);
     paint($("socTarget"));
+    /* The When tab carries the same two sliders, compact: one
+       state, so its cheapest hour is always for this charge. */
+    if(+$("whenStart").value!==from)$("whenStart").value=from;
+    if(+$("whenTarget").value!==to)$("whenTarget").value=to;
+    $("whenStartVal").textContent=from+"%";
+    $("whenTargetVal").textContent=to+"%";
+    paint($("whenStart"),from<12?cs.getPropertyValue("--red").trim():from<25?cs.getPropertyValue("--amber").trim():null);
+    paint($("whenTarget"));
     $("targetVal").textContent=to+"%";
     $("socTarget").classList.toggle("detent-hit",[80,90,100].indexOf(to)>=0&&to>from);
     document.querySelectorAll("#detents i").forEach(function(i){
@@ -6282,7 +6397,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var costs=runs.map(function(r){return r.s.cost});
     var mn=Math.min.apply(null,costs),mx=Math.max.apply(null,costs);
     $("whenSub").textContent=needed?"Tap an hour. "+car.base+" "+from+"% → "+to+"%, "+DAYS[now.getUTCDay()]+" on "+planTitle(planOf(st.plan))+(st.chargeWith?" · "+setupName(setup)+(setup.dc?", cost at home rate":""):"")+"."
-                                   :"Target is where the battery is — slide it up on the Charge tab.";
+                                   :"Target is where the battery is — slide Charge to up.";
     $("chart").innerHTML=runs.map(function(r){
       var hgt=mx>0?10+90*(r.s.cost/mx):10;
       var cls=needed&&r.s.cost<=mn+.02?"cheap":needed&&mx>mn&&r.s.cost>=mn+(mx-mn)*.62?"pricy":"";
@@ -8230,6 +8345,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.querySelectorAll("#targets .target-preset").forEach(function(b){
     b.addEventListener("click",function(){$("socTarget").value=b.dataset.t;render();});
   });
+  /* When tab: the compact pair writes the same state Charge reads,
+     with the same 80/90/100 detents on the target. */
+  $("whenStart").addEventListener("input",function(){
+    $("socStart").value=this.value;
+    queueRender();
+  });
+  $("whenTarget").addEventListener("input",function(){
+    var v=+this.value,d=[80,90,100].filter(function(x){return Math.abs(x-v)<=1})[0];
+    if(d!==undefined&&d!==lastDetent&&navigator.vibrate)navigator.vibrate(8);
+    lastDetent=d===undefined?null:d;
+    if(d!==undefined)this.value=d;
+    if(+this.value<+$("socStart").value)this.value=$("socStart").value;
+    $("socTarget").value=this.value;
+    queueRender();
+  });
+  $("whenTarget").addEventListener("change",function(){
+    var v=+this.value,d=[80,90,100].filter(function(x){return Math.abs(x-v)<=2})[0];
+    if(d!==undefined)this.value=d;
+    if(+this.value<+$("socStart").value)this.value=$("socStart").value;
+    $("socTarget").value=this.value;
+    render();
+  });
   /* Quick charger: the whole session box opens it, the charger row
      is the visible affordance, and one tap on a preset reprices the
      session and closes. Nothing here persists; the saved charger
@@ -9071,6 +9208,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ["#curveScrubRow","Scrub it","Drag to read the charging speed at any percent."],
       ["#curveKpis","The short version","Peak, the knee where it bends, speed at 80%, and the 10 to 80 time."]];
     if(id==="when")return [
+      ["#whenSoc","Your charge","Starting charge and Charge to, same sliders as Charge. The cheapest hour follows them."],
       ["#chart","Every start hour","Tap an hour. Green is cheapest, amber is the expensive start."],
       [".when-answer","That start","What the charge costs from there, and when it is done."],
       ["#windows","Your plan today","The peak and off-peak windows of the utility plan you picked."],
