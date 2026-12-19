@@ -558,7 +558,7 @@ function build3D(){
     g.fillStyle = bg; g.fillRect(0, 0, w, h);
     const P = 430, px = 120, tx = px + P + 80, maxW = w - tx - 100;
     g.font = `760 130px ${FONT}`; let nameSize = 130; while (g.measureText("Marcin Fracz").width > maxW && nameSize > 80){ nameSize -= 4; g.font = `760 ${nameSize}px ${FONT}`; }
-    const FACTS = [["20+ years", " in automotive"], ["Product, strategy", " and transformation"], ["U.S., Mexico", " and China"]];
+    const FACTS = [["20+ years", " in automotive"], ["Product, strategy", " and transformation"], ["U.S., Mexico", " and ", "China"]];   /* bold, regular, bold... */
     const tap = isTap(), hint = tap ? (mode === "desk" ? "Click to see my work" : "Tap to see my work") : "Scroll down to see my work";
     const blockH = nameSize*1.02 + 34 + 64 + 12 + FACTS.length*66 + 30 + 96;
     let y = (h - blockH)/2;
@@ -571,12 +571,11 @@ function build3D(){
     g.textBaseline = "alphabetic"; g.fillStyle = ink; g.font = `760 ${nameSize}px ${FONT}`;
     y += nameSize*.86; g.fillText("Marcin Fracz", tx - 4, y); y += nameSize*.16 + 34;
     g.fillStyle = ink; g.font = `620 56px ${FONT}`; y += 54; g.fillText("Automotive executive", tx, y); y += 22;
-    let fs = 46; const fw = () => Math.max(...FACTS.map(([b, r]) => { g.font = `720 ${fs}px ${FONT}`; const w1 = g.measureText(b).width; g.font = `500 ${fs}px ${FONT}`; return w1 + g.measureText(r).width; }));
+    let fs = 46; const fw = () => Math.max(...FACTS.map(parts => parts.reduce((a, t, i) => { g.font = `${i % 2 ? 500 : 720} ${fs}px ${FONT}`; return a + g.measureText(t).width; }, 0)));
     while (fw() > maxW - 44 && fs > 34) fs -= 2;
-    for (const [b, r] of FACTS){
+    for (const [b, r, ...rest] of FACTS){
       y += 66; g.fillStyle = acc; g.beginPath(); g.arc(tx + 9, y - 16, 9, 0, Math.PI*2); g.fill();
-      g.fillStyle = ink; g.font = `720 ${fs}px ${FONT}`; g.fillText(b, tx + 40, y); const bw = g.measureText(b).width;
-      g.fillStyle = mute; g.font = `500 ${fs}px ${FONT}`; g.fillText(r, tx + 40 + bw, y);
+      let x = tx + 40; [b, r, ...rest].forEach((t, i) => { g.fillStyle = i % 2 ? mute : ink; g.font = `${i % 2 ? 500 : 720} ${fs}px ${FONT}`; g.fillText(t, x, y); x += g.measureText(t).width; });
     }
     y += 8;
     // the way in
