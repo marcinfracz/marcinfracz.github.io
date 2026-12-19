@@ -54,7 +54,32 @@ function renderSet(k){
   const OK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', GO = '<svg class="go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
   document.querySelectorAll("[data-cards]").forEach(e => e.innerHTML = e.closest(".pg") ? s.cards.map(c => `<a class="card" href="${SITE + c.href}"><div class="cb"><div class="where"><img src="${LOGO[c.logo]}" alt="">${c.where}</div><h3>${c.title}</h3><p class="pr">${c.p}</p><p class="rs">${OK}<span>${c.r}</span></p></div>${GO}</a>`).join("") : s.cards.map(c => `<article class="card"><div class="where"><img src="${LOGO[c.logo]}" alt="">${c.where}</div><h3>${c.title}</h3><ol class="steps"><li class="sp"><i>${STEP.p}</i><b class="k">Problem</b><span>${c.p}</span></li><li class="sd"><i>${STEP.d}</i><b class="k">What I did</b><span>${c.d}</span></li><li class="sr"><i>${STEP.r}</i><b class="k">Result</b><span>${c.r}</span></li></ol><a href="${SITE + c.href}">See the story →</a></article>`).join(""));
 }
+/* round 21: the headshot easter egg, brought back from the Dec 18 home page */
+const EGG = (/^(localhost|127\.0\.0\.1|(www\.)?marcinfracz\.ai)$/.test(location.hostname) ? "/" : SITE) + "assets/headshots/egg/e";
+function eggWire(root){
+  root.querySelectorAll(".hero .ph").forEach(box => {
+    if (box.dataset.egg) return; box.dataset.egg = "1";
+    const egg = box.querySelector(".ph-egg"), N = 20, cache = {};
+    let last = 0, timer = 0, busy = false, hovering = false, taps = 0, tapT = 0;
+    const url = n => EGG + (n < 10 ? "0" : "") + n + ".webp";
+    const pick = () => { let n; do { n = 1 + Math.floor(Math.random()*N); } while (n === last); return n; };
+    const load = n => cache[n] || (cache[n] = new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i.src); i.onerror = rej; i.src = url(n); }));
+    const jolt = () => { if (reduce) return; egg.classList.remove("glitch"); void egg.offsetWidth; egg.classList.add("glitch"); };
+    const glitch = () => { if (busy) return; busy = true; const n = pick(); last = n;
+      load(n).then(src => { egg.src = src; box.classList.add("on"); jolt();
+        setTimeout(jolt, reduce ? 700 : 560);
+        setTimeout(() => { box.classList.remove("on"); busy = false; load(pick()); }, reduce ? 820 : 800); }).catch(() => { busy = false; }); };
+    const loop = () => { if (!hovering) return; glitch(); timer = setTimeout(loop, 1200 + Math.random()*900); };
+    box.addEventListener("pointerenter", e => { if (e.pointerType !== "mouse" || reduce) return; hovering = true; clearTimeout(timer); load(pick()); timer = setTimeout(loop, 250); });
+    box.addEventListener("pointerleave", e => { if (e.pointerType !== "mouse") return; hovering = false; clearTimeout(timer); });
+    /* 5 quick clicks open the kids page (Game Lab, with Scouts and Apps one tap away); the first click on a laptop still just sits you down at the screen */
+    box.addEventListener("click", () => { if (!isOpen) return; clearTimeout(tapT); taps++; if (!hovering) glitch();
+      if (taps >= 5){ taps = 0; window.open(SITE + "kids/", "_blank", "noopener"); return; }
+      tapT = setTimeout(() => { taps = 0; }, 700); });
+  });
+}
 function wire(root){
+  eggWire(root);
   root.querySelectorAll(".lever button").forEach(b => b.onclick = () => renderSet(b.dataset.k));
   root.querySelectorAll("[data-contact]").forEach(a => { a.onclick = openSheet; a.onkeydown = e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); openSheet(); } }; });
 }
