@@ -1110,6 +1110,11 @@ function evReconcile(frames,id,key){
 /* ================= EV charging app: the live app itself in laptop + phone frames, cycling screens ================= */
 /* Dec 18: modern frames (see .evx-* in tools.css) and a calm cadence: one screen every 6.5 s; on each change
    both screens dip out, the app switches out of sight, and the new screen rises back in. */
+/* Dec 19: the glass behind the app (the phone's status-bar strip, and the gap while screens switch) takes the app's own
+   page colour, so it is dark when the app is dark and light when it is light. Same-origin frames only. */
+function evTint(g,fr){try{var d=fr.contentDocument;if(!d||!d.body)return;var c=getComputedStyle(d.body).backgroundColor;
+  if(!c||/rgba\(0, 0, 0, 0\)|transparent/.test(c))c=getComputedStyle(d.documentElement).backgroundColor;
+  if(c&&!/rgba\(0, 0, 0, 0\)|transparent/.test(c)){g.style.backgroundColor=c;fr.style.backgroundColor=c}}catch(e){}}
 function exEv(body,setNote){
   var T=[['charge','Charge','Cost, time and miles for tonight\u2019s charge, at the DTE off-peak rate.'],
          ['curves','Curves','Fast charging versus home charging, on the same scale.'],
@@ -1156,14 +1161,14 @@ function exEv(body,setNote){
   }
   function stop(){if(tm){clearInterval(tm);tm=null}}
   function startCycle(){if(started||reduce)return;started=true;tm=every(function(){show((k+1)%T.length)},6500)}
-  il.addEventListener('load',function(){fit();show(k,true);startCycle()});
-  im.addEventListener('load',function(){fit();show(k,true);startCycle()});
+  il.addEventListener('load',function(){fit();evTint(gl,il);show(k,true);startCycle()});
+  im.addEventListener('load',function(){fit();evTint(gp,im);show(k,true);startCycle()});
   if(window.ResizeObserver)new ResizeObserver(fit).observe(dv);
   window.addEventListener('resize',fit);
   window.addEventListener('pagehide',evRestore);
   evSnapshot();
   show(0,true);fit();
-  every(function(){if(!busy)evReconcile([il,im],T[k][0],gen+':'+T[k][0])},900);
+  every(function(){evTint(gl,il);evTint(gp,im);if(!busy)evReconcile([il,im],T[k][0],gen+':'+T[k][0])},900);
   later(startCycle,4000);
   setNote('That is the live app itself, running in both frames and cycling its screens. It does not connect to the car yet: that is on the roadmap. Some battery sizes are estimated.');
 }
