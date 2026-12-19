@@ -179,6 +179,7 @@ a.card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
 @keyframes lvIn{from{opacity:0;transform:translateY(1.5%) scale(.985)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.thumb .livewrap .mv{transition:none}.thumb .livewrap .mv.in{animation:none}}
 .thumb .livewrap iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#e4eae5}
+:root[data-theme=dark] .thumb .livewrap .gl,:root[data-theme=dark] .thumb .livewrap iframe{background:#070908}
 .cw{position:relative;display:flex;min-width:0}
 .cw>.card{flex:1}
 .cw .share{position:absolute;right:16px;bottom:14px;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--card);color:var(--accent);font:600 14px 'Inter',system-ui,sans-serif;cursor:pointer}
@@ -415,7 +416,7 @@ function evReconcile(frames,id,key){
     liveK=0;
     liveStep(c);
     liveTimer=setInterval(function(){ liveK++; liveStep(c,true); },4500);
-    liveWatch=setInterval(function(){ if(active===c&&liveId&&!liveBusy)evReconcile(liveFrames(c),liveId,liveKey); },900);
+    liveWatch=setInterval(function(){ tintLive(c); if(active===c&&liveId&&!liveBusy)evReconcile(liveFrames(c),liveId,liveKey); },900);
   }
   function stop(c){
     if(active!==c)return;
@@ -430,7 +431,10 @@ function evReconcile(frames,id,key){
     evSnapshot();
     evReconcile(liveFrames(c),'charge','apps:stop:'+(++liveGen));
   }
-  cards.forEach(function(c){ fitLive(c); c.querySelectorAll('iframe[data-live]').forEach(function(fr){fr.addEventListener('load',function(){fitLive(c)})});
+  /* Dec 19: the glass (phone status-bar strip) takes the app's own page colour, dark or light */
+  function tintLive(c){ c.querySelectorAll('iframe[data-live]').forEach(function(fr){ try{ var d=fr.contentDocument; if(!d||!d.body)return; var col=getComputedStyle(d.body).backgroundColor; if(!col||/rgba\(0, 0, 0, 0\)|transparent/.test(col))return; fr.style.backgroundColor=col; if(fr.closest('.gl'))fr.closest('.gl').style.backgroundColor=col; }catch(e){} }); }
+  try{ new MutationObserver(function(){ cards.forEach(function(c){ setTimeout(function(){tintLive(c)},250); setTimeout(function(){tintLive(c)},900); }); }).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']}); }catch(e){}
+  cards.forEach(function(c){ fitLive(c); c.querySelectorAll('iframe[data-live]').forEach(function(fr){fr.addEventListener('load',function(){fitLive(c);tintLive(c)})});
     c.addEventListener('pointerenter',function(e){ if(e.pointerType==='mouse') start(c); });
     c.addEventListener('pointerleave',function(e){ if(e.pointerType==='mouse'&&active===c) stop(c); });
     c.addEventListener('pointerdown',function(e){ downType=e.pointerType; wasActive=(active===c); });

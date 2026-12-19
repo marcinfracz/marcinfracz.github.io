@@ -708,6 +708,7 @@ html[data-theme="dark"] .more-t b em{color:var(--accent)}
 .evx-mv.in{animation:evxIn .65s cubic-bezier(.2,.7,.2,1)}
 @keyframes evxIn{from{opacity:0;transform:translateY(1.2%) scale(.985)}to{opacity:1;transform:none}}
 .evx-live{position:absolute;left:0;top:0;border:0;transform-origin:0 0;pointer-events:none;background:#e4eae5}
+html[data-theme="dark"] .evx:not(.cnx) .evx-gl,html[data-theme="dark"] .evx-ph .evx-gl,html[data-theme="dark"] .evx-live{background:#070908} /* until the app reports its own colour */
 .evx-base{position:relative;height:clamp(6px,1.25vw,12px);margin:0 -4.2%;border-radius:2px 2px 12px 12px/2px 2px 9px 9px;background:linear-gradient(#f1f2f4 0,#dcdfe2 40%,#b7bcc1 100%);box-shadow:inset 0 1px 0 #fff,0 1px 0 #9aa0a6}
 .evx-base::before{content:"";position:absolute;left:50%;top:0;width:13%;height:42%;transform:translateX(-50%);border-radius:0 0 8px 8px/0 0 100% 100%;background:linear-gradient(#b8bdc2,#cdd1d5)}
 .evx-base::after{content:"";position:absolute;left:4%;right:4%;top:100%;height:clamp(10px,2vw,22px);background:radial-gradient(50% 50% at 50% 0,rgba(15,23,42,.22),rgba(15,23,42,0));pointer-events:none}
