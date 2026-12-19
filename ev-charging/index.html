@@ -2,7 +2,9 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8" />
+<script>window.mfDark=function(){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");if(typeof p.dark==="boolean")return p.dark}catch(e){}return false};window.mfSaveDark=function(d){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");p.dark=!!d;localStorage.setItem("mf-site-prefs-v7",JSON.stringify(p))}catch(e){}};document.documentElement.setAttribute("data-theme",window.mfDark()?"dark":"light");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="author" content="Marcin Fracz" />
 <meta name="color-scheme" content="light dark" />
 <meta name="theme-color" media="(prefers-color-scheme: light)" content="#e4eae5" />
 <meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070908" />
@@ -14,6 +16,9 @@
 <link rel="icon" type="image/png" sizes="192x192" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADXklEQVR4nO3cwW3bQBRF0XGQClxlesjaPaTKbGzvs5Dh2LJMkXykqJl/TgUD6OJpRBB6eHl9brDWj6MPQN8ERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAS0wOPTr8enX0ef4r4IaK5TOn9//zn6IPdFQEQENItvru8I6Dr1TBDQFeqZJiAiAppifq4S0LfUM4eALlPPTAJawFPErwR0gfmZT0Dn1LOIgD5Rz1ICIiKg/8zPCgJ6o551BNSaegICIiIg8xOpHpB6QtUDIlQ6IPOTqxuQejZRNCD1bKVoQGylYkDmZ0PlAlLPtmoFpJ7N1QqIzRUKKJwfL0RfVCUgX147KRGQevZTIiD2M35A5mdXgweknr2NHJB6bmDkgLiBYQMyP7cxZkDquZmfRx+gG3tH2emT7gEXqMf56bSeNl5A6rmxoQLqsZ7eDRVQj7qenzZSQD3OT+/1tGECUs9RRghIPQcaISAO1H1A5udYfQeknsN1HJB67kHHAXVnvHpavwH1OD9D6jKgHusZcn5ajwGp5670F1B3Bq6ndRdQd/Mzdj2tuzcSb/B5dNfosTpboL4MPz9NQGc2nJ8K9TQB7aRIPU1Ae6hTTxMQIQFtrNT8NAF9lN+gq9XTBLShgvU0AW2lZj1NQIQEtIGy89MElKtcTxPQu3U/wYrX0wRESEDrmZ8moNXUcyKgNdTzTkCtLbxBq+cjARER0DLm54yAFlDPVwKaSz0XCWjWDVo93xEQEQFdZ34mCOgK9UwT0BT1XFU9oIkbtHrmqB4QIQFdZn5mEtAF6plPQOfUs4iAPlHPUqUD8mdkudIBnTE/KwjojXrWEVBr6gkISD2RugG5QW+ibkAn5idUNKDT/Kgn9/Dy+nz0GehY0QViKwIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAi/wAHaKY4eSGSMQAAAABJRU5ErkJggg==" />
 <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADXklEQVR4nO3cwW3bQBRF0XGQClxlesjaPaTKbGzvs5Dh2LJMkXykqJl/TgUD6OJpRBB6eHl9brDWj6MPQN8ERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAS0wOPTr8enX0ef4r4IaK5TOn9//zn6IPdFQEQENItvru8I6Dr1TBDQFeqZJiAiAppifq4S0LfUM4eALlPPTAJawFPErwR0gfmZT0Dn1LOIgD5Rz1ICIiKg/8zPCgJ6o551BNSaegICIiIg8xOpHpB6QtUDIlQ6IPOTqxuQejZRNCD1bKVoQGylYkDmZ0PlAlLPtmoFpJ7N1QqIzRUKKJwfL0RfVCUgX147KRGQevZTIiD2M35A5mdXgweknr2NHJB6bmDkgLiBYQMyP7cxZkDquZmfRx+gG3tH2emT7gEXqMf56bSeNl5A6rmxoQLqsZ7eDRVQj7qenzZSQD3OT+/1tGECUs9RRghIPQcaISAO1H1A5udYfQeknsN1HJB67kHHAXVnvHpavwH1OD9D6jKgHusZcn5ajwGp5670F1B3Bq6ndRdQd/Mzdj2tuzcSb/B5dNfosTpboL4MPz9NQGc2nJ8K9TQB7aRIPU1Ae6hTTxMQIQFtrNT8NAF9lN+gq9XTBLShgvU0AW2lZj1NQIQEtIGy89MElKtcTxPQu3U/wYrX0wRESEDrmZ8moNXUcyKgNdTzTkCtLbxBq+cjARER0DLm54yAFlDPVwKaSz0XCWjWDVo93xEQEQFdZ34mCOgK9UwT0BT1XFU9oIkbtHrmqB4QIQFdZn5mEtAF6plPQOfUs4iAPlHPUqUD8mdkudIBnTE/KwjojXrWEVBr6gkISD2RugG5QW+ibkAn5idUNKDT/Kgn9/Dy+nz0GehY0QViKwIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAi/wAHaKY4eSGSMQAAAABJRU5ErkJggg==" />
 <title>EV Charging</title>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"EV Charging","url":"https://marcinfracz.ai","author":{"@type":"Person","name":"Marcin Fracz"}}
+</script>
 <script id="hatch-space-target">
   (() => {
     const params = new URLSearchParams(location.hash.slice(1));
@@ -2726,18 +2731,43 @@
   }
 
   /* About: who made it, and where the rest of the work lives. */
-  .about-card{display:flex;gap:14px;align-items:flex-start;background:var(--panel);
+  .about-card{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:14px;
+    align-items:start;background:var(--panel);
     border:1px solid var(--line);border-radius:16px;padding:16px 18px}
-  .about-card img{width:44px;height:44px;border-radius:11px;flex:none}
-  .about-card .about-text{flex:1;min-width:0}
+  .about-card img{width:44px;height:44px;border-radius:11px}
+  .about-card .about-text{min-width:0}
   .about-card .t{font-weight:850;font-size:15.5px;letter-spacing:-.01em;line-height:1.3}
   .about-card .d{color:var(--muted);font-size:13px;font-weight:600;line-height:1.55;margin-top:3px}
   .about-card .src{color:var(--faint);font-size:12px;font-weight:600;line-height:1.55;margin-top:7px}
   .about-link{display:inline-flex;align-items:center;gap:6px;margin-top:11px;
     min-height:40px;padding:7px 15px;border:1.5px solid var(--green);border-radius:999px;
     color:var(--green);font-size:13.5px;font-weight:850;text-decoration:none}
-  .about-link:active{background:var(--soft,var(--panel2))}
-  .about-card.easy{border-width:1.5px;border-radius:18px;padding:18px 19px;margin-top:10px}
+  .about-link:hover,.about-link:active{background:var(--soft,var(--panel2))}
+  .about-link:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+  .about-actions{grid-column:1/-1;display:flex;flex-wrap:nowrap;gap:7px;margin-top:13px}
+  .about-actions .about-link{margin-top:0;white-space:nowrap}
+  .about-actions .about-coffee svg{flex:none}
+  .about-version{grid-column:1/-1;color:var(--muted);font-size:11.5px;
+    font-weight:650;line-height:1.45;margin-top:9px}
+  @media (max-width:560px){
+    .about-actions{gap:5px}
+    .about-actions .about-link{gap:4px;padding-inline:11px;font-size:12.5px;letter-spacing:-.01em}
+  }
+  @media (max-width:480px){
+    .about-actions{gap:4px}
+    .about-actions .about-link{padding-inline:8px;font-size:11.5px}
+  }
+  @media (max-width:370px){
+    .about-card{padding-inline:14px}
+    .about-actions{gap:4px}
+    .about-actions .about-link{padding-inline:7px;font-size:11.5px}
+    .about-actions .about-coffee svg{width:13px;height:13px}
+  }
+  @media (max-width:340px){
+    .about-actions .about-link{padding-inline:6px;font-size:10.5px}
+  }
+  .about-card.easy{grid-template-columns:50px minmax(0,1fr);
+    border-width:1.5px;border-radius:18px;padding:18px 19px;margin-top:10px}
   .about-card.easy img{width:50px;height:50px;border-radius:13px}
   .about-card.easy .t{font-size:18.5px}
   .about-card.easy .d{font-size:15px;font-weight:650}
@@ -3397,11 +3427,16 @@
   <div class="about-card">
     <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADXklEQVR4nO3cwW3bQBRF0XGQClxlesjaPaTKbGzvs5Dh2LJMkXykqJl/TgUD6OJpRBB6eHl9brDWj6MPQN8ERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAS0wOPTr8enX0ef4r4IaK5TOn9//zn6IPdFQEQENItvru8I6Dr1TBDQFeqZJiAiAppifq4S0LfUM4eALlPPTAJawFPErwR0gfmZT0Dn1LOIgD5Rz1ICIiKg/8zPCgJ6o551BNSaegICIiIg8xOpHpB6QtUDIlQ6IPOTqxuQejZRNCD1bKVoQGylYkDmZ0PlAlLPtmoFpJ7N1QqIzRUKKJwfL0RfVCUgX147KRGQevZTIiD2M35A5mdXgweknr2NHJB6bmDkgLiBYQMyP7cxZkDquZmfRx+gG3tH2emT7gEXqMf56bSeNl5A6rmxoQLqsZ7eDRVQj7qenzZSQD3OT+/1tGECUs9RRghIPQcaISAO1H1A5udYfQeknsN1HJB67kHHAXVnvHpavwH1OD9D6jKgHusZcn5ajwGp5670F1B3Bq6ndRdQd/Mzdj2tuzcSb/B5dNfosTpboL4MPz9NQGc2nJ8K9TQB7aRIPU1Ae6hTTxMQIQFtrNT8NAF9lN+gq9XTBLShgvU0AW2lZj1NQIQEtIGy89MElKtcTxPQu3U/wYrX0wRESEDrmZ8moNXUcyKgNdTzTkCtLbxBq+cjARER0DLm54yAFlDPVwKaSz0XCWjWDVo93xEQEQFdZ34mCOgK9UwT0BT1XFU9oIkbtHrmqB4QIQFdZn5mEtAF6plPQOfUs4iAPlHPUqUD8mdkudIBnTE/KwjojXrWEVBr6gkISD2RugG5QW+ibkAn5idUNKDT/Kgn9/Dy+nz0GehY0QViKwIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAi/wAHaKY4eSGSMQAAAABJRU5ErkJggg==" alt="">
     <div class="about-text">
-      <div class="t">Made by Marcin Fracz with Muse</div>
+      <div class="t">Made by Marcin Fracz</div>
       <div class="d">What home charging costs, how long it takes and how many miles it adds, for any EV, priced on your utility plan.</div>
       <div class="src">Data: EPA / FuelEconomy.gov, manufacturer and EVKX figures, published utility tariffs, December 2026. Full notes in Home &rsaquo; Where the data comes from.</div>
-      <a class="about-link" href="https://marcinfracz.ai/" target="_blank" rel="noopener">marcinfracz.ai <span aria-hidden="true">&#8599;</span></a>
     </div>
+    <div class="about-actions">
+      <a class="about-link" href="https://marcinfracz.ai" target="_blank" rel="noopener">marcinfracz.ai <span aria-hidden="true">&#8599;</span></a>
+      <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
+      <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
+    </div>
+    <div class="about-version">v38 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -3538,7 +3573,7 @@
     <div class="about-card easy">
       <img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAIAAADdvvtQAAADXklEQVR4nO3cwW3bQBRF0XGQClxlesjaPaTKbGzvs5Dh2LJMkXykqJl/TgUD6OJpRBB6eHl9brDWj6MPQN8ERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAREREBEBEREQEQERERARAS0wOPTr8enX0ef4r4IaK5TOn9//zn6IPdFQEQENItvru8I6Dr1TBDQFeqZJiAiAppifq4S0LfUM4eALlPPTAJawFPErwR0gfmZT0Dn1LOIgD5Rz1ICIiKg/8zPCgJ6o551BNSaegICIiIg8xOpHpB6QtUDIlQ6IPOTqxuQejZRNCD1bKVoQGylYkDmZ0PlAlLPtmoFpJ7N1QqIzRUKKJwfL0RfVCUgX147KRGQevZTIiD2M35A5mdXgweknr2NHJB6bmDkgLiBYQMyP7cxZkDquZmfRx+gG3tH2emT7gEXqMf56bSeNl5A6rmxoQLqsZ7eDRVQj7qenzZSQD3OT+/1tGECUs9RRghIPQcaISAO1H1A5udYfQeknsN1HJB67kHHAXVnvHpavwH1OD9D6jKgHusZcn5ajwGp5670F1B3Bq6ndRdQd/Mzdj2tuzcSb/B5dNfosTpboL4MPz9NQGc2nJ8K9TQB7aRIPU1Ae6hTTxMQIQFtrNT8NAF9lN+gq9XTBLShgvU0AW2lZj1NQIQEtIGy89MElKtcTxPQu3U/wYrX0wRESEDrmZ8moNXUcyKgNdTzTkCtLbxBq+cjARER0DLm54yAFlDPVwKaSz0XCWjWDVo93xEQEQFdZ34mCOgK9UwT0BT1XFU9oIkbtHrmqB4QIQFdZn5mEtAF6plPQOfUs4iAPlHPUqUD8mdkudIBnTE/KwjojXrWEVBr6gkISD2RugG5QW+ibkAn5idUNKDT/Kgn9/Dy+nz0GehY0QViKwIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAiAiIiICICIiIgIgIiIiAi/wAHaKY4eSGSMQAAAABJRU5ErkJggg==" alt="">
       <div class="about-text">
-        <div class="t">Made by Marcin Fracz with Muse</div>
+        <div class="t">Made by Marcin Fracz</div>
         <div class="d">When your car will be ready, what it costs, and how many miles you get.</div>
         <div class="src">Car and price data from the EPA, car makers and electric companies.</div>
         <a class="about-link" href="https://marcinfracz.ai/" target="_blank" rel="noopener">marcinfracz.ai <span aria-hidden="true">&#8599;</span></a>
@@ -8146,10 +8181,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     render();
   }
   document.querySelectorAll("[data-theme-btn]").forEach(function(b){
-    b.addEventListener("click",function(){setTheme(document.documentElement.dataset.theme==="light"?"dark":"light")});
+    b.addEventListener("click",function(){setTheme(document.documentElement.dataset.theme==="light"?"dark":"light");window.mfSaveDark&&window.mfSaveDark(document.documentElement.dataset.theme==="dark")});
   });
   document.querySelectorAll("#themeSeg button").forEach(function(b){
-    b.addEventListener("click",function(){setTheme(b.dataset.th)});
+    b.addEventListener("click",function(){setTheme(b.dataset.th);window.mfSaveDark&&window.mfSaveDark(b.dataset.th==="dark")});
   });
 
   document.querySelectorAll("nav button[data-s]").forEach(function(b){
@@ -9703,7 +9738,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   syncGas();
   renderDetailControls();
   rivalList();
-  setTheme("light");
+  setTheme(window.mfDark&&window.mfDark()?"dark":"light");
+  addEventListener("pageshow",function(e){if(e.persisted&&window.mfDark)setTheme(window.mfDark()?"dark":"light")});
+  addEventListener("storage",function(e){if(e.key==="mf-site-prefs-v7"&&window.mfDark)setTheme(window.mfDark()?"dark":"light")});
   navInit();   /* after the setup hash above, so it becomes the root entry */
   initChargeSliders();   /* the opening 30 / 80, or the setup link's, is now the truth */
   tourPromptInit();
