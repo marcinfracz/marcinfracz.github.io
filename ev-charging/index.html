@@ -1936,6 +1936,18 @@
   .hose-line{background:var(--green2);box-shadow:none}
   .lesson-foot{justify-content:flex-end}
   .more-btn{margin-left:auto}
+  .back-btn,.replay-btn{min-height:50px;padding:0 14px;border-radius:15px;background:var(--raised);
+    border:1.5px solid var(--line);color:var(--ink);font-weight:850;font-size:13px;flex:none}
+  .back-btn:active,.replay-btn:active{transform:scale(.98)}
+  .learn-replay-row{display:flex;align-items:center;gap:12px;margin-top:18px;
+    padding:11px 12px 11px 15px;border:1.5px solid var(--line);border-radius:17px;background:var(--raised)}
+  .learn-replay-row span{flex:1;min-width:0;color:var(--muted);font-size:13px;font-weight:750;line-height:1.35}
+  .learn-replay-row .replay-btn{min-height:44px;color:var(--green)}
+  @media (max-width:430px){
+    .lesson-foot{gap:7px}
+    .back-btn,.replay-btn,.more-btn{padding:0 10px;font-size:12.5px}
+    .next-btn{padding:0 14px;font-size:14px}
+  }
   .more-sheet{background:var(--panel);color:var(--ink);border-color:var(--line)}
   .more-sheet p{color:var(--muted)}.more-sheet b{color:var(--ink)}
   .more-close{background:var(--soft);color:var(--ink)}
@@ -3678,7 +3690,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v48 &middot; Updated Dec 2026</div>
+    <div class="about-version">v49 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -6560,12 +6572,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ][n-1];
     return '<svg viewBox="0 0 240 120" preserveAspectRatio="xMidYMid meet" aria-hidden="true">'+art+'</svg>';
   }
+  function resetLearnProgress(){
+    learnDone={};
+    try{localStorage.removeItem("ev-charging-lessons")}catch(e){}
+    learnSignature="";
+  }
   function renderLearnHome(){
     var done=LESSONS.filter(function(_,i){return learnDone[i+1]}).length;
     $("learnApp").innerHTML='<div class="learn-home">'+TOUR_HELP+
       '<div class="learn-home-head"><div><p class="learn-kicker">EV basics · 8 scenes</p>'+
       '<h1>Charging,<br>without jargon.</h1><p>Touch each scene. Keep the idea.</p></div>'+
       '<div class="learn-progress" style="--done:'+done+'" aria-label="'+done+' of 8 lessons complete"><b>'+done+'/8</b></div></div>'+
+      (done?'<div class="learn-replay-row"><span>'+(done===8?"All 8 done. ":"")+
+        'Checks stay until you replay.</span>'+
+        '<button class="replay-btn" id="learnReplay" aria-label="Replay from start and reset lesson progress">↺ Replay from start</button></div>':"")+
       '<div class="lesson-path">'+LESSONS.map(function(l,i){
         return '<button class="lesson-tile" data-lesson="'+(i+1)+'">'+
           '<span class="tile-scene"><span class="tile-no">0'+(i+1)+'</span>'+
@@ -6574,6 +6594,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }).join("")+'</div></div>';
     document.querySelectorAll("[data-lesson]").forEach(function(b){
       b.addEventListener("click",function(){navLesson(+b.dataset.lesson)});
+    });
+    if($("learnReplay"))$("learnReplay").addEventListener("click",function(){
+      resetLearnProgress(); renderLearnHome();
     });
   }
 
@@ -7002,7 +7025,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       view.scene+
       (view.controls?'<div class="lesson-controls">'+view.controls+'</div>':"")+
       '<div class="lesson-foot">'+
+      '<button class="back-btn" id="lessonPrev" aria-label="'+
+        (n===1?"Back to the lessons list":"Back to lesson "+(n-1))+'">‹ Back</button>'+
       '<button class="more-btn" id="lessonMore">More</button>'+
+      (n===8?'<button class="replay-btn" id="lessonReplay" aria-label="Replay from start and reset lesson progress">↺ Replay</button>':"")+
       '<button class="next-btn" id="lessonNext">'+(n===8?"Finish":"Next")+' ›</button></div>'+
       (learnState.more?'<div class="more-sheet" role="dialog" aria-label="More about '+esc(l.title)+'">'+
         '<button class="more-close" id="moreClose" aria-label="Close more">✕</button><h2>'+l.title+'</h2>'+
@@ -7010,6 +7036,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '</div>';
     view.bind();
     $("lessonHome").addEventListener("click",function(){navLesson(0)});
+    $("lessonPrev").addEventListener("click",function(){navLesson(n-1)});
+    if($("lessonReplay"))$("lessonReplay").addEventListener("click",function(){
+      resetLearnProgress(); navLesson(1);
+    });
     $("lessonMore").addEventListener("click",function(){navLearnMore()});
     if($("moreClose"))$("moreClose").addEventListener("click",function(){navBack()});
     $("lessonNext").addEventListener("click",function(){
@@ -8961,7 +8991,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(id==="learn")return learnLesson?[
       [".lesson-copy","One idea","One scene, one idea, in plain words."],
       [".lesson-controls,.scene-action","Touch it","Change the hose, drag the slider, pick the plug. The scene answers."],
-      [".lesson-foot","More, then Next","More has the engineering. Next keeps the story going."]]:[
+      [".lesson-foot","Back, More, Next","Back steps to the previous lesson. More has the engineering. Next keeps the story going."]]:[
       [".lesson-tile","One idea per scene","Eight short scenes, each with one thing to touch. Start with the tank and hose."],
       [".learn-progress","Progress sticks","Finished lessons stay checked on this device."],
       [".learn-home .helpbtn","Help lives here","The question mark explains whatever screen you are on."]];
