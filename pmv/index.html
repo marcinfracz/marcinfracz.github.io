@@ -509,7 +509,7 @@ function mStats(){var o={};MK.forEach(function(m){o[m.id]={n:0,good:0,warn:0,bad
   S.L.forEach(function(l){if(S.year&&yearOf(l.mo)!==S.year)return;var f=S.f;if(f.v&&l.v!==f.v)return;if(f.t!=null&&l.t<f.t)return;var s=status(l);if(f.s&&f.s!=="issues"&&f.s!==s)return;if(f.s==="issues"&&s==="good")return;var q=o[l.m];q.n++;q[s]++;if(l.t===2)q.t2++});
   if(!S.year&&!f_has("t")&&(!S.f.s||S.f.s==="none"||S.f.s==="issues"))TARGETS.forEach(function(k){var p=k.split("|");if(S.f.v&&p[0]!==S.f.v)return;if(!S.L.some(function(l){return l.v===p[0]&&l.m===p[1]}))o[p[1]].none++});return o}
 function f_has(k){return S.f[k]!=null}
-function drawMap(t){var w=cv._w,h=cv._h;cx.clearRect(0,0,w,h);var cs=getComputedStyle(document.documentElement);
+function drawMap(t){var w=cv._w,h=cv._h;if(!w)return;cx.clearRect(0,0,w,h);var cs=getComputedStyle(document.documentElement);
   var cDot=cs.getPropertyValue("--dot").trim(),cDot2=cs.getPropertyValue("--dot2").trim(),cAcc=cs.getPropertyValue("--accent").trim(),cInk=cs.getPropertyValue("--ink").trim(),cMut=cs.getPropertyValue("--muted").trim();
   var col={good:cs.getPropertyValue("--good").trim(),warn:cs.getPropertyValue("--warn").trim(),bad:cs.getPropertyValue("--bad").trim()};
   var v=view(),step=MASK.step,cols=MASK.cols,dx=w/((v.l1-v.l0)/step),dy=h/MASK.rows,rr=Math.max(1,Math.min(dx,dy)*.3);
