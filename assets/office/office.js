@@ -17,8 +17,8 @@ const SETS = {
   {logo:"onstar",where:"GM OnStar",title:"Two JVs, one offer",p:"Two Chinese JVs and SAIC each had their own plan for exports.",d:"Brought them, OnStar teams and the brands to one offer.",r:"Prices set on <b>3 vehicles in 4 markets</b>",href:"work/timeline.html#onstar/s5"},
   {logo:"gm",where:"GM · Self-initiated",title:"AI planning tools",p:"A costly legacy planning tool was retired.",d:"Rebuilt it solo with AI coding agents.",r:"<b>Fraction of the cost</b>, 40+ monthly users",href:"work/timeline.html#onstar/s4"}]},
  ai:{line:"I use AI to turn ideas into apps and talks people actually use.",cards:[
-  {logo:"cn",pv:"cn",ps:"Kids here have never seen China's new cars.",ds:"Turned 3 years of research into a talk, with AI.",rs:"A <b>live talk</b> kids tap and vote on",where:"A talk for kids · built with AI",title:"China talk",p:"Most people here have never seen China's new cars, and a deck of specs loses a young audience fast.",d:"Turned three years of China car research into an interactive talk, directed with AI.",r:"A <b>live talk</b> kids follow, tap and vote on",go:"Open the talk",href:"talks/china/"},
-  {logo:"ev",pv:"ev",ps:"EV owners guess a charge's cost and end time.",ds:"Directed the build with AI on 1,171 EV versions.",rs:"<b>1 night</b> from idea to live app",where:"marcinfracz.ai · built solo",title:"EV charging app",p:"EV owners guess what a charge will cost and when it will finish.",d:"Wrote the spec and directed the build with AI, on EPA data for 1,171 EV versions.",r:"<b>1 night</b> from idea to live app",go:"Open the app",href:"ev-charging/"},
+  {logo:"cn",pv:"cn",ps:"Kids here have never seen China's new cars.",ds:"Turned 3 years of research into a talk, with AI.",rs:"A <b>live talk</b> kids tap and vote on",where:"A talk for kids · built with AI",title:"China talk",p:"Most people here have never seen China's new cars, and a deck of specs loses a young audience fast.",d:"Turned three years of China car research into an interactive talk, directed with AI.",r:"A <b>live talk</b> kids follow, tap and vote on",href:"work/tools/china.html"},
+  {logo:"ev",pv:"ev",ps:"EV owners guess a charge's cost and end time.",ds:"Directed the build with AI on 1,171 EV versions.",rs:"<b>1 night</b> from idea to live app",where:"marcinfracz.ai · built solo",title:"EV charging app",p:"EV owners guess what a charge will cost and when it will finish.",d:"Wrote the spec and directed the build with AI, on EPA data for 1,171 EV versions.",r:"<b>1 night</b> from idea to live app",href:"work/tools/ev.html"},
   {logo:"onstar",pv:"pmv",ps:"\u201cWhat launches where?\u201d took days of pulls.",ds:"Built solo with AI agents: the plan as code.",rs:"<b>200+ programs</b>, 40+ monthly users",where:"OnStar International · built solo",title:"Portfolio Made Visible",p:"\u201cWhat launches where, and when?\u201d took days of deck and spreadsheet pulls.",d:"Built it solo with AI agents, turning the export plan into rules as code.",r:"<b>200+ programs</b>, 40+ monthly users",href:"work/tools/pmv.html"}]}
 };
 
@@ -68,7 +68,7 @@ const PVA = (/^(localhost|127\.0\.0\.1|(www\.)?marcinfracz\.ai)$/.test(location.
 const PV = {
   cn: {tag:"Live talk", dark:true, video:true, lp:["trip","fancy","cars","shows","vote"].map(n => "china/lp-" + n)},
   ev: {tag:"Live app", dark:false, lp:["charge","curves","compare","when","home"].map(n => "ev/lp-" + n), ph:["charge","curves","compare","when","home"].map(n => "ev/" + n)},
-  pmv:{tag:"Live demo", dark:true, lp:["plan","kr","ship","spread"].map(n => "pmv/lp-" + n)}
+  pmv:{tag:"Live app", dark:true, lp:["world","zoom","timeline"].map(n => "pmv/app-" + n)}
 };
 const pvDark = () => { try { return state.t === "night"; } catch (e){ return false; } };
 const pvLive = new Set(); let pvIO = null;
