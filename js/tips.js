@@ -35,6 +35,7 @@
     if (/\/work\/tools\/[^/]+\.html$/.test(p)) return ['Portfolio', 'The full story of this piece of work'];
     if (/^\/talks\/china\//.test(p)) return ['China talk', 'My talk on how China changed cars'];
     if (/^\/apps\//.test(p)) return ['Apps', 'Small apps I built'];
+    if (/^\/ev-charging\//.test(p)) return ['EV charging app', 'Cost and time of a home charge, live'];
     if (/\/drive\.html$/.test(p)) return /play/.test(q) ? ['Games', 'Play the driving games'] : ['Drive it yourself', 'Drive the road at your own pace'];
     if (/\/privacy\.html$/.test(p)) return ['Privacy', 'What this site measures and why'];
     if (p === '/' && !q && !hs) return ['Home', 'Back to my office'];
