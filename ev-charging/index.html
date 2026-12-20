@@ -3210,6 +3210,115 @@
   #updateToast{border-radius:999px;z-index:85;
     box-shadow:0 16px 42px rgb(0 0 0 / .28)}
   #updateRefresh{border-radius:999px}
+
+  /* ================================================================
+     v51 vehicle names always fit. Global rule: a vehicle name
+     never overruns its container, never overlaps the next cell,
+     and is never clipped or ellipsized. Long names wrap to two
+     lines; the big display names (header, Easy) shrink to fit
+     one line first (fitNames in the script) and wrap only if
+     even the floor size is too wide. Every grid/flex cell that
+     can hold a name gets min-width:0 / minmax(0,...) so the
+     name, not the layout, gives way. Audited against the longest
+     names in the catalog: Bugatti Rimac Nevera, Mercedes-Benz
+     EQE SUV, Audi SQ8 e-tron Sportback, Chevrolet Silverado EV,
+     GMC Hummer EV Pickup, Porsche Taycan Sport Turismo,
+     Rolls-Royce Spectre.
+     ================================================================ */
+  /* Header: name and trim line shrink (script), then wrap.
+     Height is a floor, not a cage, so a wrapped name grows the
+     header instead of clipping. */
+  #appHeader .carpick{height:auto;min-height:58px}
+  @media (min-width:768px){#appHeader .carpick{min-height:76px}}
+  .carpick .brand{overflow-wrap:break-word}
+  .carpick .name #carName{flex:1;min-width:0;white-space:normal;
+    overflow:visible;text-overflow:clip;overflow-wrap:break-word}
+  .carpick .trim{white-space:normal;overflow:visible;
+    text-overflow:clip;overflow-wrap:break-word}
+  /* KPI footer strips (Ranked leader, map plan): the value wraps
+     inside its own cell; columns are minmax(0,...) so a long
+     leader name can never push into the models cell. Curve KPIs
+     are numbers and stay on one line. */
+  .kpi-strip>div{min-width:0}
+  .kpi-strip .v{white-space:normal;overflow-wrap:break-word}
+  .kpi-strip .k{overflow-wrap:break-word}
+  .curve-card .kpi-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .curve-card .kpi-strip .v{white-space:nowrap}
+  .map-panel .kpi-strip{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+  .panel-head .ph-t,.panel-head .ph-q{min-width:0;overflow-wrap:break-word}
+  /* Ranked rows: model and make wrap in their column. */
+  .rank-row,.rank-axis{grid-template-columns:26px minmax(0,1.1fr) minmax(0,1.6fr) 76px}
+  .rank-row .nm{overflow-wrap:break-word}
+  .rank-row .nm small{white-space:normal;overflow:visible;
+    text-overflow:clip;overflow-wrap:break-word;line-height:1.3}
+  @media (max-width:480px){
+    .rank-row,.rank-axis{grid-template-columns:20px minmax(0,1fr) minmax(0,1.2fr) 66px}}
+  /* Compare: car cards, sticky pill, metric heads, spec and gas
+     tables. Both sides wrap; neither can cross the middle. */
+  .vs-cars{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .vs-name{min-width:0}
+  .vs-name span{min-width:0;overflow-wrap:break-word}
+  .vs-spec{display:block;-webkit-line-clamp:none;overflow:visible;
+    overflow-wrap:break-word}
+  .vs-head,.vs-sticky-in{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr)}
+  .vs-head .ha span,.vs-head .hb span,
+  .vs-sticky .sa span,.vs-sticky .sb span{white-space:normal;
+    overflow:visible;text-overflow:clip;overflow-wrap:break-word;
+    line-height:1.18;min-width:0}
+  .vs-sticky-in{border-radius:22px}
+  .vs-table th,.vs-table td{min-width:0;overflow-wrap:break-word}
+  .vs-table thead th{line-height:1.2}
+  .takeaway{overflow-wrap:break-word}
+  /* Picker: brand head, tiles, quick cards, model groups, trim
+     rows, preview pane. */
+  .pick-brand{min-width:0}
+  .pick-brand b{min-width:0;white-space:normal;overflow:visible;
+    text-overflow:clip;overflow-wrap:break-word;line-height:1.12}
+  .brandtile span:last-child{max-width:100%;overflow-wrap:break-word}
+  .logo-tile span{white-space:normal;overflow:visible;
+    text-overflow:clip;overflow-wrap:break-word;text-align:center;
+    line-height:1.15}
+  .quick-car b{white-space:normal;overflow:visible;
+    text-overflow:clip;overflow-wrap:break-word}
+  .quick-car>span:last-child{white-space:normal;overflow-wrap:break-word}
+  .mg-title,.opt.car .t,.var-row .t,.fast-copy h4,.pick-card h4,
+  .pd-title,.pd-trim{min-width:0;overflow-wrap:break-word}
+  .pd-brand span{min-width:0;overflow-wrap:break-word}
+  .quick button{white-space:normal;overflow-wrap:break-word}
+  /* Curves legend and chips carry the car name. */
+  .curve-chips button{max-width:100%;text-align:left;
+    overflow-wrap:break-word}
+  #curveLegend span{overflow-wrap:break-word}
+  /* Home setup vehicle row, share/setup text. */
+  .setup-row b{white-space:normal;overflow:visible;
+    text-overflow:clip;overflow-wrap:break-word;line-height:1.3}
+  #shareDesc,#quickChargerSub{overflow-wrap:break-word}
+  /* Learn scene readouts and money boxes: the mono name line
+     wraps inside the scene / its own box. */
+  .scene-readout{max-width:calc(100% - 36px)}
+  .scene-readout small,.money-side small{overflow-wrap:break-word;
+    line-height:1.55}
+  .money-row{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  /* Easy: big name shrinks (script), then wraps; rows wrap. */
+  .easy-car .easy-car-name{white-space:normal;overflow:visible;
+    text-overflow:clip;overflow-wrap:break-word}
+  .easy-row .t{overflow-wrap:break-word}
+  /* Widget tag carries the car name at glance size. */
+  #widget .w-tag{overflow-wrap:break-word}
+  /* Numeric strips keep their cells shrinkable too, and the
+     header spec values scale down on narrow phones instead of
+     truncating ("103.9 kWh", "Battery est."). */
+  .specstrip div,.glance>div,.pd-glance>div,.stat{min-width:0}
+  @media (max-width:767px){
+    .specstrip .v{font-size:clamp(12.5px,3.8vw,15px)}
+    .specstrip .k{font-size:clamp(8px,2.3vw,9px);letter-spacing:0}}
+  /* Option rows (rival, plan, charger) and disclose summaries
+     wrap their label instead of pushing the right-hand figure. */
+  .opt>span,.pickrow>span{min-width:0}
+  .opt .t,.opt .d,.pickrow .t,.pickrow .d{overflow-wrap:break-word}
+  .disclose>span:first-of-type,.disclose .sum{white-space:normal;
+    overflow:visible;text-overflow:clip;overflow-wrap:break-word;
+    line-height:1.3}
 </style>
 </head>
 <body data-screen="charge">
@@ -3818,7 +3927,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v50 &middot; Updated Dec 2026</div>
+    <div class="about-version">v51 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -5985,6 +6094,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         return '<div><div class="v">'+x[0]+'</div><div class="k">'+x[1]+'</div></div>'}).join("");
   }
 
+  /* v51: big display names shrink to fit one line, never clip.
+     Measure at the natural size, scale down to the box, and only
+     if the floor size is still too wide let the name wrap (the
+     CSS allows it and the container grows). Everywhere else a
+     vehicle name simply wraps inside its cell. */
+  function fitName(el,min){
+    if(!el)return;
+    el.style.fontSize=""; el.style.whiteSpace="nowrap";
+    var w=el.clientWidth; if(!w)return;
+    var sw=el.scrollWidth; if(sw<=w)return;
+    var cur=parseFloat(getComputedStyle(el).fontSize)||min;
+    el.style.fontSize=Math.max(min,Math.floor(cur*w/sw))+"px";
+    if(el.scrollWidth>el.clientWidth)el.style.whiteSpace="normal";
+  }
+  function fitNames(){
+    fitName($("carName"),16);
+    fitName($("carMeta"),10.5);
+    fitName($("easyCarName"),17);
+  }
+  window.addEventListener("resize",fitNames);
+  window.addEventListener("orientationchange",fitNames);
+  if(document.fonts&&document.fonts.ready)
+    document.fonts.ready.then(fitNames).catch(function(){});
+
   var renderQueued=false;
   function queueRender(){
     /* A drag can fire several inputs a frame; paint once, on the frame. */
@@ -6128,6 +6261,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     easyLast={car:car,from:from,to:to,temp:temp,now:now,s:s,best:best,extra:extra,
       go:go,needed:needed,setup:setup,rangeFrom:rangeFrom,rangeAt:rangeAt};
     if(easyReady)renderEasy();
+    fitNames();
   }
 
   /* Curves, console style: your car is the one thick green line,
@@ -6372,9 +6506,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       (myRank>=7?(myRank>7?'<div class="rank-gap">'+(myRank-7)+' more model'+(myRank-7===1?"":"s")+' between</div>':"")+row(car):"")+
       (myRank<0?'<div class="rank-gap">Your car has no published figure here</div>':"")+
       '<div class="rank-axis"><span class="ax"><span>'+m.fmt(lo+pad)+'</span><span>'+m.fmt(hi-pad)+'</span></span></div></div>'+
-      '<div class="kpi-strip" style="grid-template-columns:1fr 1.4fr 1fr">'+
+      '<div class="kpi-strip" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr)">'+
       '<div><div class="v">'+(my?(my.tied?"=":"")+"#"+my.n:"—")+'</div><div class="k">Your rank of '+pool.length+(my&&my.tied?" · tied":"")+'</div></div>'+
-      '<div><div class="v" style="font-size:16px;line-height:1.2">'+esc(pool[0].make+" "+pool[0].base)+'</div><div class="k">Leader · '+m.fmt(m.val(pool[0]))+'</div></div>'+
+      '<div><div class="v" style="font-size:15px;line-height:1.22">'+esc(pool[0].make+" "+pool[0].base)+'</div><div class="k">Leader · '+m.fmt(m.val(pool[0]))+'</div></div>'+
       '<div><div class="v">'+pool.length+'</div><div class="k">Models · best trim each</div></div></div>';
     document.querySelectorAll("#rankPanel [data-rank]").forEach(function(x){
       x.addEventListener("click",function(){rankState.metric=x.dataset.rank;render();});
@@ -9312,6 +9446,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("easyWeatherWhy").textContent="Right now we are counting on "+temp+
       "°F. Cold weather means fewer miles, so this changes the miles we show you.";
     if($("easy-sheet-charger").classList.contains("on"))renderEasyChargers();
+    fitNames();
   }
 
   /* One picture, one sentence. Five things, and then she knows. */
