@@ -700,19 +700,22 @@ function build3D(){
   /* ---- the second room: Marcin's apartment above the clouds ---- */
   lamp.traverse(o => { if (o.material === M.black) o.material = M.lampM; });
   M.keysA = M.keys.map; M.rugA = M.rug.map;
-  const officeOnly = [cr, chair, book, page, pen, mug, pot, sprig, ...officeLegs, ...monStand, cshadow(.24, .2, 0, DY, MZ - .05, .4), cshadow(.2, .26, -.52, DY, DZ + .12, .35, {ry:.2})], homeOnly = [];
+  /* Dec 20: the apartment uses the office's silver monitor on its stand and the dark walnut desk on black legs (his ask); oak legs, monitor arm and light bar retired */
+  cshadow(.24, .2, 0, DY, MZ - .05, .4);
+  const officeOnly = [cr, chair, book, page, pen, mug, pot, sprig, cshadow(.2, .26, -.52, DY, DZ + .12, .35, {ry:.2})], homeOnly = [], retired = [];
   // home desk: splayed oak legs instead of the office's black sled legs
   { const wood = new T.MeshStandardMaterial({map:lightOak, roughness:.5}), hl = DY - .035;
-    for (const [x, z] of [[-.74, -.3], [.74, -.3], [-.74, .3], [.74, .3]]){ const l = add(new T.CylinderGeometry(.024, .014, hl + .02, 14), wood, x, hl/2, DZ + z); l.rotation.set(z*.16, 0, -Math.sign(x)*.07); homeOnly.push(l); }
-    homeOnly.push(box(1.52, .06, .025, wood, 0, DY - .065, DZ - .33), box(1.52, .06, .025, wood, 0, DY - .065, DZ + .33)); }
+    for (const [x, z] of [[-.74, -.3], [.74, -.3], [-.74, .3], [.74, .3]]){ const l = add(new T.CylinderGeometry(.024, .014, hl + .02, 14), wood, x, hl/2, DZ + z); l.rotation.set(z*.16, 0, -Math.sign(x)*.07); retired.push(l); }
+    retired.push(box(1.52, .06, .025, wood, 0, DY - .065, DZ - .33), box(1.52, .06, .025, wood, 0, DY - .065, DZ + .33)); }
   // home display hangs on a monitor arm clamped to the back edge, with a light bar on top
   { const arm = new T.MeshStandardMaterial({color:0x2b2d31, roughness:.4, metalness:.6}), zp = DZ - .36;
-    homeOnly.push(add(slab(.07, .06, .05, .01, .003), arm, 0, DY, zp), cshadow(.11, .1, 0, DY, zp, .45));
-    homeOnly.push(add(new T.CylinderGeometry(.012, .012, MCY - DY + .02, 12), arm, 0, (MCY + DY)/2 + .01, zp));
-    homeOnly.push(box(.03, .022, Math.abs(zp - (MZ - .02)), arm, 0, MCY, (zp + MZ - .02)/2));
-    homeOnly.push(box(.08, .08, .015, arm, 0, MCY, MZ - .022));
-    const bar = add(new T.CylinderGeometry(.007, .007, .36, 16), arm, 0, MCY + PANEL_H/2 + .014, MZ + .004); bar.rotation.z = Math.PI/2; homeOnly.push(bar);
-    homeOnly.push(box(.03, .02, .024, arm, 0, MCY + PANEL_H/2 + .008, MZ - .014)); }
+    retired.push(add(slab(.07, .06, .05, .01, .003), arm, 0, DY, zp), cshadow(.11, .1, 0, DY, zp, .45));
+    retired.push(add(new T.CylinderGeometry(.012, .012, MCY - DY + .02, 12), arm, 0, (MCY + DY)/2 + .01, zp));
+    retired.push(box(.03, .022, Math.abs(zp - (MZ - .02)), arm, 0, MCY, (zp + MZ - .02)/2));
+    retired.push(box(.08, .08, .015, arm, 0, MCY, MZ - .022));
+    const bar = add(new T.CylinderGeometry(.007, .007, .36, 16), arm, 0, MCY + PANEL_H/2 + .014, MZ + .004); bar.rotation.z = Math.PI/2; retired.push(bar);
+    retired.push(box(.03, .02, .024, arm, 0, MCY + PANEL_H/2 + .008, MZ - .014)); }
+  retired.forEach(o => o.parent && o.parent.remove(o));
   // his navy enamel Luckin camp mug from Shanghai, from his own photos: rolled rim, flat strap handle, the two wordmarks printed on it (no stickers)
   const lmug = new T.Group(); lmug.position.set(.2, DY, DZ - .02); lmug.rotation.y = -.27; scene.add(lmug); homeOnly.push(lmug);
   { const blue = new T.MeshPhysicalMaterial({color:0x0b1536, roughness:.24, metalness:.06, clearcoat:1, clearcoatRoughness:.04}),
@@ -910,9 +913,9 @@ function build3D(){
   function setRoom(i){
     const home = i === 1;
     officeOnly.forEach(o => o.visible = !home); homeOnly.forEach(o => o.visible = home);
-    M.desk.map = home ? lightOak : walnut; M.desk.needsUpdate = true;
-    M.legs.color.setHex(home ? 0xf1efea : 0x18191b); M.legs.metalness = home ? .1 : .75;
-    M.monBody.color.setHex(home ? 0x2e3034 : 0xc9ccd1); M.kbBase.color.setHex(home ? 0x3a3c41 : 0xc9ccd1); M.stand.color.setHex(home ? 0x303236 : 0x8b8e94);
+    M.desk.map = walnut; M.desk.needsUpdate = true;
+    M.legs.color.setHex(0x18191b); M.legs.metalness = .75;
+    M.monBody.color.setHex(0xc9ccd1); M.kbBase.color.setHex(home ? 0x3a3c41 : 0xc9ccd1); M.stand.color.setHex(0x8b8e94);
     M.keys.map = home ? keysTex2 : M.keysA; M.keys.needsUpdate = true;
     M.keycap.color.setHex(home ? 0x2a2c30 : 0xf5f5f6); KB.legend.color.setHex(home ? 0xc9ccd2 : 0x3b3d42);
     if (home) lapPick();
