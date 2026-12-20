@@ -17,9 +17,9 @@ const SETS = {
   {logo:"onstar",where:"GM OnStar",title:"Two JVs, one offer",p:"Two Chinese JVs and SAIC each had their own plan for exports.",d:"Brought them, OnStar teams and the brands to one offer.",r:"Prices set on <b>3 vehicles in 4 markets</b>",href:"work/timeline.html#onstar/s5"},
   {logo:"gm",where:"GM · Self-initiated",title:"AI planning tools",p:"A costly legacy planning tool was retired.",d:"Rebuilt it solo with AI coding agents.",r:"<b>Fraction of the cost</b>, 40+ monthly users",href:"work/timeline.html#onstar/s4"}]},
  ai:{line:"I use AI to turn ideas into apps and talks people actually use.",cards:[
-  {logo:"cn",where:"A talk for kids · built with AI",title:"China talk",p:"Most people here have never seen China's new cars, and a deck of specs loses a young audience fast.",d:"Turned three years of China car research into an interactive talk, directed with AI.",r:"A <b>live talk</b> kids follow, tap and vote on",go:"Open the talk",href:"talks/china/"},
-  {logo:"ev",where:"marcinfracz.ai · built solo",title:"EV charging app",p:"EV owners guess what a charge will cost and when it will finish.",d:"Wrote the spec and directed the build with AI, on EPA data for 1,171 EV versions.",r:"<b>1 night</b> from idea to live app",go:"Open the app",href:"ev-charging/"},
-  {logo:"onstar",where:"OnStar International · built solo",title:"Portfolio Made Visible",p:"\u201cWhat launches where, and when?\u201d took days of deck and spreadsheet pulls.",d:"Built it solo with AI agents, turning the export plan into rules as code.",r:"<b>200+ programs</b>, 40+ monthly users",href:"work/tools/pmv.html"}]}
+  {logo:"cn",pv:"cn",ps:"Kids here have never seen China's new cars.",ds:"Turned 3 years of research into a talk, with AI.",rs:"A <b>live talk</b> kids tap and vote on",where:"A talk for kids · built with AI",title:"China talk",p:"Most people here have never seen China's new cars, and a deck of specs loses a young audience fast.",d:"Turned three years of China car research into an interactive talk, directed with AI.",r:"A <b>live talk</b> kids follow, tap and vote on",go:"Open the talk",href:"talks/china/"},
+  {logo:"ev",pv:"ev",ps:"EV owners guess a charge's cost and end time.",ds:"Directed the build with AI on 1,171 EV versions.",rs:"<b>1 night</b> from idea to live app",where:"marcinfracz.ai · built solo",title:"EV charging app",p:"EV owners guess what a charge will cost and when it will finish.",d:"Wrote the spec and directed the build with AI, on EPA data for 1,171 EV versions.",r:"<b>1 night</b> from idea to live app",go:"Open the app",href:"ev-charging/"},
+  {logo:"onstar",pv:"pmv",ps:"\u201cWhat launches where?\u201d took days of pulls.",ds:"Built solo with AI agents: the plan as code.",rs:"<b>200+ programs</b>, 40+ monthly users",where:"OnStar International · built solo",title:"Portfolio Made Visible",p:"\u201cWhat launches where, and when?\u201d took days of deck and spreadsheet pulls.",d:"Built it solo with AI agents, turning the export plan into rules as code.",r:"<b>200+ programs</b>, 40+ monthly users",href:"work/tools/pmv.html"}]}
 };
 
 const $ = s => document.querySelector(s);
@@ -62,6 +62,57 @@ function lockHeads(){
     e.dataset.hw = Math.round(w); e.style.minHeight = h + "px";
   });
 }
+/* round 29: moving previews on the Built with AI cards. Each starts when its card is on screen and stops when it leaves;
+   pictures load one at a time, so the page itself loads no faster or slower than before */
+const PVA = (/^(localhost|127\.0\.0\.1|(www\.)?marcinfracz\.ai)$/.test(location.hostname) ? "/" : SITE) + "assets/portfolio/";
+const PV = {
+  cn: {tag:"Live talk", dark:true, video:true, lp:["trip","fancy","cars","shows","vote"].map(n => "china/lp-" + n)},
+  ev: {tag:"Live app", dark:false, lp:["charge","curves","compare","when","home"].map(n => "ev/lp-" + n), ph:["charge","curves","compare","when","home"].map(n => "ev/" + n)},
+  pmv:{tag:"Live demo", dark:true, lp:["plan","kr","ship","spread"].map(n => "pmv/lp-" + n)}
+};
+const pvDark = () => { try { return state.t === "night"; } catch (e){ return false; } };
+const pvLive = new Set(); let pvIO = null;
+const pvHTML = (c, go) => `<span class="pv pv-${c.pv}" data-pv="${c.pv}"><span class="pv-tag" aria-hidden="true"><i></i>${PV[c.pv].tag}</span>${go ? `<span class="pv-go">${c.go || "See the story"} →</span>` : ""}<span class="pv-lp"><span class="pv-s"></span></span>${PV[c.pv].ph ? '<span class="pv-ph"><span class="pv-s"></span></span>' : ""}</span>`;
+function pvStop(){ pvLive.forEach(r => { clearTimeout(r.t); r.on = false; r.el.querySelectorAll("video").forEach(v => { v.pause(); v.removeAttribute("src"); v.load(); }); if (pvIO) pvIO.unobserve(r.el); }); pvLive.clear(); }
+function pvStart(root){
+  root.querySelectorAll(".pv").forEach(el => {
+    const cfg = PV[el.dataset.pv], scr = [...el.querySelectorAll(".pv-s")];
+    const r = {el, cfg, i: -1, t: 0, on: false, gen: 0, dk: null};
+    const url = (b, ext) => PVA + b + (cfg.dark && pvDark() ? "-dark" : "") + ext;
+    const layer = (box, j, tag) => { let m = box.children[j]; if (!m){ for (let q = box.children.length; q <= j; q++){ m = document.createElement(tag); m.alt = ""; if (tag === "video"){ m.muted = true; m.playsInline = true; m.setAttribute("playsinline", ""); m.preload = "none"; } box.appendChild(m); } m = box.children[j]; } return m; };
+    const next = () => { if (r.on) show((r.i + 1) % cfg.lp.length); };
+    function show(i){
+      const g = ++r.gen; r.i = i; clearTimeout(r.t); r.dk = pvDark();
+      scr.forEach((box, b) => {
+        const list = b ? cfg.ph : cfg.lp;
+        if (cfg.video && !reduce){
+          const v = layer(box, i, "video"); v.poster = url(list[i], ".webp"); const src = url(list[i], ".mp4") + "?v=2";
+          if (v.dataset.s !== src){ v.dataset.s = src; v.src = src; }
+          try { v.currentTime = 0; } catch (e){}
+          const on = () => { if (g !== r.gen) return; [...box.children].forEach(x => { if (x !== v){ x.classList.remove("on"); if (x.pause) x.pause(); } }); v.classList.add("on"); };
+          v.onended = () => { if (g === r.gen) next(); };
+          v.onloadeddata = on; if (v.readyState >= 2) on();
+          const p = v.play(); if (p && p.catch) p.catch(() => { on(); r.t = setTimeout(next, 8600); });
+          r.t = setTimeout(next, 14000); /* a clip that never ends still moves on */
+        } else {
+          const im = layer(box, i, "img"), src = url(list[i], ".webp");
+          const on = () => { if (g !== r.gen) return; [...box.children].forEach(x => x.classList.toggle("on", x === im)); };
+          if (im.dataset.s !== src){ im.dataset.s = src; im.onload = on; im.src = src; } else on();
+          if (im.complete && im.naturalWidth) on();
+          if (b === 0 && !reduce) r.t = setTimeout(() => { if (g === r.gen) next(); }, 3600);
+          const nb = list[(i + 1) % list.length]; if (!reduce) setTimeout(() => { if (g === r.gen && r.on){ const pre = new Image(); pre.src = url(nb, ".webp"); } }, 900);
+        }
+      });
+    }
+    r.go = () => { if (r.on) return; r.on = true; show(r.i < 0 ? 0 : r.i); };
+    r.halt = () => { r.on = false; r.gen++; clearTimeout(r.t); el.querySelectorAll("video").forEach(v => v.pause()); };
+    r.retheme = () => { if (r.on && r.dk !== pvDark()) show(r.i); };
+    pvLive.add(r);
+    if (!pvIO && "IntersectionObserver" in window) pvIO = new IntersectionObserver(es => es.forEach(e => { const rr = [...pvLive].find(x => x.el === e.target); if (rr) (e.isIntersecting ? rr.go() : rr.halt()); }), {threshold: .2});
+    if (pvIO) pvIO.observe(el); else r.go();
+  });
+}
+function pvTheme(){ pvLive.forEach(r => r.retheme()); }
 function renderSet(k){
   lever = k;
   document.querySelectorAll(".lever button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
@@ -70,7 +121,9 @@ function renderSet(k){
   lockHeads();
   const STEP = {p:'<svg viewBox="0 0 24 24"><path d="M12 6v7.5M12 18h.01"/></svg>', d:'<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg>', r:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
   const OK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', GO = '<svg class="go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
-  document.querySelectorAll("[data-cards]").forEach(e => e.innerHTML = e.closest(".pg") ? s.cards.map(c => `<a class="card" href="${SITE + c.href}"><div class="cb"><div class="where"><img src="${LOGO[c.logo]}" alt="">${c.where}</div><h3>${c.title}</h3><p class="pr">${c.p}</p><p class="rs">${OK}<span>${c.r}</span></p></div>${GO}</a>`).join("") : s.cards.map(c => `<a class="card story" href="${SITE + c.href}"><div class="where"><img src="${LOGO[c.logo]}" alt="">${c.where}</div><h3>${c.title}</h3><ol class="steps"><li class="sp"><i>${STEP.p}</i><b class="k">Problem</b><span>${c.p}</span></li><li class="sd"><i>${STEP.d}</i><b class="k">What I did</b><span>${c.d}</span></li><li class="sr"><i>${STEP.r}</i><b class="k">Result</b><span>${c.r}</span></li></ol><span class="go">${c.go || "See the story"} →</span></a>`).join(""));
+  pvStop();
+  document.querySelectorAll("[data-cards]").forEach(e => e.innerHTML = e.closest(".pg") ? s.cards.map(c => `<a class="card${c.pv ? " ai" : ""}" href="${SITE + c.href}">${c.pv ? pvHTML(c) : ""}<div class="cb"><div class="where"><img src="${LOGO[c.logo]}" alt="">${c.where}</div><h3>${c.title}</h3><p class="pr">${c.p}</p><p class="rs">${OK}<span>${c.r}</span></p></div>${GO}</a>`).join("") : s.cards.map(c => c.pv ? `<a class="card story ai" href="${SITE + c.href}">${pvHTML(c, 1)}<h3><img src="${LOGO[c.logo]}" alt="">${c.title}</h3><ol class="steps"><li class="sp"><i>${STEP.p}</i><b class="k">Problem</b><span>${c.ps}</span></li><li class="sd"><i>${STEP.d}</i><b class="k">What I did</b><span>${c.ds}</span></li><li class="sr"><i>${STEP.r}</i><b class="k">Result</b><span>${c.rs}</span></li></ol></a>` : `<a class="card story" href="${SITE + c.href}"><div class="where"><img src="${LOGO[c.logo]}" alt="">${c.where}</div><h3>${c.title}</h3><ol class="steps"><li class="sp"><i>${STEP.p}</i><b class="k">Problem</b><span>${c.p}</span></li><li class="sd"><i>${STEP.d}</i><b class="k">What I did</b><span>${c.d}</span></li><li class="sr"><i>${STEP.r}</i><b class="k">Result</b><span>${c.r}</span></li></ol><span class="go">${c.go || "See the story"} →</span></a>`).join(""));
+  document.querySelectorAll("[data-cards]").forEach(pvStart);
 }
 /* round 21: the headshot easter egg, brought back from the Dec 18 home page */
 const EGG = (/^(localhost|127\.0\.0\.1|(www\.)?marcinfracz\.ai)$/.test(location.hostname) ? "/" : SITE) + "assets/headshots/egg/e";
@@ -305,7 +358,7 @@ function applyTheme(){
   { const dt = $("#deskTheme"); dt.classList.toggle("dk", dark); dt.setAttribute("aria-label", dark ? "Switch to light" : "Switch to dark"); dt.querySelector("span").textContent = dark ? "Light" : "Dark"; }
   $("#lightBtn").setAttribute("aria-pressed", state.lights);
   $("#roomName").textContent = ROOMS[state.room].name;
-  syncMenu();
+  syncMenu(); pvTheme();
   if (api) api.hero();
   if (!api) $("#bg").style.backgroundImage = `url(${IMG[ROOMS[state.room].key + "-" + state.t]})`;
 }
