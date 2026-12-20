@@ -12,7 +12,7 @@ const SETS = {
   {logo:"gm",where:"GM · Detroit",title:"Two COVID launches",p:"Shutdowns sent supplier crews home before two launches.",d:"Set up small supplier crews and cut harness parts with a tool I built.",r:"Encore GX and Trailblazer <b>on time, under budget</b>",href:"work/timeline.html#trailblazer-encore/s1"},
   {logo:"gm",where:"GM · Warren",title:"Paid Super Cruise",p:"L2+ driver assist needed a way to earn after the sale.",d:"Built the subscription strategy across GM's North American brands.",r:"Approved trial, a <b>high-margin ~$30M</b> revenue opportunity",href:"work/timeline.html#connected/s2"},
   {logo:"gm",where:"GM · Global",title:"Holding the price",p:"U.S., Canada and Korea disagreed on a crossover refresh.",d:"Led the mid-cycle content strategy and won the trade-offs.",r:"<b>5% less</b> price decay after the refresh",href:"work/timeline.html#equinox/s1"}]},
- transformation:{line:"I help automakers move at China speed, across partners and joint ventures.",cards:[
+ transformation:{line:"I help automakers move at China speed across JVs.",cards:[
   {logo:"sgm",where:"SAIC-GM · Shanghai",title:"A new software org",p:"The JV needed China's speed, capability and cost.",d:"Co-led the stand-up. GM, SAIC and SAIC-GM boards approved it.",r:"<b>~2,500</b> software and digital business team",href:"work/timeline.html#shanghai/s1"},
   {logo:"onstar",where:"GM OnStar",title:"Two JVs, one offer",p:"Two Chinese JVs and SAIC each had their own plan for exports.",d:"Brought them, OnStar teams and the brands to one offer.",r:"Prices set on <b>3 vehicles in 4 markets</b>",href:"work/timeline.html#onstar/s5"},
   {logo:"gm",where:"GM · Self-initiated",title:"AI planning tools",p:"A costly legacy planning tool was retired.",d:"Rebuilt it solo with AI coding agents.",r:"<b>Fraction of the cost</b>, 40+ monthly users",href:"work/timeline.html#onstar/s4"}]},
@@ -49,11 +49,25 @@ let lever = new URLSearchParams(location.search).get("for");
 const leverAsked = !!lever;   /* a visitor who came with ?for= gets no rotation */
 lever = {consulting:"strategy",strategy:"strategy",product:"product",transformation:"transformation",ai:"ai",built:"ai"}[lever] || "strategy";
 
+/* round 28: every tab's headline gets the same height (the tallest line at this width), so the tabs and cards never move when the headline changes */
+let headRO = null;
+function lockHeads(){
+  document.querySelectorAll("[data-headline]").forEach(e => {
+    if (!headRO && "ResizeObserver" in window) headRO = new ResizeObserver(es => { if (es.some(x => x.target.offsetWidth && Math.round(x.contentRect.width) !== +(x.target.dataset.hw || 0))) lockHeads(); });
+    if (headRO && !e.dataset.hro) { e.dataset.hro = "1"; headRO.observe(e); }
+    const w = e.offsetWidth; if (!w) return;
+    const keep = e.textContent; e.style.minHeight = "";
+    let h = 0; for (const k in SETS) { e.textContent = SETS[k].line; h = Math.max(h, e.offsetHeight); }
+    e.textContent = keep;
+    e.dataset.hw = Math.round(w); e.style.minHeight = h + "px";
+  });
+}
 function renderSet(k){
   lever = k;
   document.querySelectorAll(".lever button").forEach(b => b.setAttribute("aria-pressed", b.dataset.k === k));
   const s = SETS[k];
   document.querySelectorAll("[data-headline]").forEach(e => e.textContent = s.line);
+  lockHeads();
   const STEP = {p:'<svg viewBox="0 0 24 24"><path d="M12 6v7.5M12 18h.01"/></svg>', d:'<svg viewBox="0 0 24 24"><path d="M5 12h13M13 6.5l5.5 5.5-5.5 5.5"/></svg>', r:'<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>'};
   const OK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>', GO = '<svg class="go" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>';
   document.querySelectorAll("[data-cards]").forEach(e => e.innerHTML = e.closest(".pg") ? s.cards.map(c => `<a class="card" href="${SITE + c.href}"><div class="cb"><div class="where"><img src="${LOGO[c.logo]}" alt="">${c.where}</div><h3>${c.title}</h3><p class="pr">${c.p}</p><p class="rs">${OK}<span>${c.r}</span></p></div>${GO}</a>`).join("") : s.cards.map(c => `<a class="card story" href="${SITE + c.href}"><div class="where"><img src="${LOGO[c.logo]}" alt="">${c.where}</div><h3>${c.title}</h3><ol class="steps"><li class="sp"><i>${STEP.p}</i><b class="k">Problem</b><span>${c.p}</span></li><li class="sd"><i>${STEP.d}</i><b class="k">What I did</b><span>${c.d}</span></li><li class="sr"><i>${STEP.r}</i><b class="k">Result</b><span>${c.r}</span></li></ol><span class="go">${c.go || "See the story"} →</span></a>`).join(""));
