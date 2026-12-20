@@ -2,12 +2,22 @@
 <html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8" />
-<script>window.mfDark=function(){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");if(typeof p.dark==="boolean")return p.dark}catch(e){}return false};window.mfSaveDark=function(d){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");p.dark=!!d;localStorage.setItem("mf-site-prefs-v7",JSON.stringify(p))}catch(e){}};document.documentElement.setAttribute("data-theme",window.mfDark()?"dark":"light");</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="author" content="Marcin Fracz" />
-<meta name="color-scheme" content="light dark" />
-<meta name="theme-color" media="(prefers-color-scheme: light)" content="#e4eae5" />
-<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#070908" />
+<!-- v53: ONE theme-color, no media query. The app theme is a manual
+     toggle, so a prefers-color-scheme pair paints the browser/app
+     chrome light whenever the phone itself is light, even with the
+     app in dark mode: the light stripe at the top. The script below
+     rewrites both metas from the saved theme while the head is still
+     parsing, before first paint, and setTheme() keeps them in step on
+     every toggle, pageshow and cross-tab storage sync. -->
+<meta name="color-scheme" content="light" />
+<meta name="theme-color" content="#e4eae5" />
+<style>
+  html:not([data-hatch-view="widget"]){background:#e4eae5;color-scheme:light}
+  html[data-theme="dark"]:not([data-hatch-view="widget"]){background:#070908;color-scheme:dark}
+</style>
+<script>window.mfDark=function(){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");if(typeof p.dark==="boolean")return p.dark}catch(e){}return false};window.mfSaveDark=function(d){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");p.dark=!!d;localStorage.setItem("mf-site-prefs-v7",JSON.stringify(p))}catch(e){}};window.mfChrome=function(dark){document.documentElement.setAttribute("data-theme",dark?"dark":"light");var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",dark?"#070908":"#e4eae5");var c=document.querySelector('meta[name="color-scheme"]');if(c)c.setAttribute("content",dark?"dark":"light")};window.mfChrome(window.mfDark());</script>
 <meta name="mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -3969,7 +3979,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v52 &middot; Updated Dec 2026</div>
+    <div class="about-version">v53 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -8255,9 +8265,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var SUN='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3 19 19M19 5l-1.7 1.7M6.7 17.3 5 19"/></svg>';
   var MOON='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>';
   function setTheme(t){
-    document.documentElement.dataset.theme=t;
-    document.querySelectorAll('meta[name="theme-color"]').forEach(function(m){
-      m.setAttribute("content",t==="dark"?"#070908":"#e4eae5")});
+    /* Chrome follows the app theme, not the phone's: theme-color and
+       color-scheme metas switch with every toggle / sync. */
+    if(window.mfChrome)window.mfChrome(t==="dark");
+    else document.documentElement.dataset.theme=t;
     document.querySelectorAll("[data-theme-btn]").forEach(function(b){b.innerHTML=t==="light"?MOON:SUN});
     render();
   }
