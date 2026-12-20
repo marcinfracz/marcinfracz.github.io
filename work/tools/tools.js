@@ -806,6 +806,7 @@ var CASES=[
   mech:'The export plan of record becomes rules as code. Pick a market and year to see every launch, its package and its readiness, with gaps flagged. Every release passes one gate: test, commit, deploy, verify live.',
   win:'Later learned GM had retired a costly predecessor. This one outperformed it at a fraction of the legacy cost, and spread by word of mouth up to VPs.',
   figs:[['200+','programs'],['50+','markets'],['40+','monthly users']],
+  more:[{t:'Open the app',d:'Live now. Drag a launch, ask a question, watch the gaps light up.',h:'pmv/?ref=portfolio',hot:1,em:'Live',i:'play'}],
   ex:'The planner',fn:exPMV,road:'onstar',
   flow:['Plan of record','Rules as code','Market and year view','Gaps flagged','Shared up the chain']},
  {id:'site',alias:['website','this-website','marcinfracz','games','game'],yr:2026.6,yrs:'2026',ch:'dig',short:'This website',
