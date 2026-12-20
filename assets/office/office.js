@@ -524,7 +524,7 @@ function build3D(){
   carPts.renderOrder = 1; scene.add(carPts);
   // a plane crossing the sky at night (sky room)
   const plane = addSprite(0xffffff, .5), planeRed = addSprite(0xff3a2a, .45);
-  let planeT = 0;
+  let planeT = 0, lmugLvl = state.t === "day" ? .074 : state.t === "dusk" ? .047 : .014;   /* his coffee level, full by day */
 
   /* ---- desk ---- */
   const DY = .74, DZ = -.42;
@@ -661,19 +661,41 @@ function build3D(){
   const lampLight = new T.SpotLight(0xffc98c, 0, 3.2, .9, .7, 2); lampLight.position.set(-.49, DY + .31, DZ - .22); lampLight.target.position.set(-.4, DY, DZ + .1);
   lampLight.castShadow = true; lampLight.shadow.mapSize.set(512, 512); lampLight.shadow.bias = -.0015; scene.add(lampLight, lampLight.target);
 
+  /* Dec 20: plants look real: each leaf is painted (midrib, side veins, mottling, darker edges, a soft sheen), cut out by its outline and bent in 3D (folded at the midrib, drooping to the tip), in a few shades */
+  const leafTex = (W, seed) => canvasTex(256, 512, (g, w, h) => {
+    const r = rnd(seed), out = new Path2D();
+    out.moveTo(w/2, h*.995); out.bezierCurveTo(w*(.5 + W*1.15), h*.8, w*(.5 + W), h*.2, w/2, h*.008); out.bezierCurveTo(w*(.5 - W), h*.2, w*(.5 - W*1.15), h*.8, w/2, h*.995);
+    g.save(); g.clip(out);
+    const base = g.createLinearGradient(0, h, 0, 0); base.addColorStop(0, "#2b5226"); base.addColorStop(.5, "#3c6f31"); base.addColorStop(1, "#4b8439"); g.fillStyle = base; g.fillRect(0, 0, w, h);
+    for (let i = 0; i < 320; i++){ g.fillStyle = r() < .55 ? `rgba(18,40,14,${.04 + r()*.06})` : `rgba(130,170,90,${.03 + r()*.05})`; g.beginPath(); g.arc(r()*w, r()*h, 2 + r()*10, 0, Math.PI*2); g.fill(); }
+    const edge = g.createLinearGradient(0, 0, w, 0); edge.addColorStop(0, "rgba(8,26,8,.55)"); edge.addColorStop(.28, "rgba(8,26,8,0)"); edge.addColorStop(.72, "rgba(8,26,8,0)"); edge.addColorStop(1, "rgba(8,26,8,.55)"); g.fillStyle = edge; g.fillRect(0, 0, w, h);
+    g.lineCap = "round";
+    for (let i = 1; i < 12; i++){ const y = h*(.93 - i*.075); g.strokeStyle = `rgba(175,210,135,${.22 + r()*.12})`; g.lineWidth = 2.2;
+      for (const sd of [-1, 1]){ g.beginPath(); g.moveTo(w/2, y); g.quadraticCurveTo(w/2 + sd*w*W*.45, y - h*.025, w/2 + sd*w*W*.95, y - h*.085 - r()*h*.015); g.stroke(); } }
+    g.strokeStyle = "rgba(196,224,156,.8)"; g.lineWidth = 5; g.beginPath(); g.moveTo(w/2, h); g.quadraticCurveTo(w/2 + 4, h*.5, w/2, h*.03); g.stroke();
+    const sheen = g.createLinearGradient(0, 0, w, 0); sheen.addColorStop(.32, "rgba(255,255,255,0)"); sheen.addColorStop(.43, "rgba(255,255,255,.08)"); sheen.addColorStop(.5, "rgba(255,255,255,0)"); g.fillStyle = sheen; g.fillRect(0, 0, w, h);
+    g.restore(); });
+  const bentLeaf = (w, fold, droop, twist) => { const g = new T.PlaneGeometry(w, 1, 6, 12); g.translate(0, .5, 0); const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++){ const x = p.getX(i), y = p.getY(i), a = twist*y; p.setXYZ(i, x*Math.cos(a), y, Math.abs(x)*fold - y*y*droop + x*Math.sin(a)); } g.computeVertexNormals(); return g; };
+  const leafMats = (tex, tints, rough) => tints.map(c => { const m = new T.MeshStandardMaterial({map:tex, color:c, alphaTest:.5, side:T.DoubleSide, roughness:rough, metalness:0}); m.userData.depth = new T.MeshDepthMaterial({depthPacking:T.RGBADepthPacking, map:tex, alphaTest:.5}); return m; });
+  const leaf = (geo, mat, to) => { const l = add(geo, mat, 0, 0, 0, {to}); l.customDepthMaterial = mat.userData.depth; return l; };
+  M.soil = new T.MeshStandardMaterial({color:0x2e2219, roughness:1});
+  const smallLeafMats = leafMats(leafTex(.3, 61), [0xffffff, 0xd9ead2, 0xeef5dc], .5), smallLeafG = [bentLeaf(.6, .22, .22, .25), bentLeaf(.6, .3, .35, -.3)];
   // small plant on the desk, right
   const pot = add(new T.CylinderGeometry(.06, .05, .11, 32), M.pot, .7, DY + .055, DZ - .22);
+  add(new T.CircleGeometry(.054, 24), M.soil, 0, .0565, 0, {to:pot, cast:false}).rotation.x = -Math.PI/2;
   const sprig = new T.Group(); sprig.position.set(.7, DY + .1, DZ - .22); scene.add(sprig);
-  const leafShape = new T.Shape(); leafShape.moveTo(0, 0); leafShape.quadraticCurveTo(.5, .45, 0, 1); leafShape.quadraticCurveTo(-.5, .45, 0, 0);
-  const leafG = new T.ShapeGeometry(leafShape, 8);
-  { const r = rnd(9); for (let i = 0; i < 16; i++){ const g = new T.Group(); g.rotation.set(0, i*2.4, .25 + r()*.6); sprig.add(g); const l = add(leafG, M.leaf, 0, 0, 0, {to:g}); const s = .06 + r()*.05; l.scale.set(s*.55, s, s); l.rotation.x = -.3 + r()*.3; } }
+  { const r = rnd(9); for (let i = 0; i < 16; i++){ const g = new T.Group(); g.rotation.set(0, i*2.4, .25 + r()*.6); sprig.add(g); const l = leaf(smallLeafG[i % 2], smallLeafMats[i % 3], g); const s = .06 + r()*.05; l.scale.set(s, s, s); l.rotation.x = -.3 + r()*.3; } }
 
   // tall floor plant by the window, right
   const tall = new T.Group(); tall.position.set(2.05, 0, -1.55); scene.add(tall);
   add(new T.CylinderGeometry(.2, .16, .5, 36), M.white, 0, .25, 0, {to:tall});
+  add(new T.CircleGeometry(.185, 32), M.soil, 0, .502, 0, {to:tall, cast:false}).rotation.x = -Math.PI/2;
   const fronds = [];
-  { const r = rnd(17), greens = [0x2c5a2e, 0x386b35, 0x244a26, 0x41753a].map(c => new T.MeshStandardMaterial({color:c, roughness:.45, side:T.DoubleSide})); for (let i = 0; i < 64; i++){ const g = new T.Group(); g.position.y = .5 + Math.pow(r(), .7)*1.15; g.rotation.set(0, i*2.39, .35 + r()*.9); tall.add(g); const l = add(leafG, greens[i % 4], 0, 0, 0, {to:g}); const s = .17 + r()*.16; l.scale.set(s*.75, s, s); l.rotation.x = (r() - .5)*.9; l.position.y = .02; fronds.push(g); }
-    add(new T.CylinderGeometry(.012, .016, 1.3, 8), M.pot, 0, 1.0, 0, {to:tall}); }
+  { const r = rnd(17), mats = leafMats(leafTex(.44, 23), [0xffffff, 0xdcebd4, 0xc6dcbc, 0xf1f6dc], .45), geos = [bentLeaf(.62, .2, .28, .2), bentLeaf(.62, .28, .45, -.25), bentLeaf(.62, .14, .18, .1)];
+    for (let i = 0; i < 64; i++){ const g = new T.Group(); g.position.y = .5 + Math.pow(r(), .7)*1.15; g.rotation.set(0, i*2.39, .35 + r()*.9); tall.add(g); const l = leaf(geos[i % 3], mats[i % 4], g); const s = .17 + r()*.16; l.scale.set(s*1.25, s, s); l.rotation.x = (r() - .5)*.9; l.position.y = .02; fronds.push(g); }
+    const bark = new T.MeshStandardMaterial({color:0x5b4633, roughness:.95});
+    add(new T.CylinderGeometry(.011, .018, 1.3, 10), bark, 0, 1.0, 0, {to:tall}); }
 
   // credenza with books against the left wall
   const cr = new T.Group(); cr.position.set(XL + .3, 0, -.2); scene.add(cr);
@@ -725,7 +747,9 @@ function build3D(){
     add(new T.LatheGeometry(prof.map(p => new T.Vector2(p[0], p[1])), 72), blue, 0, 0, 0, {to:lmug});
     add(new T.TorusGeometry(r1 - th/2, .0021, 12, 72), blue, 0, MH - .0012, 0, {to:lmug}).rotation.x = Math.PI/2;              // rolled rim
     add(new T.TorusGeometry(r0 - .0008, .0011, 8, 72), ink, 0, .0016, 0, {to:lmug, cast:false}).rotation.x = Math.PI/2;          // dark steel showing at the base edge
-    add(new T.CircleGeometry(rAt(.074) - th - .0004, 48), M.coffee, 0, .074, 0, {to:lmug, cast:false}).rotation.x = -Math.PI/2;
+    const lcof = add(new T.CircleGeometry(rAt(.074) - th - .0004, 48), M.coffee, 0, .074, 0, {to:lmug, cast:false}); lcof.rotation.x = -Math.PI/2;
+    /* Dec 20: his coffee goes down through the day: full by day, lower at dusk, a last sip at night */
+    lmug.userData.level = y => { lcof.position.y = y; const k = (rAt(y) - th - .0004)/(rAt(.074) - th - .0004); lcof.scale.set(k, k, 1); };
     // flat enamel strap handle: thin in the loop, wide across it, rounded edges, welded under the rim and low on the wall
     { const pts = new T.CatmullRomCurve3([[rAt(.074) - .003, .074], [.062, .0745], [.0745, .069], [.0795, .055], [.0785, .039], [.07, .028], [rAt(.023) - .003, .023]].map(q => new T.Vector3(q[0], q[1], 0)), false, "centripetal").getSpacedPoints(80);
       const N = 20, pos = [], idx = [], T2 = .0015, W2 = .0056;
@@ -909,7 +933,8 @@ function build3D(){
     add(new T.BoxGeometry(.04, .03, .04), new T.MeshStandardMaterial({color:0xe8834a, roughness:.5}), -.02, .085, .02, {to:pr});
     const spool = add(new T.CylinderGeometry(.07, .07, .05, 28), new T.MeshStandardMaterial({color:0x6fb3a6, roughness:.5}), .24, .1, 0, {to:pr}); spool.rotation.x = Math.PI/2;
     add(new T.CylinderGeometry(.05, .04, .1, 24), M.ceramic, .38, .58, .02, {to:con});
-    const sp2 = new T.Group(); sp2.position.set(.38, .62, .02); con.add(sp2); { const r = rnd(41); for (let i = 0; i < 12; i++){ const g = new T.Group(); g.rotation.set(0, i*2.4, .2 + r()*.5); sp2.add(g); const l = add(leafG, M.leaf, 0, 0, 0, {to:g}); const s2 = .07 + r()*.05; l.scale.set(s2*.55, s2, s2); } } }
+    add(new T.CircleGeometry(.046, 24), M.soil, .38, .632, .02, {to:con, cast:false}).rotation.x = -Math.PI/2;
+    const sp2 = new T.Group(); sp2.position.set(.38, .62, .02); con.add(sp2); { const r = rnd(41); for (let i = 0; i < 12; i++){ const g = new T.Group(); g.rotation.set(0, i*2.4, .2 + r()*.5); sp2.add(g); const l = leaf(smallLeafG[i % 2], smallLeafMats[(i + 1) % 3], g); const s2 = .07 + r()*.05; l.scale.set(s2, s2, s2); } } }
   function setRoom(i){
     const home = i === 1;
     officeOnly.forEach(o => o.visible = !home); homeOnly.forEach(o => o.visible = home);
@@ -1171,6 +1196,8 @@ function build3D(){
     // dust floats in the sun
     for (let i = 0; i < NDUST; i++){ const s = dSeed[i]; dPos[i*3] = s[0] + Math.sin(t*.13 + s[3])*.12*still; dPos[i*3+1] = s[1] + Math.sin(t*.09 + s[3]*2)*.1*still; dPos[i*3+2] = s[2] + Math.cos(t*.11 + s[3])*.12*still; }
     dGeo.attributes.position.needsUpdate = true; dust.material.opacity = cur.dust;
+    // his coffee level eases to the time of day
+    { const want = state.t === "day" ? .074 : state.t === "dusk" ? .047 : .014; lmugLvl += (want - lmugLvl)*Math.min(1, dt*2.5); if (Math.abs(want - lmugLvl) < .0002) lmugLvl = want; lmug.userData.level(lmugLvl); }
     // steam over the coffee
     const cup = state.room === 1 ? lmug : mug;
     steam.forEach(s => { const k = (s.userData.k + t*.11*still) % 1; s.position.set(cup.position.x + Math.sin(k*6 + s.userData.k*9)*.02, DY + .09 + k*.26, cup.position.z + Math.cos(k*5)*.01); const sz = .035 + k*.09; s.scale.set(sz, sz, 1); s.material.opacity = Math.sin(k*Math.PI)*.16*(state.t === "night" ? .7 : 1); });
