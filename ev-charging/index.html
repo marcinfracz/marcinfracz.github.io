@@ -4569,6 +4569,202 @@
     body[data-focus="1"] .util-sec.stick,
     body[data-focus="1"] .util-fold>summary{top:122px}
   }
+
+  /* ---- v67: Compare Cars, one uniform page ----
+     Settings (lineup slots + controls) and results (boards) are
+     separate sections with real space and a rule between them.
+     Every slot reserves the same rows - position, logo, art, two
+     lines of name, two lines of spec, actions - so logos, cars,
+     names and buttons share baselines whatever the name length or
+     the wireframe canvas. Board headers are in the flow at the top
+     of their board and stick from there: no headerless scroll gap,
+     no pill popping in late. Electric vs. gas reuses the same slot
+     strip and the same board rows as the cars above it. */
+  .cmp-sec{display:flex;align-items:baseline;gap:12px;margin:38px 0 14px;
+    padding-top:22px;border-top:2px solid var(--line)}
+  .cmp-sec h2{margin:0;font-size:21px;font-weight:850;letter-spacing:-.025em}
+  .cmp-sec span{margin-left:auto;color:var(--faint);font-size:12px;
+    font-weight:750;text-align:right}
+  .cmp-sec.lineup{margin-top:24px}
+  #s-compare .vs-cars{margin-top:0;position:relative}
+  #s-compare .compare-disclose,#s-compare .gas-disclose{margin-top:12px}
+  #s-compare .compare-learn{margin-top:16px}
+  #s-compare #rankPanel{margin-top:38px}
+  @media (max-width:767px){
+    .cmp-sec{margin-top:32px;padding-top:18px}
+    .cmp-sec h2{font-size:19px}
+    .cmp-sec span{font-size:11px}
+  }
+
+  /* Slot rows: identical reserves in every column. */
+  .ccar{gap:3px;cursor:grab}
+  .ccar .cc-pos{display:flex;align-items:center;justify-content:space-between;
+    gap:8px;height:20px;line-height:1;white-space:nowrap}
+  .cc-grip{flex:none;width:30px;height:20px;border-radius:7px;color:var(--faint);
+    cursor:grab;touch-action:none;
+    background-image:radial-gradient(circle,currentColor 1.7px,transparent 1.8px);
+    background-size:7px 7px;background-position:center;background-repeat:repeat}
+  .cc-grip:hover{color:var(--green);background-color:rgb(255 255 255/.5)}
+  html[data-theme="dark"] .cc-grip:hover{background-color:rgb(0 0 0/.3)}
+  .cc-grip:focus-visible{outline:3px solid var(--green2);outline-offset:1px}
+  .ccar .vs-logo{height:30px;flex:none;align-items:center}
+  .ccar .vs-logo .bmark{height:26px}
+  .ccar .chiclet.car-profile,.ccar .gas-art{width:100%;max-width:none;
+    aspect-ratio:2.69/1;max-height:136px;flex:none;margin:2px 0 4px;border-radius:12px;
+    background:rgb(255 255 255/.38);overflow:hidden}
+  html[data-theme="dark"] .ccar .chiclet.car-profile,
+  html[data-theme="dark"] .ccar .gas-art{background:rgb(0 0 0/.22)}
+  .ccar .pf-img{width:100%;height:100%;max-width:none;object-fit:cover;
+    object-position:center 85%}
+  .ccar .gas-art{display:grid;place-items:center;text-align:center}
+  .ccar .gas-mpg{font-size:34px;font-weight:850;letter-spacing:-.03em;
+    line-height:1;color:var(--head-ink)}
+  .ccar .gas-mpg small{display:block;margin-top:4px;font-size:10.5px;
+    font-weight:850;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--head-muted)}
+  .ccar .vs-name{align-items:flex-start;margin-top:2px;min-height:2.3em}
+  .ccar .vs-name i{margin-top:.32em}
+  .ccar .vs-spec{min-height:2.7em}
+  .ccar .cc-actions{margin-top:auto}
+  .ccar .cc-actions button{cursor:pointer}
+  @media (max-width:767px){
+    .ccar .gas-mpg{font-size:26px}
+    #compareCarsHead[data-n="3"] .vs-name,
+    #compareCarsHead[data-n="4"] .vs-name{min-height:3.45em}
+    #compareCarsHead[data-n="3"] .vs-spec,
+    #compareCarsHead[data-n="4"] .vs-spec{min-height:4.05em}
+  }
+  @media (max-width:430px){
+    .ccar .gas-mpg{font-size:21px}
+    .cc-grip{width:24px}
+  }
+
+  /* Drag to reorder: ghost follows the pointer, source dims, a
+     green line marks the insertion point. Slot 1 is the main car. */
+  body.cc-dragging{cursor:grabbing;-webkit-user-select:none;user-select:none}
+  .ccar.drag-src{opacity:.32}
+  .ccar.drag-ghost{position:fixed;z-index:70;pointer-events:none;margin:0;
+    background:var(--head-bg);color:var(--head-ink);
+    border:1px solid var(--head-line);border-radius:16px;
+    box-shadow:0 22px 44px rgb(10 18 13/.32),0 4px 12px rgb(10 18 13/.22);
+    transform:rotate(-1.2deg) scale(1.02)}
+  .drop-line{position:absolute;top:6px;bottom:6px;width:4px;border-radius:99px;
+    background:var(--green);box-shadow:0 0 0 2px rgb(255 255 255/.65);
+    transform:translateX(-50%);z-index:5;pointer-events:none}
+  html[data-theme="dark"] .drop-line{box-shadow:0 0 0 2px rgb(0 0 0/.5)}
+
+  /* Board header: first row of the board, sticky from the start,
+     columns aligned to the rows under it at every width. */
+  .compare-results,.gas-results{padding:0;overflow:visible;margin-top:0}
+  .board-head{position:sticky;top:-12px;z-index:25}
+  @media (min-width:768px){.board-head{top:-14px}}
+  @media (min-width:1024px){.board-head{top:-18px}}
+  @media (min-width:768px){body[data-focus="1"] .board-head{top:50px}}
+  .board-head .vs-sticky-in{opacity:1;transform:none;pointer-events:none;
+    border:0;border-bottom:1px solid var(--head-line);
+    border-radius:17px 17px 0 0;
+    box-shadow:0 10px 22px rgb(18 38 27/.14)}
+  html[data-theme="dark"] .board-head .vs-sticky-in{
+    box-shadow:0 12px 26px rgb(0 0 0/.42)}
+  .compare-results .car-board,.gas-results .car-board{padding-top:2px}
+  .gas-results .gas-note{margin:10px 16px 12px}
+  @media (max-width:767px){
+    .board-head .vs-sticky-in{grid-template-columns:96px repeat(var(--n,2),minmax(0,1fr));
+      padding:0 12px}
+    .board-head .vs-sticky-in .ss-lead{display:flex;font-size:9.5px}
+    .board-head .vs-sticky-in .ss{padding:9px 8px}
+    .gas-results .gas-note{margin:10px 12px 12px}
+  }
+  @media (max-width:430px){
+    .board-head .vs-sticky-in{grid-template-columns:82px repeat(var(--n,2),minmax(0,1fr))}
+  }
+
+  /* Electric vs. gas: same takeaway, slot strip and board. */
+  #s-compare .save{padding:0;margin:0 0 14px}
+  #s-compare .save .amt{font-size:36px}
+  #s-compare .save p{margin-top:4px}
+  #s-compare .gas-slots{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .gas-results{margin-top:14px}
+
+  /* Picker panes adapt to the sheet's own width, not the window's:
+     expanding the sidebar shrinks the sheet, so viewport queries
+     kept three panes (path + models + preview) in a two-pane width
+     and model names letter-stacked beside a fixed-width art box.
+     Container queries collapse the path pane first (the breadcrumb
+     already shows it), then the preview, and model cards drop to
+     one column before their copy can squeeze. Names wrap at spaces
+     only - never letter by letter. */
+  #sheet-cars{container-type:inline-size;container-name:picker}
+  .fast-copy h4,.fast-copy .pick-meta,.fast-copy .pick-range,
+  .pick-card h4,.logo-tile span,.quick-car b,.quick-car>span:last-child,
+  .brandtile span:last-child{overflow-wrap:normal;word-break:normal;hyphens:none}
+  .fast-main{grid-template-columns:minmax(0,148px) minmax(104px,1fr)}
+  .model-card{grid-template-columns:minmax(0,148px) minmax(104px,1fr)}
+  .fast-main .model-art .chiclet.car-profile,
+  .model-card .model-art .chiclet.car-profile{width:100%;max-width:142px}
+  .brand-sort{display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+    margin:16px 2px 8px}
+  .brand-sort .quick-title{margin:0}
+  .brand-sort-seg{display:inline-flex;gap:2px;padding:3px;margin-left:auto;
+    background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+    max-width:100%;overflow-x:auto;scrollbar-width:none}
+  .brand-sort-seg::-webkit-scrollbar{display:none}
+  .brand-sort-seg button{flex:none;min-height:32px;padding:5px 12px;
+    border-radius:999px;font-size:12px;font-weight:850;color:var(--muted);
+    white-space:nowrap}
+  .brand-sort-seg button.on{background:var(--panel);color:var(--ink);
+    box-shadow:0 2px 8px rgb(0 0 0/.12)}
+  .brand-sort-seg button.on{color:var(--green)}
+  @container picker (max-width:639px){
+    .logo-grid{grid-template-columns:repeat(4,1fr)}
+    .quick-grid{grid-template-columns:repeat(3,1fr)}
+    .model-cards,.result-cards{grid-template-columns:1fr}
+    .brand-sort-seg{margin-left:0}
+  }
+  @media (min-width:768px){
+  @container picker (min-width:640px) and (max-width:899px){
+    #sheet-cars>.picker-body{grid-template-columns:minmax(0,1fr) 260px;gap:18px}
+    #pickerPath{display:none}
+    #pickerDetail{display:flex;padding:16px}
+    .model-cards,.result-cards{grid-template-columns:1fr}
+    .fast-main{grid-template-columns:minmax(0,132px) minmax(120px,1fr)}
+    .brand-cards{grid-template-columns:repeat(2,1fr)}
+    .type-grid{grid-template-columns:repeat(2,1fr)}
+    .logo-grid{grid-template-columns:repeat(5,1fr)}
+    .quick-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @container picker (min-width:900px) and (max-width:1099px){
+    #sheet-cars>.picker-body{grid-template-columns:minmax(0,1fr) 300px;gap:20px}
+    #pickerPath{display:none}
+    #pickerDetail{display:flex;padding:18px}
+    .model-cards,.result-cards{grid-template-columns:1fr 1fr}
+    .fast-main{grid-template-columns:minmax(0,112px) minmax(104px,1fr);gap:11px}
+    .brand-cards{grid-template-columns:repeat(3,1fr)}
+    .type-grid{grid-template-columns:repeat(3,1fr)}
+    .logo-grid{grid-template-columns:repeat(6,1fr)}
+    .quick-grid{grid-template-columns:repeat(3,1fr)}
+  }
+  @container picker (min-width:1100px) and (max-width:1219px){
+    #sheet-cars>.picker-body{grid-template-columns:176px minmax(0,1fr) 318px;gap:18px}
+    #pickerPath{display:flex}
+    #pickerDetail{display:flex;padding:18px}
+    .model-cards,.result-cards{grid-template-columns:1fr 1fr}
+    .fast-main{grid-template-columns:minmax(0,122px) minmax(104px,1fr);gap:12px}
+    .brand-cards{grid-template-columns:repeat(3,1fr)}
+    .type-grid{grid-template-columns:repeat(3,1fr)}
+    .logo-grid{grid-template-columns:repeat(6,1fr)}
+  }
+  @container picker (min-width:1220px){
+    #sheet-cars>.picker-body{grid-template-columns:202px minmax(0,1fr) 350px;gap:20px}
+    #pickerPath{display:flex}
+    #pickerDetail{display:flex;padding:18px}
+    .model-cards,.result-cards{grid-template-columns:1fr 1fr}
+    .fast-main{grid-template-columns:minmax(0,140px) minmax(110px,1fr)}
+    .brand-cards{grid-template-columns:repeat(3,1fr)}
+    .type-grid{grid-template-columns:repeat(3,1fr)}
+    .logo-grid{grid-template-columns:repeat(7,1fr)}
+  }
+  }
 </style>
 
 <script>
@@ -4917,8 +5113,8 @@
     <div class="compare-head"><h1 class="screen-title">Compare</h1>
     <div class="compare-seg" role="group" aria-label="Compare cars or utilities"><button type="button" data-compare-mode="cars">Cars<small>2–4 vehicles</small></button><button type="button" data-compare-mode="utilities">Utilities<small>17 plans</small></button></div></div>
     <p class="takeaway" id="compareTakeaway">—</p>
+    <div class="cmp-sec lineup"><h2>Your lineup</h2><span>drag to reorder · slot 1 is your car</span></div>
     <div class="vs-cars" id="compareCarsHead" role="group" aria-label="Vehicles being compared"></div>
-    <div class="vs-sticky" id="vsSticky" aria-hidden="true"><div class="vs-sticky-in" id="vsStickyIn"></div></div>
     <button class="disclose compare-disclose" data-disclose="compareCtl" aria-expanded="false" aria-controls="compareCtl">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span class="sum" id="compareCtlSummary">—</span><span class="chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
     </button>
@@ -4929,26 +5125,25 @@
         <button data-settings>Plan &amp; charger</button>
       </div>
     </div>
-    <div class="card car-board" id="vsBars"></div>
+    <div class="cmp-sec"><h2>Results</h2><span>✓ best in row</span></div>
+    <div class="card compare-results">
+      <div class="board-head" id="vsSticky" aria-hidden="true"><div class="vs-sticky-in" id="vsStickyIn"></div></div>
+      <div class="car-board" id="vsBars"></div>
+    </div>
     <div class="learn-links compare-learn"><button class="whatis" data-learn="learn-water"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>kWh vs. kW</button><button class="whatis" data-learn="learn-voltage"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>400 V vs. 800 V</button><button class="whatis" data-learn="learn-curve"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>Why 80%?</button><button class="whatis" data-learn="learn-power"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>Power &amp; torque</button></div>
     <div class="panel" id="rankPanel"></div>
     <p class="note compare-source" id="compareSourceNote"></p>
 
-    <p class="label gas-label" style="margin-top:28px">Electric vs. gas</p>
+    <div class="cmp-sec gas-label"><h2>Electric vs. gas</h2><span>same miles · same year</span></div>
     <div class="save">
       <div class="amt" id="saveAmt">—</div>
       <p id="saveLine">—</p>
     </div>
-    <div class="card vs-bars" id="gasBars"></div>
-    <div class="card gas-table-card" style="padding-bottom:8px"><table class="vs-table" id="gasTable"></table><p class="note" style="margin:8px 6px 8px">* Temperature moves the EV cost/mi only. The gas figure is the same year-round at this price and mpg.</p></div>
+    <div class="vs-cars gas-slots" id="gasSlots" role="group" aria-label="Electric and gasoline vehicles being compared"></div>
     <button class="disclose gas-disclose" data-disclose="gasCtl" aria-expanded="false" aria-controls="gasCtl">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span class="sum" id="gasCtlSummary">—</span><span class="chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
     </button>
     <div class="ctlpanel" id="gasCtl" hidden>
-      <button class="pickrow" id="openRivals" aria-haspopup="dialog">
-        <span><span class="t" id="rivalName">—</span><br><span class="d" id="rivalSpec">—</span></span>
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
-      </button>
       <div id="customCtl" style="display:none">
         <div class="ctl-head"><p class="label">Its mpg</p><output id="oCustom">23</output></div>
         <input type="range" autocomplete="off" class="thin" id="customMpg" min="12" max="50" step="1" value="23" aria-label="Gas car miles per gallon">
@@ -4962,6 +5157,11 @@
         <input type="number" id="gasPrice" min="1" max="10" step="0.01" value="4.66" aria-label="Gas price per gallon">
       </div>
       <p class="note" id="gasNote"></p>
+    </div>
+    <div class="card gas-results">
+      <div class="board-head" aria-hidden="true"><div class="vs-sticky-in" id="gasHeadIn" style="--n:2"></div></div>
+      <div class="car-board" id="gasBoard"></div>
+      <p class="note gas-note">* Temperature moves the EV cost/mi only. The gas figure is the same year-round at this price and mpg.</p>
     </div>
   </section>
 
@@ -5375,7 +5575,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v66 &middot; Updated Dec 2026</div>
+    <div class="about-version">v67 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -9084,9 +9284,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var head=$("compareCarsHead");
     head.style.setProperty("--n",n);
     head.dataset.add=n<4?"1":"0";
+    head.dataset.n=n;
     head.innerHTML=cars.map(function(c,i){
-      return '<div class="ccar" style="--pos:var(--pos'+i+')">'+
-        '<span class="cc-pos">Slot '+(i+1)+(i===0?" · your car":"")+'</span>'+
+      return '<div class="ccar" data-cc-slot="'+i+'" style="--pos:var(--pos'+i+')">'+
+        '<span class="cc-pos"><span>Slot '+(i+1)+(i===0?" · main":"")+'</span>'+
+        '<button type="button" class="cc-grip" data-cc-grip="'+i+'" aria-label="Drag '+esc(c.make+" "+c.base)+' to reorder, or use arrow keys. Slot 1 is the main car." title="Drag to reorder"></button></span>'+
         '<span class="vs-logo">'+brandMark(c.make,"sm")+'</span>'+carProfile(c,null,true)+
         '<span class="vs-name"><i></i><span>'+esc(c.make+" "+c.base)+'</span></span>'+
         '<span class="vs-spec">'+esc(c.year+" "+c.model)+'</span>'+
@@ -9096,7 +9298,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (i>0&&n>2?'<button type="button" class="cc-remove" data-cc-remove="'+i+'" aria-label="Remove '+esc(c.base)+' from comparison">✕</button>':"")+
         '</span></div>';
     }).join("")+(n<4?'<button type="button" class="ccar-add" data-cc-add aria-label="Add another car to compare, '+(n+1)+' of 4 slots"><span class="plus">+</span>Add car<small>'+(n+1)+' of 4</small></button>':"");
-    capProfileImgs(head,1.4);
+    alignSlotArt(head);
     var stickyIn=$("vsStickyIn");
     stickyIn.style.setProperty("--n",n);
     stickyIn.innerHTML='<span class="ss-lead">Compare</span>'+cars.map(function(c,i){
@@ -9216,25 +9418,75 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("saveLine").textContent=(diff>=0?"saved vs. the ":"more than the ")+rival.short+" · "+money0(Math.abs(diff)*5)+" over 5 years";
     $("gasCtlSummary").textContent=rival.short+" · "+mpg+" mpg · "+
       st.habit.toLowerCase()+" · "+money(gas)+"/gal";
-    $("rivalName").textContent=rival.name;
-    $("rivalSpec").textContent=mpg+" mpg · "+rival.spec;
-    $("gasBars").innerHTML=pairedBars([
-        ["Cost per mile",evCpm,gasCpm,cents(evCpm),cents(gasCpm),-1],
-        ["A year of fuel · "+annual.toLocaleString("en-US")+" mi",evYear,gasYear,money0(evYear),money0(gasYear),-1]
-      ],"gas",car.base,rival.short);
-    $("gasTable").innerHTML="<thead><tr><th></th><th><span class=\"hdot\"></span>"+esc(car.base)+
-      "</th><th><span class=\"hdot gas\"></span>"+esc(rival.short)+"</th></tr></thead>"+
-      [["Full / tank",money(car.wall*rate),rival.range?money(rival.range/mpg*gas):"—",
-         car.wall*rate,rival.range?rival.range/mpg*gas:null,-1],
-       ["Range",car.range+" mi",rival.range?rival.range+" mi":mpg+" mpg",
-         car.range,rival.range||null,1],
-       ["Cost/mi at "+temp+"°F*",cents(evCpm/f)+"/mi",cents(gasCpm)+"/mi",evCpm/f,gasCpm,-1]
-      ].map(function(r){
-        var wa=r[5]&&r[3]!=null&&r[4]!=null&&((r[5]>0&&r[3]>r[4])||(r[5]<0&&r[3]<r[4]));
-        var wb=r[5]&&r[3]!=null&&r[4]!=null&&((r[5]>0&&r[4]>r[3])||(r[5]<0&&r[4]<r[3]));
-        return "<tr><td>"+r[0]+'</td><td class="'+(wa?"win":"")+'"><span class="chk">'+(wa?"✓":"")+"</span>"+r[1]+
-          '</td><td class="'+(wb?"win":"")+'">'+r[2]+'<span class="chk">'+(wb?"✓":"")+"</span></td></tr>";
-      }).join("");
+    /* Gas selection wears the same slot strip as the lineup: your
+       EV in slot 1 green, the gasoline car beside it in amber, same
+       logo / art / name / spec rows and the same Change button. */
+    var rivalMake={f150:"Ford",silverado:"Chevrolet",tahoe:"Chevrolet",
+      escalade:"Cadillac",pilot:"Honda",xt6:"Cadillac",xt5:"Cadillac",
+      xt4:"Cadillac",crv:"Honda",equinox:"Chevrolet",crvh:"Honda",
+      rav4h:"Toyota",accord:"Honda",corolla:"Toyota",bmw330:"BMW",
+      outback:"Subaru",pacifica:"Chrysler",mustang:"Ford",custom:""}[rival.id]||"";
+    $("gasSlots").innerHTML=
+      '<div class="ccar" style="--pos:var(--pos0)">'+
+        '<span class="cc-pos"><span>Electric · your car</span></span>'+
+        '<span class="vs-logo">'+brandMark(car.make,"sm")+'</span>'+carProfile(car,null,true)+
+        '<span class="vs-name"><i></i><span>'+esc(car.make+" "+car.base)+'</span></span>'+
+        '<span class="vs-spec">'+esc(car.year+" "+car.model)+'</span>'+
+        '<span class="cc-actions"><button type="button" data-gas-ev-change aria-haspopup="dialog">Change ›</button></span></div>'+
+      '<div class="ccar" style="--pos:var(--amber)">'+
+        '<span class="cc-pos"><span>Gasoline'+(st.rivalManual?" · your pick":" · matched")+'</span></span>'+
+        '<span class="vs-logo">'+(rivalMake?brandMark(rivalMake,"sm"):"")+'</span>'+
+        '<span class="gas-art" aria-hidden="true"><span class="gas-mpg">'+mpg+'<small>mpg · '+esc(rival.fuel)+'</small></span></span>'+
+        '<span class="vs-name"><i></i><span>'+esc(rival.name.replace(/^\d{4} /,""))+'</span></span>'+
+        '<span class="vs-spec">'+esc(rival.name.split(" ")[0]+" · "+rival.spec)+'</span>'+
+        '<span class="cc-actions"><button type="button" data-gas-change aria-haspopup="dialog">Change ›</button></span></div>';
+    alignSlotArt($("gasSlots"));
+    $("gasHeadIn").innerHTML='<span class="ss-lead">Compare</span>'+
+      '<span class="ss" style="--pos:var(--pos0)"><i></i>'+brandMark(car.make,"xs")+
+        '<span class="ss-t"><b>'+esc(car.make)+'</b> '+esc(car.base)+'</span></span>'+
+      '<span class="ss" style="--pos:var(--amber)"><i></i>'+(rivalMake?brandMark(rivalMake,"xs"):"")+
+        '<span class="ss-t"><b>'+esc(rival.short)+'</b> '+mpg+' mpg</span></span>';
+    function gcell(v,win,pos){
+      return '<div class="cb-cell" style="--pos:'+pos+'">'+
+        '<div class="cb-val">'+v.text+(win?'<span class="chk" title="Best here">✓</span>':"")+'</div>'+
+        (v.sub?'<div class="cb-sub">'+v.sub+'</div>':"")+
+        (v.bar!=null?'<div class="cb-bar" aria-hidden="true"><i style="width:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>':"")+
+        '</div>';
+    }
+    function grow(label,sub,dir,a,b){
+      var win=-1;
+      if(dir&&a.num!=null&&b.num!=null&&a.num!==b.num)
+        win=(dir>0?a.num>b.num:a.num<b.num)?0:1;
+      return '<div class="cb-row" style="--n:2"><div class="cb-label"><b>'+label+'</b>'+
+        (sub?'<small>'+sub+'</small>':"")+'</div>'+
+        gcell(a,win===0,"var(--pos0)")+gcell(b,win===1,"var(--amber)")+'</div>';
+    }
+    function gscaled(aNum,bNum,aText,bText,aSub,bSub){
+      var mx=Math.max(aNum||0,bNum||0,1e-9);
+      return [{num:aNum,text:aText,sub:aSub,bar:aNum==null?null:aNum/mx*100},
+              {num:bNum,text:bText,sub:bSub,bar:bNum==null?null:bNum/mx*100}];
+    }
+    var gRows=[],gv;
+    gv=gscaled(evCpm,gasCpm,cents(evCpm)+"/mi",cents(gasCpm)+"/mi",
+      st.habit.toLowerCase()+" · "+cents(rate)+"/kWh",mpg+" mpg · "+money(gas)+"/gal");
+    gRows.push(grow("Cost per mile","fuel only",-1,gv[0],gv[1]));
+    gv=gscaled(evYear,gasYear,money0(evYear)+"/yr",money0(gasYear)+"/yr",
+      annual.toLocaleString("en-US")+" mi · "+st.habit.toLowerCase(),
+      annual.toLocaleString("en-US")+" mi · "+mpg+" mpg");
+    gRows.push(grow("A year of fuel",annual.toLocaleString("en-US")+" mi",-1,gv[0],gv[1]));
+    gv=gscaled(car.wall*rate,rival.range?rival.range/mpg*gas:null,
+      money(car.wall*rate),rival.range?money(rival.range/mpg*gas):"—",
+      "full charge · "+car.wall.toFixed(1)+" kWh from wall",
+      rival.range?"full tank · "+(rival.tank?rival.tank+" gal":"about "+Math.round(rival.range/mpg)+" gal"):"set a range to price a tank");
+    gRows.push(grow("Full / tank","one fill, different miles",0,gv[0],gv[1]));
+    gv=gscaled(car.range,rival.range,car.range+" mi",
+      rival.range?rival.range+" mi":mpg+" mpg","EPA rated",
+      rival.range?"mpg × tank":"EPA combined");
+    gRows.push(grow("Range","on a full fill",rival.range?1:0,gv[0],gv[1]));
+    gv=gscaled(evCpm/f,gasCpm,cents(evCpm/f)+"/mi",cents(gasCpm)+"/mi",
+      "cold battery, same rate","same year-round*");
+    gRows.push(grow("Cost/mi at "+temp+"°F*","modeled cold range",-1,gv[0],gv[1]));
+    $("gasBoard").innerHTML=gRows.join("");
     $("oMiles").textContent=annual.toLocaleString("en-US");
     $("oCustom").textContent=$("customMpg").value+" mpg";
     paint($("annualMiles"));paint($("customMpg"),getComputedStyle(document.documentElement).getPropertyValue("--amber").trim());
@@ -10523,15 +10775,43 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<span>'+c.year+' · '+c.range+' mi</span></button>';
     }).join("")+'</div>';
   }
+  var brandSort="popular";
+  try{brandSort=localStorage.getItem("ev-charging-brand-sort")||"popular"}catch(e){}
+  if(["popular","az","models","range"].indexOf(brandSort)<0)brandSort="popular";
   function brandGridHTML(){
     var first=["Tesla","Cadillac","Chevrolet","Hyundai","Kia","Rivian","Ford","GMC",
       "Volkswagen","BMW","Mercedes-Benz","Audi","Porsche","Volvo","Honda","Toyota"];
-    var ordered=first.filter(function(b){return brands.indexOf(b)>=0})
-      .concat(brands.filter(function(b){return first.indexOf(b)<0}));
-    return '<p class="quick-title">Brands</p><div class="logo-grid">'+ordered.map(function(b){
+    var stats={};
+    brands.forEach(function(b){
+      var cars=CARS.filter(function(c){return c.make===b});
+      stats[b]={models:uniqueCount(cars,modelKeyCar),range:rangeInfo(cars).max};
+    });
+    var ordered=brands.slice();
+    if(brandSort==="az")ordered.sort(function(a,b){return a.localeCompare(b)});
+    else if(brandSort==="models")ordered.sort(function(a,b){
+      return stats[b].models-stats[a].models||a.localeCompare(b)});
+    else if(brandSort==="range")ordered.sort(function(a,b){
+      return stats[b].range-stats[a].range||a.localeCompare(b)});
+    else ordered=first.filter(function(b){return brands.indexOf(b)>=0})
+      .concat(brands.filter(function(b){return first.indexOf(b)<0})
+        .sort(function(a,b){return a.localeCompare(b)}));
+    var sorts=[["popular","Popular"],["az","A–Z"],["models","Most models"],
+      ["range","Longest range"]];
+    return '<div class="brand-sort"><p class="quick-title">Brands</p>'+
+      '<div class="brand-sort-seg" role="group" aria-label="Sort brands">'+
+      sorts.map(function(s){
+        return '<button type="button" data-brand-sort="'+s[0]+'"'+
+          (brandSort===s[0]?' class="on" aria-pressed="true"':' aria-pressed="false"')+
+          '>'+s[1]+'</button>';
+      }).join("")+'</div></div>'+
+      '<div class="logo-grid">'+ordered.map(function(b){
+      var sub=brandSort==="models"?stats[b].models+" models":
+        brandSort==="range"?"up to "+stats[b].range+" mi":b;
       return '<button class="logo-tile'+(st[st.pickFor]&&st[st.pickFor].make===b?" cur":"")+
-        '" data-fast-brand="'+esc(b)+'" aria-label="'+esc(b)+' models">'+brandMark(b,"sm")+
-        '<span>'+esc(b)+'</span></button>';
+        '" data-fast-brand="'+esc(b)+'" aria-label="'+esc(b)+' models, '+
+        stats[b].models+' models, up to '+stats[b].range+' miles">'+brandMark(b,"sm")+
+        '<span>'+esc(b)+'</span>'+
+        (sub!==b?'<span>'+esc(sub)+'</span>':"")+'</button>';
     }).join("")+'</div>';
   }
   function fastModelHTML(x,showBrand){
@@ -10696,6 +10976,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderPickerDetail(); navSyncSoon();
   }
   $("carList").addEventListener("click",function(e){
+    var bs=e.target.closest("[data-brand-sort]");
+    if(bs){brandSort=bs.dataset.brandSort;
+      try{localStorage.setItem("ev-charging-brand-sort",brandSort)}catch(err){}
+      var keep=$("carList").scrollTop; renderPicker();
+      $("carList").scrollTop=keep; return;}
     var fast=e.target.closest("[data-fast-car]");
     if(fast){selectPicked(CARS[+fast.dataset.fastCar],fast.closest(".pick-card")||fast);return;}
     var logo=e.target.closest("[data-fast-brand]");
@@ -10756,7 +11041,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
   function openPicker(which){navOpenPicker(which)}
   $("openCars").addEventListener("click",function(){openPicker("car")});
+  var ccSuppressClick=0;
   $("s-compare").addEventListener("click",function(e){
+    if(Date.now()<ccSuppressClick)return;
+    if(e.target.closest("[data-gas-change]")){navOpen("rivals");return}
+    if(e.target.closest("[data-gas-ev-change]")){openPicker("car");return}
     var learn=e.target.closest("[data-cc-learn]");
     if(learn){navLearn(learn.dataset.ccLearn);return}
     var change=e.target.closest("[data-cc-change]");
@@ -10777,21 +11066,118 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         openPicker("compare"+compareCars().length);}
     }
   });
-  /* Sticky Compare names: show the pill once the two-car card has
-     scrolled off the top, and retire it when Electric vs. gas arrives
-     (there the right side is the gas car, named in its own header). */
+  /* Drag to reorder the lineup. Grip drags immediately (touch and
+     mouse); the card body drags with the mouse, or after a short
+     long-press on touch so plain scrolling still scrolls. A ghost
+     follows the pointer and a green line marks the insertion point;
+     dropping reorders the slots and slot 1 becomes the main car.
+     Arrow keys on the grip do the same move without dragging. */
+  function applyCompareOrder(cars){
+    st.car=cars[0]; st.compareExtra=cars.slice(1);
+    st.pickPreview=st.car; saveCars(); render(); navSyncSoon();
+  }
   (function(){
-    var scr=$("s-compare"),pill=$("vsSticky"),ticking=false;
-    function sync(){
-      ticking=false;
-      var top=scr.getBoundingClientRect().top;
-      var cars=scr.querySelector(".vs-cars").getBoundingClientRect();
-      var gas=scr.querySelector(".gas-label").getBoundingClientRect();
-      pill.classList.toggle("show",cars.bottom<top+8&&gas.top>top+76);
+    var head=$("compareCarsHead"),scr=$("s-compare"),drag=null;
+    function slots(){return Array.prototype.slice.call(head.querySelectorAll("[data-cc-slot]"))}
+    function start(e,card){
+      var r=card.getBoundingClientRect();
+      drag={i:+card.dataset.ccSlot,id:e.pointerId,x:e.clientX,y:e.clientY,
+        dx:e.clientX-r.left,dy:e.clientY-r.top,active:false,card:card,
+        ghost:null,line:null,insert:+card.dataset.ccSlot,timer:null};
     }
-    scr.addEventListener("scroll",function(){
-      if(!ticking){ticking=true;requestAnimationFrame(sync)}
-    },{passive:true});
+    function activate(){
+      if(!drag||drag.active)return;
+      drag.active=true;
+      var r=drag.card.getBoundingClientRect();
+      var g=drag.card.cloneNode(true);
+      g.classList.add("drag-ghost"); g.removeAttribute("data-cc-slot");
+      g.style.width=r.width+"px"; g.style.height=r.height+"px";
+      g.style.left=r.left+"px"; g.style.top=r.top+"px";
+      document.body.appendChild(g); drag.ghost=g;
+      drag.card.classList.add("drag-src");
+      drag.line=document.createElement("div"); drag.line.className="drop-line";
+      head.appendChild(drag.line);
+      document.body.classList.add("cc-dragging");
+      if(navigator.vibrate)navigator.vibrate(10);
+      move(drag.x,drag.y);
+    }
+    function move(x,y){
+      if(!drag||!drag.active)return;
+      drag.x=x; drag.y=y;
+      drag.ghost.style.left=(x-drag.dx)+"px";
+      drag.ghost.style.top=(y-drag.dy)+"px";
+      var hr=head.getBoundingClientRect(),ss=slots(),insert=ss.length;
+      for(var k=0;k<ss.length;k++){
+        var r=ss[k].getBoundingClientRect();
+        if(x<r.left+r.width/2){insert=k;break}
+      }
+      drag.insert=insert;
+      var lx=insert<ss.length?ss[insert].getBoundingClientRect().left-hr.left
+                              :ss[ss.length-1].getBoundingClientRect().right-hr.left;
+      drag.line.style.left=Math.max(2,Math.min(hr.width-2,lx))+"px";
+      var sr=scr.getBoundingClientRect();
+      if(y<sr.top+56)scr.scrollTop-=14;
+      else if(y>sr.bottom-56)scr.scrollTop+=14;
+    }
+    function finish(drop){
+      if(!drag)return;
+      clearTimeout(drag.timer);
+      var d=drag; drag=null;
+      if(d.ghost)d.ghost.remove();
+      if(d.line)d.line.remove();
+      d.card.classList.remove("drag-src");
+      document.body.classList.remove("cc-dragging");
+      if(!d.active)return;
+      ccSuppressClick=Date.now()+350;
+      if(!drop)return;
+      var cars=compareCars(),car=cars.splice(d.i,1)[0];
+      var to=d.insert>d.i?d.insert-1:d.insert;
+      cars.splice(to,0,car);
+      if(to!==d.i){applyCompareOrder(cars);
+        if(navigator.vibrate)navigator.vibrate(10);}
+    }
+    head.addEventListener("pointerdown",function(e){
+      if(e.button!=null&&e.button!==0)return;
+      var grip=e.target.closest("[data-cc-grip]");
+      var card=e.target.closest("[data-cc-slot]");
+      if(!card)return;
+      if(!grip&&e.target.closest("button"))return;
+      start(e,card);
+      if(grip){e.preventDefault();activate();}
+      else if(e.pointerType==="touch"){
+        drag.timer=setTimeout(activate,280);
+      }
+    });
+    window.addEventListener("pointermove",function(e){
+      if(!drag||e.pointerId!==drag.id)return;
+      if(!drag.active){
+        var moved=Math.hypot(e.clientX-drag.x,e.clientY-drag.y);
+        if(drag.timer&&moved>10){clearTimeout(drag.timer);drag=null;return}
+        if(moved>6)activate(); else return;
+      }
+      e.preventDefault(); move(e.clientX,e.clientY);
+    },{passive:false});
+    window.addEventListener("pointerup",function(e){
+      if(drag&&e.pointerId===drag.id)finish(true);
+    });
+    window.addEventListener("pointercancel",function(e){
+      if(drag&&e.pointerId===drag.id)finish(false);
+    });
+    window.addEventListener("keydown",function(e){
+      if(e.key==="Escape"&&drag)finish(false);
+    });
+    head.addEventListener("keydown",function(e){
+      var grip=e.target.closest("[data-cc-grip]");
+      if(!grip||(e.key!=="ArrowLeft"&&e.key!=="ArrowRight"))return;
+      e.preventDefault();
+      var i=+grip.dataset.ccGrip,cars=compareCars();
+      var j=i+(e.key==="ArrowLeft"?-1:1);
+      if(j<0||j>=cars.length)return;
+      var t=cars[i];cars[i]=cars[j];cars[j]=t;
+      applyCompareOrder(cars);
+      var next=head.querySelector('[data-cc-grip="'+j+'"]');
+      if(next)next.focus();
+    });
   })();
   /* Sticky Utilities identity: show once the compare board heads
      have scrolled off the top; it stays through ranked, why, map
@@ -10856,7 +11242,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     });
   }
-  $("openRivals").addEventListener("click",function(){navOpen("rivals")});
+  /* Gas Change lives in the gas slot strip; s-compare delegation
+     opens the rivals sheet (data-gas-change). */
   document.querySelectorAll("[data-settings]").forEach(function(b){
     b.addEventListener("click",function(){navOpen("settings")});
   });
@@ -11162,6 +11549,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* Never display a wireframe wider than its source can support:
      cap at naturalWidth/ratio so retina screens get ~1.5 source
      pixels per CSS pixel instead of an upscaled blur. */
+  /* Slot art: one fixed box for every car, so name baselines match.
+     Wireframe canvases differ (992x368 ground near the bottom,
+     498x280 ground at 80%, 380x171 ground at the edge); cover-crop
+     with an aspect-chosen vertical anchor puts every car's wheels
+     on the same line without stretching. */
+  function alignSlotArt(scope){
+    if(!scope)return;
+    scope.querySelectorAll(".pf-img").forEach(function(img){
+      function align(){
+        if(!img.naturalWidth)return;
+        var a=img.naturalWidth/img.naturalHeight;
+        img.style.maxWidth="none";
+        if(img.parentElement)img.parentElement.style.maxWidth="none";
+        img.style.objectPosition=a<1.9?"center 62%":"center 100%";
+      }
+      if(img.complete)align();else img.addEventListener("load",align,{once:true});
+    });
+  }
   function capProfileImgs(scope,ratio){
     if(!scope)return;
     scope.querySelectorAll(".pf-img").forEach(function(img){
