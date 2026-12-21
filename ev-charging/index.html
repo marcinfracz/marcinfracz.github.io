@@ -3480,6 +3480,130 @@
     .up-row{grid-template-columns:88px 1fr}
     .util-row-nums .a{font-size:15px}
   }
+
+  /* ---- Utilities v57: easy to find, you pick the plans, less words ---- */
+  .util-cta{display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+    background:var(--sel);color:var(--sel-ink);border-radius:16px;
+    padding:12px 16px;min-height:58px;box-shadow:var(--card-shadow)}
+  .util-cta .uc-t{flex:1;min-width:0}
+  .util-cta .uc-t b{display:block;font-size:16.5px;font-weight:850;letter-spacing:-.01em;line-height:1.2}
+  .util-cta .uc-t small{display:block;font-size:12.5px;font-weight:700;opacity:.85;line-height:1.3;margin-top:1px;overflow-wrap:anywhere}
+  .util-cta .uc-go{flex:none;font-weight:850;font-size:14px;white-space:nowrap}
+  .util-cta .util-logo{color:var(--sel-ink)}
+  .charge-util{flex:none}
+  @media (max-width:767px){
+    .charge-util .util-cta{min-height:52px;padding:9px 14px}
+    body[data-fit="short"] .charge-util .util-cta{min-height:47px;padding:7px 13px}
+    body[data-fit="tiny"] .charge-util .util-cta{min-height:43px;padding:6px 12px}
+    body[data-fit="tiny"] .charge-util .uc-t small{display:none}
+    body[data-fit="tiny"] .charge-util .uc-t b{font-size:15px}
+  }
+  @media (min-width:768px){
+    #s-charge .charge-util{margin-top:24px}
+    #s-home #homeUtilities{grid-column:1/-1;grid-row:3;margin-top:14px}
+    #s-home #backupSection{grid-row:5}
+    #s-home #homeNote{grid-row:6}
+  }
+  @media (min-width:1024px){
+    body[data-screen="charge"] .charge-util{grid-column:1/-1;margin-top:30px}
+    body[data-screen="charge"] .charge-when{margin-top:16px}
+    #s-home #homeUtilities{grid-row:4}
+    #s-home #flow{grid-row:5}
+    #s-home #homeSetup{grid-row:5}
+    #s-home #backupSection{grid-row:6}
+    #s-home #homeNote{grid-row:7}
+    #s-home details{grid-row:8}
+  }
+  @supports (grid-template-columns:subgrid){
+    @media (min-width:1024px){
+      body[data-screen="charge"] #app{grid-template-rows:auto auto auto auto auto}
+      body[data-screen="charge"] #s-charge.on{grid-row:1/6}
+      body[data-screen="charge"] .charge-util{grid-row:4}
+      body[data-screen="charge"] .charge-when{grid-row:5}
+    }
+  }
+  .take-row .util-cta{flex:1.4 1 240px}
+  @media (max-width:560px){
+    .take-row .util-cta{flex:1 1 100%}
+    .take-row .map-open{flex:1}
+  }
+  #homeUtilities .util-entry{margin-top:0}
+  /* Slots: tap to change, that is the whole instruction */
+  .util-slot .us-chev{flex:none;color:var(--green);font-weight:900;font-size:16px}
+  .util-slot-wrap{display:flex;align-items:center;gap:6px;max-width:100%}
+  .util-slot-wrap .util-slot{flex:1;min-width:0}
+  .util-slots .us-x{flex:none;width:36px;height:36px;border-radius:50%;background:var(--panel2);
+    color:var(--muted);font-weight:900;font-size:16px;line-height:1;display:grid;place-items:center}
+  .util-slot.yours{cursor:default}
+  .util-add{min-height:52px}
+  /* Compare cards: bar + four big numbers */
+  .util-delta{display:inline-block;margin-top:10px;padding:3px 10px;border-radius:999px;
+    background:var(--tint);color:var(--green);font-size:12.5px;font-weight:850}
+  .util-delta.up{background:var(--soft);color:var(--amber)}
+  .util-card details{margin-top:12px;border-top:1px solid var(--line);padding-top:10px}
+  .util-card summary{cursor:pointer;font-weight:800;font-size:13px;color:var(--muted);list-style:none}
+  .util-card summary::-webkit-details-marker{display:none}
+  .util-card summary::after{content:" ›";color:var(--green);font-weight:900}
+  .util-card details[open] summary::after{content:" ⌄"}
+  /* Collapsed folds for factors and perks */
+  .util-fold{background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    margin-top:14px;padding:0 18px}
+  .util-fold>summary{display:flex;align-items:center;gap:10px;cursor:pointer;list-style:none;
+    min-height:56px;font-size:16px;font-weight:850;letter-spacing:-.01em}
+  .util-fold>summary::-webkit-details-marker{display:none}
+  .util-fold>summary small{flex:1;min-width:0;color:var(--muted);font-size:12.5px;font-weight:700;text-align:right}
+  .util-fold>summary::after{content:"›";color:var(--green);font-weight:900;font-size:18px}
+  .util-fold[open]>summary::after{content:"⌄"}
+  .util-fold .util-factors,.util-fold .util-perks{background:transparent;border:0;
+    border-radius:0;padding:0 0 12px;margin-top:0}
+  .util-perk>summary{display:flex;align-items:center;gap:11px;cursor:pointer;list-style:none;min-height:50px}
+  .util-perk>summary::-webkit-details-marker{display:none}
+  .util-perk>summary .up-name{flex:1;min-width:0}
+  .util-perk>summary::after{content:"›";color:var(--green);font-weight:900}
+  .util-perk[open]>summary::after{content:"⌄"}
+  /* Ranked rows: logo, name, state, bar, price. Tap for detail. */
+  .util-rank{padding:2px 18px 8px}
+  .util-row-wrap{border-top:1px solid var(--line)}
+  .util-row-wrap:first-child{border-top:0}
+  .util-row-wrap.pinned{border-bottom:2px solid var(--green)}
+  .util-row-wrap .util-row,.util-row-wrap .util-pinned{border-top:0;border-bottom:0;padding:10px 0}
+  .util-row-state{color:var(--faint);font-weight:750}
+  .util-row-detail{padding:2px 0 14px 41px}
+  .util-row-detail .urd-nums{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;
+    font-weight:750;color:var(--muted)}
+  .util-row-detail .urd-nums b{color:var(--ink);font-size:15px}
+  .util-row-detail .urd-btns{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+  .util-row-detail .urd-btns button{min-height:44px;padding:8px 16px;border-radius:12px;
+    font-weight:850;font-size:13.5px;border:1.5px solid var(--green);color:var(--green);background:transparent}
+  .util-row-detail .urd-btns button.primary{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
+  .util-row-detail .urd-btns button[disabled]{opacity:.55}
+  @media (max-width:480px){.util-row-detail{padding-left:0}}
+  /* Map inside Utilities */
+  .util-map-panel{margin-top:6px}
+  .plan-map{position:relative;background:var(--map-bg);margin:10px 16px 0;padding:0;
+    border:1px solid var(--line);border-radius:14px;overflow:hidden}
+  .plan-map svg{width:100%;height:auto;touch-action:none;cursor:grab;
+    -webkit-user-select:none;user-select:none;display:block}
+  .plan-map svg:active{cursor:grabbing}
+  .util-map-panel .map-legend{padding-bottom:12px}
+  /* Picker sheet */
+  #sheet-utilpick{z-index:43}
+  .util-pick-group{font-family:var(--mono);font-size:10.5px;font-weight:700;letter-spacing:.12em;
+    text-transform:uppercase;color:var(--faint);margin:18px 2px 4px}
+  .util-pick-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    min-height:56px;padding:9px 6px;border-top:1px solid var(--line);min-width:0}
+  .util-pick-row .upr-t{flex:1;min-width:0}
+  .util-pick-row .upr-n{display:block;font-weight:800;font-size:14.5px;line-height:1.3;overflow-wrap:anywhere}
+  .util-pick-row .upr-s{display:block;color:var(--muted);font-size:12px;font-weight:700;margin-top:1px}
+  .util-pick-row .upr-p{flex:none;text-align:right;font-weight:850;font-size:15px;white-space:nowrap}
+  .util-pick-row .upr-p small{display:block;color:var(--faint);font-size:10px;font-weight:750}
+  .util-pick-row .upr-check{flex:none;width:24px;text-align:center;color:var(--green);font-weight:900}
+  .util-pick-row[disabled]{opacity:.55}
+  @media (min-width:768px){
+    #sheet-utilpick{width:min(680px,calc(100vw - 48px))}
+    #utilPickList{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-items:start}
+    #utilPickList .util-pick-group{grid-column:1/-1}
+  }
 </style>
 <script>
 (function () {
@@ -3732,6 +3856,13 @@
     </div>
     
     </div>
+    <div class="charge-group charge-util">
+      <button class="util-cta" id="chargeUtilitiesBtn" type="button">
+        <span id="chargeUtilMark"></span>
+        <span class="uc-t"><b>Utilities</b><small id="chargeUtilSub">All 17 plans · map · ranked</small></span>
+        <span class="uc-go">Compare ›</span>
+      </button>
+    </div>
     <div class="charge-group charge-when">
       <div class="mini-when-head">
         <div><p class="label">When to plug in</p><p id="miniWhenText">—</p></div>
@@ -3773,7 +3904,7 @@
   <section class="screen" id="s-when">
     <h1 class="screen-title">When to plug in</h1>
     <p class="screen-sub" id="whenSub">—</p>
-    <div class="take-row"><p class="takeaway" id="whenTakeaway">—</p><button class="map-open" id="whenUtilitiesBtn">Compare utilities</button><button class="map-open" id="whenMapBtn">Utility map</button></div>
+    <div class="take-row"><p class="takeaway" id="whenTakeaway">—</p><button class="util-cta" id="whenUtilitiesBtn" type="button"><span id="whenUtilMark"></span><span class="uc-t"><b>Utilities</b><small id="whenUtilSub">All 17 plans · map · ranked</small></span><span class="uc-go">Compare ›</span></button><button class="map-open" id="whenMapBtn">Utility map</button></div>
     <div class="when-soc" id="whenSoc">
       <div>
         <div class="ws-head"><span class="ws-k">Starting charge</span><output id="whenStartVal">30%</output></div>
@@ -3884,6 +4015,7 @@
     <h1 class="screen-title">Home system</h1>
     <p class="screen-sub" id="homeSub">Your car, charger and backup.</p>
     <p class="takeaway" id="homeTakeaway">—</p>
+    <div id="homeUtilities"></div>
     <div id="homeSetup" aria-label="Your home setup">
       <p class="label">Your setup</p>
       <button class="setup-row" id="homeVehicle"><span>Vehicle</span><b id="homeVehicleName">—</b><i>›</i></button>
@@ -3909,7 +4041,6 @@
       <div id="backupBars"></div>
     </div>
     <div id="homeNote"></div>
-    <div id="homeUtilities"></div>
 
     <details>
       <summary>Where the data comes from</summary>
@@ -3956,52 +4087,50 @@
     </details>
   </section>
 
-  <!-- UTILITIES (v56): compare plans across states, perks and solar.
-       Not a seventh tab: reached from Home, When and Settings, and
+  <!-- UTILITIES (v57): you pick the plans. Tap a slot, the map, or a
+       ranked row. Reached from Charge, When, Home and Settings;
        Back returns to wherever it was opened from. -->
   <section class="screen" id="s-utilities">
     <button class="backbtn" id="utilBack" type="button">&#8249; Back</button>
     <div class="util-head">
       <h1 class="screen-title">Utilities</h1>
-      <p class="screen-sub">Your plan against the country. Same car, same charge,
-        priced on each utility&rsquo;s own clock.</p>
+      <p class="screen-sub">Tap a plan to change it. Tap the map to add one.</p>
     </div>
     <div id="utilSlots" class="util-slots" role="group" aria-label="Plans being compared"></div>
     <div class="util-toggles">
       <div class="plan-seg" role="group" aria-label="Season">
-        <button type="button" data-util-season="summer">Summer<small>July rates</small></button>
-        <button type="button" data-util-season="winter">Winter<small>January rates</small></button>
+        <button type="button" data-util-season="summer">Summer</button>
+        <button type="button" data-util-season="winter">Winter</button>
       </div>
       <div class="plan-seg" role="group" aria-label="Day type">
-        <button type="button" data-util-day="wd">Weekday<small>Mon&ndash;Fri</small></button>
-        <button type="button" data-util-day="we">Weekend<small>Sat&ndash;Sun</small></button>
+        <button type="button" data-util-day="wd">Weekday</button>
+        <button type="button" data-util-day="we">Weekend</button>
       </div>
     </div>
     <div id="utilGrid" class="util-grid"></div>
     <p class="note" id="utilNote"></p>
 
-    <p class="label">Why they differ</p>
-    <div class="util-factors" id="utilFactors"></div>
+    <p class="label">Map · off-peak price</p>
+    <div class="panel map-panel util-map-panel" id="utilMapPanel"></div>
 
-    <p class="label">Perks &amp; solar</p>
-    <p class="note" style="margin:0 2px 4px">Dec 2026 snapshot for the utilities above.
-      Eligibility, funding and export rates change &mdash; check before you buy.</p>
-    <div class="util-perks" id="utilPerks"></div>
-
-    <p class="label">All 17 plans, ranked</p>
+    <p class="label">17 plans, ranked</p>
     <div class="util-toggles" style="margin-top:0">
       <div class="plan-seg" role="group" aria-label="Rank by">
-        <button type="button" data-util-rank="off">Cheapest rate<small>off-peak floor</small></button>
-        <button type="button" data-util-rank="session">Session cost<small>30&rarr;80%</small></button>
+        <button type="button" data-util-rank="off">Off-peak</button>
+        <button type="button" data-util-rank="session">Session $</button>
       </div>
     </div>
-    <p class="note" style="margin:8px 2px 4px">Tap a plan to put it in the comparison.
-      Tapping never changes your plan &mdash; that is the separate
-      &ldquo;Use this plan&rdquo; button.</p>
-    <div class="util-rank" id="utilRank"></div>
-    <p class="note">Rates are the December 2026 snapshot already in the app. Bases differ
-      by utility &mdash; each card says what its cents include, and fixed monthly charges
-      are never in a session. Weekday holidays price as weekdays.</p>
+    <div class="util-rank" id="utilRank" style="margin-top:10px"></div>
+
+    <details class="util-fold" id="utilFactorsFold">
+      <summary>Why they differ<small>peak · spread · seasons</small></summary>
+      <div class="util-factors" id="utilFactors"></div>
+    </details>
+    <details class="util-fold" id="utilPerksFold">
+      <summary>Perks &amp; solar<small>rebates · export · hookup</small></summary>
+      <div class="util-perks" id="utilPerks"></div>
+    </details>
+    <p class="note">Dec 2026 rates. Fixed monthly charges excluded.</p>
   </section>
 </div>
 
@@ -4132,7 +4261,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
   </button>
   <div class="charger" id="planInfo"></div>
-  <button class="util-link" id="settingsUtilities" type="button"><span>Compare utilities across states<small>All 17 plans side by side, with charger rebates, managed charging and solar export</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button class="util-link" id="settingsUtilities" type="button"><span>Utilities<small>All 17 plans · map · ranked</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
   <div id="customPlan" hidden>
     <p class="mini-label">Your rates</p>
     <div class="seg" id="customMode">
@@ -4224,7 +4353,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v56 &middot; Updated Dec 2026</div>
+    <div class="about-version">v57 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -4278,6 +4407,14 @@
   </div>
 </div>
 
+
+<div class="sheet" id="sheet-utilpick" role="dialog" aria-label="Pick a plan to compare">
+  <div class="grab"></div>
+  <button class="backbtn" id="utilPickBack" type="button">‹ Utilities</button>
+  <h2 id="utilPickTitle">Compare plan</h2>
+  <input class="search" id="utilPickSearch" type="search" placeholder="Search — PG&amp;E, Duke, Michigan…" aria-label="Search plans" style="margin-top:12px">
+  <div id="utilPickList"></div>
+</div>
 
 <!-- EASY MODE: three tabs, plain words, same session maths -->
 <div id="easyApp" hidden>
@@ -5620,9 +5757,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).join("");
     $("planList").innerHTML=html||
       '<p class="plan-empty">No plan matches that. Clear the search and pick Custom plan — flat or peak/off-peak, your own cents, anywhere.</p>';
-    renderPlanMap(q?all.filter(hit).map(function(pl){return pl.id}):null);
+    renderPlanMap(q?all.filter(hit).map(function(pl){return pl.id}):null,"plans");
   }
-  /* ---- Utilities page (v56) ----
+  /* ---- Utilities page (v57) ----
      Your plan pinned first, one or two others beside it, every bar
      drawn by the same tier engine as the plan panel. The session is
      always the same one: current car, saved home charger, 30 to 80%,
@@ -5632,7 +5769,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      season that contains July, winter the one that contains January,
      so SRP's July-August peak and FPL's Apr-Oct season land where a
      reader expects; each card names the season it actually used. */
-  var utilState={ids:null,season:"summer",weekend:false,rank:"off",slot:1};
+  var utilState={ids:null,season:"summer",weekend:false,rank:"off",slot:1,
+    auto:true,pickSlot:1,openRank:null,perkOpen:{},cardOpen:{}};
+  var UTIL_STATE_NAMES={MI:"Michigan",CA:"California",IL:"Illinois",MN:"Minnesota",
+    CO:"Colorado",AZ:"Arizona",NC:"North Carolina",GA:"Georgia",FL:"Florida",VA:"Virginia"};
   var UTIL_PERK_KEY={"tod37":"dte","tod117":"dte","overnight":"dte",
     "consumers-smart":"consumers","pge-ev2a":"pge","sce-prime":"sce",
     "sdge-ev-tou-5":"sdge","comed-tod":"comed","xcel-mn":"xcelmn",
@@ -5774,15 +5914,99 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       spread:dear.cents-cheap.cents,ratio:cheap.cents?dear.cents/cheap.cents:1,
       sess:sess,annual:12000*car.combE/100*avgRate};
   }
+  function utilCheap(pl){
+    var season=utilSeason(pl,utilState.season);
+    var pieces=planPieces(pl,season,!!(utilState.weekend&&season.we));
+    return Math.min.apply(null,pieces.map(function(pc){return pc.cents}));
+  }
+  /* Default compare slot: the cheapest off-peak plan in another
+     state, labelled as such until the user picks their own. */
+  function utilCheapestOther(){
+    var yours=planOf(st.plan),best=null,bestC=1e9;
+    PLAN_LIST.forEach(function(pl){
+      if(pl.id===st.plan)return;
+      if(yours.state&&pl.state===yours.state)return;
+      var c=utilCheap(pl);
+      if(c<bestC){bestC=c;best=pl.id;}
+    });
+    return best||"pge-ev2a";
+  }
   function utilEnsure(){
     var ids=(utilState.ids||[]).filter(function(id,i,a){
       return (id==="custom"||PLANS[id])&&a.indexOf(id)===i;});
     ids=ids.filter(function(id){return id!==st.plan});
     ids.unshift(st.plan);
-    if(ids.length<2)ids.push(st.plan==="pge-ev2a"?"tod37":"pge-ev2a");
+    if(ids.length<2){ids.push(utilCheapestOther());utilState.auto=true;}
+    else if(utilState.auto&&ids[1]!==utilCheapestOther()){
+      /* Still the auto pick: keep it the cheapest other state in
+         the season/day on screen, and never a duplicate. */
+      var auto=utilCheapestOther();
+      if(ids.indexOf(auto)<0)ids[1]=auto;
+    }
     utilState.ids=ids.slice(0,3);
     if(utilState.slot<1||utilState.slot>=utilState.ids.length)utilState.slot=1;
     return utilState.ids;
+  }
+  /* Add a plan to the comparison: fill a free slot, else replace
+     the selected compare slot. Never touches your own plan. */
+  function utilAddPlan(id){
+    if(!PLANS[id]||id===st.plan)return false;
+    utilEnsure();
+    var at=utilState.ids.indexOf(id);
+    if(at>0){utilState.slot=at;return true;}
+    if(utilState.ids.length<3){utilState.ids.push(id);utilState.slot=utilState.ids.length-1;}
+    else{utilState.ids[utilState.slot]=id;}
+    if(utilState.slot===1)utilState.auto=false;
+    return true;
+  }
+  function utilPickPlan(slot,id){
+    if(!PLANS[id]||id===st.plan)return false;
+    utilEnsure();
+    var at=utilState.ids.indexOf(id);
+    if(at===slot)return true;
+    if(slot>=utilState.ids.length){
+      if(utilState.ids.length>=3)return false;
+      utilState.ids.push(id);utilState.slot=utilState.ids.length-1;
+    }else if(at>0){
+      utilState.ids[at]=utilState.ids[slot];
+      utilState.ids[slot]=id;utilState.slot=slot;
+    }else{
+      utilState.ids[slot]=id;utilState.slot=slot;
+    }
+    if(slot===1)utilState.auto=false;
+    return true;
+  }
+  /* Picker sheet: every plan, grouped by state, with search. */
+  function renderUtilPicker(){
+    var list=$("utilPickList"); if(!list)return;
+    var ids=utilEnsure(),slot=utilState.pickSlot;
+    $("utilPickTitle").textContent=slot>=ids.length?"Add a plan":"Compare plan";
+    var q=($("utilPickSearch").value||"").toLowerCase().trim();
+    function hit(pl){
+      if(!q)return true;
+      var hay=(pl.utility+" "+pl.name+" "+pl.state+" "+
+        (UTIL_STATE_NAMES[pl.state]||"")+" "+pl.group).toLowerCase();
+      return q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0});
+    }
+    var states=[];
+    PLAN_LIST.forEach(function(pl){if(states.indexOf(pl.state)<0)states.push(pl.state)});
+    var html=states.map(function(stCode){
+      var rows=PLAN_LIST.filter(function(pl){return pl.state===stCode&&hit(pl)});
+      if(!rows.length)return "";
+      return '<p class="util-pick-group">'+esc(UTIL_STATE_NAMES[stCode]||stCode)+'</p>'+
+        rows.map(function(pl){
+          var yours=pl.id===st.plan,at=ids.indexOf(pl.id);
+          var tag=yours?"Your plan":at===slot?"Comparing now":at>0?"Comparing":"";
+          return '<button type="button" class="util-pick-row" data-util-choose="'+pl.id+'"'+
+            (yours?" disabled":"")+' aria-label="Compare '+esc(planTitle(pl))+'">'+
+            utilityMark(pl,"sm")+
+            '<span class="upr-t"><span class="upr-n">'+esc(planTitle(pl))+'</span>'+
+            '<span class="upr-s">'+esc(pl.state)+(tag?" · "+tag:"")+'</span></span>'+
+            '<span class="upr-p">'+cents(utilCheap(pl)/100)+'<small>off-peak</small></span>'+
+            '<span class="upr-check">'+(at>=0?"✓":"")+'</span></button>';
+        }).join("");
+    }).join("");
+    list.innerHTML=html||'<p class="plan-empty">No plan matches that search.</p>';
   }
   function utilWho(pl){
     return utilityMark(pl,"sm")+"<span>"+esc(pl.utility)+
@@ -5804,24 +6028,39 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var mets=ids.map(function(id){
       return utilMetrics(planOf(id),utilState.season,utilState.weekend,car);});
 
+    /* Slots: yours pinned, each compare slot taps open the picker. */
     $("utilSlots").innerHTML=ids.map(function(id,i){
       var pl=planOf(id);
-      return '<button type="button" class="util-slot'+(i===utilState.slot?" on":"")+
-        '" data-util-slot="'+i+'" aria-pressed="'+(i===utilState.slot)+'">'+
-        utilityMark(pl,"sm")+'<span class="us-t"><span class="us-k">'+
-        (i===0?"Your plan · pinned":"Compare "+(ids.length>2?i:"")+
-          (i===utilState.slot?" · tap a plan below":""))+
+      var k=i===0?"Your plan":(i===1&&utilState.auto)
+        ?"Cheapest other state · tap to change":"Compare · tap to change";
+      var inner=utilityMark(pl,"sm")+'<span class="us-t"><span class="us-k">'+k+
         '</span><span class="us-n">'+esc(planTitle(pl))+
-        (pl.state?" · "+esc(pl.state):"")+"</span></span>"+
-        (i===2?'<span class="us-x" data-util-remove="2" role="button" aria-label="Remove third plan">×</span>':"")+
-        "</button>";
+        (pl.state?" · "+esc(pl.state):"")+"</span></span>";
+      if(i===0)return '<span class="util-slot yours" aria-label="Your plan, '+
+        esc(planTitle(pl))+'">'+inner+'</span>';
+      var btn='<button type="button" class="util-slot'+(i===utilState.slot?" on":"")+
+        '" data-util-slot="'+i+'" aria-haspopup="dialog" aria-label="Change compare plan, now '+
+        esc(planTitle(pl))+'">'+inner+
+        '<span class="us-chev" aria-hidden="true">›</span></button>';
+      return ids.length>2
+        ? '<span class="util-slot-wrap">'+btn+
+          '<button type="button" class="us-x" data-util-remove="'+i+'" aria-label="Remove '+
+          esc(planTitle(pl))+' from comparison">×</button></span>'
+        : btn;
     }).join("")+(ids.length<3
-      ?'<button type="button" class="util-add" id="utilAdd">+ Add a third plan</button>':"");
+      ?'<button type="button" class="util-add" id="utilAdd" aria-haspopup="dialog">+ Add a plan</button>':"");
 
+    /* Cards: 24h bar, then off-peak / peak / session / year. */
     var grid=$("utilGrid");
     grid.className="util-grid"+(ids.length>2?" three":"");
     grid.innerHTML=mets.map(function(m,i){
       var pl=m.pl,yours=i===0;
+      var delta="";
+      if(!yours){
+        var d=m.sess.cost-mets[0].sess.cost;
+        delta='<span class="util-delta'+(d>0.005?" up":"")+'">'+
+          (Math.abs(d)<0.005?"Same session $":(d<0?"−":"+")+money(Math.abs(d))+" / session vs yours")+"</span>";
+      }
       return '<article class="util-card'+(yours?" yours":"")+'">'+
         '<div class="uc-top">'+utilityMark(pl)+
         '<div class="uc-name"><div class="uc-util">'+esc(pl.utility)+
@@ -5830,118 +6069,36 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (pl.state?'<span class="util-state">'+esc(pl.state)+"</span>":"")+"</div>"+
         tierBarHtml(pl,m.season,m.weekend)+
         '<div class="util-stats">'+
-        '<div class="util-stat"><div class="k">Cheapest</div><div class="v">'+
-          cents(m.cheap.cents/100)+"<small>/kWh</small></div><div class=\"d\">"+
-          esc(m.cheap.label)+" · "+esc(m.cheapWin)+"</div></div>"+
-        '<div class="util-stat"><div class="k">Most expensive</div><div class="v">'+
-          cents(m.dear.cents/100)+"<small>/kWh</small></div><div class=\"d\">"+
-          esc(m.dear.label)+" · "+esc(m.dearWin)+"</div></div>"+
-        '<div class="util-stat"><div class="k">Spread</div><div class="v">+'+
-          m.spread.toFixed(1)+"¢</div><div class=\"d\">peak is "+
-          m.ratio.toFixed(1)+"× the cheapest hour</div></div>"+
-        '<div class="util-stat"><div class="k">Peak window</div><div class="v">'+
-          (m.peakHours?m.peakHours+" h":"None")+'</div><div class="d">'+
-          esc(m.season.n)+" · "+(m.weekend?"weekend":"weekday")+
-          (utilState.weekend&&!m.season.we?" · same as weekday":"")+"</div></div>"+
+        '<div class="util-stat"><div class="k">Off-peak</div><div class="v">'+
+          cents(m.cheap.cents/100)+'<small>/kWh</small></div><div class="d">'+
+          esc(m.cheapWin)+"</div></div>"+
+        '<div class="util-stat"><div class="k">Peak</div><div class="v">'+
+          cents(m.dear.cents/100)+'<small>/kWh</small></div><div class="d">'+
+          esc(m.dearWin)+"</div></div>"+
         '<div class="util-stat big"><div class="k">30→80% session</div><div class="v">'+
-          money(m.sess.cost)+'</div><div class="d">starts '+fmtHour(m.cheap.a)+
-          ", done "+fmtTime(m.sess.end)+" · "+fmtDur(m.sess.hours)+"</div></div>"+
+          money(m.sess.cost)+'</div></div>'+
         '<div class="util-stat big"><div class="k">12,000 mi / year</div><div class="v">'+
-          money0(m.annual)+'</div><div class="d">at that session&rsquo;s average rate</div></div>'+
-        "</div>"+
-        '<p class="util-basis">'+esc(pl.basis)+". "+esc(pl.source)+"</p>"+
+          money0(m.annual)+'</div></div>'+
+        "</div>"+delta+
+        '<details data-util-card="'+pl.id+'"'+(utilState.cardOpen[pl.id]?" open":"")+
+        '><summary>Details</summary><p class="util-basis">'+
+        esc(m.season.n)+" · "+(m.weekend?"weekend":"weekday")+
+        (utilState.weekend&&!m.season.we?" (same as weekday)":"")+
+        " · peak "+(m.peakHours?m.peakHours+" h":"none")+
+        " · spread +"+m.spread.toFixed(1)+"¢ ("+m.ratio.toFixed(1)+"×)"+
+        " · starts "+fmtHour(m.cheap.a)+", done "+fmtTime(m.sess.end)+
+        " · "+fmtDur(m.sess.hours)+"<br>"+esc(pl.basis)+". "+esc(pl.source)+"</p></details>"+
         (yours?'<button class="plan-use" disabled>Your plan ✓</button>'
               :'<button class="plan-use" data-util-use="'+pl.id+'">Use this plan</button>')+
         "</article>";
     }).join("");
-    $("utilNote").textContent="Same session on every card: "+car.year+" "+car.make+" "+
-      car.base+", 30→80% on your saved home charger, starting at each plan's cheapest "+
-      (utilState.weekend?"weekend":"weekday")+" hour in "+
-      (utilState.season==="summer"?"summer":"winter")+
-      ", priced across tier changes. Annual is 12,000 miles at that session's average rate, "+
-      "fixed monthly charges excluded.";
+    $("utilNote").textContent="30→80% · "+car.year+" "+car.make+" "+car.base+
+      " · cheapest hour · fixed charges excluded";
 
-    /* Factors, drawn from the plans on screen, not generic prose. */
-    var maxSpread=Math.max.apply(null,mets.map(function(m){return m.spread}).concat([10]));
-    function factor(title,sub,rows){
-      return '<div class="util-factor"><h3>'+title+'</h3><p class="uf-sub">'+sub+"</p>"+
-        rows.join("")+"</div>";
-    }
-    function frow(m,barPct,barCls,val){
-      return '<div class="uf-row"><div class="uf-who">'+utilWho(m.pl)+"</div>"+
-        '<div class="uf-bar"><i class="'+barCls+'" style="width:'+
-        Math.max(0,Math.min(100,barPct)).toFixed(1)+'%"></i></div>'+
-        '<div class="uf-val">'+val+"</div></div>";
-    }
-    $("utilFactors").innerHTML=
-      factor("Peak window length",
-        "How much of the day is priced to keep you out. Short and late beats long.",
-        mets.map(function(m){
-          return frow(m,m.peakHours/24*100,"peak",m.peakHours
-            ?"<b>"+m.peakHours+" h</b> · "+esc(m.dearWin)
-            :"<b>No peak tier</b> in this view");}))+
-      factor("Off-peak to peak spread",
-        "The reward for charging at the right hour, in cents and as a multiple.",
-        mets.map(function(m){
-          return frow(m,m.spread/maxSpread*100,"spread",
-            "<b>+"+m.spread.toFixed(1)+"¢</b> · "+m.ratio.toFixed(1)+"× ("+
-            cents(m.cheap.cents/100)+" → "+cents(m.dear.cents/100)+")");}))+
-      factor("Super off-peak",
-        "A floor below off-peak, usually overnight — or midday where solar floods the grid.",
-        mets.map(function(m){
-          var sup=m.pieces.filter(function(pc){return pc.kind==="super"});
-          return frow(m,m.superHours/24*100,"",sup.length
-            ?"<b>"+cents(sup[0].cents/100)+"/kWh</b> · "+
-              esc(utilWindows(m.pieces,function(pc){return pc.kind==="super"}))
-            :"None — "+esc(m.cheap.label.toLowerCase())+" at "+
-              cents(m.cheap.cents/100)+" is the floor");}))+
-      factor("Seasonal swing",
-        "Weekday cheapest and dearest rates, summer against winter.",
-        mets.map(function(m){
-          var su=utilMetrics(m.pl,"summer",false,car),
-              wi=utilMetrics(m.pl,"winter",false,car);
-          var same=su.season===wi.season;
-          return frow(m,same?0:Math.abs(su.dear.cents-wi.dear.cents)/maxSpread*100,"spread",
-            same?"<b>Same all year</b> · "+cents(su.cheap.cents/100)+"–"+cents(su.dear.cents/100)
-            :"Cheap <b>"+cents(su.cheap.cents/100)+"</b> summer / <b>"+
-              cents(wi.cheap.cents/100)+"</b> winter · dear "+
-              cents(su.dear.cents/100)+" / "+cents(wi.dear.cents/100));}))+
-      factor("Weekend rules",
-        "Whether Saturday lets you charge whenever.",
-        mets.map(function(m){
-          var se=utilSeason(m.pl,utilState.season);
-          var wd=planPieces(m.pl,se,false),we=se.we?planPieces(m.pl,se,true):wd;
-          var wdPeak=wd.some(function(pc){return pc.kind==="peak"}),
-              wePeak=we.some(function(pc){return pc.kind==="peak"});
-          var weCheap=Math.min.apply(null,we.map(function(pc){return pc.cents}));
-          var txt=!se.we?"<b>Same as weekdays</b>, peak and all"
-            :wdPeak&&!wePeak?"<b>No weekend peak</b> · cheapest "+cents(weCheap/100)+"/kWh"
-            :wePeak?"<b>Peak runs weekends too</b> · cheapest "+cents(weCheap/100)+"/kWh"
-            :"Cheapest "+cents(weCheap/100)+"/kWh all weekend";
-          return frow(m,wePeak?100:weCheap?35:0,wePeak?"peak":"",txt);}));
+    /* Map, colored by off-peak price; tap adds to the comparison. */
+    renderPlanMap(null,"util");
 
-    /* Perks for the utilities on screen, once each. */
-    var seenPerk={};
-    $("utilPerks").innerHTML=mets.filter(function(m){
-        var k=UTIL_PERK_KEY[m.pl.id];
-        if(seenPerk[k])return false; seenPerk[k]=1; return true;
-      }).map(function(m){
-        var perk=UTIL_PERKS[UTIL_PERK_KEY[m.pl.id]];
-        return '<div class="util-perk"><div class="up-top">'+utilityMark(m.pl)+
-          '<div class="up-name">'+esc(m.pl.utility)+
-          (m.pl.state?" · "+esc(m.pl.state):"")+"</div></div>"+
-          perk.rows.map(function(r){
-            return '<div class="up-row"><div class="k">'+esc(r[0])+
-              '</div><div class="v">'+esc(r[1])+"</div></div>";}).join("")+
-          (perk.src.length?'<p class="up-src">Sources, Dec 2026: '+
-            perk.src.map(function(x){
-              return '<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+
-                esc(x[0])+" ↗</a>";}).join(" · ")+"</p>":"")+
-          "</div>";
-      }).join("");
-
-    /* Ranked list. Your plan pinned on top with its rank; tapping a
-       row only fills the selected compare slot. */
+    /* Ranked: logo + name + state + bar + price. Tap for detail. */
     var ranked=PLAN_LIST.map(function(pl){
       return utilMetrics(pl,utilState.season,utilState.weekend,car);});
     ranked.sort(function(a,b){
@@ -5958,46 +6115,131 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       yoursRank=1+ranked.map(function(m){return m.pl.id}).indexOf(st.plan);
     }
     function rankRow(m,rank,pinned){
-      var pl=m.pl,inCmp=ids.indexOf(pl.id)>=0;
+      var pl=m.pl,inCmp=ids.indexOf(pl.id)>=0,open=utilState.openRank===pl.id;
       var main=utilState.rank==="session"?money(m.sess.cost):cents(m.cheap.cents/100);
       var sub=utilState.rank==="session"
-        ?cents(m.cheap.cents/100)+"/kWh cheapest"
+        ?cents(m.cheap.cents/100)+"/kWh"
         :money(m.sess.cost)+" session";
-      return '<button type="button" class="'+(pinned?"util-pinned":"util-row")+
-        (inCmp&&!pinned?" in":"")+'" data-util-pick="'+pl.id+'"'+
-        (pinned?' aria-label="Your plan, ranked number '+rank+'"':"")+">"+
+      var detail="";
+      if(open){
+        detail='<div class="util-row-detail">'+
+          '<div class="urd-nums">'+
+          '<span>Off-peak <b>'+cents(m.cheap.cents/100)+'</b> '+esc(m.cheapWin)+'</span>'+
+          '<span>Peak <b>'+cents(m.dear.cents/100)+'</b> '+esc(m.dearWin)+'</span>'+
+          '<span>Session <b>'+money(m.sess.cost)+'</b></span>'+
+          '<span>Year <b>'+money0(m.annual)+'</b></span></div>'+
+          '<div class="urd-btns">'+
+          (pinned?'<button type="button" disabled>Your plan ✓</button>'
+            :inCmp?'<button type="button" disabled>Comparing ✓</button>'
+            :'<button type="button" class="primary" data-util-compare="'+pl.id+'">Compare</button>')+
+          (pinned?"":'<button type="button" data-util-use="'+pl.id+'">Use this plan</button>')+
+          "</div></div>";
+      }
+      return '<div class="util-row-wrap'+(pinned?" pinned":"")+'">'+
+        '<button type="button" class="'+(pinned?"util-pinned":"util-row")+
+        (inCmp&&!pinned?" in":"")+'" data-util-rank-row="'+pl.id+'" aria-expanded="'+open+'">'+
         '<span class="util-rank-n">#'+rank+"</span>"+utilityMark(pl,"sm")+
         '<span class="util-row-main"><span class="util-row-name">'+esc(planTitle(pl))+
-        (pinned?'<span class="plan-yours">Your plan · pinned</span>'
+        (pl.state?' <span class="util-row-state">· '+esc(pl.state)+"</span>":"")+
+        (pinned?'<span class="plan-yours">You</span>'
                :inCmp?'<span class="util-in-tag">Comparing</span>':"")+
-        '</span><span class="util-row-sub" style="display:block">'+
-        esc((pl.state?pl.state+" · ":"")+pl.peak+" · "+m.season.n)+"</span>"+
-        tierBarHtml(pl,m.season,m.weekend,true)+"</span>"+
+        "</span>"+tierBarHtml(pl,m.season,m.weekend,true)+"</span>"+
         '<span class="util-row-nums"><span class="a">'+main+
-        '</span><span class="b">'+sub+"</span></span></button>";
+        '</span><span class="b">'+sub+"</span></span></button>"+detail+"</div>";
     }
     $("utilRank").innerHTML=rankRow(yoursM,yoursRank,true)+
       ranked.filter(function(m){return m.pl.id!==st.plan})
         .map(function(m){return rankRow(m,ranked.indexOf(m)+1,false)}).join("");
+
+    /* Factors: bars and values only, inside the fold. */
+    var maxSpread=Math.max.apply(null,mets.map(function(m){return m.spread}).concat([10]));
+    function factor(title,rows){
+      return '<div class="util-factor"><h3>'+title+"</h3>"+rows.join("")+"</div>";
+    }
+    function frow(m,barPct,barCls,val){
+      return '<div class="uf-row"><div class="uf-who">'+utilWho(m.pl)+"</div>"+
+        '<div class="uf-bar"><i class="'+barCls+'" style="width:'+
+        Math.max(0,Math.min(100,barPct)).toFixed(1)+'%"></i></div>'+
+        '<div class="uf-val">'+val+"</div></div>";
+    }
+    $("utilFactors").innerHTML=
+      factor("Peak window",
+        mets.map(function(m){
+          return frow(m,m.peakHours/24*100,"peak",m.peakHours
+            ?"<b>"+m.peakHours+" h</b> · "+esc(m.dearWin)
+            :"<b>None</b>");}))+
+      factor("Spread",
+        mets.map(function(m){
+          return frow(m,m.spread/maxSpread*100,"spread",
+            "<b>+"+m.spread.toFixed(1)+"¢</b> · "+m.ratio.toFixed(1)+"×");}))+
+      factor("Super off-peak",
+        mets.map(function(m){
+          var sup=m.pieces.filter(function(pc){return pc.kind==="super"});
+          return frow(m,m.superHours/24*100,"",sup.length
+            ?"<b>"+cents(sup[0].cents/100)+"/kWh</b> · "+
+              esc(utilWindows(m.pieces,function(pc){return pc.kind==="super"}))
+            :"<b>None</b>");}))+
+      factor("Summer vs winter",
+        mets.map(function(m){
+          var su=utilMetrics(m.pl,"summer",false,car),
+              wi=utilMetrics(m.pl,"winter",false,car);
+          var same=su.season===wi.season;
+          return frow(m,same?0:Math.abs(su.dear.cents-wi.dear.cents)/maxSpread*100,"spread",
+            same?"<b>Same all year</b>"
+            :"Off-peak <b>"+cents(su.cheap.cents/100)+"</b> / <b>"+
+              cents(wi.cheap.cents/100)+"</b> · peak "+
+              cents(su.dear.cents/100)+" / "+cents(wi.dear.cents/100));}))+
+      factor("Weekends",
+        mets.map(function(m){
+          var se=utilSeason(m.pl,utilState.season);
+          var wd=planPieces(m.pl,se,false),we=se.we?planPieces(m.pl,se,true):wd;
+          var wePeak=we.some(function(pc){return pc.kind==="peak"});
+          var weCheap=Math.min.apply(null,we.map(function(pc){return pc.cents}));
+          var txt=!se.we?"<b>Same as weekdays</b>"
+            :wePeak?"<b>Peak runs</b> · "+cents(weCheap/100)+" cheapest"
+            :"<b>No peak</b> · "+cents(weCheap/100)+" cheapest";
+          return frow(m,wePeak?100:35,wePeak?"peak":"",txt);}));
+
+    /* Perks: one collapsed row per utility, inside the fold. */
+    var seenPerk={};
+    $("utilPerks").innerHTML=mets.filter(function(m){
+        var k=UTIL_PERK_KEY[m.pl.id];
+        if(seenPerk[k])return false; seenPerk[k]=1; return true;
+      }).map(function(m){
+        var key=UTIL_PERK_KEY[m.pl.id],perk=UTIL_PERKS[key];
+        return '<details class="util-perk" data-util-perk="'+key+'"'+
+          (utilState.perkOpen[key]?" open":"")+"><summary>"+utilityMark(m.pl)+
+          '<span class="up-name">'+esc(m.pl.utility)+
+          (m.pl.state?" · "+esc(m.pl.state):"")+"</span></summary>"+
+          perk.rows.map(function(r){
+            return '<div class="up-row"><div class="k">'+esc(r[0])+
+              '</div><div class="v">'+esc(r[1])+"</div></div>";}).join("")+
+          (perk.src.length?'<p class="up-src">Dec 2026: '+
+            perk.src.map(function(x){
+              return '<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+
+                esc(x[0])+" ↗</a>";}).join(" · ")+"</p>":"")+
+          "</details>";
+      }).join("");
     renderHomeUtilities(car);
   }
   function renderHomeUtilities(car){
-    var host=$("homeUtilities"); if(!host)return;
     var pl=planOf(st.plan),now=nowInTz(pl.tz);
     var season=seasonOf(pl,now),
         weekend=!(now.getUTCDay()>=1&&now.getUTCDay()<=5);
     var pieces=planPieces(pl,season,weekend);
-    var cheap=Math.min.apply(null,pieces.map(function(pc){return pc.cents})),
-        dear=Math.max.apply(null,pieces.map(function(pc){return pc.cents}));
-    host.innerHTML='<p class="label">Utilities</p>'+
-      '<button type="button" class="util-entry" id="homeUtilitiesBtn">'+
-      '<span class="ue-top">'+utilityMark(pl)+
-      '<span class="ue-name">'+esc(planTitle(pl))+(pl.state?" · "+esc(pl.state):"")+
-      "<small>"+cents(cheap/100)+"/kWh cheapest today · "+cents(dear/100)+
-      " at peak. See how all 17 plans stack up across states, with charger "+
-      "rebates, managed charging and solar export.</small></span>"+
-      '<span class="ue-go">Compare ›</span></span>'+
-      tierBarHtml(pl,season,weekend,true)+"</button>";
+    var cheap=Math.min.apply(null,pieces.map(function(pc){return pc.cents}));
+    var sub=esc(pl.utility)+" · "+cents(cheap/100)+"/kWh off-peak · 17 plans, map, ranked";
+    ["charge","when"].forEach(function(k){
+      var mark=$(k+"UtilMark"),el=$(k+"UtilSub");
+      if(mark)mark.innerHTML=utilityMark(pl,"sm");
+      if(el)el.innerHTML=sub;
+    });
+    var host=$("homeUtilities"); if(!host)return;
+    host.innerHTML=
+      '<button type="button" class="util-cta" id="homeUtilitiesBtn">'+
+      utilityMark(pl,"sm")+
+      '<span class="uc-t"><b>Utilities</b><small>'+sub+'</small></span>'+
+      '<span class="uc-go">Compare ›</span></button>';
     $("homeUtilitiesBtn").addEventListener("click",function(){navTab("utilities")});
   }
   /* Contiguous US state hairlines, projected from published
@@ -6060,7 +6302,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ["ME",45.4,-69],["VT",44.1,-72.7],["NH",43.7,-71.6],["MA",42.2,-71.8],
     ["CT",41.6,-72.7],["NJ",40.2,-74.7],["MD",39,-76.8],["DE",39,-75.5]];
   var mapState={mode:"plans",view:[42,0,680,418],region:"us",loc:null,
-                choice:null,hitIds:null,locating:false};
+                choice:null,hitIds:null,locating:false,context:"plans"};
   /* The Albers the state hairlines were projected with, so a real
      latitude/longitude lands where it should on them. */
   function mapProj(lat,lon){
@@ -6106,7 +6348,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var mapAnim=0;
   function mapSetView(v,animate){
     v=mapClamp(v.slice());
-    var svg=document.querySelector("#planMap svg");
+    var svg=document.querySelector(mapState.context==="util"?"#utilMap svg":"#planMap svg");
     cancelAnimationFrame(mapAnim);
     var reduced=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
     if(!animate||reduced||!svg){mapState.view=v;renderPlanMap(mapState.hitIds);return;}
@@ -6115,7 +6357,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(!t0)t0=ts;
       var k=Math.min(1,(ts-t0)/340),e=1-Math.pow(1-k,3);
       mapState.view=from.map(function(a,i){return a+(v[i]-a)*e});
-      var el=document.querySelector("#planMap svg");
+      var el=document.querySelector(mapState.context==="util"?"#utilMap svg":"#planMap svg");
       if(el)el.setAttribute("viewBox",mapState.view.join(" "));
       if(k<1)mapAnim=requestAnimationFrame(step);
       else{mapState.view=v;renderPlanMap(mapState.hitIds);}
@@ -6139,6 +6381,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     mapPickTerritories(TERRITORIES.filter(function(t){return mapContains(t,x,y)}));
   }
   function mapPickTerritories(hits){
+    if(mapState.context==="util"){
+      var planIds=[];
+      hits.forEach(function(t){t.plans.forEach(function(id){
+        if(planIds.indexOf(id)<0)planIds.push(id);});});
+      if(!planIds.length){
+        mapState.choice={title:"No named plan there",body:"",plans:[]};
+      }else if(planIds.length===1){
+        var id=planIds[0];
+        if(id===st.plan)mapState.choice={title:planTitle(PLANS[id]),body:"Your plan.",plans:[]};
+        else if(utilState.ids&&utilState.ids.indexOf(id)>0)
+          mapState.choice={title:planTitle(PLANS[id]),body:"Already comparing.",plans:[]};
+        else{utilAddPlan(id);
+          mapState.choice={title:planTitle(PLANS[id])+" added",body:"",plans:[]};}
+        renderUtilities(); return;
+      }else{
+        mapChoiceFor(hits,hits.map(function(t){return t.name}).join(" + "),
+          "Tap one to compare it.");
+      }
+      renderPlanMap(null,"util"); return;
+    }
     if(!hits.length){
       mapState.choice={title:"No named coverage there",
         body:"The custom plan at the bottom of the list works anywhere.",plans:[]};
@@ -6188,15 +6450,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       renderPlanMap(mapState.hitIds);
     },{timeout:9000,maximumAge:300000});
   }
-  function renderPlanMap(hitIds){
-    var el=$("planMapPanel"); if(!el)return;
+  function renderPlanMap(hitIds,ctx){
+    if(ctx)mapState.context=ctx;
+    var util=mapState.context==="util";
+    var el=$(util?"utilMapPanel":"planMapPanel"); if(!el)return;
     mapState.hitIds=hitIds||null;
-    var now=planNow(),mode=mapState.mode,v=mapState.view;
+    var now=planNow(),mode=util?"off":mapState.mode,v=mapState.view;
     var data={};
     PLAN_LIST.forEach(function(pl){
-      var prices=planPrices(pl.id,now);
-      data[pl.id]={pl:pl,cheap:prices[0].cents,dear:prices[prices.length-1].cents,
-              cheapLab:prices[0].label,dearLab:prices[prices.length-1].label};
+      if(util){
+        var m=utilMetrics(pl,utilState.season,utilState.weekend,st.car);
+        data[pl.id]={pl:pl,cheap:m.cheap.cents,dear:m.dear.cents,
+                cheapLab:m.cheap.label,dearLab:m.dear.label};
+      }else{
+        var prices=planPrices(pl.id,now);
+        data[pl.id]={pl:pl,cheap:prices[0].cents,dear:prices[prices.length-1].cents,
+                cheapLab:prices[0].label,dearLab:prices[prices.length-1].label};
+      }
     });
     /* One color per territory in a price view: the selected plan
        there, or its first plan (DTE is the only one with three). */
@@ -6211,7 +6481,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return '<path class="us-state'+(has[k]?" has":"")+'" d="'+US_STATES[k]+'"/>';
     }).join("");
     var cov=TERRITORIES.map(function(t){
-      var sel=t.plans.indexOf(st.plan)>=0;
+      var sel=util?(utilState.ids||[]).some(function(id){return t.plans.indexOf(id)>=0})
+                  :t.plans.indexOf(st.plan)>=0;
       var dim=hitIds&&!t.plans.some(function(id){return hitIds.indexOf(id)>=0});
       var d=data[terrPlan(t)],val=mode==="peak"?d.dear:d.cheap;
       var cls="cov"+(sel?" sel":"")+(dim?" dim":"")+
@@ -6220,7 +6491,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return '<path class="'+cls+'" data-cov="'+t.id+'" tabindex="0" role="button"'+style+
         ' aria-label="'+esc(t.name+" approximate coverage, "+t.state+". "+
           t.plans.map(function(id){return planTitle(PLANS[id])}).join(", ")+
-          ". Activate to choose.")+'" d="'+t.d+'"><title>'+
+          (util?". Activate to compare it.":". Activate to choose."))+'" d="'+t.d+'"><title>'+
         esc(t.name+" · "+t.state)+'</title></path>';
     }).join("");
     var stateLabs=v[2]<580?STATE_LABS.map(function(a){
@@ -6246,7 +6517,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var selD=data[st.plan];
     function swatch(color){
       return '<i style="background:'+color+';opacity:.55;border:1.5px solid '+color+'"></i>';}
-    var legend=mode==="plans"
+    var legend=util
+      ? '<span>Cheap</span>'+["var(--green2)","var(--amber)","var(--red)"].map(function(c,k){
+          var a=k===0?lo:k===1?t1:t2,b=k===0?t1:k===1?t2:hi;
+          return '<span>'+swatch(c)+cents(a/100)+'–'+cents(b/100)+'</span>';
+        }).join("")+'<span>Expensive · tap an area to compare</span>'
+      : mode==="plans"
       ? '<span>'+swatch("var(--green2)")+'Your utility</span><span>Shaded · approximate coverage</span><span>Tap an area</span>'
       : ["var(--green2)","var(--amber)","var(--red)"].map(function(c,k){
           var a=k===0?lo:k===1?t1:t2,b=k===0?t1:k===1?t2:hi;
@@ -6262,19 +6538,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             (st.plan==="custom"?"on":"")+'">'+utilityMark("Custom")+'<span class="ct">Custom plan</span>'+
             '<span class="cc">Your rates</span></button>';
           var d=data[id];
-          return '<button data-map-pick="'+id+'" class="'+(st.plan===id?"on":"")+'">'+utilityMark(d.pl)+
-            '<span class="ct">'+esc(planTitle(d.pl))+(st.plan===id?" ✓":"")+'</span>'+
-            '<span class="cc">'+cents(d.cheap/100)+'<small>cheapest</small></span></button>';
+          return '<button '+(util?'data-util-map-pick':'data-map-pick')+'="'+id+'" class="'+
+            ((util?(utilState.ids||[]).indexOf(id)>=0:st.plan===id)?"on":"")+'">'+utilityMark(d.pl)+
+            '<span class="ct">'+esc(planTitle(d.pl))+
+            ((util?(utilState.ids||[]).indexOf(id)>=0:st.plan===id)?" ✓":"")+'</span>'+
+            '<span class="cc">'+cents(d.cheap/100)+'<small>off-peak</small></span></button>';
         }).join("")+'</div>':"")+'</div>';
     }
-    el.innerHTML=
-      '<div class="panel-head"><span class="ph-t">Utility coverage · '+PLAN_LIST.length+' plans</span>'+
-      '<span class="ph-q">approximate</span></div>'+
-      '<div class="map-regions" role="group" aria-label="Map region">'+
+    var regionsHtml='<div class="map-regions" role="group" aria-label="Map region">'+
       MAP_REGIONS.map(function(r){
         return '<button data-map-region="'+r[0]+'" class="'+(mapState.region===r[0]?"on":"")+
           '" aria-pressed="'+(mapState.region===r[0])+'">'+r[1]+'</button>';
-      }).join("")+'</div>'+
+      }).join("")+'</div>';
+    var mapHtml='<div class="plan-map" id="'+(util?"utilMap":"planMap")+'"><svg viewBox="'+v.join(" ")+'" role="group" aria-label="Map of the contiguous United States with shaded approximate coverage for each named utility. '+(util?"Colored by off-peak price. Tap an area to compare its plan.":"The list beside it has the same plans.")+'">'+
+      states+cov+stateLabs+utilLabs+(util?"":pin)+'</svg>'+
+      '<div class="map-zoom"><button data-map-zoom="in" aria-label="Zoom in">+</button>'+
+      '<button data-map-zoom="out" aria-label="Zoom out">−</button>'+
+      '<button data-map-zoom="reset" class="map-reset" aria-label="Reset map to the whole United States">US</button></div></div>';
+    if(util){
+      el.innerHTML=regionsHtml+mapHtml+choice+
+        '<div class="map-legend">'+legend+'</div>';
+    }else{
+    el.innerHTML=
+      '<div class="panel-head"><span class="ph-t">Utility coverage · '+PLAN_LIST.length+' plans</span>'+
+      '<span class="ph-q">approximate</span></div>'+
+      regionsHtml+
       '<div class="map-seg" role="group" aria-label="What the map shows">'+
       [["plans","Plans"],["peak","Peak price"],["off","Off-peak price"]].map(function(x){
         return '<button data-map-mode="'+x[0]+'" class="'+(mode===x[0]?"on":"")+'" aria-pressed="'+(mode===x[0])+'">'+x[1]+'</button>';
@@ -6284,11 +6572,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/><circle cx="12" cy="12" r="7.5"/></svg>'+
       (mapState.locating?"Locating…":mapState.loc?"Update my location":"Use my location")+'</button>'+
       '<span class="map-hint">Pinch, drag or double-tap to zoom. Location stays on this device.</span></div>'+
-      '<div id="planMap"><svg viewBox="'+v.join(" ")+'" role="group" aria-label="Map of the contiguous United States with shaded approximate coverage for each named utility. The list beside it has the same plans.">'+
-      states+cov+stateLabs+utilLabs+pin+'</svg>'+
-      '<div class="map-zoom"><button id="mapIn" aria-label="Zoom in">+</button>'+
-      '<button id="mapOut" aria-label="Zoom out">−</button>'+
-      '<button id="mapReset" class="map-reset" aria-label="Reset map to the whole United States">US</button></div></div>'+
+      mapHtml+
       choice+
       '<div class="map-legend">'+legend+'</div>'+
       '<div class="kpi-strip">'+
@@ -6303,6 +6587,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<p class="map-note">Approximate coverage from public HIFLD utility territories, simplified for this scale. Borders overlap — your bill wins. '+
       (mode==="plans"?"":("Cents are this season's "+(mode==="peak"?"dearest":"cheapest")+" hour, as published; bases differ by plan. "))+
       '<a href="https://www.facebook.com/maps/attribution_terms" target="_blank" rel="noopener">© OpenStreetMap contributors, Map Data Legal Notices</a></p>';
+    }
     el.querySelectorAll("[data-map-mode]").forEach(function(x){
       x.addEventListener("click",function(){mapState.mode=x.dataset.mapMode;renderPlanMap(mapState.hitIds);});
     });
@@ -6317,11 +6602,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         setPlan(x.dataset.mapPick,true); render(); renderPlanList();
       });
     });
-    $("mapLocate").addEventListener("click",mapLocate);
-    $("mapIn").addEventListener("click",function(){mapZoom(1.55)});
-    $("mapOut").addEventListener("click",function(){mapZoom(1/1.55)});
-    $("mapReset").addEventListener("click",function(){
-      navMapRegion(MAP_REGIONS[0]);});
+    el.querySelectorAll("[data-util-map-pick]").forEach(function(x){
+      x.addEventListener("click",function(){
+        var id=x.dataset.utilMapPick;
+        if(id===st.plan)mapState.choice={title:planTitle(PLANS[id]),body:"Your plan.",plans:[]};
+        else if(utilState.ids&&utilState.ids.indexOf(id)>0)
+          mapState.choice={title:planTitle(PLANS[id]),body:"Already comparing.",plans:[]};
+        else{utilAddPlan(id);
+          mapState.choice={title:planTitle(PLANS[id])+" added",body:"",plans:[]};}
+        renderUtilities();
+      });
+    });
+    var locateBtn=el.querySelector("#mapLocate");
+    if(locateBtn)locateBtn.addEventListener("click",mapLocate);
+    el.querySelectorAll("[data-map-zoom]").forEach(function(x){
+      x.addEventListener("click",function(){
+        if(x.dataset.mapZoom==="in")mapZoom(1.55);
+        else if(x.dataset.mapZoom==="out")mapZoom(1/1.55);
+        else navMapRegion(MAP_REGIONS[0]);
+      });
+    });
     el.querySelectorAll("[data-cov]").forEach(function(x){
       x.addEventListener("keydown",function(e){
         if(e.key!=="Enter"&&e.key!==" ")return;
@@ -6330,7 +6630,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         mapPickTerritories([t]);
       });
     });
-    mapGestures(el.querySelector("#planMap svg"));
+    mapGestures(el.querySelector(".plan-map svg"));
     navSyncSoon();   /* pan, pinch and mode live in this entry, not new ones */
   }
   function mapGestures(svg){
@@ -9088,9 +9388,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return '<option value="'+(h+1)+'">'+fmtHour((h+1)%24)+'</option>'}).join("");
   $("openPlans").addEventListener("click",function(){navOpen("plans")});
   $("whenMapBtn").addEventListener("click",function(){navOpen("plans")});
-  /* Utilities page entry points and controls. Tapping a ranked plan
-     only fills the selected compare slot; changing your own plan is
-     the separate Use this plan button, which re-pins it first. */
+  /* Utilities v57: entry points, picker, slots, ranked detail.
+     Changing your own plan is only the Use this plan button. */
+  $("chargeUtilitiesBtn").addEventListener("click",function(){navTab("utilities")});
   $("whenUtilitiesBtn").addEventListener("click",function(){navTab("utilities")});
   $("settingsUtilities").addEventListener("click",function(){navTab("utilities")});
   $("utilBack").addEventListener("click",function(){
@@ -9104,7 +9404,37 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.querySelectorAll("[data-util-rank]").forEach(function(b){
     b.addEventListener("click",function(){
       utilState.rank=b.dataset.utilRank; renderUtilities();});});
+  function openUtilPicker(slot){
+    utilEnsure();
+    utilState.pickSlot=slot; utilState.slot=Math.min(slot,utilState.ids.length-1);
+    $("utilPickSearch").value="";
+    renderUtilPicker();
+    navOpen("utilpick");
+  }
+  $("utilPickBack").addEventListener("click",function(){navCloseTop()});
+  $("utilPickSearch").addEventListener("input",function(){renderUtilPicker()});
+  $("utilPickList").addEventListener("click",function(e){
+    var row=e.target.closest("[data-util-choose]");
+    if(!row||row.disabled)return;
+    if(utilPickPlan(utilState.pickSlot,row.dataset.utilChoose)){
+      renderUtilities();
+      navCloseTop();
+      $("s-utilities").scrollTop=0;
+    }
+  });
   $("s-utilities").addEventListener("click",function(e){
+    var perkSummary=e.target.closest("[data-util-perk]>summary");
+    if(perkSummary){
+      var key=perkSummary.parentElement.dataset.utilPerk;
+      utilState.perkOpen[key]=!perkSummary.parentElement.open;
+      return;
+    }
+    var cardSummary=e.target.closest("[data-util-card]>summary");
+    if(cardSummary){
+      var cid=cardSummary.parentElement.dataset.utilCard;
+      utilState.cardOpen[cid]=!cardSummary.parentElement.open;
+      return;
+    }
     var remove=e.target.closest("[data-util-remove]");
     if(remove){
       e.stopPropagation();
@@ -9113,18 +9443,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       renderUtilities(); return;
     }
     if(e.target.closest("#utilAdd")){
-      var prefer=["sdge-ev-tou-5","pge-ev2a","georgia-oa","fpl-evolution","comed-tod"];
-      var next=prefer.filter(function(id){
-        return utilState.ids.indexOf(id)<0})[0]||
-        PLAN_LIST.map(function(pl){return pl.id}).filter(function(id){
-          return utilState.ids.indexOf(id)<0})[0];
-      utilState.ids.push(next);
-      utilState.slot=2; renderUtilities(); return;
+      openUtilPicker(utilState.ids.length); return;
     }
     var slot=e.target.closest("[data-util-slot]");
-    if(slot){
-      var i=+slot.dataset.utilSlot;
-      if(i>0){utilState.slot=i; renderUtilities();}
+    if(slot){openUtilPicker(+slot.dataset.utilSlot); return;}
+    var compare=e.target.closest("[data-util-compare]");
+    if(compare){
+      utilAddPlan(compare.dataset.utilCompare);
+      renderUtilities();
+      $("s-utilities").scrollTop=0;
       return;
     }
     var use=e.target.closest("[data-util-use]");
@@ -9133,18 +9460,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       setPlan(id,true);
       utilState.ids=[id].concat(utilState.ids.filter(function(x){return x!==id}))
         .slice(0,3);
-      utilState.slot=1;
+      utilState.slot=1; utilState.auto=false;
       render();
       $("s-utilities").scrollTop=0;
       return;
     }
-    var pick=e.target.closest("[data-util-pick]");
-    if(pick){
-      var pid=pick.dataset.utilPick;
-      if(pid===st.plan)return;
-      var at=utilState.ids.indexOf(pid);
-      if(at>0){utilState.slot=at; renderUtilities(); return;}
-      utilState.ids[utilState.slot]=pid;
+    var rankRow=e.target.closest("[data-util-rank-row]");
+    if(rankRow){
+      var rid=rankRow.dataset.utilRankRow;
+      utilState.openRank=utilState.openRank===rid?null:rid;
       renderUtilities();
     }
   });
@@ -9245,7 +9569,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var NAV_TABS=["charge","curves","when","compare","learn","home","utilities"];
   var TOUR_IDS=NAV_TABS.concat(["picker","easy"]);
   var NAV_SHEETS={cars:"sheet-cars",rivals:"sheet-rivals",settings:"sheet-settings",
-    chargers:"sheet-chargers",plans:"sheet-plans",quick:"sheet-quick-charger",temp:"sheet-temp"};
+    chargers:"sheet-chargers",plans:"sheet-plans",quick:"sheet-quick-charger",temp:"sheet-temp",
+    utilpick:"sheet-utilpick"};
   var navCurrent=null,navStack=[],navReady=false,navApplying=false,
       navHistoryOK=true,navSyncTimer=null,navMapFrom=null;
 
@@ -9275,6 +9600,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       layer.view=[navNum(v[0],42,-200,900),navNum(v[1],0,-200,700),
         navNum(v[2],680,60,900),navNum(v[3],418,40,700)];
     }
+    if(x.type==="utilpick")layer.slot=Math.max(1,Math.min(2,navInt(x.slot,1)));
     if(x.type!=="cars")return layer;
 
     layer.root=navInt(x.root,layer.base+1);
@@ -9425,6 +9751,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           mapState.view=from; mapSetView(layer.view,true);}
       }
       if(layer.type==="rivals")rivalList();
+      if(layer.type==="utilpick"){
+        utilState.pickSlot=layer.slot||1; renderUtilPicker();
+      }
       openSheet(NAV_SHEETS[layer.type]);
       $(NAV_SHEETS[layer.type]).scrollTop=layer.scroll||0;
     });
@@ -9635,6 +9964,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var next=navClone(navCurrent),
         layer={type:type,base:navCurrent.n,scroll:0};
     if(type==="settings"||type==="rivals")layer.scroll=$(NAV_SHEETS[type]).scrollTop||0;
+    if(type==="utilpick")layer.slot=utilState.pickSlot||1;
     if(type==="plans"){
       layer.search=$("planSearch").value||"";
       layer.region=mapState.region; layer.mapMode=mapState.mode;
@@ -9953,10 +10283,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
          ?"What a real vehicle-to-home system needs, before any backup hours are promised."
          :"Drag the battery level. Hours of house, at three loads, with your reserve kept."]];
     if(id==="utilities")return [
-      [".util-slots","Your plan, pinned","Your plan stays first. Tap Compare, then tap any ranked plan below to put it beside yours."],
+      [".util-slots","You pick","Tap a compare plan to change it, or add a third."],
       [".util-toggles","Season and day","Summer or winter, weekday or weekend. Every bar and price follows."],
       ["#utilGrid .util-card","Same charge, each plan","Cheapest and dearest hours, the spread, a 30 to 80% session and 12,000 miles a year."],
-      ["#utilRank","All 17, ranked","Tap to compare. Use this plan is the only button that changes your plan."]];
+      ["#utilMapPanel","Map","Colored by off-peak price. Tap an area to compare its plan."],
+      ["#utilRank","17 plans, ranked","Tap a row for detail. Use this plan is the only button that changes your plan."]];
     if(id==="picker")return [
       ["#carSearch","Fastest: search","Type a model and hit enter. Done in seconds."],
       ["#carList .quick-grid,#carList .pick-card,#carList .logo-grid","Quick picks and brands",
