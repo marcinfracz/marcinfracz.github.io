@@ -3604,7 +3604,365 @@
     #utilPickList{display:grid;grid-template-columns:1fr 1fr;gap:0 26px;align-items:start}
     #utilPickList .util-pick-group{grid-column:1/-1}
   }
+
+  /* ---- v58: collapsible shell + visual Utilities ---- */
+  :root{--util-1:var(--green);--util-2:var(--blue);--util-3:var(--amber);
+    --util-4:#7c5cbf;--session-shade:rgb(37 99 168 / .20);
+    --session-line:var(--blue)}
+  html[data-theme="dark"]{--util-4:#b79cff;--session-shade:rgb(125 179 232 / .24)}
+  .layout-toggle,.header-art,.header-compact,.side-collapse,#focusExit{display:none}
+  .nav-label{min-width:0}
+
+  /* Utilities identity is position: slot, column and ranked tag agree. */
+  .util-dot{display:inline-block;width:9px;height:9px;border-radius:50%;flex:none;
+    background:var(--util-1)}
+  .util-dot.p2{background:var(--util-2)} .util-dot.p3{background:var(--util-3)}
+  .util-dot.p4{background:var(--util-4)}
+  .util-slot{position:relative}
+  .util-slot::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:4px;
+    border-radius:0 4px 4px 0;background:var(--util-1)}
+  .util-slot.pos2::before{background:var(--util-2)}
+  .util-slot.pos3::before{background:var(--util-3)}
+  .util-slot.pos4::before{background:var(--util-4)}
+  .util-slot .us-k{letter-spacing:.04em;text-transform:none;font-size:11px}
+
+  /* One absolute timeline for every plan. Bars are shifted into the
+     viewer's plan time zone, so NOW and the session bookends line up
+     vertically; each row still labels that utility's local clock. */
+  .util-bar-wrap{position:relative;min-width:0}
+  .util-bar{position:relative;display:flex;height:20px;border:1px solid var(--line);
+    border-radius:7px;overflow:hidden;background:var(--panel2)}
+  .util-bar.large{height:42px;border-radius:11px}
+  .util-bar .tier-seg{height:100%}
+  .util-bar .tier-seg .tc{font-size:12.5px}
+  .util-session-span{position:absolute;top:-3px;bottom:-3px;z-index:3;pointer-events:none;
+    background:var(--session-shade);border-left:2.5px solid var(--session-line);
+    border-right:2.5px solid var(--session-line)}
+  .util-session-span::before,.util-session-span::after{content:"";position:absolute;
+    top:-3px;width:7px;height:7px;border-top:2.5px solid var(--session-line)}
+  .util-session-span::before{left:-2.5px;border-left:2.5px solid var(--session-line)}
+  .util-session-span::after{right:-2.5px;border-right:2.5px solid var(--session-line)}
+  .util-now-line{position:absolute;top:-8px;bottom:-8px;z-index:4;width:0;
+    border-left:2.5px solid var(--ink);pointer-events:none}
+  .util-now-line::before{content:"";position:absolute;top:-1px;left:-5px;width:8px;height:8px;
+    border-radius:50%;background:var(--ink);border:2px solid var(--panel)}
+  .util-bookend{position:absolute;top:-24px;z-index:5;transform:translateX(-50%);
+    padding:2px 7px;border-radius:999px;background:var(--session-line);color:#fff;
+    font-size:10.5px;font-weight:850;line-height:1.25;white-space:nowrap;pointer-events:none}
+  html[data-theme="dark"] .util-bookend{color:#07131f}
+  .util-bookend.end{background:var(--panel);color:var(--session-line);
+    border:1.5px solid var(--session-line)}
+  .util-bookend.edge-l{transform:translateX(-8%)}
+  .util-bookend.edge-r{transform:translateX(-92%)}
+  .util-axis{position:relative;height:17px;margin-top:4px;color:var(--faint);
+    font-size:10.5px;font-weight:750}
+  .util-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .util-axis span:first-child{transform:none}
+  .util-axis span:last-child{transform:translateX(-100%)}
+  .util-axis .axis-now{color:var(--ink);font-weight:900;background:var(--panel);padding:0 3px;z-index:1}
+  .util-legend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;
+    color:var(--muted);font-size:12px;font-weight:750;margin:10px 2px 0}
+  .util-legend i{display:inline-block;vertical-align:-2px;margin-right:6px}
+  .util-legend .lg-now{width:0;height:15px;border-left:2.5px solid var(--ink)}
+  .util-legend .lg-session{width:24px;height:11px;background:var(--session-shade);
+    border-left:2.5px solid var(--session-line);border-right:2.5px solid var(--session-line)}
+  .util-legend .lg-peak{width:13px;height:11px;border-radius:3px;background:var(--tier-peak)}
+  .util-legend .lg-cheap{width:13px;height:11px;border-radius:3px;background:var(--tier-super)}
+
+  /* Compare board: one column per plan, one visual row per variable. */
+  .util-board-panel{background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;margin-top:14px;overflow:hidden}
+  .util-board-scroll{overflow-x:auto;overscroll-behavior-x:contain;
+    scroll-snap-type:x proximity;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+  .util-board{display:grid;min-width:100%}
+  .util-board>*{min-width:0}
+  .util-board .ub-label{position:sticky;left:0;z-index:6;background:var(--panel);
+    padding:13px 14px;border-top:1px solid var(--line);font-size:12px;font-weight:850;
+    line-height:1.25;color:var(--muted)}
+  .util-board .ub-label small{display:block;color:var(--faint);font-size:10.5px;
+    font-weight:700;margin-top:2px;line-height:1.3}
+  .util-board .ub-cell{padding:11px 14px 12px;border-top:1px solid var(--line);
+    border-left:1px solid var(--line);scroll-snap-align:start}
+  .util-board .ub-head{padding:15px 14px 13px;border-top:0;position:relative}
+  .util-board .ub-head::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;
+    background:var(--util-1)}
+  .util-board .ub-head.pos2::before{background:var(--util-2)}
+  .util-board .ub-head.pos3::before{background:var(--util-3)}
+  .util-board .ub-head.pos4::before{background:var(--util-4)}
+  .ub-plan-top{display:flex;align-items:center;gap:8px;min-width:0}
+  .ub-plan-top .util-logo{width:40px;height:28px}
+  .ub-plan-top .utilmark{width:40px;height:28px}
+  .ub-state{margin-left:auto;flex:none;font-family:var(--mono);font-size:10.5px;font-weight:700;
+    color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:2px 7px}
+  .ub-util{font-size:17px;font-weight:850;letter-spacing:-.02em;line-height:1.15;margin-top:8px;
+    overflow-wrap:anywhere}
+  .ub-plan{color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.3;margin-top:2px;
+    overflow-wrap:anywhere}
+  .ub-local{display:flex;align-items:center;gap:6px;margin-top:8px;color:var(--muted);
+    font-size:12px;font-weight:800;white-space:nowrap}
+  .ub-local .tier-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--tier-off)}
+  .ub-local .tier-dot.super{background:var(--tier-super)}
+  .ub-local .tier-dot.part{background:var(--tier-part)}
+  .ub-local .tier-dot.peak{background:var(--tier-peak)}
+  .ub-local .tier-dot.flat{background:var(--tier-flat)}
+  .ub-bar-cell{padding-top:30px!important;padding-bottom:8px!important}
+  .ub-value{display:flex;align-items:center;gap:7px;font-size:19px;font-weight:850;
+    letter-spacing:-.025em;line-height:1.15;white-space:nowrap}
+  .ub-value small{font-size:11px;font-weight:750;color:var(--muted);letter-spacing:0}
+  .ub-sub{color:var(--muted);font-size:11.5px;font-weight:700;line-height:1.35;margin-top:3px;
+    overflow-wrap:anywhere}
+  .ub-win{flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+    background:var(--green);color:#fff;font-size:12px;font-weight:900}
+  html[data-theme="dark"] .ub-win{color:#06130d}
+  .ub-meter{height:8px;border-radius:99px;background:var(--panel2);overflow:hidden;margin-top:8px}
+  .ub-meter i{display:block;height:100%;border-radius:99px;background:var(--util-1);min-width:3px}
+  .ub-cell.pos2 .ub-meter i{background:var(--util-2)}
+  .ub-cell.pos3 .ub-meter i{background:var(--util-3)}
+  .ub-cell.pos4 .ub-meter i{background:var(--util-4)}
+  .ub-meter i.peak{background:var(--tier-peak)!important}
+  .ub-meter i.spread{background:var(--amber)!important}
+  .ub-meter i.cheap{background:var(--tier-super)!important}
+  .ub-strip{position:relative;display:flex;height:15px;border:1px solid var(--line);
+    border-radius:5px;overflow:hidden;background:var(--panel2);margin-top:8px}
+  .ub-strip i{display:block;height:100%;min-width:0}
+  .ub-strip i.super{background:var(--tier-super)} .ub-strip i.off{background:var(--tier-off)}
+  .ub-strip i.part{background:var(--tier-part)} .ub-strip i.peak{background:var(--tier-peak)}
+  .ub-strip i.flat{background:var(--tier-flat)} .ub-strip i.dim{background:transparent}
+  .ub-dots{display:flex;gap:5px;margin-top:9px}
+  .ub-dots i{width:11px;height:11px;border-radius:50%;background:var(--panel2);
+    border:1px solid var(--line)}
+  .ub-dots i.on{background:var(--green);border-color:var(--green)}
+  .ub-use{width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--green);
+    color:var(--green);font-weight:850;font-size:13.5px;background:transparent}
+  .ub-use.primary{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
+  .ub-use[disabled]{opacity:.65}
+  .util-board-note{padding:10px 14px 13px;border-top:1px solid var(--line);
+    color:var(--faint);font-size:11.5px;font-weight:650;line-height:1.45}
+
+  .util-board{grid-template-columns:150px repeat(var(--cols),minmax(170px,1fr))}
+  @media (min-width:768px) and (max-width:1023px){
+    .util-board{grid-template-columns:128px repeat(var(--cols),minmax(150px,1fr))}
+  }
+  /* Ranked: identity small, bar dominant, now/session as own columns. */
+  .util-rank{padding:0 16px 8px;overflow:hidden}
+  .util-rank-head,.util-rank-row{display:grid;align-items:center;column-gap:14px;
+    grid-template-columns:178px minmax(220px,1fr) 92px 98px;
+    grid-template-areas:"id bar now sess"}
+  .util-rank-head{padding:13px 0 7px;color:var(--faint);font-size:10.5px;font-weight:850;
+    letter-spacing:.06em;text-transform:uppercase}
+  .util-rank-head .rh-id{grid-area:id}.util-rank-head .rh-bar{grid-area:bar}
+  .util-rank-head .rh-now{grid-area:now}.util-rank-head .rh-sess{grid-area:sess}
+  .util-rank-head .rh-now,.util-rank-head .rh-sess{text-align:right}
+  .util-rank-axis{display:block;position:relative;height:16px;color:var(--faint);font-size:10px;
+    font-weight:750;letter-spacing:0;text-transform:none}
+  .util-rank-axis span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+  .util-rank-axis span:first-child{transform:none}
+  .util-rank-axis span:last-child{transform:translateX(-100%)}
+  .util-rank-axis .axis-now{color:var(--ink);font-weight:900;background:var(--panel);padding:0 3px;z-index:1}
+  .util-row-wrap{border-top:1px solid var(--line)}
+  .util-row-wrap.pinned{border-top:0;border-bottom:2px solid var(--green)}
+  .util-rank-row{width:100%;text-align:left;padding:11px 0;min-width:0}
+  .util-rank-row.in{box-shadow:inset 3px 0 0 var(--green);padding-left:9px}
+  .ur-id{grid-area:id;display:flex;align-items:center;gap:8px;min-width:0}
+  .ur-rank{flex:none;width:27px;font-family:var(--mono);font-size:12px;font-weight:700;
+    color:var(--faint)}
+  .ur-id .util-logo,.ur-id .utilmark{width:34px;height:24px}
+  .ur-name{min-width:0}
+  .ur-util{display:block;font-size:13.5px;font-weight:850;line-height:1.15;overflow-wrap:anywhere}
+  .ur-plan{display:block;color:var(--muted);font-size:11px;font-weight:700;line-height:1.25;
+    margin-top:2px;overflow-wrap:anywhere}
+  .ur-local{display:flex;align-items:center;gap:5px;color:var(--faint);font-size:10.5px;
+    font-weight:800;margin-top:3px;white-space:normal;line-height:1.3}
+  .ur-local i{width:7px;height:7px;border-radius:50%;background:var(--tier-off);flex:none}
+  .ur-local i.super{background:var(--tier-super)} .ur-local i.part{background:var(--tier-part)}
+  .ur-local i.peak{background:var(--tier-peak)} .ur-local i.flat{background:var(--tier-flat)}
+  .ur-bar{grid-area:bar;min-width:0;padding:5px 0}
+  .ur-metric{min-width:0;text-align:right}
+  .ur-now{grid-area:now}.ur-sess{grid-area:sess}
+  .ur-metric b{display:block;font-size:16px;font-weight:850;letter-spacing:-.02em;
+    line-height:1.15;white-space:nowrap}
+  .ur-metric small{display:block;color:var(--faint);font-size:10px;font-weight:750;
+    line-height:1.25;margin-top:1px;white-space:nowrap}
+  .ur-meter{display:block;height:6px;border-radius:99px;background:var(--panel2);overflow:hidden;margin-top:6px}
+  .ur-meter i{display:block;height:100%;border-radius:99px;background:var(--green2);min-width:3px}
+  .ur-meter i.peak{background:var(--tier-peak)} .ur-meter i.part{background:var(--tier-part)}
+  .ur-meter i.super{background:var(--tier-super)} .ur-meter i.session{background:var(--session-line)}
+  .util-in-tag{margin-left:0}
+  .util-row-detail{padding:1px 0 14px 35px}
+  .util-row-detail .urd-nums{display:flex;flex-wrap:wrap;gap:7px 16px}
+  .util-row-detail .urd-nums span{background:var(--panel2);border-radius:999px;
+    padding:5px 10px;font-size:12px}
+  .util-row-detail .urd-src{color:var(--faint);font-size:11.5px;font-weight:650;
+    line-height:1.5;margin:9px 0 0}
+
+  /* Why they differ uses the same plan columns as the board. */
+  .util-factors{padding:0}
+  .util-factors .util-board-panel{border:0;border-radius:0;margin-top:0}
+  .util-fold .util-factors{padding-bottom:0}
+  #utilFactorsFold{padding:0;overflow:hidden}
+  #utilFactorsFold>summary{padding:0 18px}
+  .util-perks{padding-top:0}
+
+  @media (max-width:767px){
+    .util-board{grid-template-columns:82px repeat(var(--cols),minmax(154px,1fr))}
+    .util-board.cols-2{grid-template-columns:76px repeat(2,minmax(0,1fr))}
+    .util-board .ub-label{padding:12px 10px;font-size:11.5px}
+    .util-board .ub-cell{padding:10px 11px 11px}
+    .util-board .ub-head{padding:14px 11px 11px}
+    .ub-util{font-size:15.5px}.ub-value{font-size:17px}
+    .ub-plan-top .util-logo,.ub-plan-top .utilmark{width:34px;height:24px}
+    .util-rank{padding-left:13px;padding-right:13px}
+    .util-rank-head,.util-rank-row{grid-template-columns:minmax(0,1fr) 62px 68px;
+      grid-template-areas:"id now sess" "bar bar bar";column-gap:10px}
+    .util-rank-head{padding-top:11px;padding-bottom:2px}
+    .util-rank-head .rh-bar{margin-top:5px}
+    .util-rank-row{padding:10px 0 12px;row-gap:7px}
+    .ur-id{gap:7px}.ur-rank{width:25px}
+    .ur-id .util-logo,.ur-id .utilmark{width:32px;height:23px}
+    .ur-util{font-size:13px}.ur-plan{font-size:10.5px}
+    .ur-metric b{font-size:15px}
+    .util-bar{height:22px}
+    .util-row-detail{padding-left:0}
+    .util-slots{gap:7px}
+    .util-slot{min-height:48px;padding:6px 10px 6px 12px}
+    .util-slot .us-n{font-size:12.5px}
+  }
+  @media (min-width:768px) and (max-width:1023px){
+    .util-rank-head,.util-rank-row{grid-template-columns:150px minmax(180px,1fr) 82px 88px;
+      column-gap:11px}
+  }
+
+
+  @media (min-width:768px){
+    .side-brand{gap:8px}
+    .side-bolt{width:38px;height:38px;border-radius:12px}
+    .side-name b{font-size:15.5px;white-space:nowrap}
+    .side-name small{white-space:nowrap}
+    .side-collapse{width:34px;height:34px}
+  }
+  @media (max-width:767px){
+    .util-slots{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+    .util-slot,.util-slot-wrap{min-width:0}
+    .util-slot{width:100%}
+    .util-add{min-height:48px}
+    .util-board,.util-board.cols-2{grid-template-columns:78px repeat(var(--cols),minmax(168px,1fr))}
+    .util-board-scroll{scroll-snap-type:none}
+    .ub-local{white-space:normal;line-height:1.3}
+    .ub-value{white-space:normal;overflow-wrap:anywhere;font-size:16.5px}
+    .util-bar .tier-seg .tl{display:none}
+    .util-bar .tier-seg .tc{font-size:11px}
+    .ur-local{white-space:normal;line-height:1.3}
+  }
+  /* Tablet and laptop shell. The sidebar is a drawer: full labels or
+     an icon rail. The vehicle header can compact to one line. Focus
+     removes both and gives the content the whole window. */
+  @media (min-width:768px){
+    :root{--side-open:214px;--side-rail:76px;--side:var(--side-rail)}
+    body[data-sidebar="open"]{--side:var(--side-open)}
+    body[data-sidebar="rail"]{--side:var(--side-rail)}
+    body[data-focus="1"]{--side:0px}
+    #app,nav{transition:width .22s ease,margin-left .22s ease,transform .22s ease}
+    nav{overflow:hidden}
+    .layout-toggle{display:grid}
+    .layout-toggle svg{width:19px;height:19px}
+    .layout-toggle[aria-pressed="true"]{background:var(--panel2);color:var(--green);
+      border-color:var(--green)}
+    .side-brand{position:relative}
+    .side-collapse{display:grid;place-items:center;width:38px;height:38px;border-radius:11px;
+      color:var(--muted);flex:none}
+    .side-collapse:hover{background:var(--panel2);color:var(--green)}
+    .side-collapse svg{width:19px;height:19px;transition:transform .22s ease}
+    body[data-sidebar="rail"] .side-brand{flex-direction:column;gap:8px;padding:2px 0 14px}
+    body[data-sidebar="rail"] .side-name{display:none}
+    body[data-sidebar="rail"] .side-collapse svg{transform:rotate(180deg)}
+    body[data-sidebar="open"] .side-brand{justify-content:flex-start;padding:4px 6px 18px}
+    body[data-sidebar="open"] .side-name{display:block;flex:1}
+    body[data-sidebar="open"] nav button[data-s],
+    body[data-sidebar="open"] .side-action{flex-direction:row;justify-content:flex-start;
+      gap:13px;min-height:54px;padding:0 15px;font-size:14px}
+    body[data-sidebar="rail"] nav button[data-s],
+    body[data-sidebar="rail"] .side-action{flex-direction:column;justify-content:center;
+      gap:0;min-height:56px;padding:0 4px;font-size:11px}
+    body[data-sidebar="rail"] .nav-label{display:none}
+    body[data-sidebar="rail"] nav{padding-left:9px;padding-right:9px}
+    body[data-sidebar="open"] nav{padding-left:13px;padding-right:13px}
+
+    /* Vehicle art fills the header instead of leaving a blank field. */
+    #appHeader{display:grid;grid-template-columns:minmax(220px,.82fr) minmax(240px,1.18fr);
+      column-gap:22px;align-items:center}
+    #appHeader .top{grid-column:1/-1}
+    #appHeader .carpick{grid-column:1;min-width:0}
+    .header-art{display:block;grid-column:2;min-width:0;align-self:stretch;
+      border:1px solid var(--line);border-radius:18px;background:var(--panel);
+      padding:8px 18px 4px;overflow:hidden}
+    .header-art .chiclet.car-profile{display:block;width:100%;height:100%}
+    .header-art .pf-img{width:100%;height:100%;max-height:132px;object-fit:contain;
+      object-position:center bottom}
+    #appHeader .specstrip{grid-column:1/-1;margin-top:12px}
+    .header-compact{display:none;align-items:center;gap:9px;min-width:0;margin-right:auto;
+      font-weight:850;font-size:14px;white-space:nowrap}
+    .header-compact .util-logo,.header-compact .bmark{flex:none}
+    .header-compact small{color:var(--muted);font-weight:750}
+    body[data-header="compact"] #appHeader{display:block;padding-top:12px;padding-bottom:10px}
+    body[data-header="compact"] #appHeader .carpick,
+    body[data-header="compact"] #appHeader .specstrip,
+    body[data-header="compact"] .header-art{display:none}
+    body[data-header="compact"] .header-compact{display:flex}
+    body[data-header="compact"] #appHeader .where{display:none}
+    body[data-screen="learn"] #appHeader{display:none}
+
+    body[data-sidebar="rail"] #appHeader,
+    body[data-sidebar="rail"] .screen{width:min(1180px,100%)}
+    body[data-focus="1"] #app{width:100%;margin-left:0}
+    body[data-focus="1"] nav{transform:translateX(-105%)}
+    body[data-focus="1"] #appHeader{display:none!important}
+    body[data-focus="1"] .screen{width:min(1500px,100%);padding-top:28px}
+    #focusExit{position:fixed;left:14px;top:14px;z-index:45;align-items:center;gap:8px;
+      min-height:44px;padding:8px 14px 8px 11px;border:1px solid var(--line);
+      border-radius:999px;background:var(--panel);color:var(--green);font-weight:850;
+      font-size:13px;box-shadow:0 10px 28px rgb(8 18 12 / .16)}
+    body[data-focus="1"] #focusExit{display:flex}
+    body.easy #focusExit,html[data-hatch-view="widget"] #focusExit{display:none!important}
+  }
+  @media (min-width:1024px){
+    :root{--side:var(--side-open)}
+    #appHeader{grid-template-columns:minmax(280px,.82fr) minmax(340px,1.18fr);
+      column-gap:34px}
+    #appHeader .carpick{grid-column:1}
+    .header-art{grid-column:2}
+    .header-art .pf-img{max-height:142px}
+    #appHeader .specstrip{grid-column:1/-1;margin-top:12px}
+    body:not([data-screen="charge"]) #appHeader{display:grid}
+    body[data-screen="charge"] #appHeader{display:grid;grid-column:1/-1;grid-row:1;
+      width:auto;margin:0;padding:22px 0 0;pointer-events:none;background:transparent;
+      grid-template-columns:minmax(360px,1.05fr) minmax(330px,.95fr);
+      column-gap:38px;align-items:center}
+    body[data-screen="charge"] #appHeader .top{grid-column:1/-1;pointer-events:auto}
+    body[data-screen="charge"] #appHeader .carpick{grid-column:1;pointer-events:auto}
+    body[data-screen="charge"] .header-art{grid-column:2;grid-row:2;pointer-events:auto}
+    body[data-screen="charge"] #appHeader .specstrip{grid-column:1;grid-row:3;
+      margin-top:10px;grid-template-columns:repeat(4,1fr);pointer-events:auto}
+    body[data-screen="charge"] .charge-result{padding-top:252px}
+    body[data-header="compact"][data-screen="charge"] .charge-result{padding-top:76px}
+    body[data-focus="1"][data-screen="charge"] .charge-result{padding-top:28px}
+    body[data-sidebar="rail"] #appHeader,
+    body[data-sidebar="rail"] .screen{width:min(1460px,100%)}
+    body[data-focus="1"] .screen{width:min(1560px,100%)}
+  }
+  @media (min-width:1280px){
+    :root{--side-open:234px}
+    body:not([data-screen="charge"]) #appHeader{
+      grid-template-columns:minmax(260px,.72fr) minmax(380px,1.18fr) minmax(280px,.82fr);
+      column-gap:30px}
+    body:not([data-screen="charge"]) #appHeader .specstrip{grid-column:3;grid-row:2;
+      margin-top:0;border:1px solid var(--line);border-radius:16px;padding:4px 18px;
+      background:var(--panel);grid-template-columns:1fr 1fr}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #app,nav,.side-collapse svg{transition:none}
+  }
 </style>
+
 <script>
 (function () {
   var me = false, q = null;
@@ -3691,7 +4049,7 @@
   else document.addEventListener("DOMContentLoaded", banner);
 })();
 </script></head>
-<body data-screen="charge">
+<body data-screen="charge" data-sidebar="open" data-header="open" data-focus="0">
 
 
 <svg width="0" height="0" style="display:none" aria-hidden="true"><defs>
@@ -3768,6 +4126,16 @@
   <!-- Persistent vehicle header: on every tab, never scrolls away -->
   <header id="appHeader">
     <div class="top">
+      <button class="iconbtn layout-toggle" id="sidebarToggle" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Sidebar (Alt+B)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></svg>
+      </button>
+      <button class="iconbtn layout-toggle" id="headerToggle" type="button" aria-label="Collapse vehicle header" aria-expanded="true" title="Vehicle header (Alt+H)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 14 6-6 6 6"/></svg>
+      </button>
+      <button class="iconbtn layout-toggle" id="focusToggle" type="button" aria-label="Focus content" aria-pressed="false" title="Focus content (Alt+F)">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5"/></svg>
+      </button>
+      <span class="header-compact" id="headerCompact" aria-hidden="true"></span>
       <span class="where">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
         Home · <span id="clock">—</span>
@@ -3789,6 +4157,7 @@
         <span class="trim" id="carMeta"></span>
       </span>
     </button>
+    <div class="header-art" id="headerCarArt" aria-hidden="true"></div>
     <div class="specstrip" id="specStrip"></div>
   </header>
 
@@ -4087,14 +4456,15 @@
     </details>
   </section>
 
-  <!-- UTILITIES (v57): you pick the plans. Tap a slot, the map, or a
-       ranked row. Reached from Charge, When, Home and Settings;
-       Back returns to wherever it was opened from. -->
+  <!-- UTILITIES (v58): pick 2-4 plans. Every 24h bar shares one
+       absolute timeline in your plan's time zone, so the NOW line and
+       the plug-in-now session bookends align; local clocks are labeled
+       on each plan. Ranked rows keep identity small and bars dominant. -->
   <section class="screen" id="s-utilities">
     <button class="backbtn" id="utilBack" type="button">&#8249; Back</button>
     <div class="util-head">
       <h1 class="screen-title">Utilities</h1>
-      <p class="screen-sub">Tap a plan to change it. Tap the map to add one.</p>
+      <p class="screen-sub">Pick 2–4 plans. Bars use your time; clocks show local time.</p>
     </div>
     <div id="utilSlots" class="util-slots" role="group" aria-label="Plans being compared"></div>
     <div class="util-toggles">
@@ -4107,25 +4477,33 @@
         <button type="button" data-util-day="we">Weekend</button>
       </div>
     </div>
-    <div id="utilGrid" class="util-grid"></div>
+    <div id="utilGrid"></div>
+    <div class="util-legend" aria-label="Chart legend">
+      <span><i class="lg-now"></i>Now</span>
+      <span><i class="lg-session"></i>30→80% if you plug in now</span>
+      <span><i class="lg-peak"></i>Peak</span>
+      <span><i class="lg-cheap"></i>Cheapest</span>
+    </div>
     <p class="note" id="utilNote"></p>
-
-    <p class="label">Map · off-peak price</p>
-    <div class="panel map-panel util-map-panel" id="utilMapPanel"></div>
 
     <p class="label">17 plans, ranked</p>
     <div class="util-toggles" style="margin-top:0">
       <div class="plan-seg" role="group" aria-label="Rank by">
         <button type="button" data-util-rank="off">Off-peak</button>
         <button type="button" data-util-rank="session">Session $</button>
+        <button type="button" data-util-rank="now">Now</button>
       </div>
     </div>
     <div class="util-rank" id="utilRank" style="margin-top:10px"></div>
 
-    <details class="util-fold" id="utilFactorsFold">
-      <summary>Why they differ<small>peak · spread · seasons</small></summary>
+    <details class="util-fold" id="utilFactorsFold" open>
+      <summary>Why they differ<small>timing · seasons · basis</small></summary>
       <div class="util-factors" id="utilFactors"></div>
     </details>
+
+    <p class="label">Map · off-peak price</p>
+    <div class="panel map-panel util-map-panel" id="utilMapPanel"></div>
+
     <details class="util-fold" id="utilPerksFold">
       <summary>Perks &amp; solar<small>rebates · export · hookup</small></summary>
       <div class="util-perks" id="utilPerks"></div>
@@ -4138,26 +4516,33 @@
   <div class="side-brand">
     <span class="side-bolt" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
     <span class="side-name"><b>EV Charging</b><small>Home charging</small></span>
+    <button class="side-collapse" id="sideCollapse" type="button" aria-label="Collapse sidebar" aria-expanded="true" title="Sidebar (Alt+B)">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 6-6 6 6 6"/></svg>
+    </button>
   </div>
   <button data-s="charge" class="on">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg>Charge</button>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg><span class="nav-label">Charge</span></button>
   <button data-s="curves">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M3 20V4"/><path d="M5 16c3-8 5-10 8-9 3 1 4 5 7 7"/></svg>Curves</button>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M3 20V4"/><path d="M5 16c3-8 5-10 8-9 3 1 4 5 7 7"/></svg><span class="nav-label">Curves</span></button>
   <button data-s="when">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>When</button>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span class="nav-label">When</span></button>
   <button data-s="compare">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 4 4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/></svg>Compare</button>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v13M7 4 4 7M7 4l3 3M17 20V7M17 20l3-3M17 20l-3-3"/></svg><span class="nav-label">Compare</span></button>
   <button data-s="learn">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.4 6 10.5a6 6 0 1 1-12 0C6 10.4 8.5 7.2 12 3z"/></svg>Learn</button>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.4 6 10.5a6 6 0 1 1-12 0C6 10.4 8.5 7.2 12 3z"/></svg><span class="nav-label">Learn</span></button>
   <button data-s="home">
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 10.5 8.5-7 8.5 7M5.5 9v11h13V9"/></svg>Home</button>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 10.5 8.5-7 8.5 7M5.5 9v11h13V9"/></svg><span class="nav-label">Home</span></button>
   <div class="side-foot">
     <button class="side-action" data-settings>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg>Settings</button>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span class="nav-label">Settings</span></button>
     <button class="side-action" id="sideShare">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 6.5 12 2.5l4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</button>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 6.5 12 2.5l4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg><span class="nav-label">Share</span></button>
   </div>
 </nav>
+<button id="focusExit" type="button" aria-label="Exit focus mode" title="Exit focus (Esc)">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/></svg>
+  <span>Exit focus</span>
+</button>
 
 <div id="updateToast" role="status" aria-live="polite" hidden>
   <span>New version available</span>
@@ -4353,7 +4738,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v57 &middot; Updated Dec 2026</div>
+    <div class="about-version">v58 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -5759,7 +6144,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<p class="plan-empty">No plan matches that. Clear the search and pick Custom plan — flat or peak/off-peak, your own cents, anywhere.</p>';
     renderPlanMap(q?all.filter(hit).map(function(pl){return pl.id}):null,"plans");
   }
-  /* ---- Utilities page (v57) ----
+  /* ---- Utilities page (v58) ----
      Your plan pinned first, one or two others beside it, every bar
      drawn by the same tier engine as the plan panel. The session is
      always the same one: current car, saved home charger, 30 to 80%,
@@ -5769,8 +6154,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      season that contains July, winter the one that contains January,
      so SRP's July-August peak and FPL's Apr-Oct season land where a
      reader expects; each card names the season it actually used. */
-  var utilState={ids:null,season:"summer",weekend:false,rank:"off",slot:1,
-    auto:true,pickSlot:1,openRank:null,perkOpen:{},cardOpen:{}};
+  var utilNow0=planNow();
+  var utilState={ids:null,
+    season:(utilNow0.getUTCMonth()+1>=6&&utilNow0.getUTCMonth()+1<=9)?"summer":"winter",
+    weekend:!(utilNow0.getUTCDay()>=1&&utilNow0.getUTCDay()<=5),
+    rank:"off",slot:1,auto:true,pickSlot:1,openRank:null,perkOpen:{},cardOpen:{}};
   var UTIL_STATE_NAMES={MI:"Michigan",CA:"California",IL:"Illinois",MN:"Minnesota",
     CO:"Colorado",AZ:"Arizona",NC:"North Carolina",GA:"Georgia",FL:"Florida",VA:"Virginia"};
   var UTIL_PERK_KEY={"tod37":"dte","tod117":"dte","overnight":"dte",
@@ -5907,12 +6295,147 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var start=new Date(Date.UTC(2026,seasonName==="summer"?6:0,day,cheap.a));
     var sess=session(pl.id,start,30,80,car);
     var avgRate=sess.wall?sess.cost/sess.wall:cheap.cents/100;
+    /* Plug-in-now session on the same representative season/day, at
+       this utility's local clock. That is the bracket on every bar;
+       sess above remains the cheapest-hour session for annual cost. */
+    var clock=utilClock(pl.tz);
+    var nowStart=new Date(Date.UTC(2026,seasonName==="summer"?6:0,day,
+      clock.local.getUTCHours(),clock.local.getUTCMinutes(),clock.local.getUTCSeconds()));
+    var sessNow=session(pl.id,nowStart,30,80,car);
+    sessNow.endRef=new Date(clock.ref.getTime()+sessNow.hours*3600000);
+    var nowPiece=pieces.filter(function(pc){
+      return clock.localHour>=pc.a&&clock.localHour<pc.b;})[0]||pieces[0];
+    var cheapHours=0,tierSeen={},tierCount=0;
+    pieces.forEach(function(pc){
+      if(pc.cents===cheap.cents)cheapHours+=pc.b-pc.a;
+      var key=pc.cents.toFixed(3);
+      if(!tierSeen[key]){tierSeen[key]=1;tierCount++;}
+    });
+    var perk=UTIL_PERK_METRICS[UTIL_PERK_KEY[pl.id]]||UTIL_PERK_METRICS.custom;
     return {pl:pl,season:season,weekend:we,pieces:pieces,cheap:cheap,dear:dear,
       cheapWin:utilWindows(pieces,function(pc){return pc.cents===cheap.cents}),
       dearWin:utilWindows(pieces,function(pc){return pc.cents===dear.cents}),
-      peakHours:peakHours,superHours:superHours,
+      peakHours:peakHours,superHours:superHours,cheapHours:cheapHours,
+      tierCount:tierCount,clock:clock,nowPiece:nowPiece,perk:perk,
+      basisScore:UTIL_BASIS_SCORE[pl.id]||0,
       spread:dear.cents-cheap.cents,ratio:cheap.cents?dear.cents/cheap.cents:1,
-      sess:sess,annual:12000*car.combE/100*avgRate};
+      sess:sess,sessNow:sessNow,annual:12000*car.combE/100*avgRate};
+  }
+  /* Short visual scores for perks. The full sourced wording stays in
+     the Perks fold; these only size dots/bars and pick row winners. */
+  var UTIL_PERK_METRICS={
+    dte:{solar:["8.8–10.1¢ export",2],rebate:["Charger covered*",3],
+      managed:["$5/mo",2],hookup:["PowerClerk · ~$50",2]},
+    consumers:{solar:["8.3–15.2¢ export",2],rebate:["$500+",2],
+      managed:["$10/mo × 12",2],hookup:["PowerClerk · $50",2]},
+    pge:{solar:["5–8¢ export",1],rebate:["50% · up to $2k+",3],
+      managed:["$75 gift card",1],hookup:["PTO 5–10 days",3]},
+    sce:{solar:["Avoided-cost export",1],rebate:["Panel/outlet $4.2k*",3],
+      managed:["$50 + $50/yr",2],hookup:["PTO ~10 days",2]},
+    sdge:{solar:["Avoided-cost export",1],rebate:["None found",0],
+      managed:["Up to $700/yr",3],hookup:["Rule 21 + PTO",2]},
+    comed:{solar:["Supply-only credit",2],rebate:["$750+",2],
+      managed:["$1/kWh events",2],hookup:["See utility",0]},
+    xcelmn:{solar:["Net metering + 5¢ prod.",3],rebate:["$500+",2],
+      managed:["$50/yr + perks",2],hookup:["See utility",0]},
+    xcelco:{solar:["Retail net metering",3],rebate:["$500+",2],
+      managed:["$50/yr",1],hookup:["Approve before build",1]},
+    aps:{solar:["5.6¢ export",1],rebate:["None found",0],
+      managed:["None listed",0],hookup:["Agreement first",1]},
+    srp:{solar:["3.5¢ export",1],rebate:["$250",1],
+      managed:["$50 + $50/yr",2],hookup:["See utility",0]},
+    dukec:{solar:["Same-period credit",2],rebate:["Prep $1,133",3],
+      managed:["$50+ study",1],hookup:["See utility",0]},
+    dukep:{solar:["Same-period credit",2],rebate:["Prep $1,117",3],
+      managed:["$50+ study",1],hookup:["See utility",0]},
+    georgia:{solar:["7.2¢ export",2],rebate:["$150",1],
+      managed:["None listed",0],hookup:["PowerClerk · ~$100",2]},
+    fpl:{solar:["Retail 1:1 netting",3],rebate:["Charger included†",3],
+      managed:["None listed",0],hookup:["See utility",0]},
+    dominion:{solar:["Annual 1:1 netting",3],rebate:["Charger program†",2],
+      managed:["$2.85/kWh events",3],hookup:["Level 1 agreement",1]},
+    custom:{solar:["Your utility",0],rebate:["Your utility",0],
+      managed:["Your utility",0],hookup:["Your utility",0]}
+  };
+  var UTIL_BASIS_SCORE={"tod37":3,"tod117":3,"overnight":3,
+    "consumers-smart":2,"pge-ev2a":2,"sce-prime":2,"sdge-ev-tou-5":2,
+    "comed-tod":2,"xcel-mn":1,"xcel-co":2,"aps-tou-e":1,"srp-e28":2,
+    "duke-carolinas-ev":1,"duke-progress-ev":1,"georgia-oa":2,
+    "fpl-evolution":2,"dominion-1g":2,"custom":3};
+  var utilClockCache={at:0,refTz:"",refNow:null,byTz:{}};
+  function utilClock(tz){
+    var nowMs=Date.now(),refTz=planOf(st.plan).tz;
+    if(nowMs-utilClockCache.at>30000||utilClockCache.refTz!==refTz){
+      utilClockCache={at:nowMs,refTz:refTz,refNow:nowInTz(refTz),byTz:{}};
+    }
+    if(!utilClockCache.byTz[tz])utilClockCache.byTz[tz]=nowInTz(tz);
+    var local=utilClockCache.byTz[tz],ref=utilClockCache.refNow;
+    var offset=(local.getTime()-ref.getTime())/3600000;
+    while(offset>14)offset-=24;
+    while(offset<-12)offset+=24;
+    return {local:local,ref:ref,refTz:refTz,offset:offset,
+      localHour:local.getUTCHours()+local.getUTCMinutes()/60+local.getUTCSeconds()/3600,
+      refHour:ref.getUTCHours()+ref.getUTCMinutes()/60+ref.getUTCSeconds()/3600};
+  }
+  function utilShiftPieces(pieces,shift){
+    var out=[];
+    pieces.forEach(function(pc){
+      var a=pc.a+shift,b=pc.b+shift;
+      while(a<0){a+=24;b+=24;}
+      while(a>=24){a-=24;b-=24;}
+      if(b<=24)out.push(Object.assign({},pc,{a:a,b:b}));
+      else{
+        out.push(Object.assign({},pc,{a:a,b:24}));
+        out.push(Object.assign({},pc,{a:0,b:b-24}));
+      }
+    });
+    return out.sort(function(x,y){return x.a-y.a});
+  }
+  function utilSpanPieces(start,duration){
+    var out=[],a=((start%24)+24)%24,left=Math.min(24,Math.max(0,duration));
+    while(left>0.0001){
+      var b=Math.min(24,a+left);
+      out.push({a:a,b:b}); left-=b-a; a=0;
+    }
+    return out;
+  }
+  function utilBarHtml(m,large){
+    var shifted=utilShiftPieces(m.pieces,-m.clock.offset);
+    var segs=shifted.map(function(pc){
+      var w=(pc.b-pc.a)/24*100,inner="";
+      if(large&&w>=27)inner='<span class="tl">'+esc(pc.label)+'</span><span class="tc">'+cents(pc.cents/100)+'</span>';
+      else if(large&&w>=12.5)inner='<span class="tc">'+cents(pc.cents/100)+'</span>';
+      return '<div class="tier-seg '+esc(pc.kind)+'" style="width:'+w.toFixed(2)+'%" title="'+
+        esc(pc.label+" "+fmtWindow(pc.a,pc.b)+" your time · "+cents(pc.cents/100)+"/kWh")+'">'+inner+"</div>";
+    }).join("");
+    var spans=utilSpanPieces(m.clock.refHour,m.sessNow.hours).map(function(sp){
+      return '<span class="util-session-span" style="left:'+(sp.a/24*100).toFixed(2)+
+        '%;width:'+((sp.b-sp.a)/24*100).toFixed(2)+'%"></span>';
+    }).join("");
+    var endHour=(m.clock.refHour+m.sessNow.hours)%24;
+    var bookends="";
+    if(large){
+      var startEdge=m.clock.refHour<2?" edge-l":m.clock.refHour>22?" edge-r":"";
+      var endEdge=endHour<2?" edge-l":endHour>22?" edge-r":"";
+      bookends='<span class="util-bookend'+startEdge+'" style="left:'+
+        (m.clock.refHour/24*100).toFixed(2)+'%">Now</span>'+
+        '<span class="util-bookend end'+endEdge+'" style="left:'+
+        (endHour/24*100).toFixed(2)+'%">'+fmtTime(m.sessNow.endRef)+'</span>';
+    }
+    var label=m.pl.utility+" "+m.pl.name+". Local time "+fmtTime(m.clock.local)+
+      " "+tzAbbr(m.pl.tz)+", "+m.nowPiece.label+" at "+cents(m.nowPiece.cents/100)+
+      " per kWh. Plug in now: "+money(m.sessNow.cost)+", done "+fmtTime(m.sessNow.end)+
+      " local. Cheapest session "+money(m.sess.cost)+" starting "+fmtHour(m.cheap.a)+" local.";
+    return '<div class="util-bar-wrap" role="img" aria-label="'+esc(label)+'">'+
+      '<div class="util-bar'+(large?" large":"")+'">'+segs+"</div>"+spans+
+      '<span class="util-now-line" style="left:'+(m.clock.refHour/24*100).toFixed(2)+'%"></span>'+
+      bookends+"</div>";
+  }
+  function utilAxisHtml(refHour){
+    var ticks=[[0,"12a"],[6,"6a"],[12,"12p"],[18,"6p"],[24,"12a"]];
+    return ticks.map(function(t){
+      return '<span style="left:'+(t[0]/24*100)+'%">'+t[1]+"</span>";}).join("")+
+      '<span class="axis-now" style="left:'+(refHour/24*100).toFixed(2)+'%">NOW</span>';
   }
   function utilCheap(pl){
     var season=utilSeason(pl,utilState.season);
@@ -5943,7 +6466,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var auto=utilCheapestOther();
       if(ids.indexOf(auto)<0)ids[1]=auto;
     }
-    utilState.ids=ids.slice(0,3);
+    utilState.ids=ids.slice(0,4);
     if(utilState.slot<1||utilState.slot>=utilState.ids.length)utilState.slot=1;
     return utilState.ids;
   }
@@ -5954,7 +6477,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     utilEnsure();
     var at=utilState.ids.indexOf(id);
     if(at>0){utilState.slot=at;return true;}
-    if(utilState.ids.length<3){utilState.ids.push(id);utilState.slot=utilState.ids.length-1;}
+    if(utilState.ids.length<4){utilState.ids.push(id);utilState.slot=utilState.ids.length-1;}
     else{utilState.ids[utilState.slot]=id;}
     if(utilState.slot===1)utilState.auto=false;
     return true;
@@ -5965,7 +6488,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var at=utilState.ids.indexOf(id);
     if(at===slot)return true;
     if(slot>=utilState.ids.length){
-      if(utilState.ids.length>=3)return false;
+      if(utilState.ids.length>=4)return false;
       utilState.ids.push(id);utilState.slot=utilState.ids.length-1;
     }else if(at>0){
       utilState.ids[at]=utilState.ids[slot];
@@ -6027,18 +6550,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
     var mets=ids.map(function(id){
       return utilMetrics(planOf(id),utilState.season,utilState.weekend,car);});
+    var refHour=mets[0].clock.refHour;
 
-    /* Slots: yours pinned, each compare slot taps open the picker. */
+    /* Slots: identity by position, yours first, up to four total. */
     $("utilSlots").innerHTML=ids.map(function(id,i){
       var pl=planOf(id);
-      var k=i===0?"Your plan":(i===1&&utilState.auto)
-        ?"Cheapest other state · tap to change":"Compare · tap to change";
-      var inner=utilityMark(pl,"sm")+'<span class="us-t"><span class="us-k">'+k+
+      var k=i===0?"You":(i===1&&utilState.auto)
+        ?"Cheapest other state":"Compare "+i;
+      var inner='<span class="util-dot p'+(i+1)+'" aria-hidden="true"></span>'+
+        utilityMark(pl,"sm")+'<span class="us-t"><span class="us-k">'+k+
         '</span><span class="us-n">'+esc(planTitle(pl))+
         (pl.state?" · "+esc(pl.state):"")+"</span></span>";
-      if(i===0)return '<span class="util-slot yours" aria-label="Your plan, '+
+      if(i===0)return '<span class="util-slot yours pos1" aria-label="Your plan, '+
         esc(planTitle(pl))+'">'+inner+'</span>';
-      var btn='<button type="button" class="util-slot'+(i===utilState.slot?" on":"")+
+      var btn='<button type="button" class="util-slot pos'+(i+1)+
+        (i===utilState.slot?" on":"")+
         '" data-util-slot="'+i+'" aria-haspopup="dialog" aria-label="Change compare plan, now '+
         esc(planTitle(pl))+'">'+inner+
         '<span class="us-chev" aria-hidden="true">›</span></button>';
@@ -6047,87 +6573,184 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<button type="button" class="us-x" data-util-remove="'+i+'" aria-label="Remove '+
           esc(planTitle(pl))+' from comparison">×</button></span>'
         : btn;
-    }).join("")+(ids.length<3
-      ?'<button type="button" class="util-add" id="utilAdd" aria-haspopup="dialog">+ Add a plan</button>':"");
+    }).join("")+(ids.length<4
+      ?'<button type="button" class="util-add" id="utilAdd" aria-haspopup="dialog">+ Plan</button>':"");
 
-    /* Cards: 24h bar, then off-peak / peak / session / year. */
-    var grid=$("utilGrid");
-    grid.className="util-grid"+(ids.length>2?" three":"");
-    grid.innerHTML=mets.map(function(m,i){
-      var pl=m.pl,yours=i===0;
-      var delta="";
-      if(!yours){
-        var d=m.sess.cost-mets[0].sess.cost;
-        delta='<span class="util-delta'+(d>0.005?" up":"")+'">'+
-          (Math.abs(d)<0.005?"Same session $":(d<0?"−":"+")+money(Math.abs(d))+" / session vs yours")+"</span>";
-      }
-      return '<article class="util-card'+(yours?" yours":"")+'">'+
-        '<div class="uc-top">'+utilityMark(pl)+
-        '<div class="uc-name"><div class="uc-util">'+esc(pl.utility)+
-        (yours?'<span class="plan-yours">Your plan</span>':"")+'</div>'+
-        '<div class="uc-plan">'+esc(pl.name)+'</div></div>'+
-        (pl.state?'<span class="util-state">'+esc(pl.state)+"</span>":"")+"</div>"+
-        tierBarHtml(pl,m.season,m.weekend)+
-        '<div class="util-stats">'+
-        '<div class="util-stat"><div class="k">Off-peak</div><div class="v">'+
-          cents(m.cheap.cents/100)+'<small>/kWh</small></div><div class="d">'+
-          esc(m.cheapWin)+"</div></div>"+
-        '<div class="util-stat"><div class="k">Peak</div><div class="v">'+
-          cents(m.dear.cents/100)+'<small>/kWh</small></div><div class="d">'+
-          esc(m.dearWin)+"</div></div>"+
-        '<div class="util-stat big"><div class="k">30→80% session</div><div class="v">'+
-          money(m.sess.cost)+'</div></div>'+
-        '<div class="util-stat big"><div class="k">12,000 mi / year</div><div class="v">'+
-          money0(m.annual)+'</div></div>'+
-        "</div>"+delta+
-        '<details data-util-card="'+pl.id+'"'+(utilState.cardOpen[pl.id]?" open":"")+
-        '><summary>Details</summary><p class="util-basis">'+
-        esc(m.season.n)+" · "+(m.weekend?"weekend":"weekday")+
-        (utilState.weekend&&!m.season.we?" (same as weekday)":"")+
-        " · peak "+(m.peakHours?m.peakHours+" h":"none")+
-        " · spread +"+m.spread.toFixed(1)+"¢ ("+m.ratio.toFixed(1)+"×)"+
-        " · starts "+fmtHour(m.cheap.a)+", done "+fmtTime(m.sess.end)+
-        " · "+fmtDur(m.sess.hours)+"<br>"+esc(pl.basis)+". "+esc(pl.source)+"</p></details>"+
-        (yours?'<button class="plan-use" disabled>Your plan ✓</button>'
-              :'<button class="plan-use" data-util-use="'+pl.id+'">Use this plan</button>')+
-        "</article>";
-    }).join("");
+    /* Visual cell helpers shared by the compare board and factors. */
+    function maxOf(vals){return Math.max.apply(null,vals.concat([0.0001]));}
+    function meter(value,max,cls){
+      return '<div class="ub-meter" aria-hidden="true"><i class="'+(cls||"")+
+        '" style="width:'+Math.max(2,Math.min(100,value/max*100)).toFixed(1)+'%"></i></div>';
+    }
+    function strip(m,mode){
+      return '<div class="ub-strip" aria-hidden="true">'+m.pieces.map(function(pc){
+        var cls=pc.kind;
+        if(mode==="peak"&&pc.kind!=="peak")cls="dim";
+        if(mode==="super"&&pc.kind!=="super")cls="dim";
+        if(mode==="cheap"&&pc.cents!==m.cheap.cents)cls="dim";
+        return '<i class="'+cls+'" style="width:'+((pc.b-pc.a)/24*100).toFixed(2)+'%"></i>';
+      }).join("")+"</div>";
+    }
+    function dots(score,max){
+      var out='<div class="ub-dots" aria-hidden="true">';
+      for(var i=0;i<max;i++)out+='<i class="'+(i<score?"on":"")+'"></i>';
+      return out+"</div>";
+    }
+    function boardHtml(head,rows,note){
+      var body=rows.map(function(row){
+        var best=null;
+        if(row.dir){
+          var scores=row.cells.map(function(c){return c.score;});
+          best=row.dir<0?Math.min.apply(null,scores):Math.max.apply(null,scores);
+          if(scores.every(function(x){return x===best}))best=null;
+        }
+        return '<div class="ub-label '+(row.cls||"")+'">'+esc(row.label)+
+          (row.sub?"<small>"+esc(row.sub)+"</small>":"")+"</div>"+
+          row.cells.map(function(c,i){
+            var win=best!==null&&c.score===best;
+            return '<div class="ub-cell '+(row.cls||"")+' pos'+(i+1)+'">'+
+              (c.value?'<div class="ub-value">'+c.value+
+              (win?'<span class="ub-win" aria-label="Best in row">✓</span>':"")+"</div>":"")+
+              (c.sub?'<div class="ub-sub">'+c.sub+"</div>":"")+(c.visual||"")+"</div>";
+          }).join("");
+      }).join("");
+      return '<div class="util-board-panel"><div class="util-board-scroll">'+
+        '<div class="util-board cols-'+ids.length+'" style="--cols:'+ids.length+'">'+
+        head+body+"</div></div>"+
+        (note?'<div class="util-board-note">'+note+"</div>":"")+"</div>";
+    }
+    function planHead(compact){
+      return '<div class="ub-label">'+(compact?"Plan":"Compare")+
+        "<small>"+ids.length+" plans</small></div>"+
+        mets.map(function(m,i){
+          var pl=m.pl;
+          if(compact)return '<div class="ub-cell ub-head pos'+(i+1)+'">'+
+            '<div class="ub-plan-top"><span class="util-dot p'+(i+1)+'"></span>'+
+            utilityMark(pl,"sm")+'<span class="ub-util" style="margin-top:0">'+
+            esc(pl.utility)+"</span></div></div>";
+          return '<div class="ub-cell ub-head pos'+(i+1)+'">'+
+            '<div class="ub-plan-top"><span class="util-dot p'+(i+1)+'"></span>'+
+            utilityMark(pl,"sm")+
+            (pl.state?'<span class="ub-state">'+esc(pl.state)+"</span>":"")+"</div>"+
+            '<div class="ub-util">'+esc(pl.utility)+
+            (i===0?'<span class="plan-yours">You</span>':"")+"</div>"+
+            '<div class="ub-plan">'+esc(pl.name)+"</div>"+
+            '<div class="ub-local"><i class="tier-dot '+esc(m.nowPiece.kind)+'"></i>'+
+            fmtTime(m.clock.local)+" "+esc(tzAbbr(pl.tz))+" · "+esc(m.nowPiece.label)+"</div>"+
+            "</div>";
+        }).join("");
+    }
+
+    /* Compare board: bars first, then every variable as a visual row. */
+    var maxNow=maxOf(mets.map(function(m){return m.nowPiece.cents;}));
+    var maxOff=maxOf(mets.map(function(m){return m.cheap.cents;}));
+    var maxPeak=maxOf(mets.map(function(m){return m.dear.cents;}));
+    var maxSpread=maxOf(mets.map(function(m){return m.spread;}));
+    var maxSessNow=maxOf(mets.map(function(m){return m.sessNow.cost;}));
+    var maxSessCheap=maxOf(mets.map(function(m){return m.sess.cost;}));
+    var maxAnnual=maxOf(mets.map(function(m){return m.annual;}));
+    var barRow={label:"24 hours",sub:"your time",cls:"ub-bar-cell",cells:mets.map(function(m){
+      return {value:"",sub:"",visual:utilBarHtml(m,true)+
+        '<div class="util-axis" aria-hidden="true">'+utilAxisHtml(refHour)+"</div>",
+        score:0};
+    })};
+    /* The bar row needs taller cells for bookend labels. */
+    var compareRows=[
+      {label:"Now",sub:"¢/kWh local",dir:-1,cells:mets.map(function(m){
+        return {value:cents(m.nowPiece.cents/100)+"<small>/kWh</small>",
+          sub:esc(m.nowPiece.label)+" · "+fmtTime(m.clock.local)+" "+esc(tzAbbr(m.pl.tz)),
+          visual:meter(m.nowPiece.cents,maxNow,m.nowPiece.kind==="peak"?"peak":
+            m.nowPiece.kind==="super"?"cheap":""),
+          score:m.nowPiece.cents};})},
+      {label:"Off-peak",sub:"cheapest ¢/kWh",dir:-1,cells:mets.map(function(m){
+        return {value:cents(m.cheap.cents/100)+"<small>/kWh</small>",
+          sub:esc(m.cheapWin)+" local",visual:meter(m.cheap.cents,maxOff,"cheap"),
+          score:m.cheap.cents};})},
+      {label:"Peak",sub:"dearest ¢/kWh",dir:-1,cells:mets.map(function(m){
+        return {value:cents(m.dear.cents/100)+"<small>/kWh</small>",
+          sub:esc(m.dearWin)+" local",visual:meter(m.dear.cents,maxPeak,"peak"),
+          score:m.dear.cents};})},
+      {label:"Spread",sub:"peak − off-peak",dir:-1,cells:mets.map(function(m){
+        return {value:"+"+m.spread.toFixed(1)+"¢",
+          sub:m.ratio.toFixed(1)+"× cheapest",visual:meter(m.spread,maxSpread,"spread"),
+          score:m.spread};})},
+      {label:"Peak hours",sub:"per day",dir:-1,cells:mets.map(function(m){
+        return {value:(m.peakHours?m.peakHours+" h":"None"),
+          sub:m.peakHours?esc(m.dearWin)+" local":"No peak tier",
+          visual:strip(m,"peak"),score:m.peakHours};})},
+      {label:"Super off-peak",sub:"cheapest window",dir:1,cells:mets.map(function(m){
+        var sup=m.pieces.filter(function(pc){return pc.kind==="super";});
+        return {value:sup.length?cents(sup[0].cents/100)+"<small>/kWh</small>":"—",
+          sub:sup.length?m.superHours+" h · "+
+            esc(utilWindows(m.pieces,function(pc){return pc.kind==="super";}))+" local"
+            :"No super tier",
+          visual:strip(m,"super"),score:m.superHours};})},
+      {label:"Session now",sub:"30→80% plug in now",dir:-1,cells:mets.map(function(m,i){
+        var d=m.sessNow.cost-mets[0].sessNow.cost;
+        return {value:money(m.sessNow.cost),
+          sub:"Done "+fmtTime(m.sessNow.end)+" local"+
+            (i===0?"":Math.abs(d)<0.005?" · same as yours":
+              " · "+(d<0?"−":"+")+money(Math.abs(d))+" vs yours"),
+          visual:meter(m.sessNow.cost,maxSessNow,""),score:m.sessNow.cost};})},
+      {label:"Cheapest session",sub:"30→80% best start",dir:-1,cells:mets.map(function(m){
+        return {value:money(m.sess.cost),
+          sub:"Start "+fmtHour(m.cheap.a)+" local · done "+fmtTime(m.sess.end),
+          visual:meter(m.sess.cost,maxSessCheap,"cheap"),score:m.sess.cost};})},
+      {label:"Annual",sub:"12,000 mi · cheapest",dir:-1,cells:mets.map(function(m){
+        return {value:money0(m.annual),sub:"At cheapest-session rate",
+          visual:meter(m.annual,maxAnnual,""),score:m.annual};})},
+      {label:"Solar export",sub:"Dec 2026",dir:1,cells:mets.map(function(m){
+        return {value:esc(m.perk.solar[0]),sub:"Details in Perks &amp; solar",
+          visual:dots(m.perk.solar[1],3),score:m.perk.solar[1]};})},
+      {label:"Charger rebate",sub:"Dec 2026",dir:1,cells:mets.map(function(m){
+        return {value:esc(m.perk.rebate[0]),
+          sub:m.pl.id==="fpl"?"† Monthly program charge":
+            m.pl.id==="dominion"?"† Paid program":"* Eligibility applies",
+          visual:dots(m.perk.rebate[1],3),score:m.perk.rebate[1]};})}
+    ];
+    compareRows.push({label:"Make it yours",sub:"changes your plan",cells:mets.map(function(m,i){
+      return {value:i===0?'<button class="ub-use" disabled>Your plan ✓</button>'
+        :'<button class="ub-use primary" data-util-use="'+m.pl.id+'">Use this plan</button>',
+        sub:"",visual:"",score:0};})});
+    $("utilGrid").innerHTML=boardHtml(planHead(false),[barRow].concat(compareRows),
+      "✓ = best in that row. Annual uses the cheapest session; the bracket prices plugging in now.");
     $("utilNote").textContent="30→80% · "+car.year+" "+car.make+" "+car.base+
-      " · cheapest hour · fixed charges excluded";
+      " · "+fmtDur(mets[0].sessNow.hours)+" · fixed charges excluded";
 
-    /* Map, colored by off-peak price; tap adds to the comparison. */
-    renderPlanMap(null,"util");
-
-    /* Ranked: logo + name + state + bar + price. Tap for detail. */
+    /* Ranked: small identity, dominant bar, Now and Session columns. */
     var ranked=PLAN_LIST.map(function(pl){
       return utilMetrics(pl,utilState.season,utilState.weekend,car);});
+    function rankValue(m){
+      return utilState.rank==="session"?m.sessNow.cost:
+        utilState.rank==="now"?m.nowPiece.cents:m.cheap.cents;
+    }
     ranked.sort(function(a,b){
-      return utilState.rank==="session"
-        ?a.sess.cost-b.sess.cost||a.cheap.cents-b.cheap.cents
-        :a.cheap.cents-b.cheap.cents||a.sess.cost-b.sess.cost;});
+      return rankValue(a)-rankValue(b)||a.sessNow.cost-b.sessNow.cost||
+        a.cheap.cents-b.cheap.cents;});
     var yoursM=mets[0],yoursRank;
     if(st.plan==="custom"){
       yoursRank=1+ranked.filter(function(m){
-        return utilState.rank==="session"
-          ?m.sess.cost<yoursM.sess.cost
-          :m.cheap.cents<yoursM.cheap.cents;}).length;
+        return rankValue(m)<rankValue(yoursM);}).length;
     }else{
-      yoursRank=1+ranked.map(function(m){return m.pl.id}).indexOf(st.plan);
+      yoursRank=1+ranked.map(function(m){return m.pl.id;}).indexOf(st.plan);
     }
+    var rankMaxNow=maxOf(ranked.concat([yoursM]).map(function(m){return m.nowPiece.cents;}));
+    var rankMaxSess=maxOf(ranked.concat([yoursM]).map(function(m){return m.sessNow.cost;}));
     function rankRow(m,rank,pinned){
-      var pl=m.pl,inCmp=ids.indexOf(pl.id)>=0,open=utilState.openRank===pl.id;
-      var main=utilState.rank==="session"?money(m.sess.cost):cents(m.cheap.cents/100);
-      var sub=utilState.rank==="session"
-        ?cents(m.cheap.cents/100)+"/kWh"
-        :money(m.sess.cost)+" session";
+      var pl=m.pl,pos=ids.indexOf(pl.id),inCmp=pos>=0,
+        open=utilState.openRank===pl.id;
       var detail="";
       if(open){
         detail='<div class="util-row-detail">'+
           '<div class="urd-nums">'+
+          '<span>Now <b>'+cents(m.nowPiece.cents/100)+'</b> '+esc(m.nowPiece.label)+'</span>'+
           '<span>Off-peak <b>'+cents(m.cheap.cents/100)+'</b> '+esc(m.cheapWin)+'</span>'+
           '<span>Peak <b>'+cents(m.dear.cents/100)+'</b> '+esc(m.dearWin)+'</span>'+
-          '<span>Session <b>'+money(m.sess.cost)+'</b></span>'+
-          '<span>Year <b>'+money0(m.annual)+'</b></span></div>'+
+          '<span>Cheapest <b>'+money(m.sess.cost)+'</b> '+fmtHour(m.cheap.a)+'</span>'+
+          '<span>Year <b>'+money0(m.annual)+'</b></span>'+
+          '<span>Solar <b>'+esc(m.perk.solar[0])+'</b></span>'+
+          '<span>Rebate <b>'+esc(m.perk.rebate[0])+'</b></span></div>'+
+          '<p class="urd-src">'+esc(pl.basis)+". "+esc(pl.source)+"</p>"+
           '<div class="urd-btns">'+
           (pinned?'<button type="button" disabled>Your plan ✓</button>'
             :inCmp?'<button type="button" disabled>Comparing ✓</button>'
@@ -6136,69 +6759,104 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           "</div></div>";
       }
       return '<div class="util-row-wrap'+(pinned?" pinned":"")+'">'+
-        '<button type="button" class="'+(pinned?"util-pinned":"util-row")+
-        (inCmp&&!pinned?" in":"")+'" data-util-rank-row="'+pl.id+'" aria-expanded="'+open+'">'+
-        '<span class="util-rank-n">#'+rank+"</span>"+utilityMark(pl,"sm")+
-        '<span class="util-row-main"><span class="util-row-name">'+esc(planTitle(pl))+
-        (pl.state?' <span class="util-row-state">· '+esc(pl.state)+"</span>":"")+
-        (pinned?'<span class="plan-yours">You</span>'
-               :inCmp?'<span class="util-in-tag">Comparing</span>':"")+
-        "</span>"+tierBarHtml(pl,m.season,m.weekend,true)+"</span>"+
-        '<span class="util-row-nums"><span class="a">'+main+
-        '</span><span class="b">'+sub+"</span></span></button>"+detail+"</div>";
+        '<button type="button" class="util-rank-row'+(inCmp&&!pinned?" in":"")+
+        '" data-util-rank-row="'+pl.id+'" aria-expanded="'+open+
+        '" aria-label="'+esc(planTitle(pl))+", rank "+rank+", now "+
+          cents(m.nowPiece.cents/100)+" per kWh, session "+money(m.sessNow.cost)+'">'+
+        '<span class="ur-id"><span class="ur-rank">#'+rank+"</span>"+
+          utilityMark(pl,"sm")+
+          '<span class="ur-name"><span class="ur-util">'+esc(pl.utility)+
+          (pl.state?' <span class="util-row-state">'+esc(pl.state)+"</span>":"")+
+          (pinned?'<span class="plan-yours">You</span>'
+            :inCmp?' <span class="util-dot p'+(pos+1)+'"></span>':"")+"</span>"+
+          '<span class="ur-plan">'+esc(pl.name)+"</span>"+
+          '<span class="ur-local"><i class="'+esc(m.nowPiece.kind)+'"></i>'+
+            fmtTime(m.clock.local)+" "+esc(tzAbbr(pl.tz))+" · "+esc(m.nowPiece.label)+
+          "</span></span></span>"+
+        '<span class="ur-bar">'+utilBarHtml(m,false)+"</span>"+
+        '<span class="ur-metric ur-now"><b>'+cents(m.nowPiece.cents/100)+"</b>"+
+          "<small>¢/kWh now</small>"+
+          '<span class="ur-meter"><i class="'+esc(m.nowPiece.kind)+'" style="width:'+
+            Math.max(2,m.nowPiece.cents/rankMaxNow*100).toFixed(1)+'%"></i></span></span>'+
+        '<span class="ur-metric ur-sess"><b>'+money(m.sessNow.cost)+"</b>"+
+          "<small>session now</small>"+
+          '<span class="ur-meter"><i class="session" style="width:'+
+            Math.max(2,m.sessNow.cost/rankMaxSess*100).toFixed(1)+'%"></i></span></span>'+
+        "</button>"+detail+"</div>";
     }
-    $("utilRank").innerHTML=rankRow(yoursM,yoursRank,true)+
-      ranked.filter(function(m){return m.pl.id!==st.plan})
-        .map(function(m){return rankRow(m,ranked.indexOf(m)+1,false)}).join("");
+    $("utilRank").innerHTML=
+      '<div class="util-rank-head" aria-hidden="true">'+
+      '<span class="rh-id">Plan · local</span>'+
+      '<span class="rh-bar"><span class="util-rank-axis">'+utilAxisHtml(refHour)+"</span></span>"+
+      '<span class="rh-now">Now</span><span class="rh-sess">Session</span></div>'+
+      rankRow(yoursM,yoursRank,true)+
+      ranked.filter(function(m){return m.pl.id!==st.plan;})
+        .map(function(m){return rankRow(m,ranked.indexOf(m)+1,false);}).join("");
 
-    /* Factors: bars and values only, inside the fold. */
-    var maxSpread=Math.max.apply(null,mets.map(function(m){return m.spread}).concat([10]));
-    function factor(title,rows){
-      return '<div class="util-factor"><h3>'+title+"</h3>"+rows.join("")+"</div>";
-    }
-    function frow(m,barPct,barCls,val){
-      return '<div class="uf-row"><div class="uf-who">'+utilWho(m.pl)+"</div>"+
-        '<div class="uf-bar"><i class="'+barCls+'" style="width:'+
-        Math.max(0,Math.min(100,barPct)).toFixed(1)+'%"></i></div>'+
-        '<div class="uf-val">'+val+"</div></div>";
-    }
-    $("utilFactors").innerHTML=
-      factor("Peak window",
-        mets.map(function(m){
-          return frow(m,m.peakHours/24*100,"peak",m.peakHours
-            ?"<b>"+m.peakHours+" h</b> · "+esc(m.dearWin)
-            :"<b>None</b>");}))+
-      factor("Spread",
-        mets.map(function(m){
-          return frow(m,m.spread/maxSpread*100,"spread",
-            "<b>+"+m.spread.toFixed(1)+"¢</b> · "+m.ratio.toFixed(1)+"×");}))+
-      factor("Super off-peak",
-        mets.map(function(m){
-          var sup=m.pieces.filter(function(pc){return pc.kind==="super"});
-          return frow(m,m.superHours/24*100,"",sup.length
-            ?"<b>"+cents(sup[0].cents/100)+"/kWh</b> · "+
-              esc(utilWindows(m.pieces,function(pc){return pc.kind==="super"}))
-            :"<b>None</b>");}))+
-      factor("Summer vs winter",
-        mets.map(function(m){
-          var su=utilMetrics(m.pl,"summer",false,car),
-              wi=utilMetrics(m.pl,"winter",false,car);
-          var same=su.season===wi.season;
-          return frow(m,same?0:Math.abs(su.dear.cents-wi.dear.cents)/maxSpread*100,"spread",
-            same?"<b>Same all year</b>"
-            :"Off-peak <b>"+cents(su.cheap.cents/100)+"</b> / <b>"+
-              cents(wi.cheap.cents/100)+"</b> · peak "+
-              cents(su.dear.cents/100)+" / "+cents(wi.dear.cents/100));}))+
-      factor("Weekends",
-        mets.map(function(m){
-          var se=utilSeason(m.pl,utilState.season);
-          var wd=planPieces(m.pl,se,false),we=se.we?planPieces(m.pl,se,true):wd;
-          var wePeak=we.some(function(pc){return pc.kind==="peak"});
-          var weCheap=Math.min.apply(null,we.map(function(pc){return pc.cents}));
-          var txt=!se.we?"<b>Same as weekdays</b>"
-            :wePeak?"<b>Peak runs</b> · "+cents(weCheap/100)+" cheapest"
-            :"<b>No peak</b> · "+cents(weCheap/100)+" cheapest";
-          return frow(m,wePeak?100:35,wePeak?"peak":"",txt);}));
+    /* Why they differ: more variables, same columns, mostly pictures. */
+    var seasonData=mets.map(function(m){
+      var su=utilMetrics(m.pl,"summer",false,car),
+          wi=utilMetrics(m.pl,"winter",false,car);
+      return {su:su,wi:wi,swing:Math.abs(su.dear.cents-wi.dear.cents),
+        same:su.season===wi.season};
+    });
+    var maxSwing=maxOf(seasonData.map(function(x){return x.swing;}));
+    var factorRows=[
+      {label:"Peak timing",sub:"local clock",cells:mets.map(function(m){
+        return {value:m.peakHours?esc(m.dearWin):"None",
+          sub:m.peakHours?m.peakHours+" h/day":"No peak tier",
+          visual:strip(m,"peak"),score:0};})},
+      {label:"Cheapest window",sub:"hours/day",dir:1,cells:mets.map(function(m){
+        return {value:m.cheapHours+" h",sub:esc(m.cheapWin)+" local",
+          visual:strip(m,"cheap"),score:m.cheapHours};})},
+      {label:"Price tiers",sub:"distinct ¢/kWh",cells:mets.map(function(m){
+        return {value:String(m.tierCount),
+          sub:m.tierCount===1?"Flat all day":cents(m.cheap.cents/100)+" → "+
+            cents(m.dear.cents/100),
+          visual:dots(Math.min(5,m.tierCount),5),score:0};})},
+      {label:"Season swing",sub:"peak summer vs winter",dir:-1,cells:mets.map(function(m,i){
+        var x=seasonData[i];
+        return {value:x.same?"Same":"±"+x.swing.toFixed(1)+"¢",
+          sub:x.same?"Same all year":"Off-peak "+cents(x.su.cheap.cents/100)+" / "+
+            cents(x.wi.cheap.cents/100)+" · peak "+cents(x.su.dear.cents/100)+" / "+
+            cents(x.wi.dear.cents/100),
+          visual:meter(x.swing,maxSwing,"spread"),score:x.swing};})},
+      {label:"Weekend peak",sub:"hours/day",dir:-1,cells:mets.map(function(m){
+        var se=utilSeason(m.pl,utilState.season);
+        var we=se.we?planPieces(m.pl,se,true):m.pieces;
+        var hrs=0; we.forEach(function(pc){if(pc.kind==="peak")hrs+=pc.b-pc.a;});
+        return {value:hrs?hrs+" h":"None",
+          sub:!se.we?"Same as weekdays":hrs?"Peak still runs":"Weekends escape peak",
+          visual:meter(hrs,12,"peak"),score:hrs};})},
+      {label:"Session in peak",sub:"plug in now",dir:-1,cells:mets.map(function(m){
+        var pct=Math.round(m.sessNow.peakShare*100);
+        return {value:pct+"%",sub:pct?"Part of this charge pays peak":"This charge dodges peak",
+          visual:meter(pct,100,"peak"),score:pct};})},
+      {label:"Next change",sub:"local clock",cells:mets.map(function(m){
+        var end=m.nowPiece.b,until=end-m.clock.localHour;
+        if(until<=0)until+=24;
+        var next=m.pieces.filter(function(pc){
+          return Math.abs(pc.a-(end%24))<0.001;})[0];
+        return {value:fmtDur(until),
+          sub:"Then "+(next?esc(next.label)+" "+cents(next.cents/100):"next tier")+
+            " at "+fmtHour(end%24)+" local",
+          visual:meter(until,24,""),score:0};})},
+      {label:"Rate basis",sub:"what ¢ include",dir:1,cells:mets.map(function(m){
+        return {value:m.pl.id==="custom"?"Your rates":
+            m.basisScore===3?"All-in":m.basisScore===2?"Most charges":"Energy only",
+          sub:esc(m.pl.basis),visual:dots(m.basisScore,3),score:m.basisScore};})},
+      {label:"Managed charging",sub:"Dec 2026",dir:1,cells:mets.map(function(m){
+        return {value:esc(m.perk.managed[0]),sub:"Details in Perks &amp; solar",
+          visual:dots(m.perk.managed[1],3),score:m.perk.managed[1]};})},
+      {label:"Solar hookup",sub:"interconnection",dir:1,cells:mets.map(function(m){
+        return {value:esc(m.perk.hookup[0]),sub:"Details in Perks &amp; solar",
+          visual:dots(m.perk.hookup[1],3),score:m.perk.hookup[1]};})}
+    ];
+    $("utilFactors").innerHTML=boardHtml(planHead(true),factorRows,
+      "Strips use each utility's local clock. ✓ = best where a winner is meaningful.");
+
+    /* Map, colored by off-peak price; tap adds to the comparison. */
+    renderPlanMap(null,"util");
 
     /* Perks: one collapsed row per utility, inside the fold. */
     var seenPerk={};
@@ -7128,6 +7786,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("carName").textContent=car.base;
     $("carMeta").textContent=car.year+" "+car.model+(car.model.indexOf(car.drive)>=0?"":" · "+car.drive);
     $("specStrip").innerHTML=specStrip(car);
+    renderHeaderArt(car);
     $("nowDot").className="dot"+(per.kind==="peak"?" peak":"");
     $("nowPill").textContent=per.label+" · "+cents(per.cents/100)+"/kWh · "+planTitle(per.plan);
     $("socPct").textContent=from;
@@ -9388,7 +10047,104 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return '<option value="'+(h+1)+'">'+fmtHour((h+1)%24)+'</option>'}).join("");
   $("openPlans").addEventListener("click",function(){navOpen("plans")});
   $("whenMapBtn").addEventListener("click",function(){navOpen("plans")});
-  /* Utilities v57: entry points, picker, slots, ranked detail.
+  /* ---- v58 shell layout: sidebar drawer, vehicle header, focus ----
+     Tablet/laptop only in CSS; phone keeps its bottom tab bar and
+     compact vehicle header. Choices persist on this device. */
+  var layoutState={sidebar:window.innerWidth>=1024?"open":"rail",
+    header:"open",focus:false};
+  function applyLayout(save){
+    document.body.dataset.sidebar=layoutState.sidebar;
+    document.body.dataset.header=layoutState.header;
+    document.body.dataset.focus=layoutState.focus?"1":"0";
+    var sideOpen=layoutState.sidebar==="open";
+    ["sidebarToggle","sideCollapse"].forEach(function(id){
+      var b=$(id); if(!b)return;
+      b.setAttribute("aria-expanded",sideOpen);
+      b.setAttribute("aria-label",sideOpen?"Collapse sidebar":"Expand sidebar");
+      b.title=(sideOpen?"Collapse sidebar":"Expand sidebar")+" (Alt+B)";
+    });
+    var headOpen=layoutState.header==="open",ht=$("headerToggle");
+    if(ht){
+      ht.setAttribute("aria-expanded",headOpen);
+      ht.setAttribute("aria-label",headOpen?"Collapse vehicle header":"Expand vehicle header");
+      ht.title=(headOpen?"Collapse vehicle header":"Expand vehicle header")+" (Alt+H)";
+      ht.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '+
+        'stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+
+        (headOpen?'<path d="m6 14 6-6 6 6"/>':'<path d="m6 10 6 6 6-6"/>')+"</svg>";
+    }
+    var ft=$("focusToggle");
+    if(ft){
+      ft.setAttribute("aria-pressed",layoutState.focus);
+      ft.setAttribute("aria-label",layoutState.focus?"Exit focus mode":"Focus content");
+      ft.title=(layoutState.focus?"Exit focus mode":"Focus content")+" (Alt+F)";
+    }
+    document.querySelectorAll("nav button[data-s],nav .side-action").forEach(function(b){
+      var label=b.querySelector(".nav-label");
+      if(label){b.setAttribute("aria-label",label.textContent.trim());
+        b.title=label.textContent.trim();}
+    });
+    if(save){
+      try{localStorage.setItem("ev-charging-layout-v1",JSON.stringify(layoutState));}catch(e){}
+    }
+    fitNames();
+  }
+  function toggleSidebar(){
+    if(layoutState.focus)layoutState.focus=false;
+    layoutState.sidebar=layoutState.sidebar==="open"?"rail":"open";
+    applyLayout(true);
+  }
+  function toggleHeader(){
+    if(layoutState.focus)layoutState.focus=false;
+    layoutState.header=layoutState.header==="open"?"compact":"open";
+    applyLayout(true);
+  }
+  function toggleFocus(){
+    layoutState.focus=!layoutState.focus;
+    applyLayout(true);
+  }
+  function initLayout(){
+    try{
+      var saved=JSON.parse(localStorage.getItem("ev-charging-layout-v1")||"null");
+      if(saved){
+        if(saved.sidebar==="open"||saved.sidebar==="rail")layoutState.sidebar=saved.sidebar;
+        if(saved.header==="open"||saved.header==="compact")layoutState.header=saved.header;
+        layoutState.focus=!!saved.focus;
+      }
+    }catch(e){}
+    ["sidebarToggle","sideCollapse"].forEach(function(id){
+      var b=$(id); if(b)b.addEventListener("click",toggleSidebar);
+    });
+    if($("headerToggle"))$("headerToggle").addEventListener("click",toggleHeader);
+    if($("focusToggle"))$("focusToggle").addEventListener("click",toggleFocus);
+    if($("focusExit"))$("focusExit").addEventListener("click",function(){
+      layoutState.focus=false;applyLayout(true);});
+    document.addEventListener("keydown",function(e){
+      if(e.defaultPrevented||e.metaKey||e.ctrlKey)return;
+      var t=e.target,typing=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||
+        t.tagName==="SELECT"||t.isContentEditable);
+      if(e.key==="Escape"&&layoutState.focus){
+        layoutState.focus=false;applyLayout(true);return;
+      }
+      if(typing||!e.altKey)return;
+      var k=(e.key||"").toLowerCase();
+      if(k==="b"){e.preventDefault();toggleSidebar();}
+      else if(k==="h"){e.preventDefault();toggleHeader();}
+      else if(k==="f"){e.preventDefault();toggleFocus();}
+    });
+    applyLayout(false);
+  }
+  var headerArtKey="";
+  function renderHeaderArt(car){
+    var key=[car.year,car.make,car.model,car.drive,car.range].join("|");
+    if(key===headerArtKey)return;
+    headerArtKey=key;
+    var art=$("headerCarArt");
+    if(art)art.innerHTML=carProfile(car);
+    var compact=$("headerCompact");
+    if(compact)compact.innerHTML=brandMark(car.make)+
+      "<span>"+esc(car.make+" "+car.base)+"</span><small>"+car.range+" mi</small>";
+  }
+  /* Utilities v58: entry points, picker, slots, ranked detail.
      Changing your own plan is only the Use this plan button. */
   $("chargeUtilitiesBtn").addEventListener("click",function(){navTab("utilities")});
   $("whenUtilitiesBtn").addEventListener("click",function(){navTab("utilities")});
@@ -9459,7 +10215,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var id=use.dataset.utilUse;
       setPlan(id,true);
       utilState.ids=[id].concat(utilState.ids.filter(function(x){return x!==id}))
-        .slice(0,3);
+        .slice(0,4);
       utilState.slot=1; utilState.auto=false;
       render();
       $("s-utilities").scrollTop=0;
@@ -9600,7 +10356,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       layer.view=[navNum(v[0],42,-200,900),navNum(v[1],0,-200,700),
         navNum(v[2],680,60,900),navNum(v[3],418,40,700)];
     }
-    if(x.type==="utilpick")layer.slot=Math.max(1,Math.min(2,navInt(x.slot,1)));
+    if(x.type==="utilpick")layer.slot=Math.max(1,Math.min(3,navInt(x.slot,1)));
     if(x.type!=="cars")return layer;
 
     layer.root=navInt(x.root,layer.base+1);
@@ -10285,9 +11041,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(id==="utilities")return [
       [".util-slots","You pick","Tap a compare plan to change it, or add a third."],
       [".util-toggles","Season and day","Summer or winter, weekday or weekend. Every bar and price follows."],
-      ["#utilGrid .util-card","Same charge, each plan","Cheapest and dearest hours, the spread, a 30 to 80% session and 12,000 miles a year."],
+      ["#utilGrid .util-board-panel","Same charge, each plan","NOW and the plug-in-now session line up across every plan. Each row checks its winner."],
       ["#utilMapPanel","Map","Colored by off-peak price. Tap an area to compare its plan."],
-      ["#utilRank","17 plans, ranked","Tap a row for detail. Use this plan is the only button that changes your plan."]];
+      ["#utilRank","17 plans, ranked","Bars share your timeline. Now and Session have their own columns. Tap a row for detail."]];
     if(id==="picker")return [
       ["#carSearch","Fastest: search","Type a model and hit enter. Done in seconds."],
       ["#carList .quick-grid,#carList .pick-card,#carList .logo-grid","Quick picks and brands",
@@ -10964,6 +11720,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   syncGas();
   renderDetailControls();
   rivalList();
+  initLayout();
   setTheme(window.mfDark&&window.mfDark()?"dark":"light");
   addEventListener("pageshow",function(e){if(e.persisted&&window.mfDark)setTheme(window.mfDark()?"dark":"light")});
   addEventListener("storage",function(e){if(e.key==="mf-site-prefs-v7"&&window.mfDark)setTheme(window.mfDark()?"dark":"light")});
