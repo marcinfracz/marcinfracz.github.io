@@ -4765,6 +4765,75 @@
     .logo-grid{grid-template-columns:repeat(7,1fr)}
   }
   }
+
+  /* ---- v68: solid headers, unboxed cars, full-width pages ----
+     The frosted gradient tint read as shading, so every vehicle
+     strip and table/sticky header now wears one flat, lighter
+     solid. Vehicle art sits transparent on that solid - no white
+     box behind it - and is never cropped: contain, full canvas,
+     wheels and ground line inside. And content uses the whole
+     content area: no centered narrow column on tablet/desktop,
+     the title's left edge is every table's and card's left edge,
+     and the right edge is the page padding, on every screen and
+     in rail, open and focus sidebar states alike. */
+  :root{
+    --head-bg:#e7f0e8;
+    --head-shadow:0 8px 20px rgb(18 38 27/.12),0 1px 5px rgb(18 38 27/.08);
+    --bg-frost:#f4f5f3;
+  }
+  html[data-theme="dark"]{
+    --head-bg:#2c3a31;
+    --head-shadow:0 10px 24px rgb(0 0 0/.4),0 1px 6px rgb(0 0 0/.3);
+    --bg-frost:#121514;
+  }
+  /* Sticky bars are the same solid, not a translucent transition. */
+  .vs-sticky-in,.util-sticky-in,
+  #s-utilities .util-fold>summary,.util-sec.stick{
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  .ccar.drag-ghost{background:var(--head-bg)}
+
+  /* Vehicle art: transparent on the solid, whole car visible. */
+  .ccar .chiclet.car-profile,.ccar .gas-art{
+    background:transparent;border-radius:0;overflow:visible;
+    padding:6px 4px 9px;min-height:0}
+  .ccar .pf-img{display:block;min-height:0}
+  @media (min-width:1024px){
+    .ccar .chiclet.car-profile,.ccar .gas-art{max-height:168px}
+  }
+  html[data-theme="dark"] .ccar .chiclet.car-profile,
+  html[data-theme="dark"] .ccar .gas-art{background:transparent}
+  .ccar .pf-img{width:100%;height:100%;object-fit:contain;
+    object-position:center bottom}
+  .chiclet.car-profile{background:transparent}
+  .model-art,.type-art,.pd-sil{background:transparent}
+  .model-art .pf-img,.type-art .pf-img,.pd-sil .pf-img,
+  .header-art .pf-img{object-fit:contain;object-position:center bottom}
+
+  @media (min-width:768px){
+    /* Every screen and the header span the content area edge to
+       edge (inside the page padding), whatever the sidebar state. */
+    #appHeader,.screen,
+    body[data-sidebar="rail"] #appHeader,
+    body[data-sidebar="rail"] .screen,
+    body[data-sidebar="open"] #appHeader,
+    body[data-sidebar="open"] .screen,
+    body[data-focus="1"] .screen{
+      width:100%;max-width:none;margin-left:0;margin-right:0}
+    /* Compare: title, lineup, controls, boards all one width. */
+    #s-compare>*,#s-compare>.compare-head,
+    #s-compare.on>*{
+      width:100%;max-width:none;margin-left:0;margin-right:0;
+      justify-self:stretch}
+    /* Learn and Utilities drop their inner centered caps too. */
+    .learn-home,.lesson{max-width:none;margin-left:0;margin-right:0}
+    .lesson-controls{max-width:none;margin-left:0;margin-right:0}
+    #s-utilities .util-head{max-width:none}
+  }
+  @media (min-width:1024px){
+    /* Charge: the two columns stretch to the page padding instead
+       of centering on a 1264px measure. */
+    body[data-screen="charge"] #app{padding:0 38px 42px}
+  }
 </style>
 
 <script>
@@ -5575,7 +5644,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v67 &middot; Updated Dec 2026</div>
+    <div class="about-version">v68 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -11550,19 +11619,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      cap at naturalWidth/ratio so retina screens get ~1.5 source
      pixels per CSS pixel instead of an upscaled blur. */
   /* Slot art: one fixed box for every car, so name baselines match.
-     Wireframe canvases differ (992x368 ground near the bottom,
-     498x280 ground at 80%, 380x171 ground at the edge); cover-crop
-     with an aspect-chosen vertical anchor puts every car's wheels
-     on the same line without stretching. */
+     Wireframe canvases differ (992x368, 498x280, 380x171); the art
+     is contained whole and anchored to the bottom of the box, so
+     no car is cropped at the wheels whatever its canvas. */
   function alignSlotArt(scope){
     if(!scope)return;
     scope.querySelectorAll(".pf-img").forEach(function(img){
       function align(){
         if(!img.naturalWidth)return;
-        var a=img.naturalWidth/img.naturalHeight;
         img.style.maxWidth="none";
         if(img.parentElement)img.parentElement.style.maxWidth="none";
-        img.style.objectPosition=a<1.9?"center 62%":"center 100%";
+        img.style.objectFit="contain";
+        img.style.objectPosition="center bottom";
       }
       if(img.complete)align();else img.addEventListener("load",align,{once:true});
     });
