@@ -4146,6 +4146,93 @@
     .cb-val{font-size:14.5px}.cb-learn{font-size:9.5px;padding:2px 6px}
     .compare-entry b{font-size:13.5px}.compare-entry small{font-size:10.5px}
   }
+  /* ---- v61: compact Compare chrome, slim add slot, sticky identity,
+     sharp vehicle art (tablet feedback) ---- */
+  .compare-head{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .compare-head h1.screen-title{margin:4px 0 0}
+  .compare-seg{display:inline-flex;width:auto;max-width:100%;gap:2px;padding:3px;
+    margin:0 0 3px;border-radius:999px}
+  #s-compare>.compare-head{width:min(1120px,100%)}
+  .compare-seg button{display:inline-flex;align-items:baseline;gap:6px;min-height:34px;
+    padding:6px 16px;border-radius:999px;font-size:13.5px}
+  .compare-seg button small{display:inline;font-size:10px}
+  @media (max-width:560px){
+    .compare-head{gap:8px 12px}
+    .compare-seg button{padding:6px 12px;font-size:13px}
+    .compare-seg button small{display:none}
+  }
+  /* Add-car is a slim rail, not a fourth empty card: the cars take
+     the width it used to waste. */
+  #s-compare .vs-cars{grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+  #s-compare .vs-cars[data-add="1"]{
+    grid-template-columns:repeat(var(--n,2),minmax(0,1fr)) 58px}
+  .ccar-add{min-height:0;padding:12px 3px;border-left:1px dashed var(--line);
+    gap:3px;font-size:12px;line-height:1.2}
+  .ccar-add .plus{display:grid;place-items:center;width:30px;height:30px;
+    border:1.5px dashed var(--green);border-radius:50%;font-size:19px}
+  .ccar-add small{font-size:10px}
+  @media (max-width:767px){
+    #s-compare .vs-cars[data-add="1"]{
+      grid-template-columns:repeat(var(--n,2),minmax(0,1fr)) 46px}
+    .ccar-add .plus{width:26px;height:26px;font-size:16px}
+  }
+  /* Vehicle art: full column width, no grey chiclet box. Display size
+     is capped in JS at naturalWidth/1.5 so a 380px wireframe is never
+     upscaled into blur on a retina tablet. */
+  .ccar .chiclet.car-profile{width:100%;max-width:300px;height:auto;
+    background:transparent;border-radius:0;margin:3px 0 1px}
+  .ccar .pf-img{width:100%;height:auto;display:block;image-rendering:auto}
+  .header-art .chiclet.car-profile{width:min(100%,470px);height:auto;
+    margin-inline:auto;background:transparent}
+  .header-art .pf-img{width:100%;height:auto;max-height:168px;
+    object-fit:contain;object-position:center bottom;image-rendering:auto;
+    filter:contrast(1.12)}
+  html[data-theme="dark"] .header-art .pf-img{filter:invert(1) contrast(1.12)}
+  /* Sticky identity bar: logo + brand + model per column, aligned to
+     the board columns below it, at every width (it was display:none
+     above 1024px, which is exactly the tablet). */
+  .vs-sticky{display:block;top:8px;z-index:25;pointer-events:none}
+  .vs-sticky-in{pointer-events:none}
+  @media (min-width:768px){nav{z-index:46}}
+  /* Sidebar must never be eaten by an invisible layer: closed sheets
+     and the scrim take no clicks, nav sits above them, and nav itself
+     cannot be focus-scrolled (overflow:clip is not a scroll box, so
+     tapping a button cannot shift the buttons under the finger). */
+  nav{pointer-events:auto;overflow:clip;overscroll-behavior:none}
+  nav button{pointer-events:auto;touch-action:manipulation}
+  .scrim{pointer-events:none}
+  .scrim.on{pointer-events:auto}
+  .sheet,.easy-sheet{pointer-events:none}
+  .sheet.on,.easy-sheet.on{pointer-events:auto}
+  .easy-scrim{pointer-events:none}
+  .easy-scrim.on{pointer-events:auto}
+  #tour[hidden],#tourPrompt[hidden],#updateToast[hidden]{pointer-events:none}
+  .vs-sticky-in{display:grid;grid-template-columns:148px repeat(var(--n,2),minmax(0,1fr));
+    align-items:stretch;gap:0;padding:0 16px;border-radius:14px;
+    font-size:13.5px;min-height:46px;background:var(--panel)}
+  .vs-sticky-in .ss-lead{display:flex;align-items:center;color:var(--faint);
+    font-size:10.5px;font-weight:900;letter-spacing:.07em;text-transform:uppercase}
+  .vs-sticky-in .ss{display:flex;align-items:center;gap:8px;min-width:0;
+    padding:10px 12px;border-left:1px solid var(--line);
+    border-top:4px solid var(--pos,var(--green2))}
+  .vs-sticky-in .ss i{width:9px;height:9px;border-radius:50%;flex:none;
+    background:var(--pos,var(--green2))}
+  .vs-sticky-in .ss .bmark{flex:none}
+  .vs-sticky-in .ss-t{min-width:0;line-height:1.2;overflow-wrap:anywhere}
+  .vs-sticky-in .ss-t b{font-weight:900}
+  @media (max-width:767px){
+    .vs-sticky-in{grid-template-columns:96px repeat(var(--n,2),minmax(0,1fr));
+      padding:0 12px;font-size:12px}
+    .vs-sticky-in .ss{gap:6px;padding:7px 8px}
+    .vs-sticky-in .ss-lead{display:none}
+    .vs-sticky-in{grid-template-columns:repeat(var(--n,2),minmax(0,1fr))}
+    .vs-sticky-in .ss-lead+.ss{border-left:0}
+  }
+  @media (max-width:430px){
+    .vs-sticky-in .ss .bmark{display:none}
+    .vs-sticky-in{font-size:11.5px}
+  }
+
 </style>
 
 <script>
@@ -4488,8 +4575,8 @@
 
   <!-- COMPARE -->
   <section class="screen" id="s-compare">
-    <h1 class="screen-title">Compare</h1>
-    <div class="compare-seg" role="group" aria-label="Compare cars or utilities"><button type="button" data-compare-mode="cars">Cars<small>2–4 vehicles</small></button><button type="button" data-compare-mode="utilities">Utilities<small>17 plans</small></button></div>
+    <div class="compare-head"><h1 class="screen-title">Compare</h1>
+    <div class="compare-seg" role="group" aria-label="Compare cars or utilities"><button type="button" data-compare-mode="cars">Cars<small>2–4 vehicles</small></button><button type="button" data-compare-mode="utilities">Utilities<small>17 plans</small></button></div></div>
     <p class="takeaway" id="compareTakeaway">—</p>
     <div class="vs-cars" id="compareCarsHead" role="group" aria-label="Vehicles being compared"></div>
     <div class="vs-sticky" id="vsSticky" aria-hidden="true"><div class="vs-sticky-in" id="vsStickyIn"></div></div>
@@ -4629,8 +4716,8 @@
   <section class="screen" id="s-utilities">
     <button class="backbtn" id="utilBack" type="button">&#8249; Back</button>
     <div class="util-head">
-      <h1 class="screen-title">Compare</h1>
-      <div class="compare-seg" role="group" aria-label="Compare cars or utilities"><button type="button" data-compare-mode="cars">Cars<small>2–4 vehicles</small></button><button type="button" data-compare-mode="utilities">Utilities<small>17 plans</small></button></div>
+      <div class="compare-head"><h1 class="screen-title">Compare</h1>
+      <div class="compare-seg" role="group" aria-label="Compare cars or utilities"><button type="button" data-compare-mode="cars">Cars<small>2–4 vehicles</small></button><button type="button" data-compare-mode="utilities">Utilities<small>17 plans</small></button></div></div>
       <p class="label" style="margin-top:14px">Utilities</p>
       <p class="screen-sub">Pick 2–4 plans. Every price below is for this session, plugged in now.</p>
     </div>
@@ -4937,7 +5024,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v60 &middot; Updated Dec 2026</div>
+    <div class="about-version">v61 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -5893,7 +5980,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Hyundai|Kona|old":"hyundai-kona","Kia|Niro|old":"kia-niro",
     "Mercedes-Benz|EQE":"mercedes-benz-eqe","Toyota|bZ|Woodland":"subaru-trailseeker"
   };
-  function carProfile(x,ground){
+  function carProfile(x,ground,eager){
     /* Every car picture is a Gemini wireframe: the car's own file,
        a segment representative for browse-by-type tiles, and the
        segment representative again as the fallback for any car
@@ -5901,7 +5988,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var k=(x&&typeof x==="object")?profileKeyOf(x):null,
       img=k?(PROFILE_IMG[k]||SEG_IMG[segmentOf(x)]):(SEG_IMG[x]||SEG_IMG.suv);
     return '<span class="chiclet car-profile has-img" aria-hidden="true">'+
-      '<img class="pf-img" src="'+PROFILE_IMG_DATA[img]+'" alt="" loading="lazy" decoding="async" width="992" height="368">'+
+      '<img class="pf-img" src="'+PROFILE_IMG_DATA[img]+'" alt="" '+(eager?'fetchpriority="high" ':'loading="lazy" ')+'decoding="async" width="992" height="368">'+
       "</span>";
   }
   function chiclet(x){return carProfile(x)}
@@ -8509,28 +8596,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var cheapI=bestIdx(cars.map(function(c){return c.combE}),-1),
         farI=bestIdx(cars.map(function(c){return c.range}),1);
     $("compareTakeaway").innerHTML=
-      (cheapI>=0?"<b>"+esc(cars[cheapI].base)+"</b> cheapest per mile":"Even per mile")+
-      (farI>=0?" · <b>"+esc(cars[farI].base)+"</b> farthest.":" · same range.");
+      (cheapI>=0?"<b>"+esc(cars[cheapI].make+" "+cars[cheapI].base)+"</b> cheapest per mile":"Even per mile")+
+      (farI>=0?" · <b>"+esc(cars[farI].make+" "+cars[farI].base)+"</b> farthest.":" · same range.");
     renderRanked(car,habitRate,st.habit);
 
     /* Heads: position + color are the identity, in every module below. */
     var head=$("compareCarsHead");
-    head.style.setProperty("--n",Math.min(4,n+(n<4?1:0)));
+    head.style.setProperty("--n",n);
+    head.dataset.add=n<4?"1":"0";
     head.innerHTML=cars.map(function(c,i){
       return '<div class="ccar" style="--pos:var(--pos'+i+')">'+
         '<span class="cc-pos">Slot '+(i+1)+(i===0?" · your car":"")+'</span>'+
-        '<span class="vs-logo">'+brandMark(c.make,"sm")+'</span>'+carProfile(c)+
-        '<span class="vs-name"><i></i><span>'+esc(c.base)+'</span></span>'+
-        '<span class="vs-spec">'+esc(c.year+" "+c.make+" "+c.model)+'</span>'+
+        '<span class="vs-logo">'+brandMark(c.make,"sm")+'</span>'+carProfile(c,null,true)+
+        '<span class="vs-name"><i></i><span>'+esc(c.make+" "+c.base)+'</span></span>'+
+        '<span class="vs-spec">'+esc(c.year+" "+c.model)+'</span>'+
         '<span class="cc-actions">'+
         '<button type="button" data-cc-change="'+i+'" aria-haspopup="dialog">Change ›</button>'+
         (i>0?'<button type="button" data-cc-main="'+i+'" aria-label="Swap '+esc(c.base)+' into slot 1 as the main car">⇄ Main</button>':"")+
         (i>0&&n>2?'<button type="button" class="cc-remove" data-cc-remove="'+i+'" aria-label="Remove '+esc(c.base)+' from comparison">✕</button>':"")+
         '</span></div>';
-    }).join("")+(n<4?'<button type="button" class="ccar-add" data-cc-add aria-label="Add another car to compare"><span class="plus">+</span>Add car<small>'+(n+1)+' of 4 slots</small></button>':"");
-    $("vsStickyIn").innerHTML=cars.map(function(c,i){
-      return '<span class="ss" style="--pos:var(--pos'+i+')"><i></i>'+esc(c.base)+'</span>';
-    }).join('<span class="svs">vs</span>');
+    }).join("")+(n<4?'<button type="button" class="ccar-add" data-cc-add aria-label="Add another car to compare, '+(n+1)+' of 4 slots"><span class="plus">+</span>Add car<small>'+(n+1)+' of 4</small></button>':"");
+    capProfileImgs(head,1.4);
+    var stickyIn=$("vsStickyIn");
+    stickyIn.style.setProperty("--n",n);
+    stickyIn.innerHTML='<span class="ss-lead">Compare</span>'+cars.map(function(c,i){
+      return '<span class="ss" style="--pos:var(--pos'+i+')"><i></i>'+
+        brandMark(c.make,"xs")+
+        '<span class="ss-t"><b>'+esc(c.make)+'</b> '+esc(c.base)+'</span></span>';
+    }).join("");
 
     function sess(c){return session(st.plan,now,from,to,c)}
     function dct(c){return c.dc?dcTime(c,10,80,dcGamma(c)):null}
@@ -10285,15 +10378,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
 
   document.querySelectorAll("nav button[data-s]").forEach(function(b){
-    b.addEventListener("click",function(){
+    b.addEventListener("click",function(e){
+      var tab=(e.currentTarget||b).dataset.s;
       /* The current tab is a scroll-to-top tap, never a second
          identical history entry for Back to chew through. */
-      if(navCurrent&&navCurrent.tab===b.dataset.s&&!navCurrent.layers.length){
-        if(b.dataset.s==="learn"&&navCurrent.lesson){navLesson(0);return;}
-        if(b.dataset.s==="compare"&&navCurrent.cmp==="utilities"){navCompareMode("cars");return;}
-        navScrollEl(b.dataset.s,navCurrent.cmp).scrollTo({top:0,behavior:"smooth"});return;
+      if(navCurrent&&navCurrent.tab===tab&&!navCurrent.layers.length){
+        if(tab==="learn"&&navCurrent.lesson){navLesson(0);return;}
+        if(tab==="compare"&&navCurrent.cmp==="utilities"){navCompareMode("cars");return;}
+        navScrollEl(tab,navCurrent.cmp).scrollTo({top:0,behavior:"smooth"});return;
       }
-      navTab(b.dataset.s);
+      navTab(tab);
     });
   });
 
@@ -10556,13 +10650,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     applyLayout(false);
   }
+  /* Never display a wireframe wider than its source can support:
+     cap at naturalWidth/ratio so retina screens get ~1.5 source
+     pixels per CSS pixel instead of an upscaled blur. */
+  function capProfileImgs(scope,ratio){
+    if(!scope)return;
+    scope.querySelectorAll(".pf-img").forEach(function(img){
+      function cap(){
+        if(!img.naturalWidth)return;
+        var w=Math.round(img.naturalWidth/(ratio||1.5))+"px";
+        img.style.maxWidth=w;
+        if(img.parentElement)img.parentElement.style.maxWidth=w;
+      }
+      if(img.complete)cap();else img.addEventListener("load",cap,{once:true});
+    });
+  }
   var headerArtKey="";
   function renderHeaderArt(car){
     var key=[car.year,car.make,car.model,car.drive,car.range].join("|");
     if(key===headerArtKey)return;
     headerArtKey=key;
     var art=$("headerCarArt");
-    if(art)art.innerHTML=carProfile(car);
+    if(art){art.innerHTML=carProfile(car,null,true);capProfileImgs(art,1.5);}
     var compact=$("headerCompact");
     if(compact)compact.innerHTML=brandMark(car.make)+
       "<span>"+esc(car.make+" "+car.base)+"</span><small>"+car.range+" mi</small>";
