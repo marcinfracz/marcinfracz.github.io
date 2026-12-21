@@ -3371,6 +3371,115 @@
     .temp-chip small{font-size:8.5px;letter-spacing:.02em}
     .temp-chip .tc-chev{font-size:13px}
   }
+
+  /* ---- Utilities page (v56): every plan, side by side ---- */
+  .util-entry{display:block;width:100%;text-align:left;background:var(--panel);
+    border:1px solid var(--line);border-radius:18px;padding:16px 18px 15px;margin-top:10px}
+  .util-entry .ue-top{display:flex;align-items:center;gap:12px;min-width:0}
+  .util-entry .ue-name{flex:1;min-width:0;font-weight:800;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+  .util-entry .ue-name small{display:block;color:var(--muted);font-size:12.5px;font-weight:650;margin-top:2px}
+  .util-entry .ue-go{flex:none;color:var(--green);font-weight:850;font-size:13.5px;white-space:nowrap}
+  .util-entry .tier-bar.mini{margin-top:12px}
+  .util-link{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
+    min-height:48px;padding:10px 2px 4px;color:var(--green);font-weight:850;font-size:14px}
+  .util-link span{flex:1;min-width:0}
+  .util-link small{display:block;color:var(--muted);font-weight:650;font-size:12.5px;margin-top:1px}
+  .take-row{flex-wrap:wrap}
+  #s-utilities .util-head{max-width:760px}
+  .util-slots{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+  .util-slot{display:flex;align-items:center;gap:9px;min-height:52px;padding:7px 13px 7px 10px;
+    border:1px solid var(--line);border-radius:14px;background:var(--panel);text-align:left;max-width:100%}
+  .util-slot.on{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+  .util-slot .us-t{min-width:0}
+  .util-slot .us-k{display:block;font-size:10px;font-weight:850;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--faint)}
+  .util-slot.on .us-k{color:var(--green)}
+  .util-slot .us-n{display:block;font-weight:800;font-size:13.5px;line-height:1.25;overflow-wrap:anywhere}
+  .util-slot .us-x{flex:none;width:30px;height:30px;border-radius:50%;background:var(--panel2);
+    color:var(--muted);font-weight:900;font-size:15px;line-height:1;display:grid;place-items:center}
+  .util-add{min-height:52px;padding:0 16px;border:1.5px dashed var(--line);border-radius:14px;
+    color:var(--green);font-weight:850;font-size:13.5px;background:transparent}
+  .util-toggles{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 2px}
+  .util-grid{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+  .util-card{background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:18px;min-width:0}
+  .util-card.yours{border-color:var(--green);box-shadow:inset 0 0 0 1px var(--green)}
+  .util-card .uc-top{display:flex;align-items:flex-start;gap:12px;min-width:0}
+  .util-card .uc-name{flex:1;min-width:0}
+  .util-card .uc-util{font-size:18px;font-weight:850;letter-spacing:-.02em;line-height:1.2;overflow-wrap:anywhere}
+  .util-card .uc-plan{color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.35;margin-top:2px;overflow-wrap:anywhere}
+  .util-state{flex:none;font-family:var(--mono);font-size:11px;font-weight:700;letter-spacing:.06em;
+    border:1px solid var(--line);border-radius:999px;padding:3px 9px;color:var(--muted)}
+  .util-card .tier-wrap{margin-top:14px}
+  .util-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px 16px;margin-top:14px}
+  .util-stat{min-width:0}
+  .util-stat .k{font-size:10.5px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;color:var(--faint)}
+  .util-stat .v{font-size:19px;font-weight:850;letter-spacing:-.02em;line-height:1.2;margin-top:2px;overflow-wrap:anywhere}
+  .util-stat .v small{font-size:12px;font-weight:750;color:var(--muted)}
+  .util-stat .d{color:var(--muted);font-size:12.5px;font-weight:650;line-height:1.4;margin-top:1px}
+  .util-stat.big .v{font-size:26px;color:var(--green)}
+  .util-basis{color:var(--faint);font-size:12px;font-weight:650;line-height:1.55;margin-top:14px}
+  .util-card .plan-use{margin-top:12px}
+  .util-factors,.util-perks{background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:6px 18px 16px;margin-top:6px}
+  .util-factor{padding:13px 0 4px;border-top:1px solid var(--line)}
+  .util-factor:first-child{border-top:0}
+  .util-factor h3{font-size:14.5px;font-weight:850;margin:0}
+  .util-factor .uf-sub{color:var(--muted);font-size:12.5px;font-weight:650;line-height:1.45;margin:2px 0 9px}
+  .uf-row{display:grid;grid-template-columns:minmax(86px,150px) 1fr;gap:6px 14px;
+    align-items:center;padding:5px 0;min-width:0}
+  .uf-who{display:flex;align-items:center;gap:8px;min-width:0;font-weight:800;font-size:12.5px;line-height:1.25}
+  .uf-who span{min-width:0;overflow-wrap:anywhere}
+  .uf-bar{height:12px;border-radius:6px;background:var(--panel2);overflow:hidden;min-width:0}
+  .uf-bar i{display:block;height:100%;border-radius:6px;background:var(--green2)}
+  .uf-bar i.peak{background:var(--tier-peak)}
+  .uf-bar i.spread{background:var(--amber)}
+  .uf-val{grid-column:2;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.4;min-width:0}
+  .uf-val b{color:var(--ink)}
+  .util-rank{background:var(--panel);border:1px solid var(--line);border-radius:18px;
+    padding:4px 18px 10px;margin-top:6px}
+  .util-pinned{display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    padding:13px 0 12px;border-bottom:2px solid var(--green);min-width:0}
+  .util-row{display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+    padding:11px 0;border-top:1px solid var(--line);min-width:0}
+  .util-row.in{box-shadow:inset 3px 0 0 var(--green);padding-left:10px}
+  .util-rank-n{flex:none;width:30px;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--faint)}
+  .util-row-main{flex:1;min-width:0}
+  .util-row-name{font-weight:800;font-size:14px;line-height:1.3;overflow-wrap:anywhere}
+  .util-row-sub{color:var(--muted);font-size:12.5px;font-weight:650;line-height:1.35;margin-top:1px;overflow-wrap:anywhere}
+  .util-row .tier-bar.mini{margin-top:7px;height:9px}
+  .util-row-nums{flex:none;text-align:right}
+  .util-row-nums .a{display:block;font-size:16px;font-weight:850;letter-spacing:-.01em;white-space:nowrap}
+  .util-row-nums .b{display:block;color:var(--muted);font-size:11.5px;font-weight:700;white-space:nowrap;margin-top:1px}
+  .util-in-tag{display:inline-block;vertical-align:2px;margin-left:7px;padding:2px 8px;border-radius:999px;
+    background:var(--panel2);color:var(--green);font-size:10.5px;font-weight:850}
+  .util-perk{padding:14px 0 4px;border-top:1px solid var(--line)}
+  .util-perk:first-child{border-top:0}
+  .util-perk .up-top{display:flex;align-items:center;gap:11px;min-width:0}
+  .util-perk .up-name{flex:1;min-width:0;font-weight:850;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
+  .up-row{display:grid;grid-template-columns:104px 1fr;gap:5px 14px;padding:7px 0 0;min-width:0}
+  .up-row .k{font-size:10.5px;font-weight:850;letter-spacing:.06em;text-transform:uppercase;
+    color:var(--faint);padding-top:2px;line-height:1.35}
+  .up-row .v{font-size:13.5px;font-weight:600;line-height:1.5;min-width:0}
+  .up-src{color:var(--faint);font-size:12px;font-weight:650;margin-top:9px;line-height:1.6}
+  .up-src a{color:var(--green);font-weight:800}
+  @media (min-width:768px){
+    .util-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .util-grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .uf-row{grid-template-columns:minmax(150px,210px) 1fr auto}
+    .uf-val{grid-column:auto;text-align:right;min-width:170px}
+    #homeUtilities{grid-column:2;grid-row:5}
+  }
+  @media (max-width:560px){
+    .take-row .takeaway{flex:1 1 100%}
+    .take-row .map-open{flex:1}
+  }
+  @media (max-width:480px){
+    .util-card{padding:16px 15px}
+    .util-factors,.util-perks,.util-rank{padding-left:15px;padding-right:15px}
+    .up-row{grid-template-columns:88px 1fr}
+    .util-row-nums .a{font-size:15px}
+  }
 </style>
 <script>
 (function () {
@@ -3664,7 +3773,7 @@
   <section class="screen" id="s-when">
     <h1 class="screen-title">When to plug in</h1>
     <p class="screen-sub" id="whenSub">—</p>
-    <div class="take-row"><p class="takeaway" id="whenTakeaway">—</p><button class="map-open" id="whenMapBtn">Utility map</button></div>
+    <div class="take-row"><p class="takeaway" id="whenTakeaway">—</p><button class="map-open" id="whenUtilitiesBtn">Compare utilities</button><button class="map-open" id="whenMapBtn">Utility map</button></div>
     <div class="when-soc" id="whenSoc">
       <div>
         <div class="ws-head"><span class="ws-k">Starting charge</span><output id="whenStartVal">30%</output></div>
@@ -3800,6 +3909,7 @@
       <div id="backupBars"></div>
     </div>
     <div id="homeNote"></div>
+    <div id="homeUtilities"></div>
 
     <details>
       <summary>Where the data comes from</summary>
@@ -3815,6 +3925,7 @@
         <li><b>Snapshot:</b> AAA state and U.S. gas averages as of Dec 18, 2026, matched to the selected utility state (custom or unknown plans use the U.S. average); 31°F weather checked Dec 16, 2026; utility rates as published then. Gas prices are a baked-in snapshot, not fetched live, and change when the app data is refreshed. The clock is live, in the selected utility's time zone. DTE Time of Day 3–7 p.m. is the default — change it in settings.</li>
         <li><b>Brand marks and car profiles:</b> brand emblems are monochrome line versions of the real emblems — Simple Icons, Cardog Icons and Wikimedia Commons artwork, with the Fisker badge redrawn in line form from the Wikimedia original. Lucid is its wide wordmark and Dodge its twin stripes, the marks those brands put on the cars. Vehicle side profiles all face right on one scale and ground line. All 99 nameplates, in 98 images including both Hummer EV and Mercedes EQS bodies and the 2026 Leaf and Taycan Sport Turismo bodies, are wireframe illustrations generated with Google Gemini for this app, then aligned to each car’s published length; a few renamed or hotter twins (Toyota bZ, Volvo EX40 and EC40, the Audi S and RS e-tron GT variants) share their twin’s illustration. No single licensable source covers this U.S. catalog in one uniform side view. They are illustrations, not traced photos or Carsized, Autohome or Dongchedi artwork; small details can differ from a given trim, and a few dimensions are representative where trims or suspension move the figure. Charger rows carry the same line treatment: GM, Tesla, Rivian and Ford reuse or redraw the real emblem, ChargePoint is its dash-and-c, Emporia its e and leaf, Wallbox its plug, Grizzl-E its claw marks and Autel its A. JuiceBox has only a wordmark, so it gets a plain monogram rather than an invented logo. Utility rows redraw the real marks in one ink line: DTE’s Spirit of Detroit sunburst, PG&amp;E’s wedged square, SCE’s sunburst, Xcel’s ribbon, APS’s pinwheel, Duke’s orbit, Georgia Power’s triangle, FPL’s zigzag circle and Dominion’s striped D. Consumers Energy has no standalone icon, so its open swoosh stands alone; SDG&amp;E, ComEd and SRP are their lettering with the flag, spark and sunburst. Trademarks belong to their owners; nothing here is endorsed by them.</li>
         <li><b>Home chargers:</b> max amps are the manufacturers' figures, checked Dec 16, 2026 — Tesla, Rivian and Ford Connected 48 A, Ford Charge Station Pro and GM PowerShift 80 A, ChargePoint and Autel 50 A, Grizzl-E 40 A. Installed amps is yours to set, because the same charger derates on a smaller breaker; the breaker shown is amps × 1.25 rounded up to a standard size, and a plug-in NEMA 14-50 caps at 40 A. Qmerit is an installer network, not a charger brand, so it isn't in the list — pick the charger they installed.</li>
+        <li><b>Utility perks:</b> charger rebates, managed charging, solar export and interconnection notes on the Utilities page are a December 2026 snapshot from utility program pages and summaries linked there. Eligibility, funding and export rates change; nothing there is a quote.</li>
         <li><b>Not connected to the car yet.</b> Set the battery slider yourself; live state of charge is next.</li>
       </ul>
       <p>
@@ -3843,6 +3954,54 @@
         <a href="https://ev.guru/en-us/magazine/ev-winter-range-cold-weather-tips-2026/" target="_blank" rel="noopener">Winter range study</a>
       </p>
     </details>
+  </section>
+
+  <!-- UTILITIES (v56): compare plans across states, perks and solar.
+       Not a seventh tab: reached from Home, When and Settings, and
+       Back returns to wherever it was opened from. -->
+  <section class="screen" id="s-utilities">
+    <button class="backbtn" id="utilBack" type="button">&#8249; Back</button>
+    <div class="util-head">
+      <h1 class="screen-title">Utilities</h1>
+      <p class="screen-sub">Your plan against the country. Same car, same charge,
+        priced on each utility&rsquo;s own clock.</p>
+    </div>
+    <div id="utilSlots" class="util-slots" role="group" aria-label="Plans being compared"></div>
+    <div class="util-toggles">
+      <div class="plan-seg" role="group" aria-label="Season">
+        <button type="button" data-util-season="summer">Summer<small>July rates</small></button>
+        <button type="button" data-util-season="winter">Winter<small>January rates</small></button>
+      </div>
+      <div class="plan-seg" role="group" aria-label="Day type">
+        <button type="button" data-util-day="wd">Weekday<small>Mon&ndash;Fri</small></button>
+        <button type="button" data-util-day="we">Weekend<small>Sat&ndash;Sun</small></button>
+      </div>
+    </div>
+    <div id="utilGrid" class="util-grid"></div>
+    <p class="note" id="utilNote"></p>
+
+    <p class="label">Why they differ</p>
+    <div class="util-factors" id="utilFactors"></div>
+
+    <p class="label">Perks &amp; solar</p>
+    <p class="note" style="margin:0 2px 4px">Dec 2026 snapshot for the utilities above.
+      Eligibility, funding and export rates change &mdash; check before you buy.</p>
+    <div class="util-perks" id="utilPerks"></div>
+
+    <p class="label">All 17 plans, ranked</p>
+    <div class="util-toggles" style="margin-top:0">
+      <div class="plan-seg" role="group" aria-label="Rank by">
+        <button type="button" data-util-rank="off">Cheapest rate<small>off-peak floor</small></button>
+        <button type="button" data-util-rank="session">Session cost<small>30&rarr;80%</small></button>
+      </div>
+    </div>
+    <p class="note" style="margin:8px 2px 4px">Tap a plan to put it in the comparison.
+      Tapping never changes your plan &mdash; that is the separate
+      &ldquo;Use this plan&rdquo; button.</p>
+    <div class="util-rank" id="utilRank"></div>
+    <p class="note">Rates are the December 2026 snapshot already in the app. Bases differ
+      by utility &mdash; each card says what its cents include, and fixed monthly charges
+      are never in a session. Weekday holidays price as weekdays.</p>
   </section>
 </div>
 
@@ -3973,6 +4132,7 @@
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg>
   </button>
   <div class="charger" id="planInfo"></div>
+  <button class="util-link" id="settingsUtilities" type="button"><span>Compare utilities across states<small>All 17 plans side by side, with charger rebates, managed charging and solar export</small></span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></button>
   <div id="customPlan" hidden>
     <p class="mini-label">Your rates</p>
     <div class="seg" id="customMode">
@@ -4064,7 +4224,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v53 &middot; Updated Dec 2026</div>
+    <div class="about-version">v56 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -5462,6 +5622,384 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<p class="plan-empty">No plan matches that. Clear the search and pick Custom plan — flat or peak/off-peak, your own cents, anywhere.</p>';
     renderPlanMap(q?all.filter(hit).map(function(pl){return pl.id}):null);
   }
+  /* ---- Utilities page (v56) ----
+     Your plan pinned first, one or two others beside it, every bar
+     drawn by the same tier engine as the plan panel. The session is
+     always the same one: current car, saved home charger, 30 to 80%,
+     starting at the cheapest hour of the view on screen, priced
+     minute by minute across tier changes by session(). Annual is
+     12,000 miles at that session's average rate. Summer means the
+     season that contains July, winter the one that contains January,
+     so SRP's July-August peak and FPL's Apr-Oct season land where a
+     reader expects; each card names the season it actually used. */
+  var utilState={ids:null,season:"summer",weekend:false,rank:"off",slot:1};
+  var UTIL_PERK_KEY={"tod37":"dte","tod117":"dte","overnight":"dte",
+    "consumers-smart":"consumers","pge-ev2a":"pge","sce-prime":"sce",
+    "sdge-ev-tou-5":"sdge","comed-tod":"comed","xcel-mn":"xcelmn",
+    "xcel-co":"xcelco","aps-tou-e":"aps","srp-e28":"srp",
+    "duke-carolinas-ev":"dukec","duke-progress-ev":"dukep",
+    "georgia-oa":"georgia","fpl-evolution":"fpl","dominion-1g":"dominion",
+    "custom":"custom"};
+  /* Perks, Dec 2026 snapshot. Only what a source said; where no home
+     charger rebate was found, the row says so instead of guessing. */
+  var UTIL_PERKS={
+   dte:{rows:[
+     ["Charger","Income-qualified rebate can cover a qualifying Level 2 charger and its installation."],
+     ["Managed charging","Smart Charge pays a $5/month reward for letting DTE shift charging; program terms run to Dec 31, 2026. Eligible EV or qualified Level 2 charger."],
+     ["Solar export","Michigan Distributed Generation (Rider 18): you buy at retail, exports credit only the power-supply part, roughly 8.8–10.1¢/kWh. Excess credits bank forward."],
+     ["V2H","Apply and notify DTE before a vehicle feeds the house. There is no rate yet for backfeed from an EV or battery; a Ford pilot pays eligible F-150 Lightning owners up to $500/year."],
+     ["Grid hookup","PowerClerk application, about a $50 residential fee, permission to operate after inspection and photos."]],
+    src:[["DTE Smart Charge terms","https://dteenergy.com/content/dam/dteenergy/deg/website/residential/Service-Request/pev/plug-in-electric-vehicles-pev/SmartChargePilotTC.pdf"],
+         ["DTE rooftop solar","https://solutions.dteenergy.com/Services/CleanVision-Service/Rooftop-Solar-and-Private-Generation/p/ROOFTOP_SOLAR"]]},
+   consumers:{rows:[
+     ["Charger","PowerMIDrive: $500 toward a qualified Level 2 install, up to $1,000 income-qualified. Charger capped at 9.6 kW and you must take the Nighttime Savers rate."],
+     ["Managed charging","Smart Charging Incentive: $10/month bill credit for up to 12 months for overnight weekday charging."],
+     ["Solar export","Michigan Distributed Generation: exports credit the power-supply rate, roughly 8.3–15.2¢/kWh depending on rate and season — not full retail."],
+     ["Grid hookup","PowerClerk, $50 Level 1 fee, signed operating agreement; most small systems close out on paperwork."]],
+    src:[["Consumers charger rebates","https://www.consumersenergy.com/residential/savings-and-clean-energy/electric-vehicles/home-charger-rebates"],
+         ["Consumers EV FAQ","https://www.consumersenergy.com/residential/savings-and-clean-energy/electric-vehicles/faq"]]},
+   pge:{rows:[
+     ["Charger","Up to 50% of an eligible Level 2 charger's price. Income-qualified Rebate Plus: up to $2,000 for charger and install, $5,000 with a panel upgrade."],
+     ["Managed charging","EV Charge Manager (WeaveGrid) in a few Bay Area counties: $75 gift card for letting it schedule around grid peaks."],
+     ["Solar export","Net Billing (NEM 3.0): exports earn hourly avoided-cost values, roughly 5–8¢/kWh — far under the retail rate. Using your own solar, or a battery, is where the money is."],
+     ["V2H","Vehicle-to-Everything incentives for bidirectional chargers: backup power, charge cheap, discharge 4–9 p.m. Rule 21 interconnection agreement required."],
+     ["Grid hookup","Rule 21. Permission to operate typically 5–10 business days after complete paperwork; do not switch on before it."]],
+    src:[["PG&E V2X programs","https://www.pge.com/en/clean-energy/electric-vehicles/getting-started-with-electric-vehicles/vehicle-to-everything-v2x-pilot-programs.html"],
+         ["PG&E EV Charge Manager","https://www.pge.com/en/clean-energy/electric-vehicles/ev-charge-manager-program.html"]]},
+   sce:{rows:[
+     ["Charger","Charge Ready Home pays for the panel upgrade and 240 V outlet, not the charger: up to $4,200 income-qualified."],
+     ["Managed charging","Charge Smart SoCal pilot in select ZIP codes: $50 to enroll plus $50/year in bill credits."],
+     ["Solar export","Net Billing (NEM 3.0): hourly avoided-cost export credits, well under retail. Self-use and storage carry the payback."],
+     ["Grid hookup","Rule 21; permission to operate about 10 business days for a standard project with a complete packet."]],
+    src:[["SCE Charge Ready Home","https://energized.edison.com/stories/expanding-home-ev-charging-access"],
+         ["SCE programs summary","https://evcharginghelp.com/utilities/southern-california-edison"]]},
+   sdge:{rows:[
+     ["Charger","No single-family Level 2 charger rebate found in Dec 2026. Pre-owned EV rebate instead: $1,000, or $4,000 income-qualified."],
+     ["Managed charging","ChargePerks California (WeaveGrid): $50 sign-up and up to $700/year in program savings for off-peak charging."],
+     ["Solar export","Net Billing (NEM 3.0): hourly avoided-cost export credits, well under retail."],
+     ["Grid hookup","Rule 21 agreement and permission to operate before the system runs."]],
+    src:[["SDG&E programs summary","https://evcharginghelp.com/utilities/san-diego-gas-and-electric"]]},
+   comed:{rows:[
+     ["Charger","2027 round listed at up to $750, or $2,500 for low-income and equity-area households. Approved installer and three years on a time-variant rate; first-come, funds limited."],
+     ["Managed charging","Peak Time Savings pays $1 for every kWh cut during summer events, typically 3–5 a year."],
+     ["Solar export","New systems since Jan 2025 get supply-only net metering: exports credit supply and transmission, not delivery. Older systems keep fuller netting."],
+     ["V2H","A 2026 tariff filing opens net-metering eligibility to V2G-capable EVs interconnecting after June 1, 2026 — the bidirectional path is opening."]],
+    src:[["Illinois programs summary","https://evcharginghelp.com/states/il"],
+         ["ComEd ICC filing","https://icc.illinois.gov/downloads/public/filing/4/400152.pdf"]]},
+   xcelmn:{rows:[
+     ["Charger","Up to $500 toward charger and wiring, $1,200 income-qualified; panel upgrades up to $1,500. A qualifying program or rate is required."],
+     ["Managed charging","Optimize Your Charge: $50/year for overnight charging. Charging Perks launched Dec 1, 2026: $50 sign-up plus $25 or $75/year by location."],
+     ["Solar export","Net metering with excess rolling month to month. Solar*Rewards pays a production incentive, 5¢/kWh for 10 years in 2026, funding limited."]],
+    src:[["Xcel MN charger rebate","https://mn.my.xcelenergy.com/s/residential/ev-charging/incentives/charger-wiring-rebate"],
+         ["Xcel Charging Perks launch","https://newsroom.xcelenergy.com/news/xcel-energy-launches-program-to-reward-electric-vehicle-owners-for-off-peak-charging"]]},
+   xcelco:{rows:[
+     ["Charger","Up to $500 standard, $800 in a disproportionately impacted community, $2,300 income-qualified. Enroll in Optimize Your Charge."],
+     ["Managed charging","Optimize Your Charge: $50/year if at least 80% of home charging lands midnight–2 p.m."],
+     ["Solar export","Retail-rate net metering, systems up to 200% of expected annual use, excess credits roll forward indefinitely."],
+     ["Grid hookup","Full approval before construction starts — do not build first and apply after."]],
+    src:[["Xcel CO charger rebate","https://co.my.xcelenergy.com/s/residential/ev-charging/incentives/charger-wiring-rebate"]]},
+   aps:{rows:[
+     ["Charger","No current home charger rebate found in Dec 2026. There is a separate EV Overnight Charging plan at 8.468¢/kWh, 11 p.m.–5 a.m. weekdays."],
+     ["Solar export","Resource Comparison Proxy: 5.554¢/kWh for systems applying Sep 2026–Aug 2027, locked for 10 years from interconnection."],
+     ["Grid hookup","Application and agreement required before the system operates."]],
+    src:[["APS solar transition","https://www.aps.com/en/Residential/Service-Plans/Understanding-Solar/Solar-Transition"]]},
+   srp:{rows:[
+     ["Charger","Up to $250 back on a residential Level 2 charger, instant in SRP's marketplace or applied for within 90 days."],
+     ["Managed charging","EV Smart Charge (WeaveGrid): $50 enrollment credit plus $50/year; you can always override."],
+     ["Solar export","Export plans credit about 3.45¢/kWh, recalculated each May. Export plans are scheduled to end in late 2029, moving customers to E-28."]],
+    src:[["SRP programs summary","https://evcharginghelp.com/utilities/salt-river-project-az"]]},
+   dukec:{rows:[
+     ["Charger","Charger Prep Credit up to $1,133 toward the electrical work — conduit, wiring, outlet, panel. The charger itself is not covered."],
+     ["Managed charging","EV Optimized Charging study for Tesla owners, late 2026 to Aug 2027: $50 sign-up plus more for letting Duke shift charging."],
+     ["Solar export","Solar Choice Net Metering: excess credits against the same time-of-use period, net excess at avoided cost. Systems capped at 20 kW, on Critical Peak Pricing. Retail net metering closed to new homes in Sep 2023."]],
+    src:[["Duke Solar Choice","https://www.duke-energy.com/home/billing/rates/solar-choice-net-metering?jur=NC01"],
+         ["Duke EV Optimized Charging","https://www.duke-energy.com/Home/Products/EV-Optimized-Charging-Tesla"]]},
+   dukep:{rows:[
+     ["Charger","Charger Prep Credit up to $1,117 per charger toward electrical prep — conduit, wiring, outlet, panel, breaker. One per EV at the address; apply within 120 days."],
+     ["Managed charging","EV Optimized Charging study for Tesla owners, late 2026 to Aug 2027: $50 sign-up plus more for letting Duke shift charging."],
+     ["Solar export","Solar Choice Net Metering: excess credits against the same time-of-use period, net excess at avoided cost. Systems capped at 20 kW, on Critical Peak Pricing. Retail net metering closed to new homes in Sep 2023."]],
+    src:[["Duke Solar Choice","https://www.duke-energy.com/home/billing/rates/solar-choice-net-metering?jur=NC01"],
+         ["Duke EV Optimized Charging","https://www.duke-energy.com/Home/Products/EV-Optimized-Charging-Tesla"]]},
+   georgia:{rows:[
+     ["Charger","$150 per Level 2 charger, up to two per account, for 2026 installs while funds last. Self-install allowed with photos."],
+     ["Solar export","Instantaneous netting: what you export in the moment credits about 7.22¢/kWh in 2026, well under retail. The monthly-netting pilot is closed to new applicants."],
+     ["Grid hookup","PowerClerk application, about a $100 fee."]],
+    src:[["Georgia Power charger rebate terms","https://www.georgiapower.com/content/dam/georgia-power/pdfs/programs/ev/terms-conditions-georgia-power-residential-ev-charger-rebate.pdf"]]},
+   fpl:{rows:[
+     ["Charger","EVolution Home includes the Level 2 charger, installation and maintenance for $27–$36/month plus energy — on a 10-year agreement, FPL's charger only. Net-metering homes are not eligible."],
+     ["Solar export","Florida keeps full-retail net metering: exported kWh offset later use one-for-one, credits carry up to 12 months. Systems sized to 115% of annual use; $30 minimum base bill."],
+     ["The catch","Generous solar, but the charger subscription excludes solar homes — pick one or the other."]],
+    src:[["FPL EVolution Home","https://www.fpl.com/electric-vehicles/for-drivers/evolution-home.html"],
+         ["FPL net metering FAQ","https://www.fpl.com/clean-energy/net-metering/faq.html"]]},
+   dominion:{rows:[
+     ["Charger","Residential Charger Program: Dominion supplies and installs a Level 2 charger for $40.27/month over 5 years or $1,835.96 upfront, maintenance included."],
+     ["Managed charging","Reward Hours pays $2.85 per kWh saved during events. Battery Storage Rewards: $1,000 sign-up plus $50 per average kW each season."],
+     ["Solar export","Annual 1:1 netting kept in Virginia's Apr 2026 order: exported kWh offset use over 12 months, annual surplus paid at a lower rate."],
+     ["V2H","Battery export needs an approved Level 1 interconnection agreement — a net-metering agreement alone is not enough."]],
+    src:[["Dominion Reward Hours","https://www.dominionenergy.com/virginia/save-energy/reward-hours"]]},
+   custom:{rows:[
+     ["Your rates","Perks depend on your actual utility. Pick its plan above to see its charger rebates, managed charging and solar rules."]],
+    src:[]}
+  };
+  function utilSeason(pl,which){
+    var month=which==="summer"?7:1;
+    return pl.seasons.filter(function(se){return se.m.indexOf(month)>=0})[0]||pl.seasons[0];
+  }
+  function utilWindows(pieces,pred){
+    return pieces.filter(pred).map(function(pc){return fmtWindow(pc.a,pc.b)}).join(", ");
+  }
+  function utilMetrics(pl,seasonName,weekend,car){
+    var season=utilSeason(pl,seasonName),we=!!(weekend&&season.we);
+    var pieces=planPieces(pl,season,we);
+    var cheap=pieces[0],dear=pieces[0];
+    pieces.forEach(function(pc){
+      if(pc.cents<cheap.cents)cheap=pc;
+      if(pc.cents>dear.cents)dear=pc;
+    });
+    var peakHours=0,superHours=0;
+    pieces.forEach(function(pc){
+      if(pc.kind==="peak")peakHours+=pc.b-pc.a;
+      if(pc.kind==="super")superHours+=pc.b-pc.a;
+    });
+    /* A real date inside the season, on the right kind of day, so
+       session() prices the view on screen and nothing else. */
+    var day=seasonName==="summer"?(weekend?18:15):(weekend?17:14);
+    var start=new Date(Date.UTC(2026,seasonName==="summer"?6:0,day,cheap.a));
+    var sess=session(pl.id,start,30,80,car);
+    var avgRate=sess.wall?sess.cost/sess.wall:cheap.cents/100;
+    return {pl:pl,season:season,weekend:we,pieces:pieces,cheap:cheap,dear:dear,
+      cheapWin:utilWindows(pieces,function(pc){return pc.cents===cheap.cents}),
+      dearWin:utilWindows(pieces,function(pc){return pc.cents===dear.cents}),
+      peakHours:peakHours,superHours:superHours,
+      spread:dear.cents-cheap.cents,ratio:cheap.cents?dear.cents/cheap.cents:1,
+      sess:sess,annual:12000*car.combE/100*avgRate};
+  }
+  function utilEnsure(){
+    var ids=(utilState.ids||[]).filter(function(id,i,a){
+      return (id==="custom"||PLANS[id])&&a.indexOf(id)===i;});
+    ids=ids.filter(function(id){return id!==st.plan});
+    ids.unshift(st.plan);
+    if(ids.length<2)ids.push(st.plan==="pge-ev2a"?"tod37":"pge-ev2a");
+    utilState.ids=ids.slice(0,3);
+    if(utilState.slot<1||utilState.slot>=utilState.ids.length)utilState.slot=1;
+    return utilState.ids;
+  }
+  function utilWho(pl){
+    return utilityMark(pl,"sm")+"<span>"+esc(pl.utility)+
+      (pl.state?" · "+esc(pl.state):"")+"</span>";
+  }
+  function renderUtilities(car){
+    car=car||st.car;
+    if(!$("utilGrid"))return;
+    var ids=utilEnsure();
+    document.querySelectorAll("[data-util-season]").forEach(function(b){
+      var on=b.dataset.utilSeason===utilState.season;
+      b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+    document.querySelectorAll("[data-util-day]").forEach(function(b){
+      var on=(b.dataset.utilDay==="we")===utilState.weekend;
+      b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+    document.querySelectorAll("[data-util-rank]").forEach(function(b){
+      var on=b.dataset.utilRank===utilState.rank;
+      b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
+    var mets=ids.map(function(id){
+      return utilMetrics(planOf(id),utilState.season,utilState.weekend,car);});
+
+    $("utilSlots").innerHTML=ids.map(function(id,i){
+      var pl=planOf(id);
+      return '<button type="button" class="util-slot'+(i===utilState.slot?" on":"")+
+        '" data-util-slot="'+i+'" aria-pressed="'+(i===utilState.slot)+'">'+
+        utilityMark(pl,"sm")+'<span class="us-t"><span class="us-k">'+
+        (i===0?"Your plan · pinned":"Compare "+(ids.length>2?i:"")+
+          (i===utilState.slot?" · tap a plan below":""))+
+        '</span><span class="us-n">'+esc(planTitle(pl))+
+        (pl.state?" · "+esc(pl.state):"")+"</span></span>"+
+        (i===2?'<span class="us-x" data-util-remove="2" role="button" aria-label="Remove third plan">×</span>':"")+
+        "</button>";
+    }).join("")+(ids.length<3
+      ?'<button type="button" class="util-add" id="utilAdd">+ Add a third plan</button>':"");
+
+    var grid=$("utilGrid");
+    grid.className="util-grid"+(ids.length>2?" three":"");
+    grid.innerHTML=mets.map(function(m,i){
+      var pl=m.pl,yours=i===0;
+      return '<article class="util-card'+(yours?" yours":"")+'">'+
+        '<div class="uc-top">'+utilityMark(pl)+
+        '<div class="uc-name"><div class="uc-util">'+esc(pl.utility)+
+        (yours?'<span class="plan-yours">Your plan</span>':"")+'</div>'+
+        '<div class="uc-plan">'+esc(pl.name)+'</div></div>'+
+        (pl.state?'<span class="util-state">'+esc(pl.state)+"</span>":"")+"</div>"+
+        tierBarHtml(pl,m.season,m.weekend)+
+        '<div class="util-stats">'+
+        '<div class="util-stat"><div class="k">Cheapest</div><div class="v">'+
+          cents(m.cheap.cents/100)+"<small>/kWh</small></div><div class=\"d\">"+
+          esc(m.cheap.label)+" · "+esc(m.cheapWin)+"</div></div>"+
+        '<div class="util-stat"><div class="k">Most expensive</div><div class="v">'+
+          cents(m.dear.cents/100)+"<small>/kWh</small></div><div class=\"d\">"+
+          esc(m.dear.label)+" · "+esc(m.dearWin)+"</div></div>"+
+        '<div class="util-stat"><div class="k">Spread</div><div class="v">+'+
+          m.spread.toFixed(1)+"¢</div><div class=\"d\">peak is "+
+          m.ratio.toFixed(1)+"× the cheapest hour</div></div>"+
+        '<div class="util-stat"><div class="k">Peak window</div><div class="v">'+
+          (m.peakHours?m.peakHours+" h":"None")+'</div><div class="d">'+
+          esc(m.season.n)+" · "+(m.weekend?"weekend":"weekday")+
+          (utilState.weekend&&!m.season.we?" · same as weekday":"")+"</div></div>"+
+        '<div class="util-stat big"><div class="k">30→80% session</div><div class="v">'+
+          money(m.sess.cost)+'</div><div class="d">starts '+fmtHour(m.cheap.a)+
+          ", done "+fmtTime(m.sess.end)+" · "+fmtDur(m.sess.hours)+"</div></div>"+
+        '<div class="util-stat big"><div class="k">12,000 mi / year</div><div class="v">'+
+          money0(m.annual)+'</div><div class="d">at that session&rsquo;s average rate</div></div>'+
+        "</div>"+
+        '<p class="util-basis">'+esc(pl.basis)+". "+esc(pl.source)+"</p>"+
+        (yours?'<button class="plan-use" disabled>Your plan ✓</button>'
+              :'<button class="plan-use" data-util-use="'+pl.id+'">Use this plan</button>')+
+        "</article>";
+    }).join("");
+    $("utilNote").textContent="Same session on every card: "+car.year+" "+car.make+" "+
+      car.base+", 30→80% on your saved home charger, starting at each plan's cheapest "+
+      (utilState.weekend?"weekend":"weekday")+" hour in "+
+      (utilState.season==="summer"?"summer":"winter")+
+      ", priced across tier changes. Annual is 12,000 miles at that session's average rate, "+
+      "fixed monthly charges excluded.";
+
+    /* Factors, drawn from the plans on screen, not generic prose. */
+    var maxSpread=Math.max.apply(null,mets.map(function(m){return m.spread}).concat([10]));
+    function factor(title,sub,rows){
+      return '<div class="util-factor"><h3>'+title+'</h3><p class="uf-sub">'+sub+"</p>"+
+        rows.join("")+"</div>";
+    }
+    function frow(m,barPct,barCls,val){
+      return '<div class="uf-row"><div class="uf-who">'+utilWho(m.pl)+"</div>"+
+        '<div class="uf-bar"><i class="'+barCls+'" style="width:'+
+        Math.max(0,Math.min(100,barPct)).toFixed(1)+'%"></i></div>'+
+        '<div class="uf-val">'+val+"</div></div>";
+    }
+    $("utilFactors").innerHTML=
+      factor("Peak window length",
+        "How much of the day is priced to keep you out. Short and late beats long.",
+        mets.map(function(m){
+          return frow(m,m.peakHours/24*100,"peak",m.peakHours
+            ?"<b>"+m.peakHours+" h</b> · "+esc(m.dearWin)
+            :"<b>No peak tier</b> in this view");}))+
+      factor("Off-peak to peak spread",
+        "The reward for charging at the right hour, in cents and as a multiple.",
+        mets.map(function(m){
+          return frow(m,m.spread/maxSpread*100,"spread",
+            "<b>+"+m.spread.toFixed(1)+"¢</b> · "+m.ratio.toFixed(1)+"× ("+
+            cents(m.cheap.cents/100)+" → "+cents(m.dear.cents/100)+")");}))+
+      factor("Super off-peak",
+        "A floor below off-peak, usually overnight — or midday where solar floods the grid.",
+        mets.map(function(m){
+          var sup=m.pieces.filter(function(pc){return pc.kind==="super"});
+          return frow(m,m.superHours/24*100,"",sup.length
+            ?"<b>"+cents(sup[0].cents/100)+"/kWh</b> · "+
+              esc(utilWindows(m.pieces,function(pc){return pc.kind==="super"}))
+            :"None — "+esc(m.cheap.label.toLowerCase())+" at "+
+              cents(m.cheap.cents/100)+" is the floor");}))+
+      factor("Seasonal swing",
+        "Weekday cheapest and dearest rates, summer against winter.",
+        mets.map(function(m){
+          var su=utilMetrics(m.pl,"summer",false,car),
+              wi=utilMetrics(m.pl,"winter",false,car);
+          var same=su.season===wi.season;
+          return frow(m,same?0:Math.abs(su.dear.cents-wi.dear.cents)/maxSpread*100,"spread",
+            same?"<b>Same all year</b> · "+cents(su.cheap.cents/100)+"–"+cents(su.dear.cents/100)
+            :"Cheap <b>"+cents(su.cheap.cents/100)+"</b> summer / <b>"+
+              cents(wi.cheap.cents/100)+"</b> winter · dear "+
+              cents(su.dear.cents/100)+" / "+cents(wi.dear.cents/100));}))+
+      factor("Weekend rules",
+        "Whether Saturday lets you charge whenever.",
+        mets.map(function(m){
+          var se=utilSeason(m.pl,utilState.season);
+          var wd=planPieces(m.pl,se,false),we=se.we?planPieces(m.pl,se,true):wd;
+          var wdPeak=wd.some(function(pc){return pc.kind==="peak"}),
+              wePeak=we.some(function(pc){return pc.kind==="peak"});
+          var weCheap=Math.min.apply(null,we.map(function(pc){return pc.cents}));
+          var txt=!se.we?"<b>Same as weekdays</b>, peak and all"
+            :wdPeak&&!wePeak?"<b>No weekend peak</b> · cheapest "+cents(weCheap/100)+"/kWh"
+            :wePeak?"<b>Peak runs weekends too</b> · cheapest "+cents(weCheap/100)+"/kWh"
+            :"Cheapest "+cents(weCheap/100)+"/kWh all weekend";
+          return frow(m,wePeak?100:weCheap?35:0,wePeak?"peak":"",txt);}));
+
+    /* Perks for the utilities on screen, once each. */
+    var seenPerk={};
+    $("utilPerks").innerHTML=mets.filter(function(m){
+        var k=UTIL_PERK_KEY[m.pl.id];
+        if(seenPerk[k])return false; seenPerk[k]=1; return true;
+      }).map(function(m){
+        var perk=UTIL_PERKS[UTIL_PERK_KEY[m.pl.id]];
+        return '<div class="util-perk"><div class="up-top">'+utilityMark(m.pl)+
+          '<div class="up-name">'+esc(m.pl.utility)+
+          (m.pl.state?" · "+esc(m.pl.state):"")+"</div></div>"+
+          perk.rows.map(function(r){
+            return '<div class="up-row"><div class="k">'+esc(r[0])+
+              '</div><div class="v">'+esc(r[1])+"</div></div>";}).join("")+
+          (perk.src.length?'<p class="up-src">Sources, Dec 2026: '+
+            perk.src.map(function(x){
+              return '<a href="'+esc(x[1])+'" target="_blank" rel="noopener">'+
+                esc(x[0])+" ↗</a>";}).join(" · ")+"</p>":"")+
+          "</div>";
+      }).join("");
+
+    /* Ranked list. Your plan pinned on top with its rank; tapping a
+       row only fills the selected compare slot. */
+    var ranked=PLAN_LIST.map(function(pl){
+      return utilMetrics(pl,utilState.season,utilState.weekend,car);});
+    ranked.sort(function(a,b){
+      return utilState.rank==="session"
+        ?a.sess.cost-b.sess.cost||a.cheap.cents-b.cheap.cents
+        :a.cheap.cents-b.cheap.cents||a.sess.cost-b.sess.cost;});
+    var yoursM=mets[0],yoursRank;
+    if(st.plan==="custom"){
+      yoursRank=1+ranked.filter(function(m){
+        return utilState.rank==="session"
+          ?m.sess.cost<yoursM.sess.cost
+          :m.cheap.cents<yoursM.cheap.cents;}).length;
+    }else{
+      yoursRank=1+ranked.map(function(m){return m.pl.id}).indexOf(st.plan);
+    }
+    function rankRow(m,rank,pinned){
+      var pl=m.pl,inCmp=ids.indexOf(pl.id)>=0;
+      var main=utilState.rank==="session"?money(m.sess.cost):cents(m.cheap.cents/100);
+      var sub=utilState.rank==="session"
+        ?cents(m.cheap.cents/100)+"/kWh cheapest"
+        :money(m.sess.cost)+" session";
+      return '<button type="button" class="'+(pinned?"util-pinned":"util-row")+
+        (inCmp&&!pinned?" in":"")+'" data-util-pick="'+pl.id+'"'+
+        (pinned?' aria-label="Your plan, ranked number '+rank+'"':"")+">"+
+        '<span class="util-rank-n">#'+rank+"</span>"+utilityMark(pl,"sm")+
+        '<span class="util-row-main"><span class="util-row-name">'+esc(planTitle(pl))+
+        (pinned?'<span class="plan-yours">Your plan · pinned</span>'
+               :inCmp?'<span class="util-in-tag">Comparing</span>':"")+
+        '</span><span class="util-row-sub" style="display:block">'+
+        esc((pl.state?pl.state+" · ":"")+pl.peak+" · "+m.season.n)+"</span>"+
+        tierBarHtml(pl,m.season,m.weekend,true)+"</span>"+
+        '<span class="util-row-nums"><span class="a">'+main+
+        '</span><span class="b">'+sub+"</span></span></button>";
+    }
+    $("utilRank").innerHTML=rankRow(yoursM,yoursRank,true)+
+      ranked.filter(function(m){return m.pl.id!==st.plan})
+        .map(function(m){return rankRow(m,ranked.indexOf(m)+1,false)}).join("");
+    renderHomeUtilities(car);
+  }
+  function renderHomeUtilities(car){
+    var host=$("homeUtilities"); if(!host)return;
+    var pl=planOf(st.plan),now=nowInTz(pl.tz);
+    var season=seasonOf(pl,now),
+        weekend=!(now.getUTCDay()>=1&&now.getUTCDay()<=5);
+    var pieces=planPieces(pl,season,weekend);
+    var cheap=Math.min.apply(null,pieces.map(function(pc){return pc.cents})),
+        dear=Math.max.apply(null,pieces.map(function(pc){return pc.cents}));
+    host.innerHTML='<p class="label">Utilities</p>'+
+      '<button type="button" class="util-entry" id="homeUtilitiesBtn">'+
+      '<span class="ue-top">'+utilityMark(pl)+
+      '<span class="ue-name">'+esc(planTitle(pl))+(pl.state?" · "+esc(pl.state):"")+
+      "<small>"+cents(cheap/100)+"/kWh cheapest today · "+cents(dear/100)+
+      " at peak. See how all 17 plans stack up across states, with charger "+
+      "rebates, managed charging and solar export.</small></span>"+
+      '<span class="ue-go">Compare ›</span></span>'+
+      tierBarHtml(pl,season,weekend,true)+"</button>";
+    $("homeUtilitiesBtn").addEventListener("click",function(){navTab("utilities")});
+  }
   /* Contiguous US state hairlines, projected from published
      boundary geometry (Albers, simplified). */
   var US_STATES={AL:"M499 331L497 333L492 334L495 333L492 327L491 332L487 332L484 309L485 262L484 260L516 258L525 288L529 298L528 305L531 318L497 321L500 327L499 331Z",AR:"M464 247L460 261L449 279L448 284L449 294L412 295L412 287L406 285L406 258L404 241L458 239L459 242L456 247L464 247Z",AZ:"M217 310L191 306L146 279L148 276L152 275L150 269L151 266L153 263L156 257L160 254L156 243L158 226L161 225L165 227L167 225L169 213L229 223L217 310Z",CA:"M156 242L158 250L160 254L156 257L153 263L151 266L151 276L117 273L116 260L110 252L106 251L105 246L98 243L93 237L83 233L82 231L83 223L74 201L77 194L72 186L72 181L73 177L76 183L76 175L85 177L76 172L73 177L69 172L68 173L70 170L64 157L66 143L63 133L71 119L72 109L118 122L106 167L156 242ZM89 241L93 243L89 243L89 241ZM86 243L84 241L86 241L86 243Z",CO:"M229 223L237 161L318 170L314 231L229 223Z",CT:"M658 121L660 132L648 135L641 142L640 140L642 138L639 125L658 121Z",DE:"M634 184L626 185L621 166L623 164L625 164L625 170L632 179L632 182L634 184Z",FL:"M499 331L500 327L497 321L531 318L533 322L568 320L570 323L571 316L577 316L585 334L595 348L595 351L597 357L595 353L594 348L593 350L593 347L590 345L592 350L606 372L607 387L605 395L600 398L595 400L594 397L597 397L595 396L590 390L585 388L580 381L582 378L579 380L579 374L575 376L568 367L571 361L567 360L569 363L567 364L565 362L566 346L550 332L545 330L541 331L541 334L529 339L528 336L523 332L524 330L522 332L513 329L517 329L515 328L503 331L506 329L505 327L503 328L502 331L499 332L499 331Z",GA:"M531 318L528 305L529 298L525 288L516 258L547 254L544 259L551 262L555 268L570 281L578 293L582 295L579 298L579 303L577 306L578 307L576 309L577 316L571 316L569 323L568 320L533 322L531 318Z",IA:"M440 180L436 176L390 178L386 159L380 145L382 139L380 133L439 132L442 143L446 145L453 154L450 161L443 165L445 170L440 180Z",ID:"M174 25L184 28L181 42L183 48L182 51L190 64L194 66L189 82L191 84L195 81L197 83L198 94L201 97L204 103L211 102L218 103L220 100L223 105L217 143L151 130L159 97L157 93L169 77L166 71L165 64L174 25Z",IL:"M440 180L445 170L443 165L450 161L453 156L453 153L447 147L487 144L486 155L483 156L486 192L485 196L487 202L482 210L482 221L477 224L478 229L471 228L470 231L467 229L465 221L454 212L456 203L451 202L441 190L440 180Z",IN:"M482 217L482 210L487 201L485 196L486 192L483 156L514 152L519 198L515 200L512 200L512 203L506 212L502 210L499 215L496 213L493 216L487 214L487 216L484 215L482 217Z",KS:"M314 231L317 185L394 187L399 189L398 195L403 201L404 234L314 231Z",KY:"M470 231L471 228L478 229L477 224L482 221L481 219L484 215L487 216L487 214L489 215L493 216L496 213L499 215L502 210L506 212L512 203L512 200L515 200L519 198L519 193L523 193L526 196L532 199L542 196L546 200L546 205L549 209L555 213L543 227L536 230L483 234L484 237L467 239L470 236L470 231Z",LA:"M412 295L449 294L449 300L452 305L447 313L444 325L469 324L468 330L473 336L463 334L461 337L464 339L470 336L471 337L469 339L471 340L474 338L475 341L470 345L480 351L479 353L477 353L476 354L475 351L465 346L466 349L464 353L462 350L457 353L454 352L450 351L452 351L450 347L447 347L441 343L438 345L439 347L437 348L424 345L415 345L419 325L412 311L412 295ZM443 348L440 347L442 346L443 348Z",MA:"M658 121L639 125L639 114L660 110L665 106L668 109L665 114L668 115L674 121L678 119L675 116L676 115L679 120L672 125L671 123L667 127L666 123L664 123L662 120L658 121Z",MD:"M610 182L610 183L611 182L609 180L608 181L604 180L598 173L595 173L591 176L587 175L580 183L579 175L621 166L626 185L634 184L632 191L626 193L625 187L623 189L619 186L619 185L622 184L620 182L618 183L620 181L618 179L619 177L618 174L621 172L620 172L621 170L620 169L617 174L616 173L616 176L614 175L616 177L615 178L619 188L615 187L620 193L613 189L613 191L611 189L609 190L610 182Z",ME:"M665 35L668 36L673 32L678 35L685 54L689 55L690 60L694 60L697 65L696 68L689 71L688 75L686 73L683 74L683 78L680 78L680 74L677 84L675 87L674 85L674 87L673 86L672 89L670 89L668 91L665 103L661 97L652 70L655 70L658 62L658 47L662 33L664 33L665 35ZM687 76L685 77L685 75L687 76Z",MI:"M454 62L465 56L504 74L508 80L512 79L515 85L518 84L520 86L519 89L531 94L540 121L537 136L532 142L532 147L529 151L486 155L487 144L485 131L485 119L487 107L492 101L486 98L482 99L479 105L477 104L476 100L474 100L475 96L471 92L449 88L446 85L454 62Z",MN:"M374 49L395 49L395 43L398 44L400 52L410 56L418 54L423 57L424 59L428 59L433 62L439 60L441 61L454 62L450 73L443 73L426 84L426 93L422 95L420 99L422 103L422 114L438 124L439 132L382 133L382 105L378 100L380 98L381 93L378 85L374 49Z",MO:"M464 247L456 247L459 242L458 239L404 241L403 201L398 195L399 189L394 187L390 178L436 176L440 180L441 190L451 202L456 203L454 212L465 221L466 228L470 231L470 236L466 239L465 238L464 247Z",MS:"M484 261L485 262L484 309L487 332L480 332L475 333L473 336L468 330L469 324L444 325L447 313L452 305L449 300L448 284L458 262L484 261Z",MT:"M204 32L254 40L305 46L300 106L224 97L223 105L220 100L218 103L211 102L203 103L201 97L198 94L197 83L195 81L191 84L189 82L194 66L190 64L183 51L183 48L181 42L184 28L204 32Z",NC:"M547 254L532 256L532 252L535 251L536 247L547 241L550 237L552 238L554 235L557 235L561 231L561 227L630 215L633 221L628 220L629 222L627 221L628 222L624 225L621 222L622 226L630 224L631 228L633 224L635 226L631 234L627 234L625 232L624 234L620 233L627 236L625 241L621 239L622 241L630 240L626 245L621 246L620 248L618 246L619 249L615 254L614 259L613 256L613 260L606 262L590 250L576 252L576 250L571 248L555 249L547 254ZM630 215L637 225L630 215Z",ND:"M332 48L374 49L381 96L301 92L305 46L332 48Z",NE:"M317 185L318 170L295 168L297 137L360 140L365 144L373 143L382 150L388 167L388 176L394 187L317 185Z",NH:"M649 76L650 71L652 70L661 97L665 105L660 110L648 113L646 110L646 99L646 88L650 84L649 76Z",NJ:"M629 161L632 157L625 152L625 146L628 139L638 142L636 150L640 152L641 161L640 158L638 168L634 176L633 173L625 169L625 165L629 161Z",NM:"M217 310L229 223L302 231L295 308L249 303L251 307L229 304L228 311L217 310Z",NV:"M169 213L167 225L165 227L161 225L158 226L156 242L106 167L118 122L184 137L169 213Z",NY:"M568 132L576 126L572 117L577 114L597 110L602 98L611 87L614 85L630 81L634 102L636 102L639 114L639 125L642 138L638 146L637 139L638 142L625 138L622 133L619 131L570 141L568 132ZM654 139L660 136L653 142L638 149L639 145L642 143L653 139L656 136L654 139Z",OH:"M532 147L538 151L540 150L552 140L560 137L565 163L563 164L564 167L563 178L555 186L554 191L551 191L550 197L547 200L542 196L532 199L526 196L523 193L518 194L514 153L529 151L532 147Z",OK:"M404 241L406 258L406 285L397 281L388 282L383 285L379 282L375 281L372 284L372 282L369 283L366 280L363 282L360 278L356 278L347 276L345 272L341 273L337 270L338 240L301 238L302 231L353 233L404 234L404 241Z",OR:"M118 122L72 109L71 107L72 96L80 84L93 48L103 52L104 60L109 62L115 62L121 65L129 66L144 65L166 70L169 75L167 79L157 93L159 97L151 130L118 122Z",PA:"M560 137L568 132L570 141L619 131L622 133L624 137L628 139L625 146L625 150L632 157L628 162L621 166L567 177L560 137Z",RI:"M660 132L658 121L662 120L665 124L663 123L664 129L660 132Z",SC:"M582 295L578 293L570 281L555 268L551 262L544 259L547 254L555 249L571 248L576 250L576 252L590 250L606 262L602 266L600 273L599 270L599 275L593 281L592 281L592 283L584 287L586 288L585 290L582 288L584 292L582 295Z",SD:"M382 133L380 133L382 139L380 145L381 148L373 143L365 144L360 140L297 137L301 92L381 96L378 100L382 105L382 133Z",TN:"M516 258L458 262L464 248L465 239L484 237L483 234L536 230L561 227L561 231L557 235L554 235L552 238L550 237L547 241L536 247L535 251L532 252L532 256L516 258Z",TX:"M406 285L412 287L412 311L419 325L417 333L417 340L414 344L415 346L403 351L406 349L403 349L404 345L400 346L402 351L397 358L389 363L384 365L387 363L381 363L378 361L381 365L378 367L376 366L375 369L371 370L373 371L372 372L367 375L369 377L367 382L363 380L364 383L366 384L365 388L367 395L371 402L368 405L344 395L339 386L339 378L329 366L323 353L314 343L304 341L299 342L295 350L291 353L278 347L274 342L269 327L255 312L249 303L295 308L301 238L338 240L337 270L341 273L345 272L347 276L356 278L360 278L363 282L366 280L369 283L372 282L372 284L375 281L379 282L383 285L388 282L397 281L406 285ZM371 400L367 390L368 384L371 400Z",UT:"M229 223L169 213L184 137L217 143L215 158L237 161L229 223Z",VA:"M608 181L610 184L608 190L611 190L622 195L621 199L620 199L611 193L622 200L623 203L622 203L621 205L617 202L624 208L623 209L619 206L612 206L619 207L622 211L628 210L631 215L537 230L543 227L555 213L557 216L560 217L574 211L580 193L585 193L587 188L591 184L593 176L600 180L600 177L603 178L604 180L608 181ZM629 193L632 191L628 206L627 202L629 193Z",VT:"M630 81L649 76L650 84L646 88L646 99L646 110L648 113L639 113L636 102L634 102L630 81Z",WA:"M117 11L174 25L165 64L166 70L144 65L129 66L121 65L115 62L109 62L104 60L103 52L93 47L95 42L95 45L96 42L95 38L98 37L96 35L95 37L96 26L94 20L96 14L102 19L114 23L114 27L107 33L109 34L108 32L115 27L113 31L112 36L110 37L110 35L107 37L110 39L115 36L116 30L119 27L117 24L118 22L116 19L118 19L119 16L117 11ZM116 24L117 28L115 22L116 20L117 21L115 22L116 24Z",WI:"M447 147L441 141L438 125L422 114L422 103L420 99L422 95L426 93L426 84L428 82L429 83L443 73L450 73L446 84L449 88L471 92L475 96L474 100L476 100L477 104L479 105L482 99L486 98L492 101L487 107L485 119L485 131L487 144L447 147Z",WV:"M555 213L551 211L547 205L546 200L549 199L551 191L554 191L555 186L563 178L563 164L565 163L567 177L579 175L580 183L587 175L590 176L594 173L598 173L600 177L600 180L593 176L591 184L587 188L585 193L580 193L574 211L560 217L557 216L555 213Z",WY:"M295 168L215 158L224 97L300 106L295 168Z"};
@@ -6380,6 +6918,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderWhen(car,from,to,now,needed);
     renderCompare(car,from,to,temp,f,now);
     renderHome(now,per,car);
+    renderUtilities(car);
     renderLearn(car,now);
 
     $("oTemp").textContent=temp+"°F";paint($("temp"),cs.getPropertyValue("--blue").trim());
@@ -8549,6 +9088,66 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return '<option value="'+(h+1)+'">'+fmtHour((h+1)%24)+'</option>'}).join("");
   $("openPlans").addEventListener("click",function(){navOpen("plans")});
   $("whenMapBtn").addEventListener("click",function(){navOpen("plans")});
+  /* Utilities page entry points and controls. Tapping a ranked plan
+     only fills the selected compare slot; changing your own plan is
+     the separate Use this plan button, which re-pins it first. */
+  $("whenUtilitiesBtn").addEventListener("click",function(){navTab("utilities")});
+  $("settingsUtilities").addEventListener("click",function(){navTab("utilities")});
+  $("utilBack").addEventListener("click",function(){
+    if(!navBack())navTab("home");});
+  document.querySelectorAll("[data-util-season]").forEach(function(b){
+    b.addEventListener("click",function(){
+      utilState.season=b.dataset.utilSeason; renderUtilities();});});
+  document.querySelectorAll("[data-util-day]").forEach(function(b){
+    b.addEventListener("click",function(){
+      utilState.weekend=b.dataset.utilDay==="we"; renderUtilities();});});
+  document.querySelectorAll("[data-util-rank]").forEach(function(b){
+    b.addEventListener("click",function(){
+      utilState.rank=b.dataset.utilRank; renderUtilities();});});
+  $("s-utilities").addEventListener("click",function(e){
+    var remove=e.target.closest("[data-util-remove]");
+    if(remove){
+      e.stopPropagation();
+      utilState.ids.splice(+remove.dataset.utilRemove,1);
+      if(utilState.slot>=utilState.ids.length)utilState.slot=1;
+      renderUtilities(); return;
+    }
+    if(e.target.closest("#utilAdd")){
+      var prefer=["sdge-ev-tou-5","pge-ev2a","georgia-oa","fpl-evolution","comed-tod"];
+      var next=prefer.filter(function(id){
+        return utilState.ids.indexOf(id)<0})[0]||
+        PLAN_LIST.map(function(pl){return pl.id}).filter(function(id){
+          return utilState.ids.indexOf(id)<0})[0];
+      utilState.ids.push(next);
+      utilState.slot=2; renderUtilities(); return;
+    }
+    var slot=e.target.closest("[data-util-slot]");
+    if(slot){
+      var i=+slot.dataset.utilSlot;
+      if(i>0){utilState.slot=i; renderUtilities();}
+      return;
+    }
+    var use=e.target.closest("[data-util-use]");
+    if(use){
+      var id=use.dataset.utilUse;
+      setPlan(id,true);
+      utilState.ids=[id].concat(utilState.ids.filter(function(x){return x!==id}))
+        .slice(0,3);
+      utilState.slot=1;
+      render();
+      $("s-utilities").scrollTop=0;
+      return;
+    }
+    var pick=e.target.closest("[data-util-pick]");
+    if(pick){
+      var pid=pick.dataset.utilPick;
+      if(pid===st.plan)return;
+      var at=utilState.ids.indexOf(pid);
+      if(at>0){utilState.slot=at; renderUtilities(); return;}
+      utilState.ids[utilState.slot]=pid;
+      renderUtilities();
+    }
+  });
   $("curveScrub").addEventListener("input",function(){
     curveState.soc=+this.value;
     if(lastCurve)renderCurves.apply(null,lastCurve);
@@ -8643,7 +9242,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      first entry into the root: the setup stays in the hash for
      reloads, the first Back after any move stays in the app, and
      only Back at the root, nothing open, leaves. */
-  var NAV_TABS=["charge","curves","when","compare","learn","home"];
+  var NAV_TABS=["charge","curves","when","compare","learn","home","utilities"];
   var TOUR_IDS=NAV_TABS.concat(["picker","easy"]);
   var NAV_SHEETS={cars:"sheet-cars",rivals:"sheet-rivals",settings:"sheet-settings",
     chargers:"sheet-chargers",plans:"sheet-plans",quick:"sheet-quick-charger",temp:"sheet-temp"};
@@ -9353,6 +9952,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        $("backupSection").hidden
          ?"What a real vehicle-to-home system needs, before any backup hours are promised."
          :"Drag the battery level. Hours of house, at three loads, with your reserve kept."]];
+    if(id==="utilities")return [
+      [".util-slots","Your plan, pinned","Your plan stays first. Tap Compare, then tap any ranked plan below to put it beside yours."],
+      [".util-toggles","Season and day","Summer or winter, weekday or weekend. Every bar and price follows."],
+      ["#utilGrid .util-card","Same charge, each plan","Cheapest and dearest hours, the spread, a 30 to 80% session and 12,000 miles a year."],
+      ["#utilRank","All 17, ranked","Tap to compare. Use this plan is the only button that changes your plan."]];
     if(id==="picker")return [
       ["#carSearch","Fastest: search","Type a model and hit enter. Done in seconds."],
       ["#carList .quick-grid,#carList .pick-card,#carList .logo-grid","Quick picks and brands",
