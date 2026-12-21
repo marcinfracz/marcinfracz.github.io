@@ -4902,6 +4902,50 @@
     letter-spacing:.05em;text-transform:uppercase;color:var(--faint);
     margin-bottom:1px}
 
+  /* ---- v70: header cleanup, one divider system (none) ----
+     Root cause of the "line before a line": .specstrip div+div also
+     matched the nested label div inside each stat, so every label
+     grew its own short tick beside the tall cell divider, and in
+     the 2x2 layout the row-2 first cell got a stray left border.
+     Stat strips now carry no vertical dividers at all - spacing
+     and one shared left edge per stat do the separating, in the
+     header (expanded, compact, phone) and in every other stat
+     strip (session big2/big3, glance, picker pd-glance, KPI and
+     telemetry strips). Table boards keep their column borders:
+     those are structure, not decoration. */
+  .specstrip{border:0;background:transparent}
+  .specstrip>div,.specstrip>div+div{border:0;padding:6px 14px 6px 0;min-width:0}
+  .specstrip .v,.specstrip .k{border:0;padding:0;margin-left:0}
+  .big2>div+div,.glance>div+div,.pd-glance>div+div,
+  .kpi-strip>div+div,.telemetry>div+div{border-left:0}
+  /* Glance/KPI keep their single top rule; the picker strip drops
+     its bottom rule too so it is not boxed top and bottom. */
+  .pd-glance{border-bottom:0}
+  @media (min-width:1280px){
+    /* 2x2 stats beside the car: even rows, values and labels on
+       one left edge per column, no cell borders anywhere. */
+    body:not([data-screen="charge"]) #appHeader .specstrip{
+      border:0;background:transparent;padding:0;
+      column-gap:26px;row-gap:14px;align-content:center}
+    body:not([data-screen="charge"]) #appHeader .specstrip>div,
+    body:not([data-screen="charge"]) #appHeader .specstrip>div+div{padding:0;align-self:center}
+    /* Give the vehicle the width the stats column was wasting. */
+    body:not([data-screen="charge"]) #appHeader{
+      grid-template-columns:minmax(250px,.66fr) minmax(400px,1.34fr) minmax(250px,.72fr)}
+  }
+  /* Vehicle art reads sharp: the wireframe ink is thin and partly
+     transparent, so at header size it went grey and soft. A touch
+     more contrast plus a hairline same-ink shadow thickens the
+     line without a halo; display width is capped in JS at
+     naturalWidth / devicePixelRatio so it is never upscaled. */
+  .header-art .chiclet.car-profile{width:min(100%,540px)}
+  .header-art .pf-img{max-height:178px;filter:contrast(1.5) drop-shadow(0 0 .6px rgb(10 18 13/.55))}
+  html[data-theme="dark"] .header-art .pf-img{
+    filter:invert(1) contrast(1.5) drop-shadow(0 0 .6px rgb(240 246 241/.5))}
+  .ccar .pf-img{filter:contrast(1.35) drop-shadow(0 0 .5px rgb(10 18 13/.45))}
+  html[data-theme="dark"] .ccar .pf-img{
+    filter:invert(1) contrast(1.35) drop-shadow(0 0 .5px rgb(240 246 241/.45))}
+
 </style>
 
 <script>
@@ -5714,7 +5758,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v69 &middot; Updated Dec 2026</div>
+    <div class="about-version">v70 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -11793,7 +11837,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(key===headerArtKey)return;
     headerArtKey=key;
     var art=$("headerCarArt");
-    if(art){art.innerHTML=carProfile(car,null,true);capProfileImgs(art,1.5);}
+    if(art){art.innerHTML=carProfile(car,null,true);capProfileImgs(art,Math.min(2,Math.max(1.5,window.devicePixelRatio||1.5)));}
     var compact=$("headerCompact");
     if(compact)compact.innerHTML=brandMark(car.make)+
       "<span>"+esc(car.make+" "+car.base)+"</span><small>"+car.range+" mi</small>";
