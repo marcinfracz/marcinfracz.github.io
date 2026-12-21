@@ -4257,6 +4257,25 @@
     .vs-sticky-in{font-size:11.5px}
   }
 
+  /* ---- v63: clicks can never be eaten by a closed layer ----
+     A restored session landed on Utilities with every menu dead.
+     Whatever layer was left over, the rules now are mechanical:
+     navigation always sits above scrims and sheets (tapping a tab
+     closes whatever is open), a closed sheet/scrim/tour is
+     invisible and takes no pointer events, and a scrim only takes
+     clicks while a sheet is actually open over it. */
+  nav,#easyNav{z-index:46}
+  .sheet{pointer-events:none}
+  .sheet.on{pointer-events:auto}
+  .easy-sheet{pointer-events:none}
+  .easy-sheet.on{pointer-events:auto}
+  .scrim,.easy-scrim{visibility:hidden;pointer-events:none}
+  .scrim.on,.easy-scrim.on{visibility:visible;pointer-events:none}
+  body:has(.sheet.on) .scrim.on{pointer-events:auto}
+  body:has(.easy-sheet.on) .easy-scrim.on{pointer-events:auto}
+  #filterScrim[hidden],#filterPanel[hidden]{display:none!important;pointer-events:none!important}
+  #tour[hidden],#tourPrompt[hidden],#updateToast[hidden]{
+    display:none!important;pointer-events:none!important}
 </style>
 
 <script>
@@ -5062,7 +5081,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v62 &middot; Updated Dec 2026</div>
+    <div class="about-version">v63 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -8435,12 +8454,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     timeEl.classList.toggle("long",timeEl.textContent.length>=7);
     timeEl.classList.toggle("xlong",timeEl.textContent.length>=8);
 
-    renderCurves(car,from,to,temp,f,now);
-    renderWhen(car,from,to,now,needed);
-    renderCompare(car,from,to,temp,f,now);
-    renderHome(now,per,car);
-    renderUtilities(car);
-    renderLearn(car,now);
+    /* v63: only the screen on show pays for its board. Rebuilding
+       Compare, Utilities (17 ranked plans), Home and Learn on every
+       slider tick and every minute — even off screen — could stall
+       the main thread long enough that taps looked dead. navApply
+       renders on every move, so a screen is always fresh when it
+       appears; Charge keeps When's mini chart. */
+    var scr=document.body.dataset.screen||"charge";
+    if(scr==="curves")renderCurves(car,from,to,temp,f,now);
+    if(scr==="charge"||scr==="when")renderWhen(car,from,to,now,needed);
+    if(scr==="compare")renderCompare(car,from,to,temp,f,now);
+    if(scr==="home")renderHome(now,per,car);
+    if(scr==="utilities")renderUtilities(car);
+    if(scr==="learn")renderLearn(car,now);
 
     $("oTemp").textContent=temp+"°F";paint($("temp"),cs.getPropertyValue("--blue").trim());
     renderPlanSettings(now);
@@ -10525,6 +10551,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.querySelectorAll("nav button[data-s]").forEach(function(b){
     b.addEventListener("click",function(e){
       var tab=(e.currentTarget||b).dataset.s;
+      /* Self-heal: a leftover scrim/sheet/tour the navigation state
+         says is closed must never sit over the app eating taps. */
+      if(navCurrent&&!navCurrent.layers.length){
+        closeSheets();
+        if(typeof easyCloseSheets==="function")easyCloseSheets();
+        if(!navCurrent.tour&&typeof closeTourUI==="function")closeTourUI();
+      }
       /* The current tab is a scroll-to-top tap, never a second
          identical history entry for Back to chew through. */
       if(navCurrent&&navCurrent.tab===tab&&!navCurrent.layers.length){
@@ -10633,7 +10666,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       st.chargeWith=id===st.charger&&amps===st.amps?null:{preset:"",id:id,amps:amps};
       render();
       var q=navLayerOf(navCurrent,"quick");
-      if(q&&q.base<navCurrent.n)navGo(q.base-navCurrent.n); else navCloseTop();
+      if(q&&q.base<navCurrent.n)navGo(q.base-navCurrent.n,true); else navCloseTop();
       return;
     }
     setCharger(id,id===st.charger?st.amps:(id==="custom"?48:undefined),true);
@@ -10823,11 +10856,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   /* Utilities v58: entry points, picker, slots, ranked detail.
      Changing your own plan is only the Use this plan button. */
+  /* Scoped to the buttons themselves. The unscoped
+     closest("[data-compare-mode]") matched <body> once navShowTab
+     wrote data-compare-mode="" on it, so EVERY click in the app
+     re-pushed Compare Cars right after the real handler ran:
+     sidebar, Settings, Easy, menus all looked dead. */
   document.addEventListener("click",function(e){
-    var entry=e.target.closest("[data-compare-entry]");
+    var entry=e.target.closest("button.compare-entry[data-compare-entry]");
     if(entry){navCompareMode(entry.dataset.compareEntry);return}
-    var seg=e.target.closest("[data-compare-mode]");
-    if(seg)navCompareMode(seg.dataset.compareMode);
+    var seg=e.target.closest(".compare-seg button[data-compare-mode]");
+    if(seg&&(seg.dataset.compareMode==="cars"||seg.dataset.compareMode==="utilities"))
+      navCompareMode(seg.dataset.compareMode);
   });
   $("settingsUtilities").addEventListener("click",function(){navCompareMode("utilities")});
   $("utilBack").addEventListener("click",function(){
@@ -10895,6 +10934,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     function move(ev){
       if(!startDrag)return;
+      /* A missed pointerup (touch cancel, window blur) must not
+         leave a live drag repricing under every later mouse move. */
+      if(ev.pointerType==="mouse"&&ev.buttons===0){up();return;}
       if(Math.abs(ev.clientX-startDrag.x)>2)startDrag.moved=true;
       apply(ev.clientX);
     }
@@ -10902,6 +10944,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       window.removeEventListener("pointermove",move);
       window.removeEventListener("pointerup",up);
       window.removeEventListener("pointercancel",up);
+      window.removeEventListener("blur",up);
       document.body.classList.remove("session-dragging");
       if(startDrag&&(startDrag.moved||startDrag.mode==="absolute"))
         $("chart").dataset.suppress=Date.now()+300;
@@ -10910,6 +10953,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     window.addEventListener("pointermove",move);
     window.addEventListener("pointerup",up);
     window.addEventListener("pointercancel",up);
+    window.addEventListener("blur",up,{once:true});
     if(mode==="absolute")apply(e.clientX);
   }
   function startKey(e,refocus){
@@ -11130,7 +11174,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     chargers:"sheet-chargers",plans:"sheet-plans",quick:"sheet-quick-charger",temp:"sheet-temp",
     utilpick:"sheet-utilpick"};
   var navCurrent=null,navStack=[],navReady=false,navApplying=false,
-      navHistoryOK=true,navSyncTimer=null,navMapFrom=null;
+      navHistoryOK=true,navSyncTimer=null,navMapFrom=null,
+      /* Entries this load can really step back through. A restored
+         session can land on entry 47 with nothing under it in this
+         session's history: history.go(-1) then silently does
+         nothing, and Back/close look dead. navGo falls back to
+         painting the logical parent instead. */
+      navDepth=0;
 
   function navClone(x){return JSON.parse(JSON.stringify(x))}
   function navText(v,max){return typeof v==="string"?v.slice(0,max):""}
@@ -11244,7 +11294,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function syncCompareSeg(mode){
     st.compareMode=mode;
-    document.querySelectorAll("[data-compare-mode]").forEach(function(b){
+    document.querySelectorAll(".compare-seg button[data-compare-mode]").forEach(function(b){
       var on=b.dataset.compareMode===mode;
       b.classList.toggle("on",on);
       b.setAttribute("aria-pressed",on?"true":"false");
@@ -11253,7 +11303,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function navShowTab(tab,cmp){
     var screen=tab==="compare"&&cmp==="utilities"?"utilities":tab;
     document.body.dataset.screen=screen;
-    document.body.dataset.compareMode=tab==="compare"?(cmp||"cars"):"";
+    if(tab==="compare")document.body.dataset.compareMode=cmp||"cars";
+    else delete document.body.dataset.compareMode;
     syncCompareSeg(cmp||"cars");
     document.querySelectorAll("nav button[data-s]").forEach(function(x){
       var on=x.dataset.s===tab;
@@ -11303,10 +11354,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     learnLesson=state.lesson||0;
     learnState.more=!!state.more;
     navShowTab(state.tab,state.cmp);
-    if(state.mode==="full"&&state.tab==="learn")renderLearn(st.car,planNow(),true);
+    if(state.mode==="full"&&state.tab==="learn"){try{renderLearn(st.car,planNow(),true);}catch(e){}}
     closeSheets();
     navPaintEasy(state);
-    state.layers.forEach(function(layer){
+    state.layers.forEach(function(layer){try{
       if(layer.type==="cars"){navApplyPicker(layer);return;}
       if(layer.type==="quick")renderQuickChargers();
       if(layer.type==="temp")renderTempSheet();
@@ -11326,7 +11377,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
       openSheet(NAV_SHEETS[layer.type]);
       $(NAV_SHEETS[layer.type]).scrollTop=layer.scroll||0;
-    });
+    }catch(e){}});
+    /* Fresh numbers for the screen that just appeared (render only
+       builds the visible board now), then restore its scroll. */
+    try{render();}catch(e){}
     var el=state.mode==="full"?navScrollEl(state.tab,state.cmp):null;
     if(el)el.scrollTop=state.scroll||0;
     navApplying=false;
@@ -11335,7 +11389,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(typeof dismissTourPrompt==="function")dismissTourPrompt();
     /* The tour is a history entry like any other view, so Android
        Back and desktop Back close it before touching the tab under it. */
-    if(state.tour)openTour(state.tour); else closeTourUI();
+    try{if(state.tour)openTour(state.tour); else closeTourUI();}catch(e){}
     /* A screen that was display:none can come back with a native
        thumb painted where an old layout left it. */
     queueSliderSync();
@@ -11421,6 +11475,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     clearTimeout(navSyncTimer);
     navStack.length=navCurrent.n+1;   /* a new branch drops old Forward */
     navWrite("push",next);
+    navDepth++;
     navApply(next);
     return true;
   }
@@ -11432,17 +11487,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     navWrite("replace",next); navApply(next);
     return true;
   }
-  function navGo(delta){
+  function navGo(delta,clearLayers){
     if(!navReady||!navCurrent||!delta)return false;
     navSync();   /* the view being left keeps its scroll and filters */
-    if(navHistoryOK){
-      try{history.go(delta);return true;}catch(e){navHistoryOK=false;}
+    if(delta<0&&-delta<=navDepth){
+      if(navHistoryOK){
+        try{history.go(delta);return true;}catch(e){navHistoryOK=false;}
+      }
+      /* A host that refuses History still gets working in-app back
+         buttons from the mirror stack; only the system button is lost. */
+      var target=navStack[navCurrent.n+delta];
+      if(target){navDepth+=delta;navApply(target);return true;}
     }
-    /* A host that refuses History still gets working in-app back
-       buttons from the mirror stack; only the system button is lost. */
-    var target=navStack[navCurrent.n+delta];
-    if(!target)return false;
-    navApply(target); return true;
+    /* No such entry in this session (restored deep, hard refresh,
+       new session): paint the logical parent now instead of asking
+       history for a place that is not there. One step per tap,
+       exactly like Back: tour, sheet, Easy sheet, More, Utilities
+       back to Cars, then Charge. */
+    var next=navClone(navCurrent);
+    if(next.tour)next.tour="";
+    else if(next.layers.length)next.layers=clearLayers?[]:next.layers.slice(0,-1);
+    else if(next.esheet)next.esheet="";
+    else if(next.more)next.more=false;
+    else if(next.tab==="compare"&&next.cmp==="utilities")next.cmp="cars";
+    else if(next.mode==="easy"&&next.etab!=="charge"){next.etab="charge";next.ecard=0;}
+    else if(next.tab!=="charge"){next.tab="charge";next.cmp="cars";next.lesson=0;}
+    else return false;
+    next.scroll=0;
+    navCurrent=navState(next);
+    navStack[navCurrent.n]=navClone(navCurrent);
+    navWrite("replace",navCurrent);
+    navApply(navCurrent);
+    return true;
   }
   function navBack(){return navGo(-1)}
   function navTab(tab,cmp){
@@ -11555,7 +11631,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        entries the picker stacked over it. Scrim, Escape, an in-sheet
        back button and choosing something all land there in one move;
        system Back still steps through each entry. */
-    if(layer.base<navCurrent.n)return navGo(layer.base-navCurrent.n);
+    if(layer.base<navCurrent.n)return navGo(layer.base-navCurrent.n,true);
     var next=navClone(navCurrent); next.layers.pop();
     navCurrent=navState(next); navWrite("replace",navCurrent); navApply(navCurrent);
     return true;
@@ -11595,7 +11671,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(!layer)return false;
     var searching=!!$("carSearch").value.trim();
     if(!searching&&level===layer.level)return false;
-    if(!searching&&layer.trail&&layer.trail[level]<navCurrent.n)
+    if(!searching&&layer.trail&&layer.trail[level]<navCurrent.n&&
+       navCurrent.n-layer.trail[level]<=navDepth)
       return navGo(layer.trail[level]-navCurrent.n);
     var changes={level:level,search:""};
     if(level==="types"){changes.seg="";changes.brand="";changes.model="";changes.pickYear=0;}
@@ -11654,7 +11731,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var state=navState(e.state);
     /* Entries this app did not write (a bare hash change, say) are
        left alone rather than guessed at. */
-    if(state)navApply(state);
+    if(state){
+      if(navCurrent)navDepth=Math.max(0,navDepth+(state.n-navCurrent.n));
+      navApply(state);
+    }
   });
   [$("app"),$("carList")].concat(Array.from(document.querySelectorAll(".screen,.sheet")))
     .forEach(function(el){if(el)el.addEventListener("scroll",navSyncSoon,{passive:true})});
@@ -11663,7 +11743,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     try{history.scrollRestoration="manual";}catch(e){}
     var existing=null,raw=null;
     try{raw=history.state;existing=navState(raw);}catch(e){navHistoryOK=false;}
-    navReady=true;
+    navReady=true; navDepth=0;
     if(existing&&raw&&!raw.mode&&easyMode){
       /* An entry written before Easy joined the stack, on a device
          left in Easy: keep the person in Easy instead of flipping
@@ -12543,18 +12623,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(p.get("plan"))setPlan(p.get("plan"),false);
   })();
 
-  syncCompareSeg("cars");
-  syncGas();
-  renderDetailControls();
-  rivalList();
-  initLayout();
-  setTheme(window.mfDark&&window.mfDark()?"dark":"light");
+  /* v63: startup is fault-isolated. One bad saved value or one
+     throwing sub-render must never leave the sidebar and menus
+     dead: navigation initializes no matter what, and the minute
+     clock only runs while the page is actually on show. */
+  try{syncCompareSeg("cars");}catch(e){}
+  try{syncGas();}catch(e){}
+  try{renderDetailControls();}catch(e){}
+  try{rivalList();}catch(e){}
+  try{initLayout();}catch(e){}
+  try{setTheme(window.mfDark&&window.mfDark()?"dark":"light");}
+  catch(e){try{render();}catch(e2){}}
   addEventListener("pageshow",function(e){if(e.persisted&&window.mfDark)setTheme(window.mfDark()?"dark":"light")});
   addEventListener("storage",function(e){if(e.key==="mf-site-prefs-v7"&&window.mfDark)setTheme(window.mfDark()?"dark":"light")});
-  navInit();   /* after the setup hash above, so it becomes the root entry */
-  initChargeSliders();   /* the opening 30 / 80, or the setup link's, is now the truth */
-  tourPromptInit();
-  setInterval(render,60000);
+  try{navInit();}   /* after the setup hash above, so it becomes the root entry */
+  catch(e){
+    navReady=true; navDepth=0;
+    if(!navCurrent)navCurrent=navState({ev:1,n:0,tab:"charge",scroll:0,layers:[]});
+    try{navApply(navCurrent);}catch(e2){}
+  }
+  try{initChargeSliders();}catch(e){}   /* the opening 30 / 80, or the setup link's, is now the truth */
+  try{tourPromptInit();}catch(e){}
+  setInterval(function(){if(!document.hidden)render();},60000);
 })();
 </script>
 </body>
