@@ -4834,6 +4834,74 @@
        of centering on a 1264px measure. */
     body[data-screen="charge"] #app{padding:0 38px 42px}
   }
+  /* ---- v69: flat white/page headers, vertical bars, ranked head ---- */
+  :root{--head-bg:#ffffff;--head-ink:var(--ink);--head-muted:var(--muted);
+    --head-line:var(--line);--head-shadow:0 6px 18px rgb(18 38 27/.10);
+    --bg-frost:var(--bg)}
+  html[data-theme="dark"]{--head-bg:var(--panel);--head-ink:var(--ink);
+    --head-muted:var(--muted);--head-line:var(--line);
+    --head-shadow:0 8px 20px rgb(0 0 0/.35);--bg-frost:var(--bg)}
+  #s-compare .vs-cars,.util-board .ub-head,
+  .util-board>.ub-label:first-child,.vs-sticky-in,.util-sticky-in,
+  .util-rank-head,#s-utilities .util-fold>summary{
+    background:var(--head-bg);color:var(--head-ink);
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  .util-sec.stick{background:var(--bg);
+    -webkit-backdrop-filter:none;backdrop-filter:none}
+  #s-compare .ccar .cc-actions button{background:var(--panel);
+    border-color:var(--line)}
+  html[data-theme="dark"] #s-compare .ccar .cc-actions button{background:var(--panel)}
+  /* Division is the border + each slot's top color rule, not shading. */
+  .board-head .vs-sticky-in{border-bottom:2px solid var(--line)}
+  .util-board .ub-head,.util-board>.ub-label:first-child{
+    border-bottom:2px solid var(--line)}
+  /* Plugs: art only, no shaded box behind them. */
+  .plug-art figure{background:transparent;border:0;border-radius:0}
+  .plug-art figure.maybe{border:0}
+  /* Bar direction toggle */
+  .cmp-sec .bar-seg{margin-left:auto;display:flex;gap:3px;padding:3px;
+    border:1px solid var(--line);border-radius:999px;background:var(--panel)}
+  .cmp-sec .bar-seg button{padding:6px 12px;border-radius:999px;
+    font-size:12px;font-weight:850;color:var(--muted);white-space:nowrap}
+  .cmp-sec .bar-seg button.on{background:var(--green);color:#fff}
+  html[data-theme="dark"] .cmp-sec .bar-seg button.on{color:#0c1712}
+  .cmp-sec .best-note{margin-left:0}
+  @media (max-width:560px){.cmp-sec .best-note{display:none}
+    .cmp-sec .bar-seg button{padding:6px 9px;font-size:11.5px}}
+  /* Vertical columns: one column per vehicle, shared baseline. */
+  .bars-v .cb-cell{display:flex;flex-direction:column}
+  .cb-vbar{margin-top:auto;padding-top:10px;height:92px;flex:none;display:flex;
+    align-items:flex-end;border-bottom:2px solid var(--line)}
+  .cb-vbar i{display:block;flex:none;width:46px;max-width:72%;min-height:3px;
+    border-radius:7px 7px 0 0;background:var(--pos,var(--green2))}
+  @media (max-width:767px){.cb-vbar{height:76px}.cb-vbar i{width:34px}}
+  /* Drag: dropping on a slot swaps (slot 1 = main); edges insert. */
+  .ccar.drop-swap{box-shadow:inset 0 0 0 3px var(--green);z-index:2}
+  .cc-drop-tag{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);
+    background:var(--green);color:#fff;font-size:12px;font-weight:900;
+    padding:6px 12px;border-radius:999px;white-space:nowrap;z-index:3}
+  html[data-theme="dark"] .cc-drop-tag{color:#0c1712}
+  /* Electric vs gas: text and logos only, no vehicle picture. */
+  #gasSlots .ccar{gap:5px}
+  #gasSlots .vs-name{min-height:0}
+  #gasSlots .vs-spec{min-height:0}
+  .gas-stat{display:flex;align-items:baseline;gap:8px;margin-top:8px;
+    padding-top:10px;border-top:1px solid var(--line)}
+  .gas-stat b{font-size:26px;font-weight:900;letter-spacing:-.03em}
+  .gas-stat span{color:var(--muted);font-size:12px;font-weight:750}
+  /* Utilities ranked: its own sticky head with the time axis,
+     replacing the selected-plans bar while ranked is on screen. */
+  #utilRankSec{position:static}
+  #s-utilities .util-rank{overflow:visible}
+  .util-rank-head{position:sticky;top:-12px;z-index:27;
+    border-radius:18px 18px 0 0;border-bottom:2px solid var(--line)}
+  @media (min-width:768px){.util-rank-head{top:-14px}}
+  @media (min-width:1024px){.util-rank-head{top:-18px}
+    body[data-focus="1"] .util-rank-head{top:50px}}
+  .util-rank-head .rh-bar small{display:block;font-size:9.5px;
+    letter-spacing:.05em;text-transform:uppercase;color:var(--faint);
+    margin-bottom:1px}
+
 </style>
 
 <script>
@@ -5182,7 +5250,7 @@
     <div class="compare-head"><h1 class="screen-title">Compare</h1>
     <div class="compare-seg" role="group" aria-label="Compare cars or utilities"><button type="button" data-compare-mode="cars">Cars<small>2–4 vehicles</small></button><button type="button" data-compare-mode="utilities">Utilities<small>17 plans</small></button></div></div>
     <p class="takeaway" id="compareTakeaway">—</p>
-    <div class="cmp-sec lineup"><h2>Your lineup</h2><span>drag to reorder · slot 1 is your car</span></div>
+    <div class="cmp-sec lineup"><h2>Your lineup</h2><span>drag onto slot 1 to make main · edges insert</span></div>
     <div class="vs-cars" id="compareCarsHead" role="group" aria-label="Vehicles being compared"></div>
     <button class="disclose compare-disclose" data-disclose="compareCtl" aria-expanded="false" aria-controls="compareCtl">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span class="sum" id="compareCtlSummary">—</span><span class="chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
@@ -5194,7 +5262,7 @@
         <button data-settings>Plan &amp; charger</button>
       </div>
     </div>
-    <div class="cmp-sec"><h2>Results</h2><span>✓ best in row</span></div>
+    <div class="cmp-sec"><h2>Results</h2><span class="best-note">✓ best in row</span><span class="bar-seg" role="group" aria-label="Bar direction"><button type="button" data-bar-mode="h">Horizontal</button><button type="button" data-bar-mode="v">Vertical</button></span></div>
     <div class="card compare-results">
       <div class="board-head" id="vsSticky" aria-hidden="true"><div class="vs-sticky-in" id="vsStickyIn"></div></div>
       <div class="car-board" id="vsBars"></div>
@@ -5391,12 +5459,14 @@
     </div>
     <p class="note" id="utilNote"></p>
 
-    <div class="util-sec stick"><h2>17 plans, ranked</h2><span>tap a row for detail</span></div>
+    <div class="util-sec stick" id="utilRankSec"><h2>17 plans, ranked</h2><span>tap a row for detail</span></div>
     <div class="util-toggles" style="margin-top:0">
       <div class="plan-seg" role="group" aria-label="Rank by">
-        <button type="button" data-util-rank="session">Session $ total</button>
-        <button type="button" data-util-rank="now">Now ¢/kWh</button>
-        <button type="button" data-util-rank="off">Off-peak ¢/kWh</button>
+        <button type="button" data-util-rank="session">Session</button>
+        <button type="button" data-util-rank="now">Now</button>
+        <button type="button" data-util-rank="off">Off-peak</button>
+        <button type="button" data-util-rank="peak">Peak</button>
+        <button type="button" data-util-rank="annual">Annual</button>
       </div>
     </div>
     <p class="util-rank-note" id="utilRankNote"></p>
@@ -5644,7 +5714,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v68 &middot; Updated Dec 2026</div>
+    <div class="about-version">v69 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -7879,11 +7949,32 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
     /* Ranked: small identity, dominant bar, Now and Session columns. */
     var ranked=PLAN_LIST.map(function(pl){
-      return utilMetrics(pl,utilState.season,utilState.weekend,car);});
+      var m=utilMetrics(pl,utilState.season,utilState.weekend,car);
+      var best=utilBestStart(m,car,us);
+      m.cheapStartRefMin=best.refMin; m.sess=best.sess;
+      if(best.sess.wall)m.annual=12000*car.combE/100*best.sess.cost/best.sess.wall;
+      return m;});
     function rankValue(m){
       return utilState.rank==="session"?m.sessNow.cost:
-        utilState.rank==="now"?m.nowPiece.cents:m.cheap.cents;
+        utilState.rank==="now"?m.nowPiece.cents:
+        utilState.rank==="peak"?m.dear.cents:
+        utilState.rank==="annual"?m.annual:m.cheap.cents;
     }
+    var RANKM={
+      session:{t:"Session",fmt:function(m){return money(m.sessNow.cost)},
+        sub:function(){return us.from+"→"+us.to+"%"}},
+      now:{t:"Now",fmt:function(m){return cents(m.nowPiece.cents/100)},
+        sub:function(m){return "¢/kWh · "+m.nowPiece.label.toLowerCase()}},
+      off:{t:"Off-peak",fmt:function(m){return cents(m.cheap.cents/100)},
+        sub:function(){return "¢/kWh cheapest"}},
+      peak:{t:"Peak",fmt:function(m){return cents(m.dear.cents/100)},
+        sub:function(){return "¢/kWh dearest"}},
+      annual:{t:"Annual",fmt:function(m){return money0(m.annual)},
+        sub:function(){return "12,000 mi · cheapest rate"}}
+    };
+    var rankM=RANKM[utilState.rank]||RANKM.session;
+    var rankMaxVal=maxOf(ranked.concat([yoursM2()]).map(rankValue));
+    function yoursM2(){return mets[0];}
     ranked.sort(function(a,b){
       return rankValue(a)-rankValue(b)||a.sessNow.cost-b.sessNow.cost||
         a.cheap.cents-b.cheap.cents;});
@@ -7897,11 +7988,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var rankMaxNow=maxOf(ranked.concat([yoursM]).map(function(m){return m.nowPiece.cents;}));
     var rankMaxSess=maxOf(ranked.concat([yoursM]).map(function(m){return m.sessNow.cost;}));
     var startPhrase=startIsNow()?"if you plug in now":"starting "+fmtMin(st.startMin)+" your time";
-    $("utilRankNote").innerHTML=utilState.rank==="session"
-      ?"By <b>session total</b> "+startPhrase+". #1 = cheapest session."
-      :utilState.rank==="now"
-      ?"By <b>price now</b> (¢/kWh local). Session $ can still differ."
-      :"By <b>off-peak price</b> (¢/kWh). Session $ is this session "+startPhrase+".";
+    $("utilRankNote").innerHTML="By <b>"+rankM.t.toLowerCase()+"</b>"+
+      (utilState.rank==="session"?" "+startPhrase:"")+
+      ". #1 is cheapest. Local clock on every row.";
     function rankRow(m,rank,pinned){
       var pl=m.pl,pos=ids.indexOf(pl.id),inCmp=pos>=0,
         open=utilState.openRank===pl.id+(pinned?"-pinned":"");
@@ -7945,17 +8034,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           "<small>¢/kWh now</small>"+
           '<span class="ur-meter"><i class="'+esc(m.nowPiece.kind)+'" style="width:'+
             Math.max(2,m.nowPiece.cents/rankMaxNow*100).toFixed(1)+'%"></i></span></span>'+
-        '<span class="ur-metric ur-sess"><b>'+money(m.sessNow.cost)+"</b>"+
-          "<small>session "+us.from+"→"+us.to+"%</small>"+
+        '<span class="ur-metric ur-sess"><b>'+
+          (utilState.rank==="now"?money(m.sessNow.cost):rankM.fmt(m))+"</b>"+
+          "<small>"+(utilState.rank==="now"?"session "+us.from+"→"+us.to+"%":rankM.sub(m))+"</small>"+
           '<span class="ur-meter"><i class="session" style="width:'+
-            Math.max(2,m.sessNow.cost/rankMaxSess*100).toFixed(1)+'%"></i></span></span>'+
+            Math.max(2,(utilState.rank==="now"?m.sessNow.cost:rankValue(m))/
+              (utilState.rank==="now"?rankMaxSess:rankMaxVal)*100).toFixed(1)+'%"></i></span></span>'+
         "</button>"+detail+"</div>";
     }
     $("utilRank").innerHTML=
       '<div class="util-rank-head" aria-hidden="true">'+
-      '<span class="rh-id">Plan · local</span>'+
-      '<span class="rh-bar"><span class="util-rank-axis">'+utilAxisHtml(refHour)+"</span></span>"+
-      '<span class="rh-now">Now</span><span class="rh-sess">Session</span></div>'+
+      '<span class="rh-id">17 ranked · local clock each row</span>'+
+      '<span class="rh-bar"><small>24h bars · your-time axis</small>'+
+        '<span class="util-rank-axis">'+utilAxisHtml(refHour)+"</span></span>"+
+      '<span class="rh-now">Now ¢/kWh</span><span class="rh-sess">'+
+        (utilState.rank==="now"?"Session":rankM.t)+'</span></div>'+
       rankRow(yoursM,yoursRank,true)+
       ranked.map(function(m,i){return rankRow(m,i+1,false);}).join("");
 
@@ -9261,6 +9354,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      best trim per model, your exact car in green. The two-car bars
      above answer "which of these"; this answers "where do I stand". */
   var rankState={metric:"cost"};
+  var barState={mode:"h"};
+  try{if(localStorage.getItem("ev-compare-bars")==="v")barState.mode="v"}catch(e){}
   function renderRanked(car,habitRate,habitLabel){
     var M={
       cost:{t:"Cost/mi",dir:-1,val:function(c){return c.combE/100*habitRate},
@@ -9328,6 +9423,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function renderCompare(car,from,to,temp,f,now){
     var cars=compareCars(),n=cars.length;
+    document.querySelectorAll("[data-bar-mode]").forEach(function(b){
+      var on=b.dataset.barMode===barState.mode;
+      b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
     $("compareCtlSummary").textContent=from+"→"+to+"% · "+
       planTitle(planOf(st.plan))+
       " · "+fmtKW(chargerKW(charger(),st.amps))+" kW · "+temp+"°F";
@@ -9394,7 +9492,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return '<div class="cb-cell" style="--pos:var(--pos'+i+')">'+
         '<div class="cb-val">'+v.text+(win?'<span class="chk" title="Best here">✓</span>':"")+'</div>'+
         (v.html||"")+(v.sub?'<div class="cb-sub">'+v.sub+'</div>':"")+
-        (v.bar!=null?'<div class="cb-bar" aria-hidden="true"><i style="width:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>':"")+
+        (v.bar!=null?(barState.mode==="v"?'<div class="cb-vbar" aria-hidden="true"><i style="height:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>':'<div class="cb-bar" aria-hidden="true"><i style="width:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>'):"")+
         '</div>';
     }
     function row(label,sub,learn,dir,vals,allNeeded){
@@ -9462,6 +9560,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       cars.map(function(c){var m=msrpOf(c);
         return m?{num:m.lo,text:m.lo===m.hi?money0(m.lo):money0(m.lo)+"–"+money0(m.hi),sub:m.basis}
                 :{num:null,text:"—",sub:"Not sourced yet"}}),true));
+    $("vsBars").classList.toggle("bars-v",barState.mode==="v");
     $("vsBars").innerHTML=rows.join("");
     $("compareSourceNote").innerHTML="✓ = best in that row. Curves are modeled from published DC peak and platform shape. "+
       "Voltage is architecture class, not exact pack volts; plug is the factory U.S. inlet (Dec 2026 snapshot). "+
@@ -9498,16 +9597,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("gasSlots").innerHTML=
       '<div class="ccar" style="--pos:var(--pos0)">'+
         '<span class="cc-pos"><span>Electric · your car</span></span>'+
-        '<span class="vs-logo">'+brandMark(car.make,"sm")+'</span>'+carProfile(car,null,true)+
+        '<span class="vs-logo">'+brandMark(car.make,"sm")+'</span>'+
         '<span class="vs-name"><i></i><span>'+esc(car.make+" "+car.base)+'</span></span>'+
         '<span class="vs-spec">'+esc(car.year+" "+car.model)+'</span>'+
+        '<span class="gas-stat"><b>'+cents(evCpm)+'/mi</b><span>'+car.range+' mi EPA · '+esc(st.habit.toLowerCase())+'</span></span>'+
         '<span class="cc-actions"><button type="button" data-gas-ev-change aria-haspopup="dialog">Change ›</button></span></div>'+
       '<div class="ccar" style="--pos:var(--amber)">'+
         '<span class="cc-pos"><span>Gasoline'+(st.rivalManual?" · your pick":" · matched")+'</span></span>'+
         '<span class="vs-logo">'+(rivalMake?brandMark(rivalMake,"sm"):"")+'</span>'+
-        '<span class="gas-art" aria-hidden="true"><span class="gas-mpg">'+mpg+'<small>mpg · '+esc(rival.fuel)+'</small></span></span>'+
         '<span class="vs-name"><i></i><span>'+esc(rival.name.replace(/^\d{4} /,""))+'</span></span>'+
         '<span class="vs-spec">'+esc(rival.name.split(" ")[0]+" · "+rival.spec)+'</span>'+
+        '<span class="gas-stat"><b>'+cents(gasCpm)+'/mi</b><span>'+mpg+' mpg · '+esc(rival.fuel)+' · '+money(gas)+'/gal</span></span>'+
         '<span class="cc-actions"><button type="button" data-gas-change aria-haspopup="dialog">Change ›</button></span></div>';
     alignSlotArt($("gasSlots"));
     $("gasHeadIn").innerHTML='<span class="ss-lead">Compare</span>'+
@@ -9519,7 +9619,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return '<div class="cb-cell" style="--pos:'+pos+'">'+
         '<div class="cb-val">'+v.text+(win?'<span class="chk" title="Best here">✓</span>':"")+'</div>'+
         (v.sub?'<div class="cb-sub">'+v.sub+'</div>':"")+
-        (v.bar!=null?'<div class="cb-bar" aria-hidden="true"><i style="width:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>':"")+
+        (v.bar!=null?(barState.mode==="v"?'<div class="cb-vbar" aria-hidden="true"><i style="height:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>':'<div class="cb-bar" aria-hidden="true"><i style="width:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>'):"")+
         '</div>';
     }
     function grow(label,sub,dir,a,b){
@@ -9555,6 +9655,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     gv=gscaled(evCpm/f,gasCpm,cents(evCpm/f)+"/mi",cents(gasCpm)+"/mi",
       "cold battery, same rate","same year-round*");
     gRows.push(grow("Cost/mi at "+temp+"°F*","modeled cold range",-1,gv[0],gv[1]));
+    $("gasBoard").classList.toggle("bars-v",barState.mode==="v");
     $("gasBoard").innerHTML=gRows.join("");
     $("oMiles").textContent=annual.toLocaleString("en-US");
     $("oCustom").textContent=$("customMpg").value+" mpg";
@@ -11152,7 +11253,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var r=card.getBoundingClientRect();
       drag={i:+card.dataset.ccSlot,id:e.pointerId,x:e.clientX,y:e.clientY,
         dx:e.clientX-r.left,dy:e.clientY-r.top,active:false,card:card,
-        ghost:null,line:null,insert:+card.dataset.ccSlot,timer:null};
+        ghost:null,line:null,insert:+card.dataset.ccSlot,timer:null,
+        target:+card.dataset.ccSlot,mode:"insert",tag:null};
     }
     function activate(){
       if(!drag||drag.active)return;
@@ -11166,6 +11268,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       drag.card.classList.add("drag-src");
       drag.line=document.createElement("div"); drag.line.className="drop-line";
       head.appendChild(drag.line);
+      drag.tag=document.createElement("span"); drag.tag.className="cc-drop-tag";
+      drag.tag.textContent="Drag to a slot";
+      g.appendChild(drag.tag);
       document.body.classList.add("cc-dragging");
       if(navigator.vibrate)navigator.vibrate(10);
       move(drag.x,drag.y);
@@ -11181,9 +11286,34 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if(x<r.left+r.width/2){insert=k;break}
       }
       drag.insert=insert;
-      var lx=insert<ss.length?ss[insert].getBoundingClientRect().left-hr.left
-                              :ss[ss.length-1].getBoundingClientRect().right-hr.left;
-      drag.line.style.left=Math.max(2,Math.min(hr.width-2,lx))+"px";
+      /* Dropping ON a slot swaps with it; slot 1 anywhere makes the
+         dragged car main. Slot edges insert between cars. */
+      drag.mode="insert"; drag.target=insert;
+      for(var q=0;q<ss.length;q++){
+        var qr=ss[q].getBoundingClientRect();
+        if(x>=qr.left&&x<=qr.right&&y>=qr.top-30&&y<=qr.bottom+30){
+          var frac=(x-qr.left)/qr.width;
+          if(q!==drag.i&&(q===0||(frac>0.22&&frac<0.78))){
+            drag.mode="swap"; drag.target=q;
+          }
+          break;
+        }
+      }
+      ss.forEach(function(el,idx){
+        el.classList.toggle("drop-swap",
+          drag.mode==="swap"&&idx===drag.target);});
+      if(drag.mode==="swap"){
+        drag.line.style.display="none";
+        drag.tag.textContent=drag.target===0?"Release · make main":
+          "Release · swap with slot "+(drag.target+1);
+      }else{
+        drag.line.style.display="";
+        drag.tag.textContent=insert===0?"Release · make main":
+          "Release · move to slot "+(insert>drag.i?insert:insert+1);
+        var lx=insert<ss.length?ss[insert].getBoundingClientRect().left-hr.left
+                                :ss[ss.length-1].getBoundingClientRect().right-hr.left;
+        drag.line.style.left=Math.max(2,Math.min(hr.width-2,lx))+"px";
+      }
       var sr=scr.getBoundingClientRect();
       if(y<sr.top+56)scr.scrollTop-=14;
       else if(y>sr.bottom-56)scr.scrollTop+=14;
@@ -11195,11 +11325,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(d.ghost)d.ghost.remove();
       if(d.line)d.line.remove();
       d.card.classList.remove("drag-src");
+      slots().forEach(function(el){el.classList.remove("drop-swap")});
       document.body.classList.remove("cc-dragging");
       if(!d.active)return;
       ccSuppressClick=Date.now()+350;
       if(!drop)return;
-      var cars=compareCars(),car=cars.splice(d.i,1)[0];
+      var cars=compareCars();
+      if(d.mode==="swap"&&d.target!==d.i){
+        var tmp=cars[d.i]; cars[d.i]=cars[d.target]; cars[d.target]=tmp;
+        applyCompareOrder(cars);
+        if(navigator.vibrate)navigator.vibrate(10);
+        return;
+      }
+      var car=cars.splice(d.i,1)[0];
       var to=d.insert>d.i?d.insert-1:d.insert;
       cars.splice(to,0,car);
       if(to!==d.i){applyCompareOrder(cars);
@@ -11258,7 +11396,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ticking=false;
       var top=scr.getBoundingClientRect().top;
       var board=$("utilGrid").getBoundingClientRect();
-      pill.classList.toggle("show",board.top<top-150);
+      var rank=$("utilRank").getBoundingClientRect();
+      var inRank=rank.top<top+90&&rank.bottom>top+90;
+      pill.classList.toggle("show",board.top<top-150&&!inRank);
     }
     scr.addEventListener("scroll",function(){
       if(!ticking){ticking=true;requestAnimationFrame(sync)}
@@ -11684,6 +11824,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.querySelectorAll("[data-util-rank]").forEach(function(b){
     b.addEventListener("click",function(){
       utilState.rank=b.dataset.utilRank; renderUtilities();});});
+  document.querySelectorAll("[data-bar-mode]").forEach(function(b){
+    b.addEventListener("click",function(){
+      barState.mode=b.dataset.barMode;
+      try{localStorage.setItem("ev-compare-bars",barState.mode)}catch(e){}
+      render();});});
   /* Session strip edits the Charge session itself: same sliders,
      same charger override, so every tab reprices together. */
   function utilSetSession(from,to){
