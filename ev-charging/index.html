@@ -34,7 +34,7 @@
     const params = new URLSearchParams(location.hash.slice(1));
     const root = document.documentElement;
     const target = params.get("hatch_target");
-    if (target === "tv" || target === "charm") root.dataset.hatchTarget = target;
+    if (target === "tv" || target === "charm" || target === "display_glasses") root.dataset.hatchTarget = target;
     const widget = params.get("hatch_view") === "widget";
     root.dataset.hatchView = widget ? "widget" : "app";
     if (widget) {
@@ -4323,6 +4323,121 @@
     border-color:#3d4a42;
     box-shadow:0 16px 38px rgb(0 0 0 / .65),0 3px 12px rgb(0 0 0 / .5)}
   html[data-theme="dark"] .vs-sticky-in .ss-lead{color:#93a69a}
+
+  /* ---- v65: bug sweep + Utilities sticky identity ----
+     Root cause of the Settings clip: v63 put nav (z46) above every
+     sheet so a tab tap always lands, but sheets stayed centered on
+     the whole viewport, so wide ones slid under the sidebar and
+     lost their left edge. Sheets, scrims and the filter panel now
+     live in the content area right of the sidebar (rail, open and
+     focus all follow --side); the sidebar stays visible and
+     tappable, nothing paints over anything else. On phones the
+     tab bar likewise paints above sheets, so sheet content gets
+     tab-bar clearance at the bottom instead of hiding under it. */
+  @media (min-width:768px){
+    body.easy{--side:0px}
+    .scrim,.easy-scrim,#filterScrim{left:var(--side,0px)}
+    .sheet,.easy-sheet,#filterPanel{
+      left:calc(var(--side,0px) + (100vw - var(--side,0px))/2);
+      max-width:calc(100vw - var(--side,0px) - 32px)}
+    /* Picker in the narrower tablet content column: slimmer preview,
+       brand tiles that still read. */
+    @media (max-width:1023px){
+      #sheet-cars>.picker-body{grid-template-columns:minmax(0,1fr) 248px;gap:16px}
+      #pickerDetail{padding-left:16px}
+      .brandgrid{grid-template-columns:repeat(3,1fr)}
+    }
+  }
+  @media (max-width:767px){
+    .sheet{padding-bottom:calc(var(--tabbar) + 18px)}
+  }
+  .easy-sheet{padding-bottom:calc(78px + var(--safe-b) + 18px)}
+  /* Exit-focus pill: above content, below scrims and sheets, and the
+     sticky identity bars drop below it in focus mode instead of
+     sliding underneath it. */
+  #focusExit{z-index:35}
+  @media (min-width:768px){
+    body[data-focus="1"] .vs-sticky,
+    body[data-focus="1"] .util-sticky{top:66px}
+    body[data-focus="1"] .util-sec.stick,
+    body[data-focus="1"] .util-fold>summary{top:130px}
+  }
+  /* Long vehicle names ellipsize in the compact header instead of
+     pushing the header buttons off the row. */
+  .header-compact{overflow:hidden;text-overflow:ellipsis}
+  .header-compact>*{min-width:0}
+  /* Charger / plan sheet group heads pin while their list scrolls,
+     like the vehicle picker's. */
+  .ch-group{position:sticky;top:0;z-index:2;background:var(--sheet);
+    padding:8px 2px 4px;margin-top:14px;box-shadow:0 -30px 0 0 var(--sheet)}
+
+  /* Utilities sticky identity: same deep-slate bar as Cars, columns
+     aligned to the compare board, session $ per plan. */
+  .util-sticky{position:sticky;top:8px;z-index:26;height:0;pointer-events:none}
+  .util-sticky-in{display:grid;grid-template-columns:150px repeat(var(--cols,2),minmax(0,1fr));
+    align-items:stretch;min-height:56px;border-radius:14px;overflow:hidden;
+    background:linear-gradient(180deg,#26332b,#1a241e);color:#f4f7f4;
+    border:1px solid rgb(0 0 0 / .55);
+    box-shadow:0 14px 34px rgb(10 18 13 / .38),0 3px 10px rgb(10 18 13 / .28);
+    opacity:0;transform:translateY(-6px);pointer-events:none}
+  @media (prefers-reduced-motion:no-preference){
+    .util-sticky-in{transition:opacity .18s ease,transform .18s ease}}
+  .util-sticky.show .util-sticky-in{opacity:1;transform:none}
+  html[data-theme="dark"] .util-sticky-in{
+    background:linear-gradient(180deg,#131a16,#080c0a);border-color:#3d4a42;
+    box-shadow:0 16px 38px rgb(0 0 0 / .65),0 3px 12px rgb(0 0 0 / .5)}
+  .util-sticky-in .us-lead{display:flex;align-items:center;padding:0 14px;
+    color:#a9bab0;font-size:10.5px;font-weight:900;letter-spacing:.07em;
+    text-transform:uppercase}
+  html[data-theme="dark"] .util-sticky-in .us-lead{color:#93a69a}
+  .util-sticky-in .us-cell{display:flex;align-items:center;gap:8px;min-width:0;
+    padding:7px 12px;border-left:1px solid rgb(255 255 255 / .16);
+    border-top:5px solid var(--util-1)}
+  .util-sticky-in .us-cell.pos2{border-top-color:var(--util-2)}
+  .util-sticky-in .us-cell.pos3{border-top-color:var(--util-3)}
+  .util-sticky-in .us-cell.pos4{border-top-color:var(--util-4)}
+  .util-sticky-in .util-logo{color:#f4f7f4;width:34px;height:24px}
+  .util-sticky-in .util-logo .utilmark{width:34px;height:24px}
+  .util-sticky-in .us-t{flex:1;min-width:0;line-height:1.18}
+  .util-sticky-in .us-t b{display:block;font-size:13.5px;font-weight:900;color:#fff;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .util-sticky-in .us-t small{display:block;font-size:10.5px;font-weight:750;
+    color:#b9c8be;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .util-sticky-in .us-cost{flex:none;font-size:15px;font-weight:900;color:#fff}
+  @media (min-width:768px) and (max-width:1023px){
+    .util-sticky-in{grid-template-columns:128px repeat(var(--cols,2),minmax(0,1fr))}
+  }
+  @media (max-width:767px){
+    .util-sticky-in{grid-template-columns:repeat(var(--cols,2),minmax(0,1fr))}
+    .util-sticky-in .us-lead{display:none}
+    .util-sticky-in .us-cell{padding:6px 8px;gap:6px}
+    .util-sticky-in .us-cell.pos1{border-left:0}
+    .util-sticky-in .util-logo,.util-sticky-in .util-logo .utilmark{width:27px;height:19px}
+    .util-sticky-in .us-t b{font-size:12px}
+    .util-sticky-in .us-t small{font-size:9.5px}
+    .util-sticky-in .us-cost{font-size:12.5px}
+  }
+
+  /* Utilities sections: real breaks between them. Ranked / Map heads
+     and the Why / Perks summaries pin under the identity bar while
+     their section scrolls. */
+  .util-sec{display:flex;align-items:baseline;gap:12px;margin:36px 0 12px;
+    padding-top:20px;border-top:2px solid var(--line)}
+  .util-sec h2{margin:0;font-size:21px;font-weight:850;letter-spacing:-.025em}
+  .util-sec span{margin-left:auto;color:var(--faint);font-size:12px;
+    font-weight:750;text-align:right}
+  .util-sec.stick{position:sticky;top:72px;z-index:24;background:var(--bg);
+    padding-bottom:10px;margin-bottom:2px}
+  #s-utilities .util-fold{margin-top:36px;overflow:visible}
+  #s-utilities .util-fold>summary{position:sticky;top:72px;z-index:24;
+    background:var(--panel);border-radius:18px 18px 0 0}
+  #s-utilities .util-fold:not([open])>summary{border-radius:18px}
+  #s-utilities .util-map-panel{margin-top:0}
+  #s-utilities .util-rank{margin-top:10px}
+  @media (max-width:767px){
+    .util-sec{margin-top:30px;padding-top:16px}
+    .util-sec h2{font-size:19px}
+  }
 </style>
 
 <script>
@@ -4812,7 +4927,7 @@
       <div class="compare-head"><h1 class="screen-title">Compare</h1>
       <div class="compare-seg" role="group" aria-label="Compare cars or utilities"><button type="button" data-compare-mode="cars">Cars<small>2–4 vehicles</small></button><button type="button" data-compare-mode="utilities">Utilities<small>17 plans</small></button></div></div>
       <p class="label" style="margin-top:14px">Utilities</p>
-      <p class="screen-sub">Pick 2–4 plans. Drag the shaded session on a 24-hour bar to move its start; every price reprices.</p>
+      <p class="screen-sub">Pick 2–4 plans. Drag a shaded session to move its start.</p>
     </div>
     <div class="util-session" id="utilSession">
       <div class="usess-main">
@@ -4864,6 +4979,8 @@
         <button type="button" data-util-day="we">Weekend</button>
       </div>
     </div>
+    <div class="util-sticky" id="utilSticky" aria-hidden="true"><div class="util-sticky-in" id="utilStickyIn"></div></div>
+    <div class="util-sec"><h2>Compare plans</h2><span>✓ best in row</span></div>
     <div id="utilGrid"></div>
     <div class="util-legend" aria-label="Chart legend">
       <span><i class="lg-now"></i>Now</span>
@@ -4871,11 +4988,10 @@
       <span><i class="lg-peak"></i>Peak</span>
       <span><i class="lg-cheap"></i>Cheapest</span>
       <span><i class="lg-cheapstart"></i>Cheapest start</span>
-      <span>Drag the shaded session to move the start</span>
     </div>
     <p class="note" id="utilNote"></p>
 
-    <p class="label">17 plans, ranked</p>
+    <div class="util-sec stick"><h2>17 plans, ranked</h2><span>tap a row for detail</span></div>
     <div class="util-toggles" style="margin-top:0">
       <div class="plan-seg" role="group" aria-label="Rank by">
         <button type="button" data-util-rank="session">Session $ total</button>
@@ -4887,11 +5003,11 @@
     <div class="util-rank" id="utilRank" style="margin-top:10px"></div>
 
     <details class="util-fold" id="utilFactorsFold" open>
-      <summary>Why they differ<small>timing · seasons · basis</small></summary>
+      <summary>Why they differ<small>timing · seasons</small></summary>
       <div class="util-factors" id="utilFactors"></div>
     </details>
 
-    <p class="label">Map · off-peak price</p>
+    <div class="util-sec stick"><h2>Map</h2><span>off-peak price</span></div>
     <div class="panel map-panel util-map-panel" id="utilMapPanel"></div>
 
     <details class="util-fold" id="utilPerksFold">
@@ -5128,7 +5244,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v64 &middot; Updated Dec 2026</div>
+    <div class="about-version">v65 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -7196,6 +7312,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }).join("")+(ids.length<4
       ?'<button type="button" class="util-add" id="utilAdd" aria-haspopup="dialog">+ Plan</button>':"");
 
+    /* Sticky identity, like Cars: logo + utility + plan + color per
+       column, pinned once the board heads scroll off. */
+    var utilStickyIn=$("utilStickyIn");
+    if(utilStickyIn){
+      utilStickyIn.style.setProperty("--cols",ids.length);
+      utilStickyIn.innerHTML='<span class="us-lead">Plans</span>'+mets.map(function(m,i){
+        return '<span class="us-cell pos'+(i+1)+'"><span class="util-dot p'+(i+1)+'"></span>'+
+          utilityMark(m.pl,"sm")+
+          '<span class="us-t"><b>'+esc(m.pl.utility)+(i===0?" · You":"")+'</b>'+
+          '<small>'+esc(m.pl.name)+'</small></span>'+
+          '<span class="us-cost">'+money(m.sessNow.cost)+'</span></span>';
+      }).join("");
+    }
+
     /* Visual cell helpers shared by the compare board and factors. */
     function maxOf(vals){return Math.max.apply(null,vals.concat([0.0001]));}
     function meter(value,max,cls){
@@ -7342,13 +7472,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         :'<button class="ub-use primary" data-util-use="'+m.pl.id+'">Use this plan</button>',
         sub:"",visual:"",score:0};})});
     $("utilGrid").innerHTML=boardHtml(planHead(false),[barRow].concat(compareRows),
-      "Session total at the top of each column prices "+
-      (startIsNow()?"plugging in now":"starting "+fmtMin(st.startMin)+" your time")+
-      ". Drag the shaded session on any 24-hour bar to move the start; every plan reprices. ✓ = best in that row. Annual uses the cheapest start.");
+      "Drag a shaded session to move the start. Annual at the cheapest start.");
     $("utilNote").textContent=us.from+"→"+us.to+"% · "+car.year+" "+car.make+" "+car.base+
       " · "+mine.wall.toFixed(1)+" kWh · "+fmtDur(mine.hours)+
-      (startIsNow()?" · plug in now":" · starts "+fmtMin(st.startMin))+
-      " · fixed monthly charges excluded";
+      (startIsNow()?" · plug in now":" · starts "+fmtMin(st.startMin));
 
     /* Ranked: small identity, dominant bar, Now and Session columns. */
     var ranked=PLAN_LIST.map(function(pl){
@@ -7371,11 +7498,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var rankMaxSess=maxOf(ranked.concat([yoursM]).map(function(m){return m.sessNow.cost;}));
     var startPhrase=startIsNow()?"if you plug in now":"starting "+fmtMin(st.startMin)+" your time";
     $("utilRankNote").innerHTML=utilState.rank==="session"
-      ?"Ranked by <b>total cost of this "+us.from+"→"+us.to+"% session</b> "+startPhrase+". "+
-        "#1 is the cheapest session, even when another plan is cheaper this minute."
+      ?"By <b>session total</b> "+startPhrase+". #1 = cheapest session."
       :utilState.rank==="now"
-      ?"Ranked by <b>price right now</b> (¢/kWh local). A plan can be #1 now and still cost more for the whole session."
-      :"Ranked by <b>cheapest off-peak price</b> (¢/kWh), whenever it happens. The session column is what this session costs "+startPhrase+".";
+      ?"By <b>price now</b> (¢/kWh local). Session $ can still differ."
+      :"By <b>off-peak price</b> (¢/kWh). Session $ is this session "+startPhrase+".";
     function rankRow(m,rank,pinned){
       var pl=m.pl,pos=ids.indexOf(pl.id),inCmp=pos>=0,
         open=utilState.openRank===pl.id+(pinned?"-pinned":"");
@@ -10531,6 +10657,22 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var cars=scr.querySelector(".vs-cars").getBoundingClientRect();
       var gas=scr.querySelector(".gas-label").getBoundingClientRect();
       pill.classList.toggle("show",cars.bottom<top+8&&gas.top>top+64);
+    }
+    scr.addEventListener("scroll",function(){
+      if(!ticking){ticking=true;requestAnimationFrame(sync)}
+    },{passive:true});
+  })();
+  /* Sticky Utilities identity: show once the compare board heads
+     have scrolled off the top; it stays through ranked, why, map
+     and perks, where the columns still mean the same plans. */
+  (function(){
+    var scr=$("s-utilities"),pill=$("utilSticky"),ticking=false;
+    if(!scr||!pill)return;
+    function sync(){
+      ticking=false;
+      var top=scr.getBoundingClientRect().top;
+      var board=$("utilGrid").getBoundingClientRect();
+      pill.classList.toggle("show",board.top<top-150);
     }
     scr.addEventListener("scroll",function(){
       if(!ticking){ticking=true;requestAnimationFrame(sync)}
