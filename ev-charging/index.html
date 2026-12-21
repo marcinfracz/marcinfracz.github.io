@@ -4276,6 +4276,53 @@
   #filterScrim[hidden],#filterPanel[hidden]{display:none!important;pointer-events:none!important}
   #tour[hidden],#tourPrompt[hidden],#updateToast[hidden]{
     display:none!important;pointer-events:none!important}
+
+  /* ---- v64: plug art in the Compare table, pronounced sticky heads ----
+     The Plug row shows the Gemini plug crops big, one figure per inlet
+     (CCS1 cars get the CCS + J1772 pair, dual-inlet cars NACS + J1772,
+     check-trim cars both candidates faded). The crops are black line
+     art on transparency; .pf-img already inverts them in dark mode. */
+  .plug-art{display:flex;gap:8px;margin-top:9px}
+  .plug-art figure{flex:1 1 0;min-width:0;margin:0;padding:10px 6px 7px;
+    border:1px solid var(--line);border-radius:14px;text-align:center;
+    background:linear-gradient(180deg,
+      color-mix(in srgb,var(--pos,var(--green2)) 9%,var(--panel2)),
+      var(--panel2))}
+  .plug-art figure.maybe{border-style:dashed;opacity:.62}
+  .plug-art figure:only-child{flex:0 1 196px}
+  .plug-art img{display:block;height:132px;width:auto;max-width:100%;
+    margin:0 auto;object-fit:contain}
+  .plug-art figcaption{margin-top:6px;font-size:10.5px;font-weight:900;
+    letter-spacing:.04em;text-transform:uppercase;color:var(--muted);
+    line-height:1.25;overflow-wrap:anywhere}
+  .plug-art .plug-none{display:grid;place-items:center;height:132px;
+    font-size:15px;font-weight:900;color:var(--muted);padding:0 4px}
+  @media (max-width:767px){
+    .plug-art{gap:6px}
+    .plug-art figure{padding:8px 3px 6px;border-radius:12px}
+    .plug-art figure:only-child{flex-basis:150px}
+    .plug-art img,.plug-art .plug-none{height:104px}
+    .plug-art figcaption{font-size:9.5px}
+  }
+  @media (max-width:430px){
+    .plug-art img,.plug-art .plug-none{height:88px}
+  }
+  /* Sticky identity heads: deep slate in light mode, near-black in
+     dark, white type and a real shadow, so Optiq / R1S read as a
+     floating header over the board instead of washing into it. */
+  .vs-sticky-in{background:linear-gradient(180deg,#26332b,#1a241e);
+    color:#f4f7f4;border:1px solid rgb(0 0 0 / .55);
+    box-shadow:0 14px 34px rgb(10 18 13 / .38),0 3px 10px rgb(10 18 13 / .28)}
+  .vs-sticky-in .ss-lead{color:#a9bab0}
+  .vs-sticky-in .ss{border-left-color:rgb(255 255 255 / .16);
+    border-top-width:5px}
+  .vs-sticky-in .ss .bmark{color:#f4f7f4}
+  .vs-sticky-in .ss-t b{color:#fff}
+  html[data-theme="dark"] .vs-sticky-in{
+    background:linear-gradient(180deg,#131a16,#080c0a);
+    border-color:#3d4a42;
+    box-shadow:0 16px 38px rgb(0 0 0 / .65),0 3px 12px rgb(0 0 0 / .5)}
+  html[data-theme="dark"] .vs-sticky-in .ss-lead{color:#93a69a}
 </style>
 
 <script>
@@ -5081,7 +5128,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v63 &middot; Updated Dec 2026</div>
+    <div class="about-version">v64 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -5628,12 +5675,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function plugOf(c){
     var k=c.make+"|"+c.base;
-    function nacs(sub){return{label:"NACS",sub:sub||"J3400 · AC + DC in one port",chips:["NACS"]}}
-    function ccs(sub){return{label:"CCS1",sub:sub||"CCS1 DC · J1772 AC",chips:["CCS1","J1772"]}}
-    function dual(){return{label:"NACS DC + J1772",sub:"Two inlets · DC and AC split",chips:["NACS DC","J1772 AC"]}}
-    function check(){return{label:"Check trim",sub:"Port changed by year/trim",chips:["NACS?","CCS1?"]}}
+    function nacs(sub){return{label:"NACS",sub:sub||"J3400 · AC + DC in one port",chips:["NACS"],
+      imgs:[["nacs","NACS"]]}}
+    function ccs(sub){return{label:"CCS1",sub:sub||"CCS1 DC · J1772 AC",chips:["CCS1","J1772"],
+      imgs:[["ccs","CCS1 · DC"],["j1772","J1772 · AC"]]}}
+    function dual(){return{label:"NACS DC + J1772",sub:"Two inlets · DC and AC split",chips:["NACS DC","J1772 AC"],
+      imgs:[["nacs","NACS · DC"],["j1772","J1772 · AC"]]}}
+    function check(){return{label:"Check trim",sub:"Port changed by year/trim",chips:["NACS?","CCS1?"],
+      imgs:[["nacs","NACS?","maybe"],["ccs","CCS1?","maybe"]]}}
     if(c.make==="Tesla")return nacs();
-    if(c.base==="Leaf")return c.year>=2026?dual():{label:"CHAdeMO",sub:"CHAdeMO DC · J1772 AC",chips:["CHAdeMO","J1772"]};
+    if(c.base==="Leaf")return c.year>=2026?dual():{label:"CHAdeMO",sub:"CHAdeMO DC · J1772 AC",chips:["CHAdeMO","J1772"],
+      imgs:[[null,"CHAdeMO · DC"],["j1772","J1772 · AC"]]};
     if(c.make==="Rivian")return c.year>=2026?nacs():ccs();
     if(k==="Hyundai|Ioniq 5")return c.year>=2025?nacs():ccs();
     if(k==="Hyundai|Ioniq 9")return nacs();
@@ -8858,7 +8910,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     rows.push(row("Plug","factory U.S. inlet",["learn-plugs","Plugs lesson"],0,
       cars.map(function(c){var p=plugOf(c);
         return{num:null,text:p.label,
-          html:'<div class="plug-viz" aria-hidden="true">'+p.chips.map(function(x){return '<span class="on">'+esc(x)+'</span>'}).join("")+'</div>',
+          html:'<div class="plug-art">'+p.imgs.map(function(im){
+            return '<figure'+(im[2]?' class="'+im[2]+'"':"")+'>'+
+              (im[0]?'<img class="pf-img" src="'+PROFILE_IMG_DATA['plug-'+im[0]]+'" alt="'+
+                esc(im[1])+' plug" loading="lazy" decoding="async">'
+                   :'<span class="plug-none">'+esc(im[1].split(" · ")[0])+'</span>')+
+              '<figcaption>'+esc(im[1])+'</figcaption></figure>';
+          }).join("")+'</div>',
           sub:p.sub}})));
     rows.push(row("Cost per mile",st.habit.toLowerCase()+" · "+cents(habitRate)+"/kWh",["learn-cost","Money lesson"],-1,
       scaled(cars.map(function(c){return c.combE/100*habitRate}),
