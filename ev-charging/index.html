@@ -3961,6 +3961,99 @@
   @media (prefers-reduced-motion:reduce){
     #app,nav,.side-collapse svg{transition:none}
   }
+
+  /* ---- v59: session-first Utilities, unboxed vehicle ---- */
+  /* The car sits on the page background. No white card, no green
+     chiclet behind it, no boxed spec strip. */
+  @media (min-width:768px){
+    .header-art{background:transparent;border:0;border-radius:0;
+      padding:0;overflow:visible;align-self:center}
+    .header-art .chiclet.car-profile{background:transparent;
+      border-radius:0;height:auto}
+    body #appHeader .specstrip,
+    body:not([data-screen="charge"]) #appHeader .specstrip{
+      background:transparent;border:0;border-radius:0;
+      padding-left:0;padding-right:0}
+  }
+  /* Session strip: what every number below is pricing, editable here. */
+  .util-session{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+    gap:8px 28px;background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:16px 18px 14px;margin:2px 0 12px}
+  .usess-k{font-size:11px;font-weight:850;letter-spacing:.07em;
+    text-transform:uppercase;color:var(--green)}
+  .usess-big{font-size:30px;font-weight:850;letter-spacing:-.03em;
+    line-height:1.1;margin-top:3px}
+  .usess-big small{font-size:15px;font-weight:800;color:var(--muted);
+    letter-spacing:-.01em}
+  .usess-sub{color:var(--muted);font-size:12.5px;font-weight:700;
+    line-height:1.5;margin-top:4px}
+  .usess-sub b{color:var(--ink)}
+  .usess-costs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .usess-cost{display:inline-flex;align-items:center;gap:6px;
+    background:var(--panel2);border-radius:999px;padding:5px 11px 5px 9px;
+    font-size:12.5px;font-weight:800;white-space:nowrap}
+  .usess-cost b{font-size:14px}
+  .usess-cost.yours{background:var(--sel);color:var(--sel-ink)}
+  .usess-edit{min-width:0}
+  .usess-row{display:grid;grid-template-columns:74px 34px minmax(0,1fr) 34px 46px;
+    align-items:center;gap:7px;min-height:44px}
+  .usess-row .uk{font-size:12px;font-weight:850;color:var(--muted)}
+  .usess-row output{font-size:15px;font-weight:850;text-align:right}
+  .usess-step{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);
+    background:var(--panel);color:var(--green);font-size:17px;font-weight:900;
+    display:grid;place-items:center;line-height:1}
+  .usess-step:active{background:var(--panel2)}
+  .usess-row input[type="range"]{width:100%;min-width:0}
+  .usess-foot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}
+  .usess-preset{min-height:36px;padding:5px 12px;border-radius:999px;
+    border:1px solid var(--line);font-size:12.5px;font-weight:850;color:var(--muted)}
+  .usess-preset.on{background:var(--sel);border-color:var(--sel);color:var(--sel-ink)}
+  .usess-charger{margin-left:auto;min-height:36px;padding:5px 12px;
+    border-radius:999px;background:var(--panel2);font-size:12.5px;
+    font-weight:850;color:var(--ink);white-space:nowrap}
+  .usess-charger span{color:var(--green)}
+  @media (max-width:767px){
+    .util-session{grid-template-columns:minmax(0,1fr);padding:14px 14px 12px}
+    .usess-big{font-size:26px}
+    .usess-row{grid-template-columns:64px 32px minmax(0,1fr) 32px 42px;gap:5px}
+    .usess-charger{margin-left:0}
+  }
+  /* Big session total in every compare column head. */
+  .ub-session{margin-top:11px;padding-top:10px;border-top:1px solid var(--line)}
+  .ub-session .usk{display:block;font-size:10.5px;font-weight:850;
+    letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  .ub-session b{font-size:27px;font-weight:850;letter-spacing:-.03em;
+    line-height:1.15}
+  .ub-session .ub-win{display:inline-grid;vertical-align:5px;margin-left:6px}
+  .ub-session small{display:block;color:var(--muted);font-size:11.5px;
+    font-weight:750;line-height:1.35;margin-top:1px}
+  /* Ranked: your plan darker, pinned and at its true rank; every
+     compared plan tinted with its column color. */
+  .util-rank-note{color:var(--muted);font-size:12.5px;font-weight:700;
+    line-height:1.5;margin:8px 2px 0}
+  .util-rank-note b{color:var(--ink)}
+  .util-row-wrap{position:relative}
+  .util-row-wrap.cmp{background:var(--panel2)}
+  .util-row-wrap.cmp::before{content:"";position:absolute;left:0;top:0;bottom:0;
+    width:4px;background:var(--util-2)}
+  .util-row-wrap.cmp.pos3::before{background:var(--util-3)}
+  .util-row-wrap.cmp.pos4::before{background:var(--util-4)}
+  .util-row-wrap.yours{background:var(--sel);color:var(--sel-ink)}
+  .util-row-wrap.yours::before{content:"";position:absolute;left:0;top:0;bottom:0;
+    width:4px;background:var(--util-1)}
+  .util-row-wrap.yours .ur-plan,.util-row-wrap.yours .ur-local,
+  .util-row-wrap.yours .ur-metric small,.util-row-wrap.yours .ur-rank,
+  .util-row-wrap.yours .util-row-state{color:var(--sel-ink);opacity:.82}
+  .util-row-wrap.yours .ur-meter{background:rgb(255 255 255 / .28)}
+  .util-row-wrap.yours .plan-yours{background:var(--sel-ink);color:var(--sel)}
+  .util-row-wrap.yours .util-row-detail .urd-nums span{
+    background:rgb(255 255 255 / .16)}
+  .util-row-wrap.yours .util-row-detail .urd-src{color:var(--sel-ink);opacity:.85}
+  .util-row-wrap.yours .util-row-detail .urd-btns button{
+    border-color:var(--sel-ink);color:var(--sel-ink)}
+  .util-row-wrap.pinned{border-bottom:0}
+  .util-rank .util-row-wrap{margin:0 -16px;padding:0 16px}
+  @media (max-width:767px){.util-rank .util-row-wrap{margin:0 -13px;padding:0 13px}}
 </style>
 
 <script>
@@ -4456,7 +4549,7 @@
     </details>
   </section>
 
-  <!-- UTILITIES (v58): pick 2-4 plans. Every 24h bar shares one
+  <!-- UTILITIES (v59): session-first. Pick 2-4 plans. Every 24h bar shares one
        absolute timeline in your plan's time zone, so the NOW line and
        the plug-in-now session bookends align; local clocks are labeled
        on each plan. Ranked rows keep identity small and bars dominant. -->
@@ -4464,7 +4557,37 @@
     <button class="backbtn" id="utilBack" type="button">&#8249; Back</button>
     <div class="util-head">
       <h1 class="screen-title">Utilities</h1>
-      <p class="screen-sub">Pick 2–4 plans. Bars use your time; clocks show local time.</p>
+      <p class="screen-sub">Pick 2–4 plans. Every price below is for this session, plugged in now.</p>
+    </div>
+    <div class="util-session" id="utilSession">
+      <div class="usess-main">
+        <div class="usess-k">This session · plug in now</div>
+        <div class="usess-big" id="utilSessBig">30% → 80%</div>
+        <div class="usess-sub" id="utilSessSub">—</div>
+        <div class="usess-costs" id="utilSessCosts" aria-label="Session cost on each compared plan"></div>
+      </div>
+      <div class="usess-edit">
+        <div class="usess-row">
+          <span class="uk">Start</span>
+          <button type="button" class="usess-step" data-util-step="from:-5" aria-label="Start 5 percent lower">−</button>
+          <input type="range" autocomplete="off" class="thin" id="utilStart" min="0" max="100" step="1" value="30" aria-label="Session starting charge, percent">
+          <button type="button" class="usess-step" data-util-step="from:5" aria-label="Start 5 percent higher">+</button>
+          <output id="utilStartVal">30%</output>
+        </div>
+        <div class="usess-row">
+          <span class="uk">Charge to</span>
+          <button type="button" class="usess-step" data-util-step="to:-5" aria-label="Target 5 percent lower">−</button>
+          <input type="range" autocomplete="off" class="thin" id="utilTarget" min="0" max="100" step="1" value="80" aria-label="Session charge target, percent. Snaps to 80, 90 and 100.">
+          <button type="button" class="usess-step" data-util-step="to:5" aria-label="Target 5 percent higher">+</button>
+          <output id="utilTargetVal">80%</output>
+        </div>
+        <div class="usess-foot">
+          <button type="button" class="usess-preset" data-util-preset="20:80">20→80%</button>
+          <button type="button" class="usess-preset" data-util-preset="30:80">30→80%</button>
+          <button type="button" class="usess-preset" data-util-preset="10:90">10→90%</button>
+          <button type="button" class="usess-charger" id="utilChargerBtn" aria-haspopup="dialog" aria-label="Change the charger for this session">Charger <span id="utilChargerName">—</span> ›</button>
+        </div>
+      </div>
     </div>
     <div id="utilSlots" class="util-slots" role="group" aria-label="Plans being compared"></div>
     <div class="util-toggles">
@@ -4480,7 +4603,7 @@
     <div id="utilGrid"></div>
     <div class="util-legend" aria-label="Chart legend">
       <span><i class="lg-now"></i>Now</span>
-      <span><i class="lg-session"></i>30→80% if you plug in now</span>
+      <span><i class="lg-session"></i><span id="utilLegendSess">This session if you plug in now</span></span>
       <span><i class="lg-peak"></i>Peak</span>
       <span><i class="lg-cheap"></i>Cheapest</span>
     </div>
@@ -4489,11 +4612,12 @@
     <p class="label">17 plans, ranked</p>
     <div class="util-toggles" style="margin-top:0">
       <div class="plan-seg" role="group" aria-label="Rank by">
-        <button type="button" data-util-rank="off">Off-peak</button>
-        <button type="button" data-util-rank="session">Session $</button>
-        <button type="button" data-util-rank="now">Now</button>
+        <button type="button" data-util-rank="session">Session $ total</button>
+        <button type="button" data-util-rank="now">Now ¢/kWh</button>
+        <button type="button" data-util-rank="off">Off-peak ¢/kWh</button>
       </div>
     </div>
+    <p class="util-rank-note" id="utilRankNote"></p>
     <div class="util-rank" id="utilRank" style="margin-top:10px"></div>
 
     <details class="util-fold" id="utilFactorsFold" open>
@@ -4738,7 +4862,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v58 &middot; Updated Dec 2026</div>
+    <div class="about-version">v59 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -6147,8 +6271,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   /* ---- Utilities page (v58) ----
      Your plan pinned first, one or two others beside it, every bar
      drawn by the same tier engine as the plan panel. The session is
-     always the same one: current car, saved home charger, 30 to 80%,
-     starting at the cheapest hour of the view on screen, priced
+     always the same one: current car, the Charge session's start,
+     target and charger, plugged in now (cheapest-hour start only
+     for the annual estimate), priced
      minute by minute across tier changes by session(). Annual is
      12,000 miles at that session's average rate. Summer means the
      season that contains July, winter the one that contains January,
@@ -6158,7 +6283,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var utilState={ids:null,
     season:(utilNow0.getUTCMonth()+1>=6&&utilNow0.getUTCMonth()+1<=9)?"summer":"winter",
     weekend:!(utilNow0.getUTCDay()>=1&&utilNow0.getUTCDay()<=5),
-    rank:"off",slot:1,auto:true,pickSlot:1,openRank:null,perkOpen:{},cardOpen:{}};
+    rank:"session",slot:1,auto:true,pickSlot:1,openRank:null,perkOpen:{},cardOpen:{}};
   var UTIL_STATE_NAMES={MI:"Michigan",CA:"California",IL:"Illinois",MN:"Minnesota",
     CO:"Colorado",AZ:"Arizona",NC:"North Carolina",GA:"Georgia",FL:"Florida",VA:"Virginia"};
   var UTIL_PERK_KEY={"tod37":"dte","tod117":"dte","overnight":"dte",
@@ -6276,7 +6401,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function utilWindows(pieces,pred){
     return pieces.filter(pred).map(function(pc){return fmtWindow(pc.a,pc.b)}).join(", ");
   }
+  /* The one session every Utilities number prices: the Charge
+     session (start, target, charger override), not a fixed 30-80. */
+  function utilSession(){
+    var from=+$("socStart").value,to=+$("socTarget").value;
+    return {from:from,to:Math.max(from,to),setup:sessionSetup()};
+  }
   function utilMetrics(pl,seasonName,weekend,car){
+    var us=utilSession();
     var season=utilSeason(pl,seasonName),we=!!(weekend&&season.we);
     var pieces=planPieces(pl,season,we);
     var cheap=pieces[0],dear=pieces[0];
@@ -6293,7 +6425,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        session() prices the view on screen and nothing else. */
     var day=seasonName==="summer"?(weekend?18:15):(weekend?17:14);
     var start=new Date(Date.UTC(2026,seasonName==="summer"?6:0,day,cheap.a));
-    var sess=session(pl.id,start,30,80,car);
+    var sess=session(pl.id,start,us.from,us.to,car,us.setup);
     var avgRate=sess.wall?sess.cost/sess.wall:cheap.cents/100;
     /* Plug-in-now session on the same representative season/day, at
        this utility's local clock. That is the bracket on every bar;
@@ -6301,7 +6433,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var clock=utilClock(pl.tz);
     var nowStart=new Date(Date.UTC(2026,seasonName==="summer"?6:0,day,
       clock.local.getUTCHours(),clock.local.getUTCMinutes(),clock.local.getUTCSeconds()));
-    var sessNow=session(pl.id,nowStart,30,80,car);
+    var sessNow=session(pl.id,nowStart,us.from,us.to,car,us.setup);
     sessNow.endRef=new Date(clock.ref.getTime()+sessNow.hours*3600000);
     var nowPiece=pieces.filter(function(pc){
       return clock.localHour>=pc.a&&clock.localHour<pc.b;})[0]||pieces[0];
@@ -6319,7 +6451,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       tierCount:tierCount,clock:clock,nowPiece:nowPiece,perk:perk,
       basisScore:UTIL_BASIS_SCORE[pl.id]||0,
       spread:dear.cents-cheap.cents,ratio:cheap.cents?dear.cents/cheap.cents:1,
-      sess:sess,sessNow:sessNow,annual:12000*car.combE/100*avgRate};
+      sess:sess,sessNow:sessNow,from:us.from,to:us.to,
+      annual:12000*car.combE/100*avgRate};
   }
   /* Short visual scores for perks. The full sourced wording stays in
      the Perks fold; these only size dots/bars and pick row winners. */
@@ -6551,6 +6684,31 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var mets=ids.map(function(id){
       return utilMetrics(planOf(id),utilState.season,utilState.weekend,car);});
     var refHour=mets[0].clock.refHour;
+    var us=utilSession(),mine=mets[0].sessNow;
+    /* Session strip: update text only, never rebuild the sliders
+       under the thumb that is dragging them. */
+    $("utilSessBig").innerHTML=us.from+"% → "+us.to+"% <small>"+
+      (us.to>us.from?money(mine.cost)+" on your plan":"set a target above the start")+"</small>";
+    $("utilSessSub").innerHTML=esc(car.year+" "+car.make+" "+car.base)+
+      " · <b>"+mine.wall.toFixed(1)+" kWh</b> · <b>"+fmtDur(mine.hours)+
+      "</b> · plug in <b>now</b>, done <b>"+fmtTime(mine.endRef)+"</b> your time";
+    $("utilSessCosts").innerHTML=mets.map(function(m,i){
+      return '<span class="usess-cost'+(i===0?" yours":"")+'">'+
+        '<span class="util-dot p'+(i+1)+'" aria-hidden="true"></span>'+
+        esc(m.pl.utility)+(i===0?" (you)":"")+" <b>"+money(m.sessNow.cost)+"</b></span>";
+    }).join("");
+    [["utilStart",us.from],["utilTarget",us.to]].forEach(function(x){
+      var el=$(x[0]);
+      if(document.activeElement!==el&&+el.value!==x[1])el.value=x[1];
+      paint(el);
+    });
+    $("utilStartVal").textContent=us.from+"%";
+    $("utilTargetVal").textContent=us.to+"%";
+    document.querySelectorAll("[data-util-preset]").forEach(function(b){
+      var pr=b.dataset.utilPreset.split(":");
+      b.classList.toggle("on",+pr[0]===us.from&&+pr[1]===us.to);});
+    $("utilChargerName").textContent=setupName(us.setup)+" · "+setupKW(car,us.setup);
+    $("utilLegendSess").textContent=us.from+"→"+us.to+"% if you plug in now";
 
     /* Slots: identity by position, yours first, up to four total. */
     $("utilSlots").innerHTML=ids.map(function(id,i){
@@ -6619,6 +6777,20 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         head+body+"</div></div>"+
         (note?'<div class="util-board-note">'+note+"</div>":"")+"</div>";
     }
+    var minSessNow=Math.min.apply(null,mets.map(function(m){return m.sessNow.cost;}));
+    function sessionHead(m,i){
+      var avg=m.sessNow.wall?m.sessNow.cost/m.sessNow.wall*100:null;
+      var d=m.sessNow.cost-mets[0].sessNow.cost;
+      var vs=i===0?"your plan":Math.abs(d)<0.005?"same as yours":
+        (d<0?"−":"+")+money(Math.abs(d))+" vs yours";
+      return '<div class="ub-session"><span class="usk">Session '+
+        m.from+"→"+m.to+'% · plug in now</span><b>'+money(m.sessNow.cost)+"</b>"+
+        (m.sessNow.cost===minSessNow&&mets.length>1&&
+          mets.some(function(x){return x.sessNow.cost>minSessNow+0.004})
+          ?'<span class="ub-win" aria-label="Cheapest session">✓</span>':"")+
+        "<small>"+(avg===null?"—":"avg "+avg.toFixed(1)+"¢/kWh")+
+        " · done "+fmtTime(m.sessNow.end)+" local · "+vs+"</small></div>";
+    }
     function planHead(compact){
       return '<div class="ub-label">'+(compact?"Plan":"Compare")+
         "<small>"+ids.length+" plans</small></div>"+
@@ -6637,6 +6809,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             '<div class="ub-plan">'+esc(pl.name)+"</div>"+
             '<div class="ub-local"><i class="tier-dot '+esc(m.nowPiece.kind)+'"></i>'+
             fmtTime(m.clock.local)+" "+esc(tzAbbr(pl.tz))+" · "+esc(m.nowPiece.label)+"</div>"+
+            sessionHead(m,i)+
             "</div>";
         }).join("");
     }
@@ -6685,14 +6858,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             esc(utilWindows(m.pieces,function(pc){return pc.kind==="super";}))+" local"
             :"No super tier",
           visual:strip(m,"super"),score:m.superHours};})},
-      {label:"Session now",sub:"30→80% plug in now",dir:-1,cells:mets.map(function(m,i){
-        var d=m.sessNow.cost-mets[0].sessNow.cost;
-        return {value:money(m.sessNow.cost),
-          sub:"Done "+fmtTime(m.sessNow.end)+" local"+
-            (i===0?"":Math.abs(d)<0.005?" · same as yours":
-              " · "+(d<0?"−":"+")+money(Math.abs(d))+" vs yours"),
-          visual:meter(m.sessNow.cost,maxSessNow,""),score:m.sessNow.cost};})},
-      {label:"Cheapest session",sub:"30→80% best start",dir:-1,cells:mets.map(function(m){
+      {label:"Cheapest session",sub:us.from+"→"+us.to+"% best start",dir:-1,cells:mets.map(function(m){
         return {value:money(m.sess.cost),
           sub:"Start "+fmtHour(m.cheap.a)+" local · done "+fmtTime(m.sess.end),
           visual:meter(m.sess.cost,maxSessCheap,"cheap"),score:m.sess.cost};})},
@@ -6713,9 +6879,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         :'<button class="ub-use primary" data-util-use="'+m.pl.id+'">Use this plan</button>',
         sub:"",visual:"",score:0};})});
     $("utilGrid").innerHTML=boardHtml(planHead(false),[barRow].concat(compareRows),
-      "✓ = best in that row. Annual uses the cheapest session; the bracket prices plugging in now.");
-    $("utilNote").textContent="30→80% · "+car.year+" "+car.make+" "+car.base+
-      " · "+fmtDur(mets[0].sessNow.hours)+" · fixed charges excluded";
+      "Session total at the top of each column prices plugging in now. ✓ = best in that row. Annual uses the cheapest start.");
+    $("utilNote").textContent=us.from+"→"+us.to+"% · "+car.year+" "+car.make+" "+car.base+
+      " · "+mine.wall.toFixed(1)+" kWh · "+fmtDur(mine.hours)+
+      " · fixed monthly charges excluded";
 
     /* Ranked: small identity, dominant bar, Now and Session columns. */
     var ranked=PLAN_LIST.map(function(pl){
@@ -6736,9 +6903,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var rankMaxNow=maxOf(ranked.concat([yoursM]).map(function(m){return m.nowPiece.cents;}));
     var rankMaxSess=maxOf(ranked.concat([yoursM]).map(function(m){return m.sessNow.cost;}));
+    $("utilRankNote").innerHTML=utilState.rank==="session"
+      ?"Ranked by <b>total cost of this "+us.from+"→"+us.to+"% session</b> if you plug in now. "+
+        "#1 is the cheapest session, even when another plan is cheaper this minute."
+      :utilState.rank==="now"
+      ?"Ranked by <b>price right now</b> (¢/kWh local). A plan can be #1 now and still cost more for the whole session."
+      :"Ranked by <b>cheapest off-peak price</b> (¢/kWh), whenever it happens. The session column is what plugging in now costs.";
     function rankRow(m,rank,pinned){
       var pl=m.pl,pos=ids.indexOf(pl.id),inCmp=pos>=0,
-        open=utilState.openRank===pl.id;
+        open=utilState.openRank===pl.id+(pinned?"-pinned":"");
       var detail="";
       if(open){
         detail='<div class="util-row-detail">'+
@@ -6752,23 +6925,24 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<span>Rebate <b>'+esc(m.perk.rebate[0])+'</b></span></div>'+
           '<p class="urd-src">'+esc(pl.basis)+". "+esc(pl.source)+"</p>"+
           '<div class="urd-btns">'+
-          (pinned?'<button type="button" disabled>Your plan ✓</button>'
+          (pinned||pos===0?'<button type="button" disabled>Your plan ✓</button>'
             :inCmp?'<button type="button" disabled>Comparing ✓</button>'
             :'<button type="button" class="primary" data-util-compare="'+pl.id+'">Compare</button>')+
-          (pinned?"":'<button type="button" data-util-use="'+pl.id+'">Use this plan</button>')+
+          (pinned||pos===0?"":'<button type="button" data-util-use="'+pl.id+'">Use this plan</button>')+
           "</div></div>";
       }
-      return '<div class="util-row-wrap'+(pinned?" pinned":"")+'">'+
-        '<button type="button" class="util-rank-row'+(inCmp&&!pinned?" in":"")+
-        '" data-util-rank-row="'+pl.id+'" aria-expanded="'+open+
+      return '<div class="util-row-wrap'+(pinned?" pinned yours":
+          inCmp?(pos===0?" yours":" cmp pos"+(pos+1)):"")+'">'+
+        '<button type="button" class="util-rank-row'+
+        '" data-util-rank-row="'+pl.id+(pinned?"-pinned":"")+'" aria-expanded="'+open+
         '" aria-label="'+esc(planTitle(pl))+", rank "+rank+", now "+
           cents(m.nowPiece.cents/100)+" per kWh, session "+money(m.sessNow.cost)+'">'+
         '<span class="ur-id"><span class="ur-rank">#'+rank+"</span>"+
           utilityMark(pl,"sm")+
           '<span class="ur-name"><span class="ur-util">'+esc(pl.utility)+
           (pl.state?' <span class="util-row-state">'+esc(pl.state)+"</span>":"")+
-          (pinned?'<span class="plan-yours">You</span>'
-            :inCmp?' <span class="util-dot p'+(pos+1)+'"></span>':"")+"</span>"+
+          (pinned||pos===0?'<span class="plan-yours">You</span>':"")+
+          (inCmp?' <span class="util-dot p'+(pos+1)+'"></span>':"")+"</span>"+
           '<span class="ur-plan">'+esc(pl.name)+"</span>"+
           '<span class="ur-local"><i class="'+esc(m.nowPiece.kind)+'"></i>'+
             fmtTime(m.clock.local)+" "+esc(tzAbbr(pl.tz))+" · "+esc(m.nowPiece.label)+
@@ -6779,7 +6953,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<span class="ur-meter"><i class="'+esc(m.nowPiece.kind)+'" style="width:'+
             Math.max(2,m.nowPiece.cents/rankMaxNow*100).toFixed(1)+'%"></i></span></span>'+
         '<span class="ur-metric ur-sess"><b>'+money(m.sessNow.cost)+"</b>"+
-          "<small>session now</small>"+
+          "<small>session "+us.from+"→"+us.to+"%</small>"+
           '<span class="ur-meter"><i class="session" style="width:'+
             Math.max(2,m.sessNow.cost/rankMaxSess*100).toFixed(1)+'%"></i></span></span>'+
         "</button>"+detail+"</div>";
@@ -6790,8 +6964,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<span class="rh-bar"><span class="util-rank-axis">'+utilAxisHtml(refHour)+"</span></span>"+
       '<span class="rh-now">Now</span><span class="rh-sess">Session</span></div>'+
       rankRow(yoursM,yoursRank,true)+
-      ranked.filter(function(m){return m.pl.id!==st.plan;})
-        .map(function(m){return rankRow(m,ranked.indexOf(m)+1,false);}).join("");
+      ranked.map(function(m,i){return rankRow(m,i+1,false);}).join("");
 
     /* Why they differ: more variables, same columns, mostly pictures. */
     var seasonData=mets.map(function(m){
@@ -7683,12 +7856,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     seatSlider($("easySoc"),from);
     seatSlider($("whenStart"),from);
     seatSlider($("whenTarget"),to);
+    if($("utilStart"))seatSlider($("utilStart"),from);
+    if($("utilTarget"))seatSlider($("utilTarget"),to);
     if(changed){render();return;}
     var cs=getComputedStyle(document.documentElement),
         warn=from<12?cs.getPropertyValue("--red").trim()
           :from<25?cs.getPropertyValue("--amber").trim():null;
     paint($("socStart"),warn); paint($("socTarget")); paint($("easySoc"),warn);
     paint($("whenStart"),warn); paint($("whenTarget"));
+    if($("utilStart")){paint($("utilStart"),warn);paint($("utilTarget"));}
   }
   function queueSliderSync(){
     if(sliderSyncQueued)return;
@@ -7697,7 +7873,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function initChargeSliders(){
     sliderBoot={from:+$("socStart").value,to:+$("socTarget").value};
-    ["socStart","socTarget","easySoc","whenStart","whenTarget"].forEach(function(id){
+    ["socStart","socTarget","easySoc","whenStart","whenTarget","utilStart","utilTarget"].forEach(function(id){
       ["pointerdown","input","keydown"].forEach(function(ev){
         $(id).addEventListener(ev,function(){sliderTouched=true;},{passive:true});
       });
@@ -10160,6 +10336,41 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.querySelectorAll("[data-util-rank]").forEach(function(b){
     b.addEventListener("click",function(){
       utilState.rank=b.dataset.utilRank; renderUtilities();});});
+  /* Session strip edits the Charge session itself: same sliders,
+     same charger override, so every tab reprices together. */
+  function utilSetSession(from,to){
+    from=Math.max(0,Math.min(100,Math.round(from)));
+    to=Math.max(from,Math.min(100,Math.round(to)));
+    $("socStart").value=from; $("socTarget").value=to;
+    sliderTouched=true;
+  }
+  $("utilStart").addEventListener("input",function(){
+    utilSetSession(+this.value,Math.max(+this.value,+$("socTarget").value));
+    queueRender();});
+  $("utilTarget").addEventListener("input",function(){
+    var v=+this.value,d=[80,90,100].filter(function(x){return Math.abs(x-v)<=1})[0];
+    if(d!==undefined&&d!==lastDetent&&navigator.vibrate)navigator.vibrate(8);
+    lastDetent=d===undefined?null:d;
+    if(d!==undefined)this.value=d;
+    utilSetSession(+$("socStart").value,+this.value);
+    queueRender();});
+  $("utilTarget").addEventListener("change",function(){
+    var v=+this.value,d=[80,90,100].filter(function(x){return Math.abs(x-v)<=2})[0];
+    if(d!==undefined)this.value=d;
+    utilSetSession(+$("socStart").value,+this.value);
+    render();});
+  document.querySelectorAll("[data-util-step]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var pr=b.dataset.utilStep.split(":"),d=+pr[1];
+      var from=+$("socStart").value,to=+$("socTarget").value;
+      if(pr[0]==="from")utilSetSession(from+d,Math.max(to,from+d));
+      else utilSetSession(from,to+d);
+      render();});});
+  document.querySelectorAll("[data-util-preset]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var pr=b.dataset.utilPreset.split(":");
+      utilSetSession(+pr[0],+pr[1]); render();});});
+  $("utilChargerBtn").addEventListener("click",function(){navOpen("quick")});
   function openUtilPicker(slot){
     utilEnsure();
     utilState.pickSlot=slot; utilState.slot=Math.min(slot,utilState.ids.length-1);
