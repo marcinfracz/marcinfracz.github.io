@@ -4438,6 +4438,137 @@
     .util-sec{margin-top:30px;padding-top:16px}
     .util-sec h2{font-size:19px}
   }
+
+  /* ---- v66: one header tint everywhere (Cars + Utilities) ----
+     The sticky identity bars were deep slate while the table header
+     rows they stand in for were plain white, so scrolling swapped
+     one look for another. Both now share one frosted sage tint:
+     header rows wear it flat, the sticky bars wear the same tint
+     translucent with a backdrop blur, so rows soften underneath
+     instead of the bar reading as a separate dark object. The bars
+     also sit tight under the app header (the screen's top padding
+     used to stack on the sticky offset and leave a ~34px gap) and
+     run a little taller with larger type. */
+  :root{
+    --head-bg:linear-gradient(180deg,rgb(225 237 228/.92),rgb(210 226 215/.90));
+    --head-ink:#16211a; --head-muted:#4c5c51;
+    --head-line:rgb(22 61 45/.17);
+    --head-shadow:0 12px 28px rgb(18 38 27/.18),0 2px 8px rgb(18 38 27/.10);
+    --bg-frost:rgb(244 245 243/.88);
+  }
+  html[data-theme="dark"]{
+    --head-bg:linear-gradient(180deg,rgb(46 61 53/.92),rgb(36 50 43/.90));
+    --head-ink:#f2f6f2; --head-muted:#b9c8bc;
+    --head-line:rgb(255 255 255/.16);
+    --head-shadow:0 14px 32px rgb(0 0 0/.45),0 2px 10px rgb(0 0 0/.35);
+    --bg-frost:rgb(18 21 20/.88);
+  }
+
+  /* Table header rows take the tint. */
+  #s-compare .vs-cars{background:var(--head-bg);color:var(--head-ink)}
+  #s-compare .ccar+.ccar{border-left-color:var(--head-line)}
+  #s-compare .ccar-add{border-left-color:var(--head-line)}
+  #s-compare .ccar .cc-actions button{background:rgb(255 255 255/.45);
+    border-color:var(--head-line)}
+  html[data-theme="dark"] #s-compare .ccar .cc-actions button{
+    background:rgb(0 0 0/.25)}
+  .util-board .ub-head,.util-board>.ub-label:first-child{
+    background:var(--head-bg);color:var(--head-ink)}
+  .util-board>.ub-label:first-child small{color:var(--head-muted)}
+  .ub-head .ub-plan,.ub-head .ub-local{color:var(--head-muted)}
+  .ub-head .ub-state{color:var(--head-muted);border-color:var(--head-line)}
+  .ub-head .ub-session{border-top-color:var(--head-line)}
+  .util-rank-head{background:var(--head-bg);color:var(--head-muted);
+    margin:0 -16px;padding:13px 16px 9px;
+    border-bottom:1px solid var(--head-line)}
+  .util-rank-axis{color:var(--head-muted)}
+  .util-rank-axis .axis-now{color:var(--head-ink);background:transparent}
+  .vs-table thead th{background:var(--head-bg);color:var(--head-ink);
+    padding-top:11px;padding-bottom:11px}
+  .vs-table thead th:first-child{border-radius:11px 0 0 11px;padding-left:10px}
+  .vs-table thead th:last-child{border-radius:0 11px 11px 0;padding-right:10px;
+    border-left-color:var(--head-line)}
+  #s-utilities .util-fold>summary{background:var(--head-bg);
+    color:var(--head-ink);
+    -webkit-backdrop-filter:blur(14px) saturate(1.25);
+    backdrop-filter:blur(14px) saturate(1.25)}
+  #s-utilities .util-fold>summary small{color:var(--head-muted)}
+  .util-sec.stick{background:var(--bg-frost);
+    -webkit-backdrop-filter:blur(14px) saturate(1.25);
+    backdrop-filter:blur(14px) saturate(1.25)}
+
+  /* Sticky identity bars: same tint, frosted, taller, tight to the
+     top. top is negative because the scroll container's top padding
+     (18 phone / 20 tablet / 24 desktop) adds to the sticky offset;
+     these values leave a 6px gap under the app header at each size. */
+  .vs-sticky,.util-sticky{top:-12px}
+  @media (min-width:768px){.vs-sticky,.util-sticky{top:-14px}}
+  @media (min-width:1024px){.vs-sticky,.util-sticky{top:-18px}}
+  .vs-sticky-in,.util-sticky-in{background:var(--head-bg);
+    color:var(--head-ink);border:1px solid var(--head-line);
+    border-radius:16px;box-shadow:var(--head-shadow);
+    -webkit-backdrop-filter:blur(16px) saturate(1.3);
+    backdrop-filter:blur(16px) saturate(1.3)}
+  html[data-theme="dark"] .vs-sticky-in,
+  html[data-theme="dark"] .util-sticky-in{background:var(--head-bg);
+    border-color:var(--head-line);box-shadow:var(--head-shadow)}
+  html[data-theme="dark"] .vs-sticky-in .ss-lead,
+  html[data-theme="dark"] .util-sticky-in .us-lead{color:var(--head-muted)}
+  .vs-sticky-in{min-height:58px;font-size:14.5px}
+  .vs-sticky-in .ss-lead{color:var(--head-muted);font-size:11px}
+  .vs-sticky-in .ss{padding:12px 14px;border-left-color:var(--head-line)}
+  .vs-sticky-in .ss .bmark{color:var(--head-ink);width:38px;height:24px}
+  .vs-sticky-in .ss .bmark.wide{width:50px}
+  .vs-sticky-in .ss .bmark.xwide{width:62px}
+  .vs-sticky-in .ss-t b{color:var(--head-ink);font-size:15px}
+  .util-sticky-in{min-height:66px}
+  .util-sticky-in .us-lead{color:var(--head-muted);font-size:11px}
+  .util-sticky-in .us-cell{padding:10px 14px;border-left-color:var(--head-line)}
+  .util-sticky-in .util-logo{color:var(--head-ink);width:40px;height:28px}
+  .util-sticky-in .util-logo .utilmark{width:40px;height:28px}
+  .util-sticky-in .us-t b{color:var(--head-ink);font-size:14.5px}
+  .util-sticky-in .us-t small{color:var(--head-muted);font-size:11px}
+  .util-sticky-in .us-cost{color:var(--head-ink);font-size:16.5px}
+  @media (max-width:767px){
+    .vs-sticky-in{min-height:52px;font-size:12.5px;padding:0 10px}
+    .vs-sticky-in .ss{padding:9px 9px}
+    .vs-sticky-in .ss-t b{font-size:13px}
+    .util-sticky-in{min-height:60px}
+    .util-sticky-in .us-cell{padding:8px 10px;gap:6px}
+    /* Half a phone column cannot hold dot + logo + name + cost;
+       the name is the identity, so the logo goes. */
+    .util-sticky-in .util-logo{display:none}
+    .util-sticky-in .us-t b{font-size:12.5px}
+    .util-sticky-in .us-t small{font-size:10px}
+    .util-sticky-in .us-cost{font-size:13.5px}
+    .util-rank-head{margin:0 -13px;padding:12px 13px 8px}
+  }
+  @media (max-width:430px){
+    .vs-sticky-in{font-size:12px}
+  }
+  @media (min-width:768px) and (max-width:1023px){
+    .util-sticky-in .util-logo,.util-sticky-in .util-logo .utilmark{
+      width:30px;height:21px}
+    .util-sticky-in .us-cell{padding:9px 10px;gap:6px}
+  }
+
+  /* Section heads pin just under the taller identity bar: visual
+     78px from the scrollport top, so CSS top = 78 - top padding. */
+  .util-sec.stick,#s-utilities .util-fold>summary{top:60px}
+  @media (min-width:768px){
+    .util-sec.stick,#s-utilities .util-fold>summary{top:58px}
+  }
+  @media (min-width:1024px){
+    .util-sec.stick,#s-utilities .util-fold>summary{top:54px}
+  }
+  /* Focus mode has no app header: identity clears the exit pill,
+     section heads clear the identity bar. */
+  @media (min-width:768px){
+    body[data-focus="1"] .vs-sticky,
+    body[data-focus="1"] .util-sticky{top:50px}
+    body[data-focus="1"] .util-sec.stick,
+    body[data-focus="1"] .util-fold>summary{top:122px}
+  }
 </style>
 
 <script>
@@ -5244,7 +5375,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v65 &middot; Updated Dec 2026</div>
+    <div class="about-version">v66 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -10656,7 +10787,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var top=scr.getBoundingClientRect().top;
       var cars=scr.querySelector(".vs-cars").getBoundingClientRect();
       var gas=scr.querySelector(".gas-label").getBoundingClientRect();
-      pill.classList.toggle("show",cars.bottom<top+8&&gas.top>top+64);
+      pill.classList.toggle("show",cars.bottom<top+8&&gas.top>top+76);
     }
     scr.addEventListener("scroll",function(){
       if(!ticking){ticking=true;requestAnimationFrame(sync)}
