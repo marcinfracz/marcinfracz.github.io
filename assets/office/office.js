@@ -281,7 +281,9 @@ window.mfOffice = { open(cb){ if (isOpen || !isTap()){ cb && cb(); return; } aft
    about.html knows it is inside this page, hides its own top bar and sends its links here. */
 const ABOUT = /^(localhost|127\.0\.0\.1|(www\.)?marcinfracz\.ai)$/.test(location.hostname) ? "/about.html" : "https://marcinfracz.ai/about.html";
 const aboutSheet = $("#aboutSheet"), useSheet = () => isTex() || !isTap();
-const aboutFrame = () => { const f = document.createElement("iframe"); f.title = "About Marcin"; f.src = ABOUT; return f; };
+/* round 31: the About page inside the screen follows light and dark as the visitor switches, not only when it first loads */
+function aboutTheme(){ const dark = state.t === "night"; document.querySelectorAll(".aboutView iframe, #aboutSheet iframe").forEach(f => { try { f.contentDocument.documentElement.setAttribute("data-theme", dark ? "dark" : "light"); } catch (e){} }); }
+const aboutFrame = () => { const f = document.createElement("iframe"); f.title = "About Marcin"; f.src = ABOUT; f.addEventListener("load", aboutTheme); return f; };
 function showAbout(){
   if (useSheet()){
     if (!aboutSheet.querySelector("iframe")) aboutSheet.appendChild(aboutFrame());
@@ -358,7 +360,7 @@ function applyTheme(){
   { const dt = $("#deskTheme"); dt.classList.toggle("dk", dark); dt.setAttribute("aria-label", dark ? "Switch to light" : "Switch to dark"); dt.querySelector("span").textContent = dark ? "Light" : "Dark"; }
   $("#lightBtn").setAttribute("aria-pressed", state.lights);
   $("#roomName").textContent = ROOMS[state.room].name;
-  syncMenu(); pvTheme();
+  syncMenu(); pvTheme(); if (typeof aboutTheme === "function") aboutTheme();
   if (api) api.hero();
   if (!api) $("#bg").style.backgroundImage = `url(${IMG[ROOMS[state.room].key + "-" + state.t]})`;
 }
