@@ -4175,7 +4175,7 @@
   .ub-session .ub-win{display:inline-grid;vertical-align:5px;margin-left:6px}
   .ub-session small{display:block;color:var(--muted);font-size:11.5px;
     font-weight:750;line-height:1.35;margin-top:1px}
-  /* Ranked: your plan darker, pinned and at its true rank; every
+  /* Ranked: your plan filled in once, at its true rank; every
      compared plan tinted with its column color. */
   .util-rank-note{color:var(--muted);font-size:12.5px;font-weight:700;
     line-height:1.5;margin:8px 2px 0}
@@ -5190,6 +5190,43 @@
     .ccar .vs-name{font-size:14.5px}
   }
 
+  /* ---- v73: ranked list, one highlight; header overlap fixes ----
+     Utilities ranked no longer pins a duplicate of your plan above
+     #1: the full 17 run in rank order and your plan is filled in
+     once, where it falls (a custom plan is slotted in at its rank).
+     Header fixes: sticky card heads sit flush with the scrollport
+     top instead of leaving a 6px strip where rows peeked through
+     above them; the axis NOW label is centered on its tick (it was
+     the last span, so the end-label rule dragged it left onto the
+     12a tick) and nearby hour ticks step aside for it; the ranked
+     head label is one line. The plans bar now also steps aside
+     before the ranked section reaches it, instead of floating over
+     the rank chips and note (see the sticky sync script). */
+  .util-rank-head,.car-rank-head{top:-18px}
+  @media (min-width:768px){
+    .util-rank-head,.car-rank-head{top:-20px}}
+  @media (min-width:1024px){
+    .util-rank-head,.car-rank-head{top:-24px}
+    body[data-focus="1"] .util-rank-head,
+    body[data-focus="1"] .car-rank-head{top:50px}}
+  .util-axis span.axis-now,.util-rank-axis span.axis-now{
+    transform:translateX(-50%)}
+  .util-rank-axis span.axis-now{background:var(--head-bg);
+    padding:0 3px;border-radius:4px}
+  .util-rank-head .rh-id{white-space:nowrap}
+  /* Lineup art: one fixed size whatever the slot count. The art
+     box is a quarter of the lineup width (the 4-car slot) minus
+     slot padding, centered in its slot, so dropping to 2 or 3
+     cars widens the slots but never inflates the cars. Phones
+     always show a pair, so there the art keeps the slot width. */
+  #s-compare .vs-cars{container-type:inline-size}
+  .ccar .chiclet.car-profile,.ccar .gas-art{
+    width:min(100%,340px);margin-left:auto;margin-right:auto}
+  @media (min-width:768px){
+    .ccar .chiclet.car-profile,.ccar .gas-art{
+      width:min(100%,calc(25cqw - 28px));max-height:none}}
+
+
 </style>
 
 <script>
@@ -6005,7 +6042,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v72 &middot; Updated Dec 2026</div>
+    <div class="about-version">v73 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -7855,7 +7892,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       cheapMark+bookends+drag+"</div>";
   }
   function utilAxisHtml(refHour){
-    var ticks=[[0,"12a"],[6,"6a"],[12,"12p"],[18,"6p"],[24,"12a"]];
+    /* Hour ticks step aside when NOW lands on them (at 1 AM the
+       NOW label used to sit on top of 12a). */
+    var ticks=[[0,"12a"],[6,"6a"],[12,"12p"],[18,"6p"],[24,"12a"]]
+      .filter(function(t){return Math.abs(t[0]-refHour)>=1.75});
     return ticks.map(function(t){
       return '<span style="left:'+(t[0]/24*100)+'%">'+t[1]+"</span>";}).join("")+
       '<span class="axis-now" style="left:'+(refHour/24*100).toFixed(2)+'%">NOW</span>';
@@ -8281,7 +8321,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var startPhrase=startIsNow()?"if you plug in now":"starting "+fmtMin(st.startMin)+" your time";
     $("utilRankNote").innerHTML="By <b>"+rankM.t.toLowerCase()+"</b>"+
       (utilState.rank==="session"?" "+startPhrase:"")+
-      ". #1 is cheapest. Local clock on every row.";
+      ". #1 is cheapest. Your plan is filled in where it ranks. "+
+      "Local clock on every row.";
     function rankRow(m,rank,pinned){
       var pl=m.pl,pos=ids.indexOf(pl.id),inCmp=pos>=0,
         open=utilState.openRank===pl.id+(pinned?"-pinned":"");
@@ -8333,15 +8374,23 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
               (utilState.rank==="now"?rankMaxSess:rankMaxVal)*100).toFixed(1)+'%"></i></span></span>'+
         "</button>"+detail+"</div>";
     }
+    /* One list, rank order, your plan filled in once where it
+       falls. A custom plan is not one of the 17, so it is slotted
+       in at the rank its price earns instead of pinned on top. */
+    var rankList=ranked.slice();
+    if(st.plan==="custom")
+      rankList.splice(Math.min(yoursRank-1,rankList.length),0,yoursM);
+    var rankRows=rankList.map(function(m,i){return rankRow(m,i+1,false);});
+    $("utilRankSec").querySelector("h2").textContent=
+      st.plan==="custom"?"17 plans + yours, ranked":"17 plans, ranked";
     $("utilRank").innerHTML=
       '<div class="util-rank-head" aria-hidden="true">'+
-      '<span class="rh-id">17 ranked · local clock each row</span>'+
+      '<span class="rh-id">'+rankList.length+' ranked</span>'+
       '<span class="rh-bar"><small>24h bars · your-time axis</small>'+
         '<span class="util-rank-axis">'+utilAxisHtml(refHour)+"</span></span>"+
       '<span class="rh-now">Now ¢/kWh</span><span class="rh-sess">'+
         (utilState.rank==="now"?"Session":rankM.t)+'</span></div>'+
-      rankRow(yoursM,yoursRank,true)+
-      ranked.map(function(m,i){return rankRow(m,i+1,false);}).join("");
+      rankRows.join("");
 
     /* Why they differ: more variables, same columns, mostly pictures. */
     var seasonData=mets.map(function(m){
@@ -11767,8 +11816,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   })();
   /* Sticky Utilities identity: show once the compare board heads
-     have scrolled off the top; it stays through ranked, why, map
-     and perks, where the columns still mean the same plans. */
+     have scrolled off the top; it stays through why, map and
+     perks, where the columns still mean the same plans. Ranked
+     has its own sticky head, so the bar steps aside as soon as
+     the ranked section head nears it - waiting for the ranked
+     card itself left the bar floating over the rank chips and
+     the note under them. */
   (function(){
     var scr=$("s-utilities"),pill=$("utilSticky"),ticking=false;
     if(!scr||!pill)return;
@@ -11776,13 +11829,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ticking=false;
       var top=scr.getBoundingClientRect().top;
       var board=$("utilGrid").getBoundingClientRect();
+      var sec=$("utilRankSec").getBoundingClientRect();
       var rank=$("utilRank").getBoundingClientRect();
-      var inRank=rank.top<top+90&&rank.bottom>top+90;
+      var inRank=sec.top<top+150&&rank.bottom>top+90;
       pill.classList.toggle("show",board.top<top-150&&!inRank);
     }
     scr.addEventListener("scroll",function(){
       if(!ticking){ticking=true;requestAnimationFrame(sync)}
     },{passive:true});
+    window.addEventListener("resize",sync);
+    sync();
   })();
   $("goCharge").addEventListener("click",function(){
     document.querySelector('nav button[data-s="charge"]').click();
