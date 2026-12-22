@@ -5529,6 +5529,301 @@
     font-weight:650;line-height:1.4;margin-top:4px}
   .easy-compare .go{color:var(--green);font-weight:850}
 
+  /* ---- v78: obvious challenger switch, ranked head bar,
+     vertical bars at the seam ----
+     Phone compare is main vs one challenger; switching that
+     challenger used to be a swipe nobody could see. Now the
+     challenger carries its own switch everywhere it appears:
+     arrows, dots and "Slot 2 of 3 · tap to switch" in the lineup
+     and in the sticky header, and tapping the sticky challenger
+     header itself cycles. Chips name every challenger. Ranked
+     heads wear the compare board's thick slot-color top bar,
+     stationary and stuck alike, instead of blending into the
+     rows. Vertical bars hug the seam between columns (right
+     edge of the left column, left edge of the right; wider
+     boards group toward the center) on a shorter row. */
+  .pair-bar{display:flex;align-items:center;gap:2px;padding:3px;
+    border-radius:999px;border:1.5px solid
+      color-mix(in srgb,var(--pos,var(--green2)) 65%,transparent);
+    background:color-mix(in srgb,var(--pos,var(--green2)) 13%,var(--panel))}
+  .pair-bar .pair-arrow{flex:none;width:40px;height:40px;border-radius:50%;
+    display:grid;place-items:center;background:var(--panel);
+    border:1px solid color-mix(in srgb,var(--pos,var(--green2)) 55%,transparent);
+    color:var(--pos,var(--green2));font-size:23px;font-weight:900;line-height:1}
+  .pair-bar .pair-arrow:active{background:
+    color-mix(in srgb,var(--pos,var(--green2)) 22%,var(--panel))}
+  /* Stacked center: dots, "Slot 2 of 3", "tap to switch" - the
+     one-line version overflowed a half-phone column. */
+  .pair-bar{min-width:0;max-width:100%}
+  .pair-bar-main{flex:1;min-width:0;min-height:46px;display:flex;
+    flex-direction:column;align-items:center;justify-content:center;
+    gap:1px;padding:3px 2px;font-size:12.5px;font-weight:900;
+    color:var(--ink);white-space:nowrap;line-height:1.15}
+  .pair-bar-sub{font-size:10.5px;font-weight:800;color:var(--muted)}
+  .pair-bar .pair-dots{display:inline-flex;align-items:center;gap:5px;flex:none}
+  .pair-bar .pair-dots i{width:7px;height:7px;border-radius:50%;flex:none;
+    background:transparent;
+    border:1.5px solid color-mix(in srgb,var(--pos,var(--green2)) 70%,transparent)}
+  .pair-bar .pair-dots i.on{width:10px;height:10px;
+    background:var(--pos,var(--green2))}
+  .pair-bar button:focus-visible{outline:3px solid var(--green2);
+    outline-offset:1px}
+  /* Lineup card: the switch sits above Change / Main, full width. */
+  .ccar .pair-bar{margin-top:10px}
+  /* Sticky header: a second line under the challenger's name;
+     the main side says it stays put, at the same height. */
+  .pair-bar.sticky{flex:1 1 100%;margin-top:7px;padding:2px}
+  .pair-bar.sticky .pair-arrow{width:30px;height:38px;font-size:20px}
+  .pair-bar.sticky .pair-bar-main{min-height:42px;font-size:11.5px}
+  .pair-bar.sticky .pair-bar-sub{font-size:10px}
+  .pair-main-note{flex:1 1 100%;min-height:46px;margin-top:7px;
+    display:flex;align-items:center;font-size:11px;font-weight:850;
+    color:var(--head-muted);white-space:nowrap}
+  @media (max-width:767px){
+    .board-head .vs-sticky-in .ss{flex-wrap:wrap;align-content:center}
+    .util-sticky-in .us-cell{flex-wrap:wrap;align-content:center}
+    .board-head .vs-sticky-in .ss[data-pair-cycle]{pointer-events:auto;
+      cursor:pointer}
+    .board-head .vs-sticky-in .pair-bar button{pointer-events:auto}
+    /* The utilities bar floats in only when shown; its switch is
+       tappable only then, never as an invisible layer. */
+    .util-sticky.show .us-cell[data-pair-cycle]{pointer-events:auto;
+      cursor:pointer}
+    .util-sticky.show .pair-bar button{pointer-events:auto}
+    /* Chips: a labeled card, every challenger named, the showing
+       one filled in its slot color with a check. */
+    .pair-switch{background:var(--panel);border:1px solid var(--line);
+      border-radius:16px;padding:10px 12px}
+    .pair-switch .ps-k{flex:1 1 100%;color:var(--ink);font-size:12px}
+    .pair-switch .pair-bar{flex:1 1 100%}
+    /* The bar's own buttons, not chips. */
+    .pair-switch .pair-bar .pair-arrow{min-height:40px;padding:0}
+    .pair-switch .pair-bar-main{min-height:46px;padding:2px 4px;
+      border:0;background:transparent;color:var(--ink);font-size:12.5px;
+      flex-direction:row;gap:8px}
+    .pair-switch .pair-bar-sub::before{content:"· "}
+    .pair-switch button.on{
+      background:color-mix(in srgb,var(--pos,var(--green2)) 18%,var(--panel));
+      border-color:var(--pos,var(--green2));color:var(--ink);
+      box-shadow:inset 0 0 0 1px var(--pos,var(--green2))}
+    .pair-switch .ps-hint{flex:1 1 100%;font-size:11.5px;line-height:1.4}
+    /* Utilities lineup: the showing plan is ringed and tagged,
+       the other challengers step back. */
+    .util-slot.pair-dim{opacity:.5}
+    .util-slot.pair-showing::after{content:"Showing";position:absolute;
+      top:-9px;right:10px;z-index:2;padding:1px 8px;border-radius:999px;
+      background:var(--panel);font-size:9.5px;font-weight:900;
+      letter-spacing:.05em;text-transform:uppercase}
+    .util-slot.pos2.pair-showing{box-shadow:inset 0 0 0 2.5px var(--util-2)}
+    .util-slot.pos3.pair-showing{box-shadow:inset 0 0 0 2.5px var(--util-3)}
+    .util-slot.pos4.pair-showing{box-shadow:inset 0 0 0 2.5px var(--util-4)}
+    .util-slot.pos2.pair-showing::after{color:var(--util-2);
+      border:1.5px solid var(--util-2)}
+    .util-slot.pos3.pair-showing::after{color:var(--util-3);
+      border:1.5px solid var(--util-3)}
+    .util-slot.pos4.pair-showing::after{color:var(--util-4);
+      border:1.5px solid var(--util-4)}
+  }
+
+  /* Ranked heads: the compare board's thick colored top bar -
+     one segment per slot color - plus a firmer bottom rule and
+     a soft shadow, so the head reads as a header in place and
+     while it sticks. Background layers clip to the rounded top
+     corners; extra top padding clears the bar. */
+  .car-rank-head{padding-top:17px;border-bottom:2px solid var(--line);
+    box-shadow:0 8px 16px rgb(18 38 27/.10);
+    background:
+      linear-gradient(90deg,var(--pos0) 0 25%,var(--pos1) 25% 50%,
+        var(--pos2) 50% 75%,var(--pos3) 75% 100%)
+        top / 100% 6px no-repeat,
+      var(--head-bg)}
+  .util-rank-head{padding-top:17px;border-bottom:2px solid var(--line);
+    box-shadow:0 8px 16px rgb(18 38 27/.10);
+    background:
+      linear-gradient(90deg,var(--util-1) 0 25%,var(--util-2) 25% 50%,
+        var(--util-3) 50% 75%,var(--util-4) 75% 100%)
+        top / 100% 6px no-repeat,
+      var(--head-bg)}
+  html[data-theme="dark"] .car-rank-head,
+  html[data-theme="dark"] .util-rank-head{
+    box-shadow:0 10px 20px rgb(0 0 0/.4)}
+  @media (max-width:767px){
+    .car-rank-head{padding-top:15px}
+    .util-rank-head{padding-top:16px}
+  }
+
+  /* Vertical bars at the seam, shorter rows. Two columns: the
+     pair straddles the center seam. Three and four group toward
+     the board's center, the middle pair touching. The baseline
+     runs cell to cell so the pair shares one axis. */
+  .bars-v .cb-vbar{height:72px;padding-top:6px;
+    border-bottom:2px solid var(--line)}
+  .bars-v .cb-vbar i{width:52px}
+  .bars-v[data-n="2"] .cb-cell.pos1 .cb-vbar,
+  .bars-v[data-n="3"] .cb-cell.pos1 .cb-vbar,
+  .bars-v[data-n="4"] .cb-cell.pos1 .cb-vbar,
+  .bars-v[data-n="4"] .cb-cell.pos2 .cb-vbar{
+    justify-content:flex-end;padding-right:5px}
+  .bars-v[data-n="2"] .cb-cell.pos2 .cb-vbar,
+  .bars-v[data-n="3"] .cb-cell.pos3 .cb-vbar,
+  .bars-v[data-n="4"] .cb-cell.pos3 .cb-vbar,
+  .bars-v[data-n="4"] .cb-cell.pos4 .cb-vbar{
+    justify-content:flex-start;padding-left:5px}
+  .bars-v[data-n="3"] .cb-cell.pos2 .cb-vbar{justify-content:center}
+  @media (max-width:1023px){.bars-v .cb-vbar i{width:44px}}
+  @media (max-width:767px){
+    .bars-v .cb-vbar{height:60px}
+    .bars-v .cb-vbar i{width:40px}
+    /* Phones show main + one challenger whatever its slot, so
+       the visible pair - not the slot number - sets the seam. */
+    .bars-v[data-n] .cb-cell.vpos1 .cb-vbar{
+      justify-content:flex-end;padding-left:0;padding-right:4px}
+    .bars-v[data-n] .cb-cell.vpos2 .cb-vbar{
+      justify-content:flex-start;padding-left:4px;padding-right:0}
+  }
+
+  /* ---- v78 front: minimal Charge/Easy, slide-out menu ----
+     Purpose lives in the first-visit welcome and this menu, not
+     on the front screen. Front = car, start to target, the
+     draggable session span on the 24h rate bar, the answer, and
+     change links. Desktop keeps the extra numbers. */
+  .menu-pill{display:flex;align-items:center;gap:10px;width:100%;
+    min-height:50px;padding:0 16px;margin:0 0 12px;border-radius:999px;
+    border:1.5px solid var(--line);background:var(--panel);
+    font-size:15.5px;font-weight:850;color:var(--ink);text-align:left}
+  .menu-pill svg{color:var(--green);flex:none}
+  .menu-pill .mp-go{margin-left:auto;color:var(--faint);font-size:20px}
+  .menu-pill:active{border-color:var(--green2)}
+  .plan-link{width:100%;text-align:left;min-height:34px;padding:2px 0}
+  .plan-link .pl-change{margin-left:auto;color:var(--green);
+    font-weight:850;white-space:nowrap}
+  .menu-scrim{position:fixed;inset:0;z-index:88;
+    background:rgb(8 14 11/.44)}
+  .menu-scrim[hidden]{display:none}
+  .do-menu{position:fixed;z-index:89;top:0;bottom:0;left:0;
+    width:min(360px,88vw);background:var(--bg);
+    border-right:1px solid var(--line);
+    padding:calc(18px + env(safe-area-inset-top,0px)) 18px
+      calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:flex;flex-direction:column;overflow-y:auto;
+    box-shadow:24px 0 48px rgb(8 14 11/.22)}
+  .do-menu[hidden]{display:none}
+  @media (prefers-reduced-motion:no-preference){
+    .do-menu{animation:dm-in .22s ease}
+    @keyframes dm-in{from{transform:translateX(-102%)}to{transform:none}}}
+  .dm-top{display:flex;align-items:flex-start;gap:12px;margin-bottom:14px}
+  .dm-top h2{flex:1;margin:2px 0 0;font-size:24px;line-height:1.12;
+    font-weight:850;letter-spacing:-.025em}
+  .dm-list{display:flex;flex-direction:column}
+  .dm-list button{display:flex;align-items:center;gap:13px;width:100%;
+    min-height:66px;padding:10px 6px;text-align:left;
+    border-top:1px solid var(--line)}
+  .dm-list button:first-child{border-top:0}
+  .dm-list button:active{background:var(--soft)}
+  .dm-ic{flex:none;width:42px;height:42px;border-radius:13px;
+    display:grid;place-items:center;background:var(--soft);
+    color:var(--green)}
+  .dm-t{flex:1;min-width:0}
+  .dm-t b{display:block;font-size:16.5px;font-weight:850;line-height:1.2}
+  .dm-t small{display:block;color:var(--muted);font-size:13px;
+    font-weight:650;margin-top:2px;line-height:1.35}
+  .dm-go{color:var(--faint);font-size:22px;flex:none}
+  .dm-mode{display:flex;align-items:center;gap:13px;width:100%;
+    margin-top:auto;padding:16px 6px 4px;text-align:left;
+    border-top:1px solid var(--line)}
+  .dm-mode .switch{flex:none}
+  /* The 24h rate bar: tier segments, session span on top with
+     bookend times, now line, cheapest tick. Drag the span (or
+     tap the bar) to move the start; width is the duration. */
+  .front-bar{position:relative;display:flex;height:56px;margin-top:26px;
+    border-radius:12px;touch-action:pan-y;cursor:grab}
+  .front-bar:active{cursor:grabbing}
+  .front-bar .tier-seg{height:100%}
+  .front-bar .tier-seg:first-child{border-radius:12px 0 0 12px}
+  .front-bar .tier-seg:last-of-type{border-radius:0 12px 12px 0}
+  .front-span{position:absolute;top:-7px;bottom:-7px;z-index:3;
+    border:3px solid var(--ink);border-radius:10px;
+    background:color-mix(in srgb,var(--panel) 26%,transparent);
+    box-shadow:0 4px 14px rgb(8 14 11/.28);cursor:grab;
+    min-width:14px}
+  .front-span::after{content:"";position:absolute;inset:0;margin:auto;
+    width:26px;height:5px;border-radius:99px;background:var(--ink);
+    opacity:.75}
+  .front-bookend{position:absolute;top:-24px;z-index:4;
+    transform:translateX(-50%);font-size:12px;font-weight:900;
+    color:var(--ink);white-space:nowrap;pointer-events:none}
+  .front-bookend.edge-l{transform:none}
+  .front-bookend.edge-r{transform:translateX(-100%)}
+  .front-now{position:absolute;top:-4px;bottom:-4px;width:2.5px;z-index:2;
+    background:var(--ink);opacity:.55;pointer-events:none}
+  .front-cheap{position:absolute;bottom:-9px;z-index:2;width:0;height:0;
+    transform:translateX(-50%);border-left:6px solid transparent;
+    border-right:6px solid transparent;
+    border-bottom:8px solid var(--tier-super);pointer-events:none}
+  #s-charge .charge-when{display:block}
+  .charge-when .front-bar{margin-top:24px}
+  @media (max-width:767px){
+    #s-charge.on{gap:12px}
+    #s-charge .charge-now{order:1}
+    #s-charge .charge-target{order:2}
+    #s-charge .charge-when{order:3;background:var(--panel);
+      border:1px solid var(--line);border-radius:18px;
+      padding:12px 14px 8px}
+    #s-charge .charge-result{order:4}
+    .charge-when .mini-when-btn{min-height:40px;padding:0 12px}
+    .charge-when .front-bar{height:50px}
+    /* Phone front is the answer only; the extra numbers are a
+       desktop richness, one tap away there. */
+    #s-charge .range-sub,#s-charge .charge-more-btn{display:none}
+    #s-charge .verdict{font-size:19px}
+    .charge-when #miniWhenText{white-space:normal}
+    /* One screen, no scroll: the spec strip is desktop richness. */
+    body[data-screen="charge"] .specstrip{display:none}
+    #s-charge .menu-pill{min-height:44px;margin-bottom:8px}
+    #s-charge .plan-link{min-height:28px}
+    #s-charge .soc .pct{font-size:44px}
+    .charge-when .label{font-size:11px;white-space:nowrap}
+    .charge-when .front-bar{margin-top:20px}
+    .mini-chart.front-bar{height:44px}
+    #s-charge .answer{padding:12px 14px 10px}
+    #s-charge .big2 .v{font-size:27px}
+    #s-charge .alt{font-size:13px}
+  }
+  @media (min-width:768px){
+    .charge-when .front-bar{height:64px}
+    .menu-pill{max-width:420px}
+  }
+  /* Easy front, same grammar. */
+  .easy-rate{margin-top:20px;background:var(--panel);
+    border:1px solid var(--line);border-radius:18px;
+    padding:14px 14px 8px}
+  .er-head{display:flex;align-items:center;gap:12px;
+    font-size:15px;font-weight:850}
+  .er-head .mini-when-btn{margin-left:auto;min-height:40px;padding:0 14px}
+  .easy-rate .front-bar{height:52px}
+  .easy-links{display:flex;gap:10px;margin-top:14px}
+  .easy-links button{flex:1;min-height:50px;border-radius:14px;
+    border:1.5px solid var(--line);background:var(--panel);
+    font-size:15px;font-weight:850;color:var(--green)}
+  #easy-charge .menu-pill{margin-top:12px}
+  /* The old hourly mini-chart rules must not stretch the span. */
+  .mini-chart.front-bar{display:flex;align-items:stretch;gap:0;
+    height:56px;margin-top:24px}
+  .front-bar .front-span,.front-bar .front-bookend,
+  .front-bar .front-now,.front-bar .front-cheap{position:absolute;
+    flex:none;min-height:0;background:none;border-radius:0}
+  .front-bar .front-span{border-radius:10px;background:
+    color-mix(in srgb,var(--panel) 26%,transparent)}
+  .front-bar .front-now{background:var(--ink)}
+  @media (max-width:767px){
+    #s-charge .charge-when{height:auto!important}
+    .mini-chart.front-bar{height:44px}
+  }
+  @media (min-width:1024px){
+    body[data-screen="charge"] .charge-when{grid-row:4}
+    .mini-chart.front-bar{height:64px}
+  }
+
 </style>
 
 <script>
@@ -5732,11 +6027,11 @@
   <!-- CHARGE -->
   <section class="screen on" id="s-charge">
     <div class="charge-group charge-now">
-    <div class="charge-purpose">
-      <h1>Tonight's charge: <em>cost, ready time, miles.</em></h1>
-      <p>Know what charging costs, when to plug in, and which EV or plan saves you money.</p>
-    </div>
-    <div class="statusline"><span class="dot" id="nowDot"></span><span id="nowPill">—</span></div>
+    <button class="menu-pill" type="button" data-menu-open aria-haspopup="dialog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      <span>What do you want to do?</span><span class="mp-go" aria-hidden="true">›</span>
+    </button>
+    <button class="statusline plan-link" type="button" data-settings aria-label="Change your electric plan"><span class="dot" id="nowDot"></span><span id="nowPill">—</span><span class="pl-change">Change ›</span></button>
 
     <div class="soc">
       <div class="pct"><span id="socPct">30</span><small>%</small></div>
@@ -5803,14 +6098,13 @@
     </div>
     
     </div>
-    <div class="charge-group charge-util"><div class="compare-entry-row" role="group" aria-label="Compare"><button type="button" class="compare-entry" data-compare-entry="cars"><span class="ce-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 6 9.5A2 2 0 0 1 8 8h8a2 2 0 0 1 2 1.5L20 16M3 16h18v3h-2.5M3 19h2.5"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/></svg></span><span class="ce-t"><b>Compare cars</b><small>2–4 side by side</small></span><span class="ce-go">›</span></button><button type="button" class="compare-entry" data-compare-entry="utilities"><span class="ce-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class="ce-t"><b>Compare utilities</b><small>17 plans · map · ranked</small></span><span class="ce-go">›</span></button></div></div>
     <div class="charge-group charge-when">
       <div class="mini-when-head">
-        <div><p class="label">When to plug in</p><p id="miniWhenText">—</p></div>
+        <div><p class="label">Drag span to move start</p><p id="miniWhenText">—</p></div>
         <button class="mini-when-btn" id="chargeStartNow" type="button" hidden>Now</button>
         <button class="mini-when-btn" id="goWhen">All hours ›</button>
       </div>
-      <div class="mini-chart" id="miniChart" tabindex="0" role="slider" aria-label="Session start time. Drag across the hours, or use left and right arrow keys. Home returns to now." aria-valuemin="0" aria-valuemax="1425" aria-valuenow="0" aria-valuetext="Now"></div>
+      <div class="mini-chart front-bar" id="miniChart" tabindex="0" role="slider" aria-label="Session start time. Drag the span across the hours, or use left and right arrow keys. Home returns to now." aria-valuemin="0" aria-valuemax="1425" aria-valuenow="0" aria-valuetext="Now"></div>
       <div class="chart-x" aria-hidden="true">
         <span style="left:2%">12a</span><span style="left:27%">6a</span><span style="left:52%">12p</span><span style="left:77%">6p</span><span style="left:98%">11p</span>
       </div>
@@ -6354,7 +6648,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v77 &middot; Updated Dec 2026</div>
+    <div class="about-version">v78 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -6433,7 +6727,10 @@
         <span class="easy-car-sub">Tap to change car ›</span>
       </span>
     </button>
-    <p class="easy-purpose">What charging <b>costs</b>, when the car is <b>ready</b>, and how far you can <b>go</b>.</p>
+    <button class="menu-pill" type="button" data-menu-open aria-haspopup="dialog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      <span>What do you want to do?</span><span class="mp-go" aria-hidden="true">›</span>
+    </button>
 
     <div id="easyNow">
       <h2 class="easy-q">How full is the battery now?</h2>
@@ -6453,11 +6750,18 @@
 
     <div class="easy-answer" id="easyAnswer" aria-live="polite"></div>
 
-    <div class="easy-win" id="easyWin" hidden></div>
+    <div class="easy-rate">
+      <div class="er-head"><span>Drag span to move start</span>
+        <button class="mini-when-btn" id="easyStartNow" type="button" hidden>Now</button></div>
+      <div class="front-bar" id="easyRateBar" tabindex="0" role="slider" aria-label="Session start time. Drag the span across the hours, or use left and right arrow keys. Home returns to now." aria-valuemin="0" aria-valuemax="1425" aria-valuenow="0" aria-valuetext="Now"></div>
+      <div class="chart-x" aria-hidden="true">
+        <span style="left:2%">12a</span><span style="left:27%">6a</span><span style="left:52%">12p</span><span style="left:77%">6p</span><span style="left:98%">11p</span>
+      </div>
+    </div>
 
-    <div class="easy-compare" role="group" aria-label="Compare">
-      <button type="button" data-easy-go="cars"><b>Compare cars</b><span>Which EV goes farther for less? <span class="go">See them side by side ›</span></span></button>
-      <button type="button" data-easy-go="utilities"><b>Compare plans</b><span>Is your electric plan the cheap one? <span class="go">Rank 17 plans ›</span></span></button>
+    <div class="easy-links">
+      <button type="button" data-easy-link="temp">Weather ›</button>
+      <button type="button" data-easy-link="plan">Electric plan ›</button>
     </div>
 
     <button class="easy-charger" id="easyCharger" type="button" aria-haspopup="dialog">
@@ -6541,6 +6845,25 @@
   </div>
   <div class="easy-list" id="easyChargerList"></div>
 </div>
+
+<div class="menu-scrim" id="menuScrim" hidden></div>
+<aside class="do-menu" id="doMenu" role="dialog" aria-modal="true" aria-labelledby="doMenuTitle" hidden>
+  <div class="dm-top">
+    <h2 id="doMenuTitle">What do you want to do?</h2>
+    <button class="wel-x" id="doMenuClose" type="button" aria-label="Close the menu"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+  </div>
+  <div class="dm-list" role="group" aria-label="What do you want to do">
+    <button type="button" data-menu-go="tonight"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class="dm-t"><b>Tonight's cost</b><small>Price this charge, ready time, miles</small></span><span class="dm-go" aria-hidden="true">›</span></button>
+    <button type="button" data-menu-go="when"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="dm-t"><b>When is it cheapest?</b><small>Every start hour, priced</small></span><span class="dm-go" aria-hidden="true">›</span></button>
+    <button type="button" data-menu-go="cars"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 6 9.5A2 2 0 0 1 8 8h8a2 2 0 0 1 2 1.5L20 16M3 16h18v3h-2.5M3 19h2.5"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/></svg></span><span class="dm-t"><b>Compare cars</b><small>2–4 EVs side by side</small></span><span class="dm-go" aria-hidden="true">›</span></button>
+    <button type="button" data-menu-go="utilities"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class="dm-t"><b>Compare utilities</b><small>17 plans, ranked</small></span><span class="dm-go" aria-hidden="true">›</span></button>
+    <button type="button" data-menu-go="learn"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg></span><span class="dm-t"><b>Learn</b><small>One idea per scene</small></span><span class="dm-go" aria-hidden="true">›</span></button>
+  </div>
+  <button class="dm-mode" type="button" data-menu-go="mode" aria-pressed="false">
+    <span class="dm-t"><b id="doMenuModeT">Easy mode</b><small id="doMenuModeD">Plain words. Just tonight's answer.</small></span>
+    <span class="switch" aria-hidden="true"><i></i></span>
+  </button>
+</aside>
 
 <div id="welcome" hidden>
   <div class="wel-card" role="dialog" aria-modal="true" aria-labelledby="welTitle" aria-describedby="welSub">
@@ -10019,17 +10342,54 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("nowLegend").innerHTML='<i style="background:var(--ink);border-radius:50%"></i>Now · '+fmtTime(now);
     var r={s:session(st.plan,startAt,from,to,car,setup)},cheap=runs.filter(function(x){return x.s.cost<=mn+.02})[0]||runs[0];
     var isCheap=r.s.cost<=mn+.02;
-    $("miniChart").innerHTML=runs.map(function(x){
-      var cls=needed&&x.s.cost<=mn+.02?"cheap":needed&&mx>mn&&x.s.cost>=mn+(mx-mn)*.62?"pricy":"";
-      return '<span class="'+cls+(x.h===now.getUTCHours()?" now":"")+(x.h===selHour?" sel":"")+'" style="height:'+(mx>0?10+90*(x.s.cost/mx):10).toFixed(1)+'%"></span>';
+    /* Front rate bar: the plan's 24h tiers with the session span
+       on top - width is the duration, drag moves the start.
+       Same bar on Charge and Easy. */
+    var pl0=planOf(st.plan),day0=dayPeriods(pl0,now);
+    var pieces0=[];
+    day0.periods.filter(function(x){return x[0]!==x[1]}).forEach(function(x){
+      if(x[1]>x[0])pieces0.push({a:x[0],b:x[1],x:x});
+      else{pieces0.push({a:x[0],b:24,x:x});
+        if(x[1]>0)pieces0.push({a:0,b:x[1],x:x});}
+    });
+    pieces0.sort(function(p,q){return p.a-q.a});
+    var segs=pieces0.map(function(pc){
+      var x=pc.x,w=(pc.b-pc.a)/24*100;
+      var seg='<div class="tier-seg '+esc(x[4])+'" style="width:'+w.toFixed(2)+
+        '%" title="'+esc(x[2]+" "+fmtWindow(x[0],x[1])+" · "+cents(x[3]*(pl0.tax||1)/100)+"/kWh")+'">';
+      if(w>=16)seg+='<span class="tl">'+esc(x[2])+'</span><span class="tc">'+cents(x[3]*(pl0.tax||1)/100)+'</span>';
+      else if(w>=9)seg+='<span class="tc">'+cents(x[3]*(pl0.tax||1)/100)+'</span>';
+      return seg+"</div>";
     }).join("");
-    $("miniChart").setAttribute("aria-valuenow",snapStartMin(effectiveStartMin(now)));
-    $("miniChart").setAttribute("aria-valuetext",
-      startIsNow()?"Now, "+fmtTime(now):fmtMin(st.startMin));
+    var startH=effectiveStartMin(now)/60,endH=(startH+r.s.hours)%24;
+    var spans=needed?utilSpanPieces(startH,r.s.hours).map(function(sp){
+      return '<span class="front-span" style="left:'+(sp.a/24*100).toFixed(2)+
+        '%;width:'+((sp.b-sp.a)/24*100).toFixed(2)+'%"></span>';
+    }).join(""):"";
+    function bookend(h,txt,cls){
+      return '<span class="front-bookend '+cls+(h<2?" edge-l":h>22?" edge-r":"")+
+        '" style="left:'+(h/24*100).toFixed(2)+'%">'+txt+"</span>";
+    }
+    var barHtml=segs+spans+
+      '<span class="front-now" style="left:'+((now.getUTCHours()+now.getUTCMinutes()/60)/24*100).toFixed(2)+'%"></span>'+
+      (needed&&mx-mn>=.05?'<span class="front-cheap" style="left:'+(cheap.h/24*100).toFixed(2)+
+        '%" title="Cheapest start '+fmtHour(cheap.h)+'"></span>':"")+
+      (needed?bookend(startH,startIsNow()?"Now":fmtMin(st.startMin),"")+
+        bookend(endH,fmtTime(r.s.end),"end"):"");
+    [$("miniChart"),$("easyRateBar")].forEach(function(el){
+      if(!el)return;
+      el.innerHTML=barHtml;
+      el.setAttribute("aria-valuenow",snapStartMin(effectiveStartMin(now)));
+      el.setAttribute("aria-valuetext",
+        startIsNow()?"Now, "+fmtTime(now):fmtMin(st.startMin));
+    });
     $("whenStartNow").hidden=startIsNow();
     $("chargeStartNow").hidden=startIsNow();
+    if($("easyStartNow"))$("easyStartNow").hidden=startIsNow();
     $("miniWhenText").innerHTML=needed
-      ? "Cheapest start <b>"+fmtHour(cheap.h)+"</b> · <b>"+money(mn)+"</b> for "+from+"% → "+to+"% · "+(startIsNow()?"starting now":"starting "+fmtMin(st.startMin))+" <b>"+money(r.s.cost)+"</b>. Drag the bars to move the start."
+      ? (mx-mn>=.05?"Cheapest <b>"+fmtHour(cheap.h)+" · "+money(mn)+"</b>"
+          :"Same price all day · <b>"+money(mn)+"</b>")+
+        " · this start <b>"+money(r.s.cost)+"</b>"
       : "Raise the target to compare hours.";
     $("whenTakeaway").innerHTML=needed
       ? (mx-mn>=.05
@@ -10343,7 +10703,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<i class="cb-delta-bar'+(diff<0?" neg":"")+'" style="width:'+w.toFixed(1)+'%"></i></span></div>';
     }
     function cell(v,win,i,ctx){
-      return '<div class="cb-cell" style="--pos:var(--pos'+i+')">'+
+      return '<div class="cb-cell pos'+(i+1)+'" style="--pos:var(--pos'+i+')">'+
         '<div class="cb-val">'+v.text+(win?'<span class="chk" title="Best here">✓</span>':"")+'</div>'+
         (v.html||"")+(v.sub?'<div class="cb-sub">'+v.sub+'</div>':"")+
         viz(v,i,ctx)+
@@ -10426,9 +10786,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                 :{num:null,text:"—",sub:"Not sourced yet"}}),true));
     $("vsBars").classList.toggle("bars-v",barState.mode==="v");
     $("vsBars").dataset.barMode=barState.mode;
+    $("vsBars").dataset.n=n;
     $("barModeNote").textContent={
       h:"Bar = value vs the largest in its row. \u2713 is best.",
-      v:"Column height = value vs the largest in its row. \u2713 is best.",
+      v:"Columns meet at the seam: height = value vs the largest in its row. \u2713 is best.",
       dots:"Dot = value on a shared scale. The tick is your main car. \u2713 is best.",
       rings:"Ring = percent of the best in its row. A full ring wins.",
       delta:"Difference vs slot 1, your main car. Green beats it, red trails it."
@@ -10487,8 +10848,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<span class="ss-t"><b>'+esc(car.make)+'</b> '+esc(car.base)+'</span></span>'+
       '<span class="ss" style="--pos:var(--amber)"><i></i>'+(rivalMake?brandMark(rivalMake,"xs"):"")+
         '<span class="ss-t"><b>'+esc(rival.short)+'</b> '+mpg+' mpg</span></span>';
-    function gcell(v,win,pos){
-      return '<div class="cb-cell" style="--pos:'+pos+'">'+
+    function gcell(v,win,pos,cls){
+      return '<div class="cb-cell '+cls+'" style="--pos:'+pos+'">'+
         '<div class="cb-val">'+v.text+(win?'<span class="chk" title="Best here">✓</span>':"")+'</div>'+
         (v.sub?'<div class="cb-sub">'+v.sub+'</div>':"")+
         (v.bar!=null?(barState.mode==="v"?'<div class="cb-vbar" aria-hidden="true"><i style="height:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>':'<div class="cb-bar" aria-hidden="true"><i style="width:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>'):"")+
@@ -10500,7 +10861,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         win=(dir>0?a.num>b.num:a.num<b.num)?0:1;
       return '<div class="cb-row" style="--n:2"><div class="cb-label"><b>'+label+'</b>'+
         (sub?'<small>'+sub+'</small>':"")+'</div>'+
-        gcell(a,win===0,"var(--pos0)")+gcell(b,win===1,"var(--amber)")+'</div>';
+        gcell(a,win===0,"var(--pos0)","pos1")+gcell(b,win===1,"var(--amber)","pos2")+'</div>';
     }
     function gscaled(aNum,bNum,aText,bText,aSub,bSub){
       var mx=Math.max(aNum||0,bNum||0,1e-9);
@@ -10528,6 +10889,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "cold battery, same rate","same year-round*");
     gRows.push(grow("Cost/mi at "+temp+"°F*","modeled cold range",-1,gv[0],gv[1]));
     $("gasBoard").classList.toggle("bars-v",barState.mode==="v");
+    $("gasBoard").dataset.n=2;
     $("gasBoard").innerHTML=gRows.join("");
     $("oMiles").textContent=annual.toLocaleString("en-US");
     $("oCustom").textContent=$("customMpg").value+" mpg";
@@ -12826,13 +13188,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(e.button!==undefined&&e.button>0)return;
     beginStartDrag(e,this.getBoundingClientRect(),"absolute");
   });
-  $("miniChart").addEventListener("pointerdown",function(e){
-    if(e.button!==undefined&&e.button>0)return;
-    e.preventDefault();
-    beginStartDrag(e,this.getBoundingClientRect(),"absolute");
+  /* Front rate bars: grab the span to move it, tap the bar to
+     jump the start there. Charge and Easy share the gesture. */
+  ["miniChart","easyRateBar"].forEach(function(id){
+    var el=$(id); if(!el)return;
+    el.addEventListener("pointerdown",function(e){
+      if(e.button!==undefined&&e.button>0)return;
+      e.preventDefault();
+      beginStartDrag(e,el.getBoundingClientRect(),
+        e.target.closest(".front-span")?"relative":"absolute");
+    });
+    el.addEventListener("keydown",function(e){
+      startKey(e,function(){el.focus({preventScroll:true});});
+    });
   });
-  $("miniChart").addEventListener("keydown",function(e){
-    startKey(e,function(){$("miniChart").focus({preventScroll:true});});
+  if($("easyStartNow"))$("easyStartNow").addEventListener("click",function(){
+    setStartMin(null);render();});
+  document.querySelectorAll("[data-easy-link]").forEach(function(b){
+    b.addEventListener("click",function(){
+      if(b.dataset.easyLink==="temp")navEasyTab("more");
+      else{if(easyMode)navSetMode(false);navOpen("settings");}
+    });
   });
   function openUtilPicker(slot){
     utilEnsure();
@@ -13831,6 +14207,69 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
   });
 
+  /* ---- v78 slide-out menu: what do you want to do? ----
+     The front screens stay minimal; every destination is one
+     tap here. Mode row flips Easy/Full in place. */
+  var menuReturnFocus=null;
+  function menuModePaint(){
+    $("doMenuModeT").textContent=easyMode?"Full app":"Easy mode";
+    $("doMenuModeD").textContent=easyMode
+      ?"Every chart, plan and number."
+      :"Plain words. Just tonight's answer.";
+    document.querySelector("[data-menu-go=\"mode\"]")
+      .setAttribute("aria-pressed",easyMode?"true":"false");
+  }
+  function openMenu(){
+    menuReturnFocus=document.activeElement;
+    menuModePaint();
+    $("menuScrim").hidden=false;
+    $("doMenu").hidden=false;
+    var first=$("doMenu").querySelector("[data-menu-go]");
+    if(first)first.focus({preventScroll:true});
+  }
+  function closeMenu(){
+    if($("doMenu").hidden)return;
+    $("doMenu").hidden=true;
+    $("menuScrim").hidden=true;
+    if(menuReturnFocus&&menuReturnFocus.focus)
+      menuReturnFocus.focus({preventScroll:true});
+    menuReturnFocus=null;
+  }
+  document.querySelectorAll("[data-menu-open]").forEach(function(b){
+    b.addEventListener("click",openMenu);});
+  $("doMenuClose").addEventListener("click",closeMenu);
+  $("menuScrim").addEventListener("click",closeMenu);
+  $("doMenu").addEventListener("keydown",function(e){
+    if(e.key==="Escape"){closeMenu();return;}
+    if(e.key!=="Tab")return;
+    var btns=Array.from($("doMenu").querySelectorAll("button"))
+      .filter(function(b){return !b.hidden&&b.offsetParent!==null});
+    if(!btns.length)return;
+    var first=btns[0],last=btns[btns.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  });
+  document.querySelectorAll("[data-menu-go]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var go=b.dataset.menuGo;
+      if(go==="mode"){
+        navSetMode(!easyMode);
+        menuModePaint();
+        return;
+      }
+      closeMenu();
+      if(go==="tonight"){
+        if(easyMode)navEasyTab("charge"); else navTab("charge");
+      }else if(go==="learn"){
+        if(easyMode)navEasyTab("learn"); else navTab("learn");
+      }else{
+        if(easyMode)navSetMode(false);
+        if(go==="when")navTab("when");
+        else navTab("compare",go);
+      }
+    });
+  });
+
   /* ---- Guided tour ----
      One pulsing ? on every screen. A tour dims the app, cuts a
      spotlight around one real element at a time, and puts a short
@@ -14165,28 +14604,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         (kind==="fast"?" at home prices — a fast charger usually costs more.":".")+"</p>"+
         "<p>Adds about <b>"+(x.rangeAt-x.rangeFrom)+" miles</b>, for <b>"+
         x.rangeAt+" miles</b> in all.</p>"+tip;
-    }
-    /* The win, in plain dollars: this charge vs the priciest start
-       on the same plan, and vs driving those miles on gas. */
-    var win=$("easyWin");
-    if(!x.needed||kind==="fast"){win.hidden=true;win.innerHTML="";}
-    else{
-      var peakSave=Math.max(0,(x.worst?x.worst.cost:x.s.cost)-x.s.cost),
-          gasSave=x.gas?x.gas.cost-x.s.cost:0,
-          rows="";
-      if(peakSave>=.25)rows+='<div class="ew-row"><span class="ew-big">Save '+
-        money(peakSave)+'</span><span class="ew-txt">vs starting at the priciest hour ('+
-        fmtTime(x.worst.at)+', '+money(x.worst.cost)+'). Timing is money.</span></div>';
-      if(x.gas&&gasSave>=.25)rows+='<div class="ew-row"><span class="ew-big">Save '+
-        money(gasSave)+'</span><span class="ew-txt">vs driving these <b>'+
-        x.milesAdded+' miles</b> in a gas '+esc(x.gas.name)+' ('+
-        money(x.gas.cost)+' of gas).</span></div>'+
-        '<div class="ew-bar" aria-hidden="true"><i style="width:'+
-        Math.max(4,Math.min(100,x.s.cost/Math.max(.01,x.gas.cost)*100))+'%"></i></div>'+
-        '<div class="ew-scale"><span>Electric '+money(x.s.cost)+'</span><span>Gas '+
-        money(x.gas.cost)+'</span></div>';
-      win.hidden=!rows;
-      win.innerHTML=rows?'<p class="ew-h">Why this is a win</p>'+rows:"";
     }
     var row=EASY_CHARGERS.filter(function(c){return c.kind===kind})[0];
     $("easyChargerName").textContent=row.name;
@@ -14624,13 +15041,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 })();
 </script>
 <script>
-/* v71 phone compare: slot 1 stays put, one challenger beside it.
-   Extra selected cars/plans are hidden on phones only (CSS does
-   the hiding, .pair-hide) and swapped in with the chips above
-   each board or a horizontal swipe across it. Desktop and tablet
-   never see the chips and keep all 2-4 columns. */
+/* v71 phone compare, v78 obvious switch: slot 1 stays put, one
+   challenger beside it. Extra selected cars/plans are hidden on
+   phones only (CSS does the hiding, .pair-hide). The challenger
+   can be swapped four visible ways: the named chips, the arrow /
+   dots / "tap to switch" bar in the lineup, the same bar in the
+   sticky header (tapping that header cycles too), or a swipe
+   across the board. Desktop and tablet never see any of it and
+   keep all 2-4 columns. Decoration is signature-guarded so the
+   MutationObserver that watches re-renders settles instead of
+   looping on its own writes. */
 (function(){
-  var pair={car:1,util:1},prev={car:0,util:0},sig={car:"",util:""};
+  var pair={car:1,util:1},prev={car:0,util:0},sig={car:"",util:""},
+      decoSig={car:"",util:""};
   var mq=window.matchMedia?matchMedia("(max-width:767px)"):null;
   function phone(){return !!(mq&&mq.matches)}
   function all(sel,root){return Array.prototype.slice.call(
@@ -14639,22 +15062,75 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(n<2)return;
     if(pair[kind]<1||pair[kind]>=n)pair[kind]=1;
   }
-  function chips(host,kind,label,names,colors){
+  function pairColor(kind,i){
+    return kind==="car"?"var(--pos"+i+")":"var(--util-"+(i+1)+")";
+  }
+  /* The switch itself: prev / next arrows around dots and the
+     words that say what tapping does. One per challenger dot. */
+  function pairBar(kind,n,compact){
+    var cur=pair[kind],dots="";
+    for(var i=1;i<n;i++)
+      dots+='<i class="'+(i===cur?"on":"")+'"></i>';
+    return '<span class="pair-bar'+(compact?" sticky":"")+
+      '" style="--pos:'+pairColor(kind,cur)+
+      '" role="group" aria-label="Switch challenger">'+
+      '<button type="button" class="pair-arrow" data-pair-step="'+kind+
+      ':-1" aria-label="Previous challenger">&#8249;</button>'+
+      '<button type="button" class="pair-bar-main" data-pair-cycle="'+kind+
+      '" aria-label="Showing slot '+(cur+1)+" of "+n+
+      '. Tap to switch challenger.">'+
+      '<span class="pair-dots" aria-hidden="true">'+dots+"</span>"+
+      '<span class="pair-bar-txt">Slot '+(cur+1)+" of "+n+
+      '</span><span class="pair-bar-sub">tap to switch</span></button>'+
+      '<button type="button" class="pair-arrow" data-pair-step="'+kind+
+      ':1" aria-label="Next challenger">&#8250;</button></span>';
+  }
+  function chips(host,kind,label,hint,names,colors,barHtml){
     if(!host)return;
     var show=phone()&&names.length>2;
     host.hidden=!show;
     if(!show){sig[kind]="";return}
     var s=label+"|"+names.join("|")+"|"+pair[kind];
-    if(s===sig[kind])return;
+    if(s===sig[kind]&&host.querySelector("[data-pair-"+kind+"]"))return;
     sig[kind]=s;
-    host.innerHTML='<span class="ps-k">'+label+'</span>'+names.map(
-      function(name,i){
+    host.innerHTML='<span class="ps-k">'+label+"</span>"+(barHtml||"")+
+      names.map(function(name,i){
         if(i===0)return "";
+        var on=i===pair[kind];
         return '<button type="button" data-pair-'+kind+'="'+i+'" class="'+
-          (i===pair[kind]?"on":"")+'" aria-pressed="'+(i===pair[kind])+
+          (on?"on":"")+'" aria-pressed="'+on+
           '" style="--pos:'+colors[i]+'"><i aria-hidden="true"></i><span>'+
-          (i+1)+" · "+name.replace(/[<>&"]/g,"")+"</span></button>";
-      }).join("")+'<span class="ps-hint">or swipe the board</span>';
+          (on?"✓ ":"")+(i+1)+" · "+name.replace(/[<>&"]/g,"")+
+          "</span></button>";
+      }).join("")+'<span class="ps-hint">'+hint+"</span>";
+  }
+  /* Sticky-header decoration shared by cars and plans: the main
+     side says it stays put, the challenger side gets the switch
+     bar and becomes tap-to-cycle. aria-hidden lifts only while
+     the switch is live, so its buttons are reachable. */
+  function decorateSticky(kind,n,wrapId,innerSel,cellSel,mainNote){
+    var wrap=document.getElementById(wrapId),active=phone()&&n>2;
+    if(wrap){
+      if(active)wrap.removeAttribute("aria-hidden");
+      else wrap.setAttribute("aria-hidden","true");
+    }
+    var cells=all(innerSel+" "+cellSel);
+    cells.forEach(function(el){el.removeAttribute("data-pair-cycle")});
+    if(active&&cells[pair[kind]])
+      cells[pair[kind]].setAttribute("data-pair-cycle",kind);
+    var dsig=active?n+"|"+pair[kind]:"off";
+    var hasBar=!!document.querySelector(innerSel+" .pair-bar");
+    if(dsig===decoSig[kind]&&(!active||hasBar))return false;
+    decoSig[kind]=dsig;
+    all(innerSel+" .pair-bar,"+innerSel+" .pair-main-note")
+      .forEach(function(el){el.remove()});
+    if(active){
+      if(cells[0])cells[0].insertAdjacentHTML("beforeend",
+        '<span class="pair-main-note">'+mainNote+"</span>");
+      if(cells[pair[kind]])cells[pair[kind]].insertAdjacentHTML(
+        "beforeend",pairBar(kind,n,true));
+    }
+    return true;
   }
   function applyCars(){
     var head=document.getElementById("compareCarsHead");
@@ -14667,14 +15143,41 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     all("#vsStickyIn .ss").forEach(function(el,i){
       el.classList.toggle("pair-hide",!vis(i))});
     all("#vsBars .cb-row").forEach(function(row){
+      var order=0;
       all(".cb-cell",row).forEach(function(el,i){
-        el.classList.toggle("pair-hide",!vis(i))});
+        var v=vis(i);
+        el.classList.toggle("pair-hide",!v);
+        /* Visible position, not slot number, sets which side of
+           the seam a vertical bar hugs on phones. */
+        el.classList.toggle("vpos1",v&&order===0);
+        el.classList.toggle("vpos2",v&&order===1);
+        if(v)order++;
+      });
     });
-    chips(document.getElementById("carPairSwitch"),"car","Main vs",
+    chips(document.getElementById("carPairSwitch"),"car",
+      "Main vs challenger",
+      "Tap a name to show it beside your main car. "+
+      "The switch is also on the challenger card and in the "+
+      "Results header - or swipe the board.",
       slots.map(function(el){
         var t=el.querySelector(".vs-name span");
         return t?t.textContent.trim():"Car";}),
-      slots.map(function(el,i){return "var(--pos"+i+")"}));
+      slots.map(function(el,i){return "var(--pos"+i+")"}),"");
+    decorateSticky("car",n,"vsSticky","#vsStickyIn",".ss",
+      "Slot 1 · main · stays put");
+    /* Lineup card switch, above Change / Main. Re-added whenever
+       a re-render wipes it; removed when it should not show. */
+    var active=phone()&&n>2,card=slots[pair.car],
+        lineupBar=head.querySelector(".pair-bar");
+    if(active&&card&&(!lineupBar||!card.contains(lineupBar))){
+      if(lineupBar)lineupBar.remove();
+      var actions=card.querySelector(".cc-actions");
+      if(actions)actions.insertAdjacentHTML("beforebegin",
+        pairBar("car",n,false));
+      else card.insertAdjacentHTML("beforeend",pairBar("car",n,false));
+    }else if(!active&&lineupBar){
+      lineupBar.remove();
+    }
   }
   function applyUtils(){
     var grid=document.getElementById("utilGrid");
@@ -14691,13 +15194,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       el.classList.toggle("pair-hide",!vis(i))});
     all("#utilSessCosts .usess-cost").forEach(function(el,i){
       el.classList.toggle("pair-hide",!vis(i))});
+    /* Lineup slots: ring the plan showing beside yours, dim the
+       other challengers, so the pair on the board is obvious. */
+    all("#utilSlots .util-slot").forEach(function(el,i){
+      var active=phone()&&n>2;
+      el.classList.toggle("pair-showing",active&&i===pair.util);
+      el.classList.toggle("pair-dim",active&&i>0&&i!==pair.util);
+    });
     var slotNames=all("#utilSlots .util-slot .us-n").map(function(el){
       return el.textContent.trim()});
-    chips(document.getElementById("utilPairSwitch"),"util","Yours vs",
+    chips(document.getElementById("utilPairSwitch"),"util",
+      "Your plan vs challenger",
+      "Tap a name to show it beside your plan. "+
+      "The switch is also in the header that sticks while you "+
+      "scroll - or swipe the board.",
       slotNames.length===n?slotNames:heads.map(function(el){
         var t=el.querySelector(".ub-util");
         return t?t.textContent.trim():"Plan";}),
-      heads.map(function(el,i){return "var(--util-"+(i+1)+")"}));
+      heads.map(function(el,i){return "var(--util-"+(i+1)+")"}),
+      phone()&&n>2?pairBar("util",n,false):"");
+    decorateSticky("util",n,"utilSticky","#utilStickyIn",".us-cell",
+      "Your plan · stays put");
   }
   var queued=false;
   function apply(){
@@ -14708,8 +15225,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       try{applyUtils()}catch(e){}
     });
   }
+  function stepPair(kind,dir){
+    var n=prev[kind];
+    if(n<=2)return;
+    var next=pair[kind]+dir;
+    if(next>=n)next=1;
+    if(next<1)next=n-1;
+    pair[kind]=next;
+    sig.car="";sig.util="";apply();
+  }
   document.addEventListener("click",function(e){
-    var b=e.target.closest?e.target.closest("[data-pair-car],[data-pair-util]"):null;
+    if(!e.target.closest)return;
+    /* Arrows first: they live inside the tap-to-cycle header. */
+    var step=e.target.closest("[data-pair-step]");
+    if(step){
+      var parts=step.getAttribute("data-pair-step").split(":");
+      stepPair(parts[0],+parts[1]);
+      return;
+    }
+    var cyc=e.target.closest("[data-pair-cycle]");
+    if(cyc&&phone()){
+      stepPair(cyc.getAttribute("data-pair-cycle"),1);
+      return;
+    }
+    var b=e.target.closest("[data-pair-car],[data-pair-util]");
     if(!b)return;
     if(b.hasAttribute("data-pair-car"))pair.car=+b.getAttribute("data-pair-car");
     else pair.util=+b.getAttribute("data-pair-util");
@@ -14734,11 +15273,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(!t)return;
     var dx=t.clientX-start.x,dy=t.clientY-start.y;
     if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
-    var n=start.kind==="car"?prev.car:prev.util;
-    if(n<=2)return;
-    var next=pair[start.kind]+(dx<0?1:-1);
-    if(next>=n)next=1;if(next<1)next=n-1;
-    pair[start.kind]=next;sig.car="";sig.util="";apply();
+    stepPair(start.kind,dx<0?1:-1);
   },{passive:true});
   if(window.MutationObserver){
     var mo=new MutationObserver(apply);
