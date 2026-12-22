@@ -5362,6 +5362,25 @@
     .util-row-detail{padding-left:0}
   }
 
+  /* ---- v76: a logo is text ----
+     Every brand, utility and charger mark takes the color of the
+     text beside it, sitewide. On a light surface that is the dark
+     ink it always was; on the green filled You/yours rows and the
+     utility CTA it is white, matching the row text, instead of a
+     black crest lost on green. Dark mode follows the same rule:
+     marks are light on dark panels, and on the bright mint filled
+     rows they take that row's dark text color. Picker/Easy/slot
+     selected states are border-and-tint only, so their marks stay
+     ink. Two label rows keep ink marks beside muted label text. */
+  .bmark,.utilmark,.chmark,.util-logo,.ch-logo{color:inherit}
+  .car-rank .rank-row.you .bmark,
+  .util-row-wrap.yours .utilmark,
+  .util-cta .utilmark,
+  .usess-cost.yours .utilmark{color:var(--sel-ink)}
+  .vs-sticky-in .ss .bmark,
+  .util-sticky-in .utilmark{color:var(--head-ink)}
+  .pd-brand .bmark,#planLabel .utilmark{color:var(--ink)}
+
 </style>
 
 <script>
@@ -6177,7 +6196,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v75 &middot; Updated Dec 2026</div>
+    <div class="about-version">v76 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
