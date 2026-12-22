@@ -4946,6 +4946,126 @@
   html[data-theme="dark"] .ccar .pf-img{
     filter:invert(1) contrast(1.35) drop-shadow(0 0 .5px rgb(240 246 241/.45))}
 
+  /* ---- v71: phone compare, two columns that actually fit ----
+     On a phone the comparison is main vs. one challenger, never
+     three or four squeezed columns and never a board wider than
+     the screen (DTE vs. APS used to clip on the right: a 78px
+     label column plus two 168px plan columns cannot fit 390px).
+     The category label leaves its own column and becomes a slim
+     header line above the pair, so each column gets half the
+     phone. Extra slots stay selected; chips above the board (or
+     a swipe across it) swap which challenger sits beside slot 1.
+     Tablet and desktop keep the 2-4 column boards untouched. */
+  .pair-switch{display:none}
+  /* Dark: the session end pill sits on the panel, so it keeps the
+     session-line ink instead of the start pill's dark-on-light. */
+  html[data-theme="dark"] .util-bookend.end{color:var(--session-line)}
+  @media (max-width:767px){
+    .pair-switch{display:flex;align-items:center;gap:7px;flex-wrap:wrap;
+      margin:0 0 10px}
+    .pair-switch[hidden]{display:none!important}
+    .pair-switch .ps-k{font-size:11px;font-weight:900;letter-spacing:.06em;
+      text-transform:uppercase;color:var(--faint)}
+    .pair-switch button{display:inline-flex;align-items:center;gap:6px;
+      min-height:38px;padding:6px 12px;border:1px solid var(--line);
+      border-radius:999px;background:var(--panel);color:var(--muted);
+      font-size:12.5px;font-weight:850;max-width:100%;min-width:0}
+    .pair-switch button.on{background:var(--sel);border-color:var(--sel);
+      color:var(--sel-ink)}
+    .pair-switch button i{width:8px;height:8px;border-radius:50%;flex:none;
+      background:var(--pos,var(--green2))}
+    .pair-switch button span{overflow:hidden;text-overflow:ellipsis;
+      white-space:nowrap}
+    .pair-switch .ps-hint{font-size:11px;font-weight:750;color:var(--faint)}
+    .pair-hide{display:none!important}
+
+    /* Cars: lineup is two slots; Add car is a slim row under them,
+       not a third column stealing width. */
+    #s-compare .vs-cars,#s-compare .vs-cars[data-add="1"]{
+      grid-template-columns:repeat(2,minmax(0,1fr))}
+    #s-compare .ccar-add{grid-column:1/-1;flex-direction:row;
+      justify-content:center;min-height:48px;padding:8px 12px;
+      border-left:0;border-top:1px dashed var(--line);gap:8px}
+    .ccar{padding:11px 12px}
+    .ccar .vs-name{font-size:15.5px}
+    #compareCarsHead[data-n="3"] .vs-name,
+    #compareCarsHead[data-n="4"] .vs-name{min-height:2.3em}
+    #compareCarsHead[data-n="3"] .vs-spec,
+    #compareCarsHead[data-n="4"] .vs-spec{min-height:2.7em}
+    .gas-stat b{font-size:22px}
+
+    /* Cars board: label line above the pair, two full columns. */
+    .car-board{padding:0 0 6px}
+    .cb-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .cb-label{grid-column:1/-1;display:flex;align-items:center;gap:8px;
+      flex-wrap:wrap;padding:12px 14px 1px}
+    .cb-label b{font-size:12px;letter-spacing:.05em;text-transform:uppercase;
+      color:var(--muted)}
+    .cb-label small{margin-top:0;font-size:11px}
+    .cb-learn{margin:0 0 0 auto}
+    .cb-cell{padding:7px 14px 13px}
+    .cb-cell:nth-child(2){border-left:0}
+    .cb-val{font-size:18px}
+    .cb-sub{font-size:11.5px}
+    .board-head .vs-sticky-in{grid-template-columns:repeat(2,minmax(0,1fr));
+      padding:0}
+    .board-head .vs-sticky-in .ss-lead{display:none}
+    .board-head .vs-sticky-in .ss{padding:10px 14px}
+    .board-head .vs-sticky-in .ss:nth-child(2){border-left:0}
+    .plug-art img,.plug-art .plug-none{height:96px}
+
+    /* Utilities board: same shape. No horizontal scroll, no
+       clipped right column; the 24h bar gets half the phone. */
+    .util-board,.util-board.cols-2,.util-board.cols-3,.util-board.cols-4{
+      grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+    .util-board-scroll{overflow-x:hidden}
+    .util-board>.ub-label:first-child{display:none}
+    .util-board .ub-label{grid-column:1/-1;position:static;display:flex;
+      align-items:baseline;gap:8px;flex-wrap:wrap;padding:12px 14px 1px;
+      font-size:12px;letter-spacing:.05em;text-transform:uppercase}
+    .util-board .ub-label small{display:inline;margin-top:0;
+      text-transform:none;letter-spacing:0}
+    .util-board .ub-cell{padding:7px 14px 13px;border-top:0;min-width:0}
+    .util-board .ub-cell.pos1{border-left:0}
+    .util-board .ub-head{padding:14px 14px 13px}
+    .ub-util{font-size:16.5px}
+    .ub-session b{font-size:26px}
+    .ub-value{font-size:17.5px}
+    .ub-sub{font-size:11.5px}
+    .util-board .ub-bar-cell{padding-top:30px}
+    .util-bar.large{height:40px}
+    .util-axis{font-size:10px}
+    .util-sticky-in{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .util-sticky-in .us-cell{padding:8px 12px}
+    .util-sticky-in .us-cell.pos1{border-left:0}
+    .usess-cost{white-space:normal}
+    /* Half a phone cannot label every rate segment; the rows
+       below price Now / Off-peak / Peak, so the bar keeps its
+       colors, axis and bookends without clipped cents. */
+    .util-board .util-bar .tier-seg .tc{display:none}
+    /* Sticky plan names wrap instead of truncating. */
+    .util-sticky-in .us-t b,.util-sticky-in .us-t small{
+      white-space:normal;overflow:visible;text-overflow:clip}
+    /* Slot selector: equal halves, words wrap whole, never
+       letter-stack when a third plan adds its remove button. */
+    .util-slots{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .util-slot{gap:6px;padding:6px 8px}
+    .util-slot .us-t{flex:1;min-width:0}
+    .util-slot .us-k,.util-slot .us-n{overflow-wrap:normal;word-break:normal}
+    .util-slot .us-chev{display:none}
+    .util-slots .us-x{width:30px;height:30px}
+  }
+  @media (max-width:380px){
+    .cb-cell,.util-board .ub-cell{padding-left:11px;padding-right:11px}
+    .cb-label,.util-board .ub-label{padding-left:11px;padding-right:11px}
+    .board-head .vs-sticky-in .ss{padding-left:11px;padding-right:11px}
+    .cb-val{font-size:16.5px}
+    .ub-value{font-size:16px}
+    .ub-session b{font-size:23px}
+    .ccar{padding:10px}
+    .ccar .vs-name{font-size:14.5px}
+  }
+
 </style>
 
 <script>
@@ -5295,6 +5415,7 @@
     <div class="compare-seg" role="group" aria-label="Compare cars or utilities"><button type="button" data-compare-mode="cars">Cars<small>2–4 vehicles</small></button><button type="button" data-compare-mode="utilities">Utilities<small>17 plans</small></button></div></div>
     <p class="takeaway" id="compareTakeaway">—</p>
     <div class="cmp-sec lineup"><h2>Your lineup</h2><span>drag onto slot 1 to make main · edges insert</span></div>
+    <div class="pair-switch" id="carPairSwitch" hidden></div>
     <div class="vs-cars" id="compareCarsHead" role="group" aria-label="Vehicles being compared"></div>
     <button class="disclose compare-disclose" data-disclose="compareCtl" aria-expanded="false" aria-controls="compareCtl">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2.4"/><circle cx="9" cy="16" r="2.4"/></svg><span class="sum" id="compareCtlSummary">—</span><span class="chev"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg></span>
@@ -5481,6 +5602,7 @@
       </div>
     </div>
     <div id="utilSlots" class="util-slots" role="group" aria-label="Plans being compared"></div>
+    <div class="pair-switch" id="utilPairSwitch" hidden></div>
     <div class="util-toggles">
       <div class="plan-seg" role="group" aria-label="Season">
         <button type="button" data-util-season="summer">Summer</button>
@@ -5758,7 +5880,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v70 &middot; Updated Dec 2026</div>
+    <div class="about-version">v71 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -13638,6 +13760,136 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   try{initChargeSliders();}catch(e){}   /* the opening 30 / 80, or the setup link's, is now the truth */
   try{tourPromptInit();}catch(e){}
   setInterval(function(){if(!document.hidden)render();},60000);
+})();
+</script>
+<script>
+/* v71 phone compare: slot 1 stays put, one challenger beside it.
+   Extra selected cars/plans are hidden on phones only (CSS does
+   the hiding, .pair-hide) and swapped in with the chips above
+   each board or a horizontal swipe across it. Desktop and tablet
+   never see the chips and keep all 2-4 columns. */
+(function(){
+  var pair={car:1,util:1},prev={car:0,util:0},sig={car:"",util:""};
+  var mq=window.matchMedia?matchMedia("(max-width:767px)"):null;
+  function phone(){return !!(mq&&mq.matches)}
+  function all(sel,root){return Array.prototype.slice.call(
+    (root||document).querySelectorAll(sel))}
+  function clamp(kind,n){
+    if(n<2)return;
+    if(pair[kind]<1||pair[kind]>=n)pair[kind]=1;
+  }
+  function chips(host,kind,label,names,colors){
+    if(!host)return;
+    var show=phone()&&names.length>2;
+    host.hidden=!show;
+    if(!show){sig[kind]="";return}
+    var s=label+"|"+names.join("|")+"|"+pair[kind];
+    if(s===sig[kind])return;
+    sig[kind]=s;
+    host.innerHTML='<span class="ps-k">'+label+'</span>'+names.map(
+      function(name,i){
+        if(i===0)return "";
+        return '<button type="button" data-pair-'+kind+'="'+i+'" class="'+
+          (i===pair[kind]?"on":"")+'" aria-pressed="'+(i===pair[kind])+
+          '" style="--pos:'+colors[i]+'"><i aria-hidden="true"></i><span>'+
+          (i+1)+" · "+name.replace(/[<>&"]/g,"")+"</span></button>";
+      }).join("")+'<span class="ps-hint">or swipe the board</span>';
+  }
+  function applyCars(){
+    var head=document.getElementById("compareCarsHead");
+    if(!head)return;
+    var slots=all(".ccar[data-cc-slot]",head),n=slots.length;
+    if(prev.car&&n>prev.car)pair.car=n-1; /* newly added car shows */
+    prev.car=n;clamp("car",n);
+    var vis=function(i){return !phone()||i===0||i===pair.car};
+    slots.forEach(function(el,i){el.classList.toggle("pair-hide",!vis(i))});
+    all("#vsStickyIn .ss").forEach(function(el,i){
+      el.classList.toggle("pair-hide",!vis(i))});
+    all("#vsBars .cb-row").forEach(function(row){
+      all(".cb-cell",row).forEach(function(el,i){
+        el.classList.toggle("pair-hide",!vis(i))});
+    });
+    chips(document.getElementById("carPairSwitch"),"car","Main vs",
+      slots.map(function(el){
+        var t=el.querySelector(".vs-name span");
+        return t?t.textContent.trim():"Car";}),
+      slots.map(function(el,i){return "var(--pos"+i+")"}));
+  }
+  function applyUtils(){
+    var grid=document.getElementById("utilGrid");
+    if(!grid)return;
+    var heads=all(".ub-head",grid),n=heads.length;
+    if(prev.util&&n>prev.util)pair.util=n-1;
+    prev.util=n;clamp("util",n);
+    var vis=function(i){return !phone()||i===0||i===pair.util};
+    all(".util-board .ub-cell").forEach(function(el){
+      var m=/\bpos([1-4])\b/.exec(el.className);
+      if(m)el.classList.toggle("pair-hide",!vis(+m[1]-1));
+    });
+    all("#utilStickyIn .us-cell").forEach(function(el,i){
+      el.classList.toggle("pair-hide",!vis(i))});
+    all("#utilSessCosts .usess-cost").forEach(function(el,i){
+      el.classList.toggle("pair-hide",!vis(i))});
+    var slotNames=all("#utilSlots .util-slot .us-n").map(function(el){
+      return el.textContent.trim()});
+    chips(document.getElementById("utilPairSwitch"),"util","Yours vs",
+      slotNames.length===n?slotNames:heads.map(function(el){
+        var t=el.querySelector(".ub-util");
+        return t?t.textContent.trim():"Plan";}),
+      heads.map(function(el,i){return "var(--util-"+(i+1)+")"}));
+  }
+  var queued=false;
+  function apply(){
+    if(queued)return;queued=true;
+    requestAnimationFrame(function(){
+      queued=false;
+      try{applyCars()}catch(e){}
+      try{applyUtils()}catch(e){}
+    });
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest?e.target.closest("[data-pair-car],[data-pair-util]"):null;
+    if(!b)return;
+    if(b.hasAttribute("data-pair-car"))pair.car=+b.getAttribute("data-pair-car");
+    else pair.util=+b.getAttribute("data-pair-util");
+    sig.car="";sig.util="";apply();
+  });
+  /* Swipe across a board cycles the challenger. Session-bar drags,
+     reorder grips and controls keep their own gestures. */
+  var touch=null;
+  document.addEventListener("touchstart",function(e){
+    var t=e.touches&&e.touches[0];if(!t||!phone()){touch=null;return}
+    var el=e.target;
+    if(el.closest&&el.closest(
+      ".util-drag,.cc-grip,button,a,input,select,textarea,.pair-switch")){
+      touch=null;return}
+    var kind=el.closest&&el.closest("#utilGrid,#utilFactors")?"util":
+      el.closest&&el.closest(".compare-results,#compareCarsHead")?"car":null;
+    touch=kind?{kind:kind,x:t.clientX,y:t.clientY}:null;
+  },{passive:true});
+  document.addEventListener("touchend",function(e){
+    if(!touch)return;
+    var t=e.changedTouches&&e.changedTouches[0],start=touch;touch=null;
+    if(!t)return;
+    var dx=t.clientX-start.x,dy=t.clientY-start.y;
+    if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy)*1.5)return;
+    var n=start.kind==="car"?prev.car:prev.util;
+    if(n<=2)return;
+    var next=pair[start.kind]+(dx<0?1:-1);
+    if(next>=n)next=1;if(next<1)next=n-1;
+    pair[start.kind]=next;sig.car="";sig.util="";apply();
+  },{passive:true});
+  if(window.MutationObserver){
+    var mo=new MutationObserver(apply);
+    ["compareCarsHead","vsBars","vsStickyIn","utilGrid","utilFactors",
+     "utilStickyIn","utilSlots","utilSessCosts"].forEach(function(id){
+      var el=document.getElementById(id);
+      if(el)mo.observe(el,{childList:true,subtree:true});
+    });
+  }
+  if(mq&&mq.addEventListener)mq.addEventListener("change",apply);
+  addEventListener("resize",apply);
+  apply();
 })();
 </script>
 </body>
