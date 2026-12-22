@@ -413,6 +413,7 @@ function build3D(){
   const canvas = $("#gl");
   const renderer = new T.WebGLRenderer({canvas, antialias:true, powerPreference:"high-performance"});
   if (!renderer.getContext()) throw new Error("no gl");
+  renderer.debug.checkShaderErrors = false;   /* speed: no stall per shader build */
   renderer.outputEncoding = T.sRGBEncoding;
   renderer.toneMapping = T.ACESFilmicToneMapping;
   renderer.physicallyCorrectLights = true;
@@ -429,7 +430,8 @@ function build3D(){
   const canvasTex = (w, h, draw, srgb = true) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); const t = new T.CanvasTexture(c); if (srgb) t.encoding = T.sRGBEncoding; t.anisotropy = 8; return t; };
   const rnd = seed => () => (seed = (seed * 16807) % 2147483647) / 2147483647;
   const loader = new T.TextureLoader(), photos = {};
-  const photo = k => photos[k] || (photos[k] = (() => { const t = loader.load(IMG[k]); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; })());
+  const photoCb = {}, photoWait = (k, f) => (photoCb[k] = photoCb[k] || []).push(f);
+  const photo = k => photos[k] || (photos[k] = (() => { const t = loader.load(IMG[k], () => (photoCb[k] || []).splice(0).forEach(f => f())); t.encoding = T.sRGBEncoding; t.anisotropy = 4; return t; })());
   const oak = canvasTex(1024, 1024, (g, w, h) => {
     const r = rnd(7); const PW = 128;
     for (let x = 0; x < w; x += PW) for (let y = -r()*400; y < h; y += 560 + r()*300){
@@ -1301,7 +1303,7 @@ function build3D(){
   }
 
   /* ---- render loop ---- */
-  let running = false, last = 0, acc = 0, frames = 0, idleUntil = 0;
+  let running = false, last = 0, acc = 0, frames = 0, idleUntil = 0, ready = false;
   const shown = {screen:false, ctl:false};
   function wake(){ idleUntil = performance.now() + 1500; go(); }
   function step(dt){
@@ -1326,7 +1328,7 @@ function build3D(){
     if (openGoal === 1 && openK === 1 && !inScreen() && now > idleUntil){ running = false; return; }
     requestAnimationFrame(loop);
   }
-  function go(){ if (running || document.hidden) return; running = true; last = performance.now(); requestAnimationFrame(loop); }
+  function go(){ if (running || document.hidden || !ready) return; running = true; last = performance.now(); requestAnimationFrame(loop); }
   document.addEventListener("visibilitychange", () => { if (document.hidden) running = false; else go(); });
   canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); running = false; api = null; document.body.classList.add("flat"); $("#stage").appendChild(screenEl); screenEl.classList.add("on"); applyTheme(); flatLayout(); addEventListener("resize", flatLayout); });
 
@@ -1341,9 +1343,11 @@ function build3D(){
 
   frame(); look(true);
   addEventListener("resize", () => { const was = mode; if (deskMode() !== (was === "desk")){ closeEntry(true); buildUI(); applyTheme(); } frame(); drawHero(); wake(); });
-  // first frame, then fade in
-  step(0);
-  requestAnimationFrame(() => { $("#fade").classList.add("off"); go(); wake(); });
+  // first frame, then fade in. speed: wait for the window photo first (it is preloaded), so its reflections
+  // are in the first frame and the 3D shaders are built once instead of twice; never wait more than 2.5 s
+  { let done = false; const first = () => { if (done) return; done = true; ready = true; step(0); requestAnimationFrame(() => { $("#fade").classList.add("off"); go(); wake(); }); };
+    const k0 = ROOMS[state.room].key + "-" + state.t, im0 = photo(k0).image;
+    if (im0 && im0.width) first(); else { photoWait(k0, () => setTimeout(first, 0)); setTimeout(first, 2500); } }
   window.__ff = s => { t += s; introT += s; };
   window.__az = v => { uaz = v; lastI = t + 1e6; wake(); };
   window.__dbg = () => JSON.stringify({lamp:lampLight.intensity, spot:spots[0].intensity, scr:screenLight.intensity, hemi:hemi.intensity, env:cur.env, exp:renderer.toneMappingExposure, lights:state.lights, tm:M.disp.toneMapped, map:M.disp.map === heroTex, col:M.disp.color.getHexString(), op:M.disp.opacity, tr:M.disp.transparent});
