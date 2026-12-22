@@ -5291,6 +5291,77 @@
     #s-compare .ccar-add{border-left:0}
   }
 
+  /* ---- v75: phantom columns in both ranked tables ----
+     Rank | logo | model/plan text | track/bar | value, with no
+     visible vertical lines: the columns exist only as alignment.
+     Every logo sits centered in one fixed-width column (wide
+     wordmarks like Lucid/GMC no longer push the name right, narrow
+     crests like Porsche/Tesla no longer pull it left), and every
+     model/plan name starts at the same x, left-aligned, whatever
+     You/Slot pill or dot follows it. Heads use the same columns:
+     "#" over the ranks, "Model"/"17 ranked" over the text. */
+  .car-rank-head,.car-rank .rank-row{
+    grid-template-columns:30px 68px minmax(118px,1fr)
+      minmax(170px,1.6fr) 92px;column-gap:14px}
+  .car-rank-head{grid-template-areas:"rank logo model bar val"}
+  .car-rank .rank-row{grid-template-areas:"rank id id track val"}
+  .car-rank-head .crh-rank{grid-area:rank}
+  .car-rank-head .crh-model{grid-area:model;text-align:left}
+  .cr-id{display:grid;grid-template-columns:68px minmax(0,1fr);
+    column-gap:14px;align-items:center}
+  .car-rank .cr-id .bmark,.car-rank .cr-id .bmark.sm.wide,
+  .car-rank .cr-id .bmark.sm.xwide{width:64px;height:28px;
+    justify-self:center}
+  .car-rank .rank-row .nm{min-width:0;text-align:left}
+  /* Gap note sits in the model text column too. */
+  .car-rank .rank-gap{padding-left:142px}
+
+  .util-rank-head,.util-rank-row{
+    grid-template-columns:30px 44px minmax(104px,1.05fr)
+      minmax(200px,1.8fr) 92px 98px;column-gap:14px;
+    grid-template-areas:"rank logo model bar now sess"}
+  .util-rank-row{grid-template-areas:"rank id id bar now sess"}
+  .util-rank-head .rh-id{grid-area:model;text-align:left}
+  .ur-id{display:grid;grid-template-columns:30px 44px minmax(0,1fr);
+    column-gap:14px;align-items:center}
+  .ur-id .ur-rank{width:auto}
+  .ur-id .util-logo,.ur-id .util-logo .utilmark{width:40px;height:27px}
+  .ur-id .util-logo{justify-self:center}
+  .ur-name{min-width:0;text-align:left}
+  /* Expanded detail starts under the plan text column. */
+  .util-row-detail{padding-left:102px}
+
+  @media (min-width:768px) and (max-width:1023px){
+    .util-rank-head,.util-rank-row{
+      grid-template-columns:28px 40px minmax(88px,1fr)
+        minmax(150px,1.5fr) 82px 88px;column-gap:11px}
+    .ur-id{grid-template-columns:28px 40px minmax(0,1fr);column-gap:11px}
+    .ur-id .util-logo,.ur-id .util-logo .utilmark{width:36px;height:24px}
+    .util-row-detail{padding-left:90px}
+  }
+  @media (max-width:767px){
+    .car-rank-head,.car-rank .rank-row{
+      grid-template-columns:28px 48px minmax(0,1fr) 74px;column-gap:10px}
+    .car-rank-head{grid-template-areas:"rank logo model val"
+      "bar bar bar bar"}
+    .car-rank .rank-row{grid-template-areas:"rank id id val"
+      "track track track track"}
+    .cr-id{grid-template-columns:48px minmax(0,1fr);column-gap:10px}
+    .car-rank .cr-id .bmark,.car-rank .cr-id .bmark.sm.wide,
+    .car-rank .cr-id .bmark.sm.xwide{width:44px;height:24px}
+    .car-rank .rank-gap{padding-left:107px}
+    .util-rank-head,.util-rank-row{
+      grid-template-columns:26px 36px minmax(0,1fr) 60px 66px;
+      column-gap:8px;
+      grid-template-areas:"rank logo model now sess"
+        "bar bar bar bar bar"}
+    .util-rank-row{grid-template-areas:"rank id id now sess"
+      "bar bar bar bar bar"}
+    .ur-id{grid-template-columns:26px 36px minmax(0,1fr);column-gap:8px}
+    .ur-id .util-logo,.ur-id .util-logo .utilmark{width:34px;height:23px}
+    .util-row-detail{padding-left:0}
+  }
+
 </style>
 
 <script>
@@ -6106,7 +6177,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v74 &middot; Updated Dec 2026</div>
+    <div class="about-version">v75 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -9899,7 +9970,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         "included at their exact trim.":"")+"</p>"+
       '<div class="car-rank">'+
       '<div class="car-rank-head" aria-hidden="true">'+
-      '<span class="crh-id"># · Model</span>'+
+      '<span class="crh-rank">#</span><span class="crh-model">Model</span>'+
       '<span class="crh-bar"><small>Dot scale</small>'+
       '<span class="util-rank-axis"><span style="left:0">'+m.fmt(lo+pad)+'</span><span style="left:100%">'+m.fmt(hi-pad)+'</span></span></span>'+
       '<span class="crh-val">'+m.t+'</span></div>'+
