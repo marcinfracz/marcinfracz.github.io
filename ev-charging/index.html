@@ -16,6 +16,130 @@
 <style>
   html:not([data-hatch-view="widget"]){background:#e4eae5;color-scheme:light}
   html[data-theme="dark"]:not([data-hatch-view="widget"]){background:#070908;color-scheme:dark}
+  /* ---- v72: Dots / Rings / Delta compare views; ranked table
+     restyled to the Utilities ranked grammar (section head, pill
+     chips, sticky column head, logo rows, meters, your row filled) ---- */
+  .cmp-sec{flex-wrap:wrap}
+  .bar-note{margin:-4px 0 12px;color:var(--muted);font-size:12px;font-weight:700}
+  @media (max-width:767px){
+    .cmp-sec .bar-seg{flex:1 1 100%;order:3;margin-left:0}
+    .cmp-sec .bar-seg button{flex:1;padding:7px 2px}
+  }
+  /* Dots: value on a shared 0-to-largest scale, tick = main car */
+  .cb-dots{position:relative;height:26px;margin-top:8px}
+  .cb-dot-track{position:absolute;left:0;right:0;top:50%;height:2px;
+    transform:translateY(-50%);border-radius:99px;background:var(--track)}
+  .cb-dot-main{position:absolute;top:50%;width:2px;height:15px;
+    transform:translate(-50%,-50%);border-radius:2px;background:var(--faint)}
+  .cb-dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;
+    transform:translate(-50%,-50%);background:var(--pos,var(--green2));
+    border:3px solid var(--panel);box-shadow:0 0 0 1.5px var(--line)}
+  .cb-dot.win{width:20px;height:20px;box-shadow:0 0 0 2px var(--green)}
+  .cb-viz-note{color:var(--muted);font-size:10.5px;font-weight:750;margin-top:2px}
+  /* Rings: percent of best in row (largest where no winner) */
+  .cb-ring-wrap{position:relative;width:64px;height:64px;margin-top:8px}
+  .cb-ring{width:64px;height:64px;display:block}
+  .cb-ring-bg{fill:none;stroke:var(--track);stroke-width:7}
+  .cb-ring-fg{fill:none;stroke:var(--pos,var(--green2));stroke-width:7;
+    stroke-linecap:round}
+  .cb-ring-pct{position:absolute;inset:0;display:grid;place-items:center;
+    font-size:14px;font-weight:900;letter-spacing:-.02em}
+  /* Delta: diverging bar vs slot 1 (main) */
+  .cb-delta{margin-top:8px}
+  .cb-delta-txt{font-size:13px;font-weight:900;letter-spacing:-.01em}
+  .cb-delta-txt small{color:var(--muted);font-size:11px;font-weight:750}
+  .cb-delta-txt.better{color:var(--green)}
+  .cb-delta-txt.worse{color:var(--red)}
+  .cb-delta-base{font-size:10.5px;font-weight:850;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--faint)}
+  .cb-delta-track{position:relative;display:block;height:8px;margin-top:7px;
+    border-radius:99px;background:var(--track)}
+  .cb-delta-zero{position:absolute;left:50%;top:-3px;bottom:-3px;width:2px;
+    transform:translateX(-50%);border-radius:2px;background:var(--faint)}
+  .cb-delta-bar{position:absolute;left:50%;top:0;height:100%;min-width:0;
+    border-radius:99px;background:var(--pos,var(--green2))}
+  .cb-delta-bar.neg{left:auto;right:50%}
+  @media (max-width:767px){
+    .cb-ring-wrap,.cb-ring{width:56px;height:56px}
+    .cb-ring-pct{font-size:12.5px}
+    .cb-delta-txt{font-size:12px}
+  }
+
+  /* Ranked cars = Utilities ranked: head, chips, note, card */
+  #rankPanel{background:transparent;border:0;border-radius:0;margin-top:0}
+  #s-compare #rankPanel{margin-top:0}
+  .rank-sec{margin-top:38px}
+  .rank-chips{flex:1 1 100%}
+  .car-rank{background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:0 16px 8px;margin-top:10px}
+  .car-rank-head,.car-rank .rank-row{display:grid;align-items:center;
+    column-gap:14px;
+    grid-template-columns:30px minmax(150px,1.1fr) minmax(180px,1.6fr) 92px}
+  .car-rank-head{grid-template-areas:"id id bar val";
+    position:sticky;top:-12px;z-index:27;margin:0 -16px;
+    padding:13px 16px 9px;background:var(--head-bg);color:var(--head-muted);
+    border-radius:18px 18px 0 0;border-bottom:2px solid var(--line);
+    font-size:10.5px;font-weight:850;letter-spacing:.06em;
+    text-transform:uppercase}
+  @media (min-width:768px){.car-rank-head{top:-14px}}
+  @media (min-width:1024px){.car-rank-head{top:-18px}
+    body[data-focus="1"] .car-rank-head{top:50px}}
+  .car-rank-head .crh-id{grid-area:id}
+  .car-rank-head .crh-bar{grid-area:bar}
+  .car-rank-head .crh-bar small{display:block;font-size:9.5px;
+    letter-spacing:.05em;color:var(--faint);margin-bottom:1px}
+  .car-rank-head .crh-val{grid-area:val;text-align:right}
+  .car-rank .rank-rows{padding:0}
+  .car-rank .rank-row{grid-template-areas:"rank id track val";
+    margin:0 -16px;padding:11px 16px;min-height:0;
+    border-top:1px solid var(--line)}
+  .car-rank .rank-row:first-child{border-top:0}
+  .car-rank .ur-rank{grid-area:rank;width:auto}
+  .cr-id{grid-area:id;display:flex;align-items:center;gap:8px;min-width:0}
+  .cr-id .bmark{width:34px;height:24px;flex:none}
+  .car-rank .rank-row .nm{font-size:13.5px;font-weight:850;line-height:1.15;
+    overflow-wrap:anywhere}
+  .car-rank .rank-row .nm small{color:var(--muted);font-size:11px;
+    font-weight:700;margin-top:2px;white-space:normal}
+  .car-rank .rank-track{grid-area:track;height:2px;border-radius:99px;
+    background:var(--track)}
+  .car-rank .rank-track i{width:11px;height:11px;background:var(--faint);
+    border:2px solid var(--panel)}
+  .cr-val{grid-area:val}
+  .cr-val .ur-meter i{background:var(--green2)}
+  .car-rank .rank-row.you{background:var(--sel);color:var(--sel-ink)}
+  .car-rank .rank-row.you .nm{color:var(--sel-ink)}
+  .car-rank .rank-row.you .nm small,.car-rank .rank-row.you .ur-rank,
+  .car-rank .rank-row.you .ur-metric small{color:var(--sel-ink);opacity:.82}
+  .car-rank .rank-row.you .plan-yours{background:var(--sel-ink);color:var(--sel)}
+  .car-rank .rank-row.you .rank-track{background:rgb(255 255 255/.35)}
+  html[data-theme="dark"] .car-rank .rank-row.you .rank-track{
+    background:rgb(6 19 13/.35)}
+  .car-rank .rank-row.you .rank-track i{background:var(--sel-ink);
+    width:13px;height:13px;border-color:transparent;
+    box-shadow:0 0 0 3px var(--sel),0 0 0 4.5px var(--sel-ink)}
+  .car-rank .rank-row.you .ur-meter{background:rgb(255 255 255/.28)}
+  html[data-theme="dark"] .car-rank .rank-row.you .ur-meter{
+    background:rgb(6 19 13/.28)}
+  .car-rank .rank-row.you .ur-meter i{background:var(--sel-ink)}
+  .car-rank .rank-gap{margin:0 -16px;padding:8px 16px}
+  .car-rank .kpi-strip{margin:0 -16px -8px;padding:0 16px;
+    border-top:1px solid var(--line)}
+  @media (max-width:767px){
+    .car-rank{padding-left:13px;padding-right:13px}
+    .car-rank-head,.car-rank .rank-row{column-gap:10px;
+      grid-template-columns:28px minmax(0,1fr) 76px}
+    .car-rank-head{grid-template-areas:"id id val" "bar bar bar";
+      margin:0 -13px;padding:11px 13px 8px}
+    .car-rank-head .crh-bar{margin-top:5px}
+    .car-rank .rank-row{grid-template-areas:"rank id val" "track track track";
+      margin:0 -13px;padding:10px 13px 12px;row-gap:9px}
+    .car-rank .rank-gap{margin:0 -13px;padding-left:13px;padding-right:13px}
+    .car-rank .kpi-strip{margin:0 -13px -8px;padding:0 13px}
+    .cr-id .bmark{width:30px;height:21px}
+    .car-rank .rank-row .nm{font-size:13px}
+  }
+
 </style>
 <script>window.mfDark=function(){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");if(typeof p.dark==="boolean")return p.dark}catch(e){}return false};window.mfSaveDark=function(d){try{var p=JSON.parse(localStorage.getItem("mf-site-prefs-v7")||"{}");p.dark=!!d;localStorage.setItem("mf-site-prefs-v7",JSON.stringify(p))}catch(e){}};window.mfChrome=function(dark){document.documentElement.setAttribute("data-theme",dark?"dark":"light");var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute("content",dark?"#070908":"#e4eae5");var c=document.querySelector('meta[name="color-scheme"]');if(c)c.setAttribute("content",dark?"dark":"light")};window.mfChrome(window.mfDark());</script>
 <meta name="mobile-web-app-capable" content="yes" />
@@ -5427,7 +5551,8 @@
         <button data-settings>Plan &amp; charger</button>
       </div>
     </div>
-    <div class="cmp-sec"><h2>Results</h2><span class="best-note">✓ best in row</span><span class="bar-seg" role="group" aria-label="Bar direction"><button type="button" data-bar-mode="h">Horizontal</button><button type="button" data-bar-mode="v">Vertical</button></span></div>
+    <div class="cmp-sec"><h2>Results</h2><span class="best-note">✓ best in row</span><span class="bar-seg" role="group" aria-label="Compare view"><button type="button" data-bar-mode="h">Horizontal</button><button type="button" data-bar-mode="v">Vertical</button><button type="button" data-bar-mode="dots">Dots</button><button type="button" data-bar-mode="rings">Rings</button><button type="button" data-bar-mode="delta">Delta</button></span></div>
+    <p class="bar-note" id="barModeNote"></p>
     <div class="card compare-results">
       <div class="board-head" id="vsSticky" aria-hidden="true"><div class="vs-sticky-in" id="vsStickyIn"></div></div>
       <div class="car-board" id="vsBars"></div>
@@ -5880,7 +6005,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v71 &middot; Updated Dec 2026</div>
+    <div class="about-version">v72 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -9521,7 +9646,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      above answer "which of these"; this answers "where do I stand". */
   var rankState={metric:"cost"};
   var barState={mode:"h"};
-  try{if(localStorage.getItem("ev-compare-bars")==="v")barState.mode="v"}catch(e){}
+  try{var bm=localStorage.getItem("ev-compare-bars");
+    if(["h","v","dots","rings","delta"].indexOf(bm)>=0)barState.mode=bm}catch(e){}
   function renderRanked(car,habitRate,habitLabel){
     var M={
       cost:{t:"Cost/mi",dir:-1,val:function(c){return c.combE/100*habitRate},
@@ -9558,30 +9684,46 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return {n:first+1,
         tied:pool.filter(function(x){return m.fmt(m.val(x))===txt}).length>1};
     }
+    var leaderVal=m.val(pool[0]);
     function row(c){
-      var r=rankOf(c),you=c===car;
-      return '<div class="rank-row'+(you?" you":"")+'"><span class="no"'+
-        (r.tied?' title="Tied"':"")+'>'+(r.tied?"=":"")+String(r.n).padStart(2,"0")+'</span>'+
-        '<span class="nm">'+esc(c.base)+'<small>'+esc(c.make)+(you?" · yours":"")+'</small></span>'+
-        '<span class="rank-track"><i style="left:'+((m.val(c)-lo)/(hi-lo)*100).toFixed(1)+'%"></i></span>'+
-        '<span class="val">'+m.fmt(m.val(c))+'</span></div>';
+      var r=rankOf(c),you=c===car,v=m.val(c);
+      var vsLeader=r.n===1?"leader":
+        (v>leaderVal?"+":"\u2212")+Math.abs((v/leaderVal-1)*100).toFixed(0)+"% vs #1";
+      return '<div class="rank-row'+(you?" you":"")+'"><span class="ur-rank"'+
+        (r.tied?' title="Tied"':"")+'>'+(r.tied?"=":"")+'#'+r.n+'</span>'+
+        '<span class="cr-id">'+brandMark(c.make,"sm")+
+        '<span class="nm">'+esc(c.base)+
+        (you?'<span class="plan-yours">You</span>':"")+
+        '<small>'+esc(c.make)+" \u00b7 "+c.year+'</small></span></span>'+
+        '<span class="rank-track"><i style="left:'+((v-lo)/(hi-lo)*100).toFixed(1)+'%"></i></span>'+
+        '<span class="ur-metric cr-val"><b>'+m.fmt(v)+'</b><small>'+vsLeader+'</small>'+
+        '<span class="ur-meter"><i style="width:'+
+          Math.max(2,v/(hi-pad)*100).toFixed(1)+'%"></i></span></span></div>';
     }
     var my=myRank>=0?rankOf(car):null;
     $("rankPanel").innerHTML=
-      '<div class="panel-head"><span class="ph-t">Ranked · '+esc(SEG[seg].short)+' · '+car.year+'</span>'+
-      '<span class="ph-q">'+esc(m.q)+'</span></div>'+
-      '<div class="rank-seg" role="group" aria-label="Rank by">'+
+      '<div class="cmp-sec rank-sec"><h2>Ranked</h2><span>'+esc(SEG[seg].short)+
+      " · "+car.year+' · best trim each</span></div>'+
+      '<div class="util-toggles" style="margin-top:0"><div class="plan-seg rank-chips" role="group" aria-label="Rank by">'+
       Object.keys(M).map(function(k){
-        return '<button data-rank="'+k+'" class="'+(k===rankState.metric?"on":"")+'" aria-pressed="'+(k===rankState.metric)+'">'+M[k].t+'</button>';
-      }).join("")+'</div>'+
+        return '<button type="button" data-rank="'+k+'" class="'+(k===rankState.metric?"on":"")+'" aria-pressed="'+(k===rankState.metric)+'">'+M[k].t+'</button>';
+      }).join("")+'</div></div>'+
+      '<p class="util-rank-note">By <b>'+m.t.toLowerCase()+'</b> · '+esc(m.q)+
+      ". #1 is "+(m.dir<0?"cheapest":"best")+". Your car is filled in.</p>"+
+      '<div class="car-rank">'+
+      '<div class="car-rank-head" aria-hidden="true">'+
+      '<span class="crh-id"># · Model</span>'+
+      '<span class="crh-bar"><small>Dot scale</small>'+
+      '<span class="util-rank-axis"><span style="left:0">'+m.fmt(lo+pad)+'</span><span style="left:100%">'+m.fmt(hi-pad)+'</span></span></span>'+
+      '<span class="crh-val">'+m.t+'</span></div>'+
       '<div class="rank-rows">'+top.map(row).join("")+
       (myRank>=7?(myRank>7?'<div class="rank-gap">'+(myRank-7)+' more model'+(myRank-7===1?"":"s")+' between</div>':"")+row(car):"")+
       (myRank<0?'<div class="rank-gap">Your car has no published figure here</div>':"")+
-      '<div class="rank-axis"><span class="ax"><span>'+m.fmt(lo+pad)+'</span><span>'+m.fmt(hi-pad)+'</span></span></div></div>'+
+      '</div>'+
       '<div class="kpi-strip" style="grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr)">'+
       '<div><div class="v">'+(my?(my.tied?"=":"")+"#"+my.n:"—")+'</div><div class="k">Your rank of '+pool.length+(my&&my.tied?" · tied":"")+'</div></div>'+
       '<div><div class="v" style="font-size:15px;line-height:1.22">'+esc(pool[0].make+" "+pool[0].base)+'</div><div class="k">Leader · '+m.fmt(m.val(pool[0]))+'</div></div>'+
-      '<div><div class="v">'+pool.length+'</div><div class="k">Models · best trim each</div></div></div>';
+      '<div><div class="v">'+pool.length+'</div><div class="k">Models · best trim each</div></div></div></div>';
     document.querySelectorAll("#rankPanel [data-rank]").forEach(function(x){
       x.addEventListener("click",function(){rankState.metric=x.dataset.rank;render();});
     });
@@ -9654,24 +9796,88 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<line class="grid" x1="0" y1="52" x2="120" y2="52"></line>'+
         '<polyline points="'+pts.join(" ")+'"></polyline></svg>';
     }
-    function cell(v,win,i){
+    function clampPct(x){return Math.max(2,Math.min(98,x)).toFixed(1)}
+    /* One visual per mode. Dots share a 0-to-largest scale with a
+       tick at the main car; rings read as percent of best; delta
+       diverges from slot 1. Rows with no number (curve, voltage,
+       plug) keep their own picture in every mode. */
+    function viz(v,i,ctx){
+      if(v.num==null||!isFinite(v.num))return "";
+      var mode=barState.mode;
+      if(mode==="h"||mode==="v"){
+        if(v.bar==null)return "";
+        var bp=Math.max(2,Math.min(100,v.bar));
+        return mode==="v"
+          ?'<div class="cb-vbar" aria-hidden="true"><i style="height:'+bp+'%"></i></div>'
+          :'<div class="cb-bar" aria-hidden="true"><i style="width:'+bp+'%"></i></div>';
+      }
+      var pctMax=ctx.max>0?v.num/ctx.max*100:0;
+      if(mode==="dots"){
+        return '<div class="cb-dots" aria-hidden="true"><span class="cb-dot-track"></span>'+
+          (i>0&&ctx.main!=null&&ctx.max>0
+            ?'<span class="cb-dot-main" style="left:'+clampPct(ctx.main/ctx.max*100)+'%"></span>':"")+
+          '<span class="cb-dot'+(ctx.win===i?" win":"")+'" style="left:'+clampPct(pctMax)+'%"></span></div>'+
+          '<div class="cb-viz-note">'+(ctx.win===i?"best · ":"")+
+          Math.round(pctMax)+'% of largest</div>';
+      }
+      if(mode==="rings"){
+        var score=ctx.dir>0&&ctx.best?v.num/ctx.best
+          :ctx.dir<0&&v.num?ctx.best/v.num:pctMax/100;
+        score=Math.max(0,Math.min(1,score));
+        var circ=163.4;
+        return '<div class="cb-ring-wrap" aria-hidden="true">'+
+          '<svg class="cb-ring" viewBox="0 0 64 64">'+
+          '<circle class="cb-ring-bg" cx="32" cy="32" r="26"></circle>'+
+          '<circle class="cb-ring-fg" cx="32" cy="32" r="26" stroke-dasharray="'+
+            (score*circ).toFixed(1)+" "+circ+'" transform="rotate(-90 32 32)"></circle></svg>'+
+          '<span class="cb-ring-pct">'+Math.round(score*100)+'%</span></div>'+
+          '<div class="cb-viz-note">'+(ctx.dir?"of best":"of largest")+'</div>';
+      }
+      /* delta vs main */
+      if(ctx.main==null)return "";
+      if(i===0)return '<div class="cb-delta"><span class="cb-delta-base">Main · baseline</span>'+
+        '<span class="cb-delta-track" aria-hidden="true"><i class="cb-delta-zero"></i></span></div>';
+      var diff=v.num-ctx.main,
+          pct=ctx.main?diff/Math.abs(ctx.main)*100:0,
+          w=ctx.maxAbsPct?Math.abs(pct)/ctx.maxAbsPct*50:0,
+          better=ctx.dir?(ctx.dir>0?diff>0:diff<0):null,
+          fmt=v.fmt||function(x){return String(Math.round(x))};
+      return '<div class="cb-delta"><span class="cb-delta-txt'+
+        (better===true?" better":better===false?" worse":"")+'">'+
+        (diff>0?"+":diff<0?"\u2212":"\u00b1")+esc(fmt(Math.abs(diff),cars[i]))+
+        ' <small>'+(pct>0?"+":pct<0?"\u2212":"")+
+        Math.abs(pct).toFixed(Math.abs(pct)<10?1:0)+'% vs main</small></span>'+
+        '<span class="cb-delta-track" aria-hidden="true"><i class="cb-delta-zero"></i>'+
+        '<i class="cb-delta-bar'+(diff<0?" neg":"")+'" style="width:'+w.toFixed(1)+'%"></i></span></div>';
+    }
+    function cell(v,win,i,ctx){
       return '<div class="cb-cell" style="--pos:var(--pos'+i+')">'+
         '<div class="cb-val">'+v.text+(win?'<span class="chk" title="Best here">✓</span>':"")+'</div>'+
         (v.html||"")+(v.sub?'<div class="cb-sub">'+v.sub+'</div>':"")+
-        (v.bar!=null?(barState.mode==="v"?'<div class="cb-vbar" aria-hidden="true"><i style="height:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>':'<div class="cb-bar" aria-hidden="true"><i style="width:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>'):"")+
+        viz(v,i,ctx)+
         '</div>';
     }
     function row(label,sub,learn,dir,vals,allNeeded){
       var win=(!dir||(allNeeded&&vals.some(function(v){return v.num==null})))?-1:
         bestIdx(vals.map(function(v){return v.num}),dir);
+      var nums=vals.map(function(v){return v.num})
+        .filter(function(x){return x!=null&&isFinite(x)});
+      var main=vals[0]&&vals[0].num!=null?vals[0].num:null;
+      var ctx={dir:dir,win:win,main:main,
+        max:nums.length?Math.max.apply(null,nums):0,
+        best:nums.length?(dir<0?Math.min.apply(null,nums)
+          :Math.max.apply(null,nums)):null,
+        maxAbsPct:main?Math.max.apply(null,[0].concat(vals.slice(1).map(
+          function(v){return v.num==null?0:
+            Math.abs((v.num-main)/Math.abs(main)*100)}))):0};
       return '<div class="cb-row" style="--n:'+n+'"><div class="cb-label"><b>'+label+'</b>'+
         (sub?'<small>'+sub+'</small>':"")+
         (learn?'<button type="button" class="cb-learn" data-cc-learn="'+learn[0]+'">? '+learn[1]+'</button>':"")+
-        '</div>'+vals.map(function(v,i){return cell(v,i===win,i)}).join("")+'</div>';
+        '</div>'+vals.map(function(v,i){return cell(v,i===win,i,ctx)}).join("")+'</div>';
     }
     function scaled(vals,fmt,subFn){
       var mx=Math.max.apply(null,vals.map(function(v){return v||0}).concat([1]));
-      return vals.map(function(v,i){return{num:v,text:fmt(v,cars[i]),
+      return vals.map(function(v,i){return{num:v,text:fmt(v,cars[i]),fmt:fmt,
         sub:subFn?subFn(v,cars[i]):"",bar:v==null?null:v/mx*100}});
     }
     var rows=[];
@@ -9724,9 +9930,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         function(v){return money0(v*5)+" over 5 years"})));
     rows.push(row("Original MSRP","when new · sourced only",null,-1,
       cars.map(function(c){var m=msrpOf(c);
-        return m?{num:m.lo,text:m.lo===m.hi?money0(m.lo):money0(m.lo)+"–"+money0(m.hi),sub:m.basis}
+        return m?{num:m.lo,fmt:function(x){return money0(x)},text:m.lo===m.hi?money0(m.lo):money0(m.lo)+"–"+money0(m.hi),sub:m.basis}
                 :{num:null,text:"—",sub:"Not sourced yet"}}),true));
     $("vsBars").classList.toggle("bars-v",barState.mode==="v");
+    $("vsBars").dataset.barMode=barState.mode;
+    $("barModeNote").textContent={
+      h:"Bar = value vs the largest in its row. \u2713 is best.",
+      v:"Column height = value vs the largest in its row. \u2713 is best.",
+      dots:"Dot = value on a shared scale. The tick is your main car. \u2713 is best.",
+      rings:"Ring = percent of the best in its row. A full ring wins.",
+      delta:"Difference vs slot 1, your main car. Green beats it, red trails it."
+    }[barState.mode]||"";
     $("vsBars").innerHTML=rows.join("");
     $("compareSourceNote").innerHTML="✓ = best in that row. Curves are modeled from published DC peak and platform shape. "+
       "Voltage is architecture class, not exact pack volts; plug is the factory U.S. inlet (Dec 2026 snapshot). "+
@@ -13035,7 +13249,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       [".vs-cars","Two to four cars","Change any slot, add a third or fourth car, or swap one into slot 1 as the main vehicle. Same charge, same plan, same charger; Utilities is the other Compare menu."],
       [".compare-disclose","The session","Change the charge, plan or charger behind these numbers."],
       ["#vsBars .cb-row","One row, every car","Each column keeps its slot color through range, curve, voltage, plug and cost. The check marks the best in that row; the ? opens the matching lesson."],
-      ["#rankPanel .rank-seg","The whole field","Rank every model like yours by cost, range or charging speed."]];
+      ["#rankPanel .rank-chips","The whole field","Rank every model like yours by cost, range or charging speed."]];
     if(id==="learn")return learnLesson?[
       [".lesson-copy","One idea","One scene, one idea, in plain words."],
       [".lesson-controls,.scene-action","Touch it","Change the hose, drag the slider, pick the plug. The scene answers."],
