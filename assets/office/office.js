@@ -50,10 +50,10 @@ const leverAsked = !!lever;   /* a visitor who came with ?for= gets no rotation 
 lever = {consulting:"strategy",strategy:"strategy",product:"product",transformation:"transformation",ai:"ai",built:"ai"}[lever] || "strategy";
 
 /* round 28: every tab's headline gets the same height (the tallest line at this width), so the tabs and cards never move when the headline changes */
-let headRO = null;
+let headRO = null, headRAF = 0;   /* re-measure on the next frame, never inside the observer (Safari logged "ResizeObserver loop" errors) */
 function lockHeads(){
   document.querySelectorAll("[data-headline]").forEach(e => {
-    if (!headRO && "ResizeObserver" in window) headRO = new ResizeObserver(es => { if (es.some(x => x.target.offsetWidth && Math.round(x.contentRect.width) !== +(x.target.dataset.hw || 0))) lockHeads(); });
+    if (!headRO && "ResizeObserver" in window) headRO = new ResizeObserver(es => { if (es.some(x => x.target.offsetWidth && Math.round(x.contentRect.width) !== +(x.target.dataset.hw || 0))) { cancelAnimationFrame(headRAF); headRAF = requestAnimationFrame(() => lockHeads()); } });
     if (headRO && !e.dataset.hro) { e.dataset.hro = "1"; headRO.observe(e); }
     const w = e.offsetWidth; if (!w) return;
     const keep = e.textContent; e.style.minHeight = "";
