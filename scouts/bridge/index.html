@@ -103,7 +103,7 @@ window.mfDark=function(){try{var p=JSON.parse(localStorage.getItem("mf-site-pref
 </script>
 <style>img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@600;700;800&family=Lilita+One&display=swap">
 <style>
 /* VOICE everyday, for a 10-year-old: a guided game, one screen at a time, few words, read aloud
    IDEA a Cub Scout workshop: Scout blue band, gold "do this now", real birch sticks in 3D
@@ -159,6 +159,8 @@ main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1.6fr) minm
 .tile{background:var(--panel);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column}
 .tile b{font:700 28px Fredoka,sans-serif;color:var(--blue);white-space:nowrap}
 .tile b.w{font-size:22px}
+.vnote{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 96px);z-index:30;background:#1d2340;color:#fff;font:700 15px/1.35 Nunito,sans-serif;padding:10px 16px;border-radius:14px;width:max-content;max-width:min(92vw,420px);text-align:center;box-shadow:0 6px 20px #0005}
+.tile b .stk{width:1.4em;height:.85em;vertical-align:-.05em;margin-right:6px}
 .tile span{font-weight:700;color:var(--ink2);font-size:15px}
 .acts{display:flex;flex-wrap:wrap;gap:10px}
 .acts.dacts{display:grid;grid-template-columns:1fr 1fr}
@@ -459,9 +461,14 @@ body.vwait .card .acts:has(.act.hot)::before{content:"🔊 Listen first. Your bu
 .sin{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;padding:calc(env(safe-area-inset-top,0px) + clamp(18px,4vh,44px)) max(5vw,16px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + clamp(16px,3.5vh,36px)) max(5vw,16px,env(safe-area-inset-left,0px));pointer-events:none}
 .stop,.sbot{display:flex;flex-direction:column;align-items:center;gap:clamp(6px,1.4vh,14px);pointer-events:auto;max-width:100%}
 .spack{font:800 13px Nunito,sans-serif;letter-spacing:.24em;color:#ffd257;margin:0;text-shadow:0 1px 8px #0008}
-.stitle{font:700 clamp(50px,9.5vw,108px)/.95 Fredoka,sans-serif;letter-spacing:-.025em;color:#fff;margin:0;text-shadow:0 4px 0 #2a1f5c,0 10px 40px #0009}
-.stitle span{color:#ffc42e;display:inline-block}
-.ssub{font:700 clamp(16px,2.1vw,20px)/1.35 Nunito,sans-serif;color:#efe7ff;margin:0;max-width:26em;text-shadow:0 2px 12px #000a}
+.stitle{font:400 clamp(56px,10.5vw,128px)/.9 'Lilita One',Fredoka,sans-serif;letter-spacing:.01em;color:#fff;margin:0;text-shadow:0 2px 0 #d9d3f2,0 4px 0 #a79fd6,0 6px 0 #776fae,0 8px 0 #4a4380,0 16px 34px #000a}
+.stitle span{color:#ffc42e;display:inline-block;text-shadow:0 2px 0 #f0a514,0 4px 0 #c9800a,0 6px 0 #9c5d05,0 8px 0 #6e3f02,0 16px 34px #000a}
+.stitle .l1{display:block;color:#fff;font-size:.56em;letter-spacing:.08em;margin-bottom:.06em;text-shadow:0 2px 0 #a79fd6,0 4px 0 #4a4380,0 10px 24px #0009}
+#sp3{position:absolute;inset:0}
+.sp3lb{position:absolute;left:0;top:0;z-index:2;pointer-events:none;font:700 clamp(15px,2vw,19px) Fredoka,sans-serif;color:#fff;background:#120f2ecc;border:1px solid #ffffff40;border-radius:999px;padding:6px 14px;white-space:nowrap;backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+.sp3lb.fin{background:#ffc42e;color:#3a2a00;border-color:#ffe08a}
+@media(min-width:900px) and (min-aspect-ratio:5/4){.splash.is3d .sin{width:min(48%,660px);justify-content:center;align-items:flex-start;text-align:left;gap:clamp(22px,5vh,48px);padding-left:max(6vw,32px,env(safe-area-inset-left,0px))}.splash.is3d .stop,.splash.is3d .sbot{align-items:flex-start}.splash.is3d .sk,.splash.is3d .slinks{justify-content:flex-start}}
+.ssub{text-wrap:balance;font:800 clamp(16px,2.1vw,21px)/1.35 Nunito,sans-serif;color:#efe7ff;margin:0;max-width:26em;text-shadow:0 2px 12px #000a}
 .sk{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:0;padding:0;list-style:none}
 .sk li{display:flex;align-items:center;gap:8px;background:#ffffff1a;border:1px solid #ffffff38;border-radius:999px;padding:7px 14px 7px 8px;font:700 15px Nunito,sans-serif;color:#fff;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .sk b{font:700 14px Fredoka,sans-serif;background:#ffc42e;color:#3a2a00;border-radius:50%;width:24px;height:24px;display:inline-flex;align-items:center;justify-content:center}
@@ -478,11 +485,12 @@ body.vwait .card .acts:has(.act.hot)::before{content:"🔊 Listen first. Your bu
 <body>
 <div class="splash" id="splash" role="dialog" aria-modal="true" aria-labelledby="spT">
   <canvas id="spCv" aria-hidden="true"></canvas>
+  <div id="sp3" aria-hidden="true"></div><div class="sp3lb" id="sp3lb" hidden></div>
   <div class="sin">
     <div class="stop" id="spTop">
       <p class="spack">CUB SCOUTS · PACK 1034</p>
       <h1 class="stitle" id="spT">Bridge <span>Lab</span></h1>
-      <p class="ssub">Make a popsicle stick bridge strong enough to hold a bucket of sand.</p>
+      <p class="ssub">Make a popsicle stick bridge strong enough to hold a bucket of&nbsp;sand.</p>
     </div>
     <div class="sbot" id="spBot">
       <ol class="sk"><li><b>1</b>🧩 Design it</li><li><b>2</b>🪣 Test it</li><li><b>3</b>🔨 Build it</li></ol>
@@ -491,6 +499,7 @@ body.vwait .card .acts:has(.act.hot)::before{content:"🔊 Listen first. Your bu
     </div>
   </div>
 </div>
+<div class="vnote" id="vnote" role="status" hidden></div>
 <header class="pad">
   <div class="hl"><a class="hb home" href="../" aria-label="Back to Scouts projects" title="Back to Scouts projects">⬅<span class="tx">Scouts</span></a><h1><span class="pk">Pack 1034 </span><span>Bridge Lab</span></h1></div>
   <div class="hbtns">
@@ -605,7 +614,7 @@ const WARREN_D=[...chord(0,0,2,1),...chord(0,2,6,2),...chord(0,6,8,1),...chord(1
 const OLD_D='[[0,1,2],[1,2,2],[2,3,2],[3,4,2],[4,5,2],[5,6,2],[6,7,2],[7,8,2],[10,11,2],[11,12,2],[12,13,2],[13,14,2],[14,15,2],[15,16,2],[0,10,1],[2,10,1],[2,12,1],[3,12,1],[8,16,1],[6,16,1],[6,14,1],[5,14,1]]';
 const BLANK_D=chord(0,0,8,1);
 const okD=d=>Array.isArray(d)&&d.length<80&&d.every(m=>Array.isArray(m)&&m.length===3&&m.every(Number.isInteger)&&okNode(m[0])&&okNode(m[1])&&m[0]!==m[1]&&(m[2]===1||m[2]===2));
-let D=(()=>{const d=store.get('design',null);return okD(d)&&JSON.stringify(d)!==OLD_D?d:WARREN_D.map(m=>[...m])})();
+let D=(()=>{const d=store.get('design2',null);return okD(d)&&JSON.stringify(d)!==OLD_D&&JSON.stringify(d)!==JSON.stringify(WARREN_D)?d:BLANK_D.map(m=>[...m])})();
 const FLOOR=[0,4.5,13.5,18];
 const fr=x=>{const w=Math.floor(x+1e-6),q=Math.round((x-w)*4);return (w||!q?String(w):'')+['','¼','½','¾'][q]};
 const pl=(n,w)=>n+' '+w+(n===1?'':'s');
@@ -681,7 +690,15 @@ function roofX(){const xs=[...new Set(G.top1.flatMap(p=>[p[0],p[2]]))];if(!xs.le
 const okXA=(a,d)=>Array.isArray(a)&&a.length<=27&&a.every(i=>Number.isInteger(i)&&okNode(i));
 function autoXA(d){const g=groups(d),used=new Set(d.flatMap(m=>[m[0],m[1]])),o=[0,2,6,8].filter(i=>used.has(i));
  const xs=[...new Set(g.top1.flatMap(p=>[p[0],p[2]]))];if(xs.length){const near=t=>xs.reduce((a,x)=>Math.abs(x-t)<Math.abs(a-t)?x:a,xs[0]),a=near(6.75),b=near(11.25);[a,b].forEach(x=>{const i=9+GX.indexOf(x);if(!o.includes(i))o.push(i)})}return o}
-let XA=(()=>{const a=store.get('across',null);return okXA(a)?a.filter(i=>D.some(m=>m[0]===i||m[1]===i)):autoXA(D)})();
+let XA=(()=>{if(JSON.stringify(D)===JSON.stringify(BLANK_D))return[];const a=store.get('across2',null);return okXA(a)?a.filter(i=>D.some(m=>m[0]===i||m[1]===i)):autoXA(D)})();
+/* example bridge for the first steps: plain triangles, 1 layer, one triangle over the bar slot.
+   No 2nd layers or extra posts: kids make it stronger themselves on the Design step. */
+const EX_D=[...chord(0,0,8,1),...chord(1,1,7,1),[0,10,1],[2,10,1],[2,12,1],[3,12,1],[3,13,1],[5,13,1],[5,14,1],[6,14,1],[6,16,1],[8,16,1]];
+const EXP={d:EX_D,xa:autoXA(EX_D)};
+/* the first steps (before 🧩 Design) show the example; Design and after show the kid's own bridge */
+let EXS=null;
+function useEx(on){if(on&&!EXS){EXS={D,XA};D=EXP.d.map(m=>[...m]);XA=EXP.xa.slice();G=groups(D);ANk=''}else if(!on&&EXS){D=EXS.D;XA=EXS.XA;EXS=null;G=groups(D);ANk=''}}
+function exSync(){const di=S.findIndex(x=>x.id==='design'),want=di>=0&&cur<di;if(want===!!EXS)return;const sid=S[cur]&&S[cur].id;useEx(want);makeS();const j=S.findIndex(x=>x.id===sid);cur=j>=0?j:Math.min(cur,S.length-1)}
 const xaXY=i=>{const [x,y]=nodeXY(i),r=rowOf(i);return[x-9,r===1?y+0.19+T/2:y-0.19-T/2]};
 
 /* ---------------- screens ---------------- */
@@ -702,6 +719,7 @@ function makeS(){const t=tally();
  {id:'hero',ch:'mission',t:'Your mission',l:'Build a bridge from 50 sticks and glue. Make it hold a bucket of sand!',say:'Your mission: build a bridge out of 50 popsicle sticks and glue. On competition day, it has to hold a whole bucket of sand!',sc:'hero'},
  {id:'rules',ch:'mission',t:'The rules',l:'Your bridge has to fit these.',say:'Here are the rules. Cross a 17 inch gap. No taller than 10 inches and no wider than 6. A pinewood car must fit through, three and a half inches. Leave a one and a half inch slot in the middle for the loading bar. And beams can be only 2 sticks thick.',sc:'rules',tiles:[['17"','gap to cross'],['10"','max tall'],['6"','max wide'],['3½"','car fits through'],['1½"','bar slot in the middle'],['2','sticks thick, max']]},
  {id:'win',ch:'mission',t:'How to win',l:'Bonus prizes: best looking and most realistic.',say:'How to win. First, your bridge must hold a full bucket of sand, about 70 pounds. Then the lightest bridge wins!',sc:'win',tiles:[['1','hold the 70 lb bucket'],['2','lightest bridge wins']]},
+ {id:'need',ch:'mission',t:'What you need',l:'Get these ready before you start.',say:`Here is what you need. 50 popsicle sticks, the regular 4 and a half inch kind. Wood glue. 2 sheets of wax paper. A ruler and a pencil. Binder clips or clothespins, to hold sticks while the glue dries. Strong scissors, to cut a few sticks in half with a parent watching. And 2 supports, 17 inches apart, to test your bridge on.`,sc:'hero',tiles:[[`STK 50`,'craft sticks, 4½" long'],['🧴','wood glue'],['📄 2','sheets of wax paper'],['📏','ruler and pencil'],['📎','binder clips or clothespins'],['✂️','strong scissors, a parent watching'],['🧱 2','supports to test on, 17" apart']]},
  {id:'load',ch:'learn',t:'What a bridge does',l:'Carry weight across a gap.',say:'A bridge carries weight across a gap. Tap press down and watch the plank. The top gets squeezed. The bottom gets stretched. A flat plank bends a lot!',sc:'load',act:'press'},
  {id:'kinds',ch:'learn',t:'4 kinds of bridges',l:'For sticks, the truss wins.',say:'There are 4 main kinds of bridges. A beam bridge is a flat plank. An arch pushes the weight out to the sides. A suspension bridge hangs from cables. A truss bridge is made of triangles. For popsicle sticks, the truss wins: light and strong.',sc:'kinds',tiles:[['Beam','a flat plank. Bends.'],['Arch','a curve. Hard with sticks.'],['Suspension','hangs on cables.'],['Truss ✅','triangles. Light + strong.']]},
  {id:'tri',ch:'learn',t:'Why triangles?',l:'Push them and watch.',say:'Look at the two bridges. One is made of squares. One is made of triangles. Tap push and put the same weight on both. Watch which one squishes!',sc:'tri',act:'push'},
@@ -1090,17 +1108,27 @@ function hotBtn(){return[...document.querySelectorAll('#card .acts .act.hot')].f
 function cueAt(){const b=hotBtn();if(!b)return Q.sents.length;const w=(b.textContent.toLowerCase().match(/[a-z]+/)||[''])[0];const i=w?Q.sents.findIndex(t=>new RegExp('\\btap\\s+'+w+'\\b','i').test(t)):-1;return i<0?Q.sents.length:i}
 let vT=0;function gate(){const ca=cueAt(),w=voiceOn&&!Q.one&&Q.state==='play'&&Q.k<ca;document.body.classList.toggle('vwait',w);clearTimeout(vT);if(w){const left=Q.sents.slice(Q.k,ca).join(' ').length;vT=setTimeout(()=>{document.body.classList.remove('vwait');syncFab()},(left/(12*SPD)+4)*1000)}if(typeof syncFab==='function')syncFab()}
 function playBtn(){gate();const b=$('#play'),on=Q.state==='play';b.textContent=on?'⏸':'▶';b.setAttribute('aria-label',on?'Pause':(Q.state==='paused'?'Keep reading':'Read this step'))}
+/* phones: iPhone only speaks after a tap has spoken once (vUnlock), drops a sentence spoken right after cancel (vCut),
+   and some phones never send onend, so a watchdog moves on when the voice has gone quiet */
+/* some phone apps (in-app browsers) have no working voice: the first sentences never start. Then say so once, not fail silently */
+let vCut=0,vUnl=false,vDead=false,vMiss=0,vShown=false;
+function vNote(force){if(vShown&&!force)return;vShown=true;const n=$('#vnote');if(!n)return;n.textContent='Voice isn’t available in this app. Open the page in Chrome or Safari to hear it.';n.hidden=false;clearTimeout(vNote.t);vNote.t=setTimeout(()=>{n.hidden=true},6000)}
 function sayNext(){const g=Q.gen;if(Q.k>=Q.sents.length){Q.state='idle';hlS(-1);playBtn();return}
- try{const u=new SpeechSynthesisUtterance(Q.sents[Q.k].replace(/\p{Extended_Pictographic}/gu,''));if(voice)u.voice=voice;u.rate=.98*SPD;u.pitch=1.05;
-  u.onend=()=>{if(g!==Q.gen||Q.state!=='play')return;Q.k++;sayNext()};u.onerror=u.onend;
-  hlS(Q.k);speechSynthesis.speak(u)}catch(e){Q.state='idle'}playBtn()}
+ if(performance.now()-vCut<150){setTimeout(()=>{if(g===Q.gen&&Q.state==='play')sayNext()},150);hlS(Q.k);playBtn();return}
+ try{const txt=Q.sents[Q.k].replace(/\p{Extended_Pictographic}/gu,''),u=new SpeechSynthesisUtterance(txt);u.lang=(voice&&voice.lang)||'en-US';if(voice)u.voice=voice;u.rate=.98*SPD;u.pitch=1.05;
+  let done=false,wd=0,st=false;const t0=performance.now(),cap=3000+txt.length*90/SPD;
+  const fin=byWd=>{if(done)return;done=true;clearInterval(wd);if(byWd===true&&!st){if(++vMiss>=2){vDead=true;if(g===Q.gen){Q.state='idle';hlS(-1);playBtn()}vNote(false);return}}else if(st)vMiss=0;if(g!==Q.gen||Q.state!=='play')return;Q.k++;sayNext()};
+  u.onstart=()=>{st=true};u.onend=()=>fin(false);
+  u.onerror=e=>{const er=e&&e.error;if(er!=='interrupted'&&er!=='canceled'&&voice){voice=null;done=true;clearInterval(wd);if(g===Q.gen&&Q.state==='play')sayNext();return}fin()};
+  wd=setInterval(()=>{if(done||g!==Q.gen){clearInterval(wd);return}const el=performance.now()-t0;let busy=true;try{busy=speechSynthesis.speaking||speechSynthesis.pending}catch(e){}if(busy)st=true;if((el>1200&&!busy)||el>cap)fin(true)},300);
+  hlS(Q.k);try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}speechSynthesis.speak(u)}catch(e){Q.state='idle'}playBtn()}
 /* recorded clips: audio/<id>.mp3 beside the page; any clip not listed here uses the browser voice */
 const CLIPS=new Set([]);
 const clipId=i=>'s'+String(i+1).padStart(2,'0');
 const XCLIP={'See how it bends? Triangles fix that.':'x1','The square bridge sagged! The triangle bridge stayed strong.':'x2','Full bucket! Your bridge held! Want to see how much more it takes?':'x3','Crack! That is what happens to every bridge on competition day. The lightest bridge that held the bucket wins.':'x4','Glue timer is done!':'x5'};
 let AUD=null;
-function hush(){Q.gen++;try{speechSynthesis.cancel()}catch(e){}if(AUD){try{AUD.pause()}catch(e){}AUD=null}}
-function ttsFrom(k){if(!canSpeak){Q.state='idle';hlS(-1);playBtn();return}Q.mode='tts';Q.k=k;Q.state='play';sayNext()}
+function hush(){Q.gen++;try{if(speechSynthesis.speaking||speechSynthesis.pending)vCut=performance.now();speechSynthesis.cancel()}catch(e){}if(AUD){try{AUD.pause()}catch(e){}AUD=null}}
+function ttsFrom(k){if(!canSpeak||vDead){Q.state='idle';hlS(-1);playBtn();vNote(false);return}Q.mode='tts';Q.k=k;Q.state='play';sayNext()}
 function playClip(id,k){const g=Q.gen,a=new Audio('audio/'+id+'.mp3'),L=Q.sents.map(t=>t.length),tot=L.reduce((x,y)=>x+y,0)||1,st=[];L.reduce((acc,l)=>(st.push(acc/tot),acc+l),0);
  AUD=a;try{a.playbackRate=SPD}catch(e){}Q.mode='clip';Q.state='play';Q.k=k;
  const fail=()=>{if(g!==Q.gen)return;AUD=null;ttsFrom(Q.k)};
@@ -1111,15 +1139,17 @@ function playClip(id,k){const g=Q.gen,a=new Audio('audio/'+id+'.mp3'),L=Q.sents.
 function readFrom(k=0){hush();Q.one=false;Q.sents=splitS(S[cur].say);const id=clipId(cur);if(CLIPS.has(id))playClip(id,k);else ttsFrom(k)}
 function speakOne(t){if(!voiceOn)return;hush();Q.one=true;Q.sents=[t];const id=XCLIP[t];if(id&&CLIPS.has(id))playClip(id,0);else ttsFrom(0)}
 function stopV(){hush();Q.state='idle';hlS(-1);playBtn()}
-$('#play').onclick=()=>{if(!voiceOn){$('#say').click();return}if(Q.state==='play'){if(Q.mode==='clip'&&AUD){AUD.pause();Q.state='paused'}else{hush();Q.state='paused'}playBtn()}
+$('#play').onclick=()=>{if(vDead){vNote(true);return}if(!voiceOn){$('#say').click();return}if(Q.state==='play'){if(Q.mode==='clip'&&AUD){AUD.pause();Q.state='paused'}else{hush();Q.state='paused'}playBtn()}
  else if(Q.state==='paused'&&Q.mode==='clip'&&AUD){Q.state='play';AUD.play().catch(()=>{});playBtn()}
  else if(Q.state==='paused'&&!Q.one){hush();ttsFrom(Q.k)}else readFrom(0)};
 function spdBtn(){const b=$('#spd');b.textContent=(SPD%1?SPD:SPD+'')+'×';b.setAttribute('aria-label',`Talking speed ${SPD}×. Tap for faster.`)}
 $('#spd').onclick=()=>{const L=[1,1.25,1.5,1.75,2];SPD=L[(L.indexOf(SPD)+1)%L.length];store.set('spd',SPD);spdBtn();
  if(AUD){try{AUD.playbackRate=SPD}catch(e){}}else if(Q.state==='play'){const k=Q.k,one=Q.one;hush();Q.one=one;ttsFrom(k)}};
 function sayBtn(){document.body.classList.toggle('mute',!voiceOn);const b=$('#say');b.setAttribute('aria-pressed',voiceOn);b.textContent=voiceOn?'🔊':'🔇';b.setAttribute('aria-label',voiceOn?'Reading each step aloud: tap to stop':'Not reading aloud: tap to read each step')}
-if(!canSpeak&&!CLIPS.size){$('#say').hidden=true;$('#play').hidden=true;$('#spd').hidden=true}
-$('#say').onclick=()=>{voiceOn=!voiceOn;store.set('voice',voiceOn);sayBtn();if(voiceOn)readFrom(0);else stopV()};sayBtn();playBtn();spdBtn();
+if(!canSpeak&&!CLIPS.size){vDead=true;$('#spd').hidden=true}
+function vUnlock(){if(vUnl||!canSpeak)return;vUnl=true;try{if(!speechSynthesis.speaking){const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}}catch(e){}}
+['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,vUnlock,{capture:true,passive:true}));
+$('#say').onclick=()=>{voiceOn=!voiceOn;store.set('voice',voiceOn);sayBtn();if(voiceOn&&vDead){vNote(true);return}if(voiceOn)readFrom(0);else stopV()};sayBtn();playBtn();spdBtn();
 
 /* ---------------- designer: tap dots to add sticks, tap a stick for 2 layers, test it ---------------- */
 function planSVG(o={}){const Y=y=>TH-y,ids=new Set(D.flatMap(m=>[m[0],m[1]])),adv=hasUnder()||(o.edit&&dz.adv),VH=adv?TH+UH+2.1:TH+2.75;
@@ -1199,7 +1229,7 @@ function updDesignCard(){const t=tally(),c=$('#dcount');if(c){c.textContent=`�
  const xb=$('#dxa');if(xb){xb.textContent=dz.xm?'✅ Done adding':'🟩 Sticks across';xb.classList.toggle('on',dz.xm);xb.setAttribute('aria-pressed',dz.xm)}
  $('#dz').classList.toggle('xm',dz.xm&&S[cur].sc==='design');
  const u=$('#dundo');if(u)u.disabled=!dz.hist.length}
-function commit(){hideFix();XA=XA.filter(i=>D.some(m=>m[0]===i||m[1]===i));store.set('design',D);store.set('across',XA);G=groups(D);dz.view=null;dz.sel=null;makeS();updDesignCard();if(R&&S[cur].sc==='design'){clear();design3D()}const lb=$('#dlb');if(lb)lb.textContent='? lb';dzDraw()}
+function commit(){EXS=null;hideFix();XA=XA.filter(i=>D.some(m=>m[0]===i||m[1]===i));store.set('design2',D);store.set('across2',XA);G=groups(D);dz.view=null;dz.sel=null;makeS();updDesignCard();if(R&&S[cur].sc==='design'){clear();design3D()}const lb=$('#dlb');if(lb)lb.textContent='? lb';dzDraw()}
 function edit(fn){dz.hist.push(JSON.stringify({D,XA}));if(dz.hist.length>60)dz.hist.shift();fn();commit()}
 const hasM=(a,b)=>D.some(([x,y])=>(x===a&&y===b)||(x===b&&y===a));
 function tapAcross(id){const used=D.some(m=>m[0]===id||m[1]===id);
@@ -1263,18 +1293,19 @@ function dadSheet(){$('#tmpl').innerHTML=layoutSVG();
 
 /* ---------------- card + nav ---------------- */
 function setPane(h){document.querySelector('main').classList.toggle('hide',h);store.set('paneHide',h);requestAnimationFrame(fitDz);syncFab();if(!h){const f=$('#fold');if(f)f.focus()}else $('#showPane').focus()}
-function resetAll(){dz.hist=[];D=WARREN_D.map(m=>[...m]);XA=autoXA(D);dz.adv=false;store.set('adv',false);commit()}
+function resetAll(){dz.hist=[];EXS=null;D=BLANK_D.map(m=>[...m]);XA=[];dz.adv=false;store.set('adv',false);commit()}
 let cur=Math.min(Math.max(0,store.get('i4',0)|0),S.length-1);
 const WHO={connor:'Scout does it',team:'Scout + Parent',dad:'Parent'};
 let checks=store.get('cl',[]);if(!Array.isArray(checks))checks=[];
 const CL=['Glue is hard everywhere','Car gauge slides through','Bar gauge sits flat in the middle','Decorate: pencil, marker or crayon','Write your name on it','Carry it flat in a box'];
 function cardMsg(t,cls){const m=$('#cmsg');if(m){m.textContent=t;m.className='msg '+(cls||'')}}
-function render(){const s=S[cur];
+const STKI='<svg class="stk" viewBox="0 0 40 24" aria-hidden="true"><g stroke="#8a5a1e" stroke-width="1.2"><rect x="2" y="3" width="36" height="5" rx="2.5" fill="#f3d39a"/><rect x="2" y="10" width="36" height="5" rx="2.5" fill="#ecc684"/><rect x="2" y="17" width="36" height="5" rx="2.5" fill="#f3d39a"/></g></svg>';
+function render(){exSync();const s=S[cur];
  const bi=BUILD.indexOf(cur);let meta='';
  if(s.who)meta+=`<span class="who ${s.who}">${WHO[s.who]}</span>`;
  if(s.n)meta+=`<span class="pill">🪵 ${s.pc||pl(s.n,'stick')}</span>`;
  let x='';
- if(s.tiles)x+=`<div class="tiles">${s.tiles.map(([b,t])=>`<div class="tile"><b class="${b.length>4?'w':''}">${esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>`;
+ if(s.tiles)x+=`<div class="tiles">${s.tiles.map(([b,t])=>`<div class="tile"><b class="${b.length>4&&!b.startsWith('STK ')?'w':''}">${b.startsWith('STK ')?STKI+esc(b.slice(4)):esc(b)}</b><span>${esc(t)}</span></div>`).join('')}</div>`;
  if(s.tm)x+=`<div class="acts"><button class="act" id="tmBtn">⏱ Start ${s.tm}-min timer</button></div>`;
  if(s.act==='drive'){const st=strength();x+=`<div class="msg ${st.ok?'ok':'bad'}">${esc(st.txt)}</div><div class="acts"><button class="act hot" id="drive">🚗 Drive through</button></div><div class="msg" id="cmsg"></div>`}
  if(s.act==='bend')x+=`<div class="acts"><button class="act hot" id="bend">👇 Bend it</button></div><div class="msg" id="cmsg"></div>`;
@@ -1456,7 +1487,7 @@ function ranked(){const all=[...B.remote.map(e=>Object.assign({},e,{src:'shared'
  return u.sort((a,b)=>(passes(b)-passes(a))||(passes(a)?a.sticks-b.sticks||b.lb-a.lb:b.lb-a.lb||a.sticks-b.sticks)||a.at.localeCompare(b.at))}
 const lbTxt=lb=>lb>150?'150+ lb':lb+' lb';
 const sigOf=()=>JSON.stringify([D,[...XA].sort((a,b)=>a-b)]);
-const isExample=()=>JSON.stringify(D)===JSON.stringify(WARREN_D);
+const isExample=()=>[WARREN_D,BLANK_D,EXP.d].some(e=>JSON.stringify(D)===JSON.stringify(e));
 function markTested(){try{store.set('tested',sigOf())}catch(e){}}
 function bYou(){if(isExample()||store.get('bload','')===sigOf())return{ok:false,need:'build',txt:'First design your own bridge on the 🧩 Design step. Change it any way you like.'};
  if(store.get('tested','')!==sigOf())return{ok:false,need:'test',txt:'Next, tap 🪣 Test it! on the 🧩 Design step. Then you can save your bridge here.'};
@@ -1482,7 +1513,7 @@ async function loadWeb(){if(!BOARD_URL)return;B.web=true;B.loading=true;drawBoar
  catch(e){B.shared=false;B.canWrite=false;B.err=true}
  B.loading=false;drawBoardIfOpen()}
 const WERR={name:'Please use just a first name or nickname.',busy:'Lots of bridges are being saved right now. Try again in a minute.',dup:'That bridge is already on the board.',bad:'That design could not be saved.'};
-function openBoard(){if(B.web&&!B.loading&&Date.now()-webAt>30000)loadWeb();const nm=store.get('bname','');if(nm&&!$('#bName').value)$('#bName').value=nm;const wh=store.get('bwhere','');if(wh&&!$('#bWhere').value)$('#bWhere').value=wh;$('#bMsg').textContent='';drawBoard();openSheet('#boardSheet')}
+function openBoard(){useEx(false);if(B.web&&!B.loading&&Date.now()-webAt>30000)loadWeb();const nm=store.get('bname','');if(nm&&!$('#bName').value)$('#bName').value=nm;const wh=store.get('bwhere','');if(wh&&!$('#bWhere').value)$('#bWhere').value=wh;$('#bMsg').textContent='';drawBoard();openSheet('#boardSheet')}
 $('#openBoard').onclick=openBoard;
 async function saveB(e){e.preventDefault();if(B.saving)return;const y=bYou(),name=cleanTxt($('#bName').value,16),where=cleanTxt($('#bWhere').value,24),m=$('#bMsg');
  if(!y.ok){m.textContent=y.txt;m.className='msg bad';return}if(!name){m.textContent='Type your first name or a nickname.';m.className='msg bad';return}
@@ -1527,8 +1558,148 @@ $('#theme').onclick=()=>{const t=isDark()?'light':'dark';applyTh(t);store.set('t
 
 $('#showPane').onclick=()=>setPane(false);document.querySelector('main').classList.toggle('hide',!!store.get('paneHide',false));
 render();syncFab();
+/* 3D start screen: a real three.js scene. Falls back to the flat canvas scene when WebGL is missing. */
+function sp3Init(host,lbEl){
+ if(!window.THREE)return null;
+ let R;try{R=new THREE.WebGLRenderer({antialias:true,alpha:false,powerPreference:'low-power'})}catch(e){return null}
+ if(!R||!R.getContext||!R.getContext())return null;
+ const TAU=Math.PI*2,cl=(v,a,b)=>v<a?a:v>b?b:v,eo=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
+  bk=t=>{const c=1.5;t-=1;return 1+(c+1)*t*t*t+c*t*t};
+ const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+ const rnd=(s=>()=>(s=s*16807%2147483647)/2147483647)(4242);
+ R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;
+ host.appendChild(R.domElement);R.domElement.style.cssText='position:absolute;inset:0;width:100%;height:100%;display:block';
+ const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(30,1,1,600);
+ /* dusk sky */
+ {const c=document.createElement('canvas');c.width=4;c.height=512;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,0,512);
+  g.addColorStop(0,'#0a0d2c');g.addColorStop(.38,'#2a2264');g.addColorStop(.62,'#7a3f86');g.addColorStop(.8,'#ff8f5a');g.addColorStop(1,'#ffc27a');x.fillStyle=g;x.fillRect(0,0,4,512);
+  scene.background=new THREE.CanvasTexture(c)}
+ scene.fog=new THREE.Fog('#6a3f7e',120,340);
+ scene.add(new THREE.HemisphereLight('#cfd8ff','#4a2c4a',.62));
+ const sun=new THREE.DirectionalLight('#ffd9b0',1.05);sun.position.set(-34,42,30);sun.castShadow=true;
+ sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-30,right:30,top:24,bottom:-24,near:5,far:140});sun.shadow.bias=-.0006;scene.add(sun);
+ const rim=new THREE.DirectionalLight('#ff9a66',.55);rim.position.set(40,12,-40);scene.add(rim);
+ const M=(c,o={})=>new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8,metalness:0},o));
+ const add=(m,sh=true,rc=true)=>{m.castShadow=sh;m.receiveShadow=rc;scene.add(m);return m};
+ /* canyon walls: faceted rock with layers, gap 17" between the inner faces */
+ const hsh=(x,y,z)=>{const s=Math.sin(x*12.9898+y*78.233+z*37.719)*43758.5453;return s-Math.floor(s)};
+ function rock(dir){const W=46,H=34,Dp=52,g=new THREE.BoxGeometry(W,H,Dp,16,12,20);g.translate(dir*(8.5+W/2),-0.28-H/2,0);
+  const p=g.attributes.position,col=[],ca=new THREE.Color('#d39261'),cb=new THREE.Color('#a85f3d'),cc=new THREE.Color();
+  for(let i=0;i<p.count;i++){let x=p.getX(i),y=p.getY(i),z=p.getZ(i);const top=y>-0.3,inner=Math.abs(Math.abs(x)-8.5)<.01;
+   const n=hsh(Math.round(x*10),Math.round(y*10),Math.round(z*10))-.5;
+   if(!top){const d=1-Math.min(1,(-0.28-y)/3)*0;x+=n*(inner?1.1:.8)*dir*(inner?-Math.min(1,(-y)/6):1);z+=(hsh(Math.round(z*10),Math.round(y*10),3)-.5)*.7}
+   if(inner&&!top)x-=dir*Math.min(2.5,(-0.28-y)*.06);
+   if(top&&Math.abs(x)>11&&Math.abs(z)>4.5)y+=hsh(Math.round(x*3),7,Math.round(z*3))*1.1;
+   p.setXYZ(i,x,y,z);const band=.5+.5*Math.sin(y*1.15+Math.sin(z*.08)*1.5);cc.copy(ca).lerp(cb,band*.75);if(top){cc.set('#c98a5c').lerp(new THREE.Color('#9e6a48'),hsh(Math.round(x*2),3,Math.round(z*2))*.55)}col.push(cc.r,cc.g,cc.b)}
+  g.setAttribute('color',new THREE.Float32BufferAttribute(col,3));g.computeVertexNormals();
+  return add(new THREE.Mesh(g,M('#ffffff',{vertexColors:true,flatShading:true,roughness:.95})),false,true)}
+ rock(-1);rock(1);
+ for(let i=0;i<16;i++){const side=i%2?1:-1,x=side*(12+rnd()*24),z=(rnd()<.5?-1:1)*(6+rnd()*18),r0=.6+rnd()*1.8;const b=add(new THREE.Mesh(new THREE.DodecahedronGeometry(r0,0),M(['#b5774f','#9c6243','#c88a5e'][i%3],{flatShading:true,roughness:1})));b.position.set(x,-0.28+r0*.45,z);b.rotation.set(rnd()*3,rnd()*3,rnd()*3);b.scale.y=.7}
+ {const w=new THREE.Mesh(new THREE.PlaneGeometry(22,90),M('#1f4f9a',{roughness:.25,metalness:.35,emissive:'#0b2050',emissiveIntensity:.4}));w.rotation.x=-Math.PI/2;w.position.y=-30;scene.add(w)}
+ /* far mesas */
+ [[-70,-120,26,18],[-25,-150,34,26],[40,-130,30,16],[95,-160,40,30],[-120,-170,36,22]].forEach(([x,z,r,h],i)=>{const g=new THREE.CylinderGeometry(r*.8,r,h,7,1);const m=new THREE.Mesh(g,M(['#7b4a7c','#6a3f78','#8a5076'][i%3],{flatShading:true,roughness:1}));m.position.set(x,-8+h/2-14,z);scene.add(m)});
+ /* popsicle sticks, rounded ends, from the example design */
+ const gC=new Map(),SW=.375,TK=.09;
+ function sg(len){const k=len.toFixed(2);if(gC.has(k))return gC.get(k);const s=new THREE.Shape(),h=SW/2,a=len/2-h;
+  s.moveTo(-a,-h);s.lineTo(a,-h);s.absarc(a,0,h,-Math.PI/2,Math.PI/2,false);s.lineTo(-a,h);s.absarc(-a,0,h,Math.PI/2,Math.PI*1.5,false);
+  const g=new THREE.ExtrudeGeometry(s,{depth:TK,bevelEnabled:true,bevelThickness:.018,bevelSize:.018,bevelSegments:2,curveSegments:10});g.translate(0,0,-TK/2);gC.set(k,g);return g}
+ const wood=[];for(let i=0;i<6;i++)wood.push(M(new THREE.Color().setHSL(.09+rnd()*.025,.55+rnd()*.15,.66+rnd()*.08),{roughness:.65}));
+ const ZS=2.9,sticks=[];
+ const Gx=groups(EXP.d);
+ [['bot',0],['top1',0],['web',0]].forEach(([k])=>Gx[k].forEach(q=>[ZS,-ZS].forEach(z=>{const a=[q[0]-9,q[1]],b=[q[2]-9,q[3]];sticks.push({a,b,z,across:false})})));
+ EXP.xa.forEach(i=>{const [x,y]=xaXY(i);sticks.push({a:[x,y],b:[x,y],z:0,across:true})});
+ sticks.sort((p,q)=>(p.across-q.across)||((p.z<0)-(q.z<0))||((Math.min(p.a[0],p.b[0]))-(Math.min(q.a[0],q.b[0]))));
+ sticks.forEach((s,i)=>{let g;if(s.across){g=sg(6.4).clone().rotateX(Math.PI/2).rotateY(Math.PI/2)}else g=sg(Math.hypot(s.b[0]-s.a[0],s.b[1]-s.a[1]));
+  s.m=add(new THREE.Mesh(g,wood[i%wood.length]));s.st=.35+i*.032;s.ox=(rnd()-.5)*30;s.oy=22+rnd()*18;s.oz=(rnd()-.5)*24;s.r0=[(rnd()-.5)*6,(rnd()-.5)*6,(rnd()-.5)*6];s.on=0});
+ const road=add(new THREE.Mesh(new THREE.BoxGeometry(18.4,.06,4.6),M('#bfa27c',{roughness:.95,transparent:true,opacity:0})),false,true);road.position.y=-0.22;
+ /* toy car */
+ const car=new THREE.Group();{const body=new THREE.Shape();body.moveTo(-3,0);body.lineTo(3,0);body.quadraticCurveTo(3.25,0,3.2,.35);body.lineTo(3,.7);body.quadraticCurveTo(2.9,.8,2.6,.82);
+  body.lineTo(1.3,.85);body.lineTo(.75,1.5);body.quadraticCurveTo(.6,1.62,.4,1.62);body.lineTo(-1.2,1.62);body.quadraticCurveTo(-1.45,1.62,-1.6,1.45);body.lineTo(-2.1,.9);body.lineTo(-2.9,.85);
+  body.quadraticCurveTo(-3.2,.8,-3.2,.5);body.lineTo(-3.2,.25);body.quadraticCurveTo(-3.2,0,-3,0);
+  const bg=new THREE.ExtrudeGeometry(body,{depth:1.7,bevelEnabled:true,bevelThickness:.14,bevelSize:.12,bevelSegments:3,curveSegments:8});bg.translate(0,.3,-.85);
+  const bm=new THREE.Mesh(bg,M('#ff4b3e',{roughness:.35,metalness:.15}));bm.castShadow=true;car.add(bm);
+  const win=new THREE.Shape();win.moveTo(1.1,.9);win.lineTo(.62,1.45);win.lineTo(-1.15,1.45);win.lineTo(-1.6,.9);win.closePath();
+  const wg=new THREE.ExtrudeGeometry(win,{depth:1.98,bevelEnabled:false});wg.translate(0,.32,-.99);car.add(new THREE.Mesh(wg,M('#1d3558',{roughness:.15,metalness:.6})));
+  const st=new THREE.Mesh(new THREE.BoxGeometry(5.6,.03,.34),M('#ffffff',{roughness:.4}));st.position.set(.1,1.2,0);car.add(st);
+  car.wheels=[];[[-1.95,.88],[1.95,.88],[-1.95,-.88],[1.95,-.88]].forEach(([x,z])=>{const w=new THREE.Group();const t=new THREE.Mesh(new THREE.CylinderGeometry(.5,.5,.36,20),M('#1b1e2b',{roughness:.9}));t.rotation.x=Math.PI/2;w.add(t);
+   const hb=new THREE.Mesh(new THREE.CylinderGeometry(.24,.24,.38,12),M('#d9dde8',{roughness:.3,metalness:.8}));hb.rotation.x=Math.PI/2;w.add(hb);w.position.set(x,.5,z);w.children.forEach(c=>c.castShadow=true);car.add(w);car.wheels.push(w)});
+  [[.55],[-.55]].forEach(([z])=>{const h=new THREE.Mesh(new THREE.SphereGeometry(.13,10,8),M('#fff4b8',{emissive:'#ffe27a',emissiveIntensity:1.2}));h.position.set(3.25,.7,z);car.add(h)})}
+ car.position.y=-0.19;car.visible=false;scene.add(car);
+ /* loading bar, rope, bucket, sand, scoop */
+ const bar=add(new THREE.Mesh(new THREE.CylinderGeometry(.25,.25,7.6,14),M('#9aa3b5',{roughness:.35,metalness:.7})));bar.rotation.x=Math.PI/2;bar.visible=false;
+ const rope=add(new THREE.Mesh(new THREE.CylinderGeometry(.06,.06,1,6),M('#e8dcc0',{roughness:1})),true,false);rope.visible=false;
+ const bucket=new THREE.Group();{const pts=[[0,0],[1.75,0],[1.82,.12],[2.25,3.9],[2.42,3.95],[2.42,4.15],[2.25,4.15]].map(([r,y])=>new THREE.Vector2(r,y));
+  const b=new THREE.Mesh(new THREE.LatheGeometry(pts,40),M('#ff8a26',{side:THREE.DoubleSide,roughness:.5}));b.castShadow=true;b.position.y=-4.15;bucket.add(b);
+  [1.2,2.6].forEach(y=>{const r=new THREE.Mesh(new THREE.TorusGeometry(1.88+(2.24-1.88)*(y/3.9),.06,6,40),M('#e8701a',{roughness:.5}));r.rotation.x=Math.PI/2;r.position.y=-4.15+y;bucket.add(r)});
+  const h=new THREE.Mesh(new THREE.TorusGeometry(2.4,.06,6,32,Math.PI),M('#d7dbe6',{metalness:.7,roughness:.3}));h.position.y=0;bucket.add(h)}
+ const sand=new THREE.Mesh(new THREE.CylinderGeometry(1,1,1,36),M('#ecc77d',{roughness:1}));sand.visible=false;bucket.add(sand);
+ bucket.scale.setScalar(.8);bucket.visible=false;scene.add(bucket);
+ const scoop=new THREE.Group();{const cup=new THREE.Mesh(new THREE.LatheGeometry([[0,0],[.85,0],[1,.9],[1.05,.95]].map(([r,y])=>new THREE.Vector2(r,y)),24),M('#3ca7ff',{side:THREE.DoubleSide,roughness:.4}));cup.castShadow=true;scoop.add(cup);
+  const hd=new THREE.Mesh(new THREE.CylinderGeometry(.16,.16,2.4,10),M('#2a86d8',{roughness:.4}));hd.rotation.z=Math.PI/2;hd.position.set(2.1,.5,0);scoop.add(hd)}
+ scoop.visible=false;scene.add(scoop);
+ const NP=420,pGeo=new THREE.BufferGeometry(),pPos=new Float32Array(NP*3),pv=[];for(let i=0;i<NP;i++){pPos[i*3+1]=-999;pv.push({x:0,y:-999,z:0,vx:0,vy:0,vz:0,l:0,k:0})}
+ pGeo.setAttribute('position',new THREE.BufferAttribute(pPos,3));
+ const pMat=new THREE.PointsMaterial({color:'#f2cf86',size:.16,sizeAttenuation:true});const parts=new THREE.Points(pGeo,pMat);parts.frustumCulled=false;scene.add(parts);
+ const NS=160,kGeo=new THREE.BufferGeometry(),kPos=new Float32Array(NS*3),kv=[];for(let i=0;i<NS;i++){kPos[i*3+1]=-999;kv.push({l:0})}
+ kGeo.setAttribute('position',new THREE.BufferAttribute(kPos,3));const spk=new THREE.Points(kGeo,new THREE.PointsMaterial({color:'#ffe58a',size:.32,transparent:true,opacity:.9,blending:THREE.AdditiveBlending,depthWrite:false}));spk.frustumCulled=false;scene.add(spk);
+ const NC=150,conf=new THREE.InstancedMesh(new THREE.PlaneGeometry(.42,.22),new THREE.MeshBasicMaterial({side:THREE.DoubleSide}),NC),cv=[];
+ {const C=['#ffc42e','#ff5a4e','#4fd1ff','#8bff7a','#c58bff','#ffffff'].map(c=>new THREE.Color(c));for(let i=0;i<NC;i++){conf.setColorAt(i,C[i%C.length]);cv.push({l:0})}}
+ conf.frustumCulled=false;conf.visible=false;scene.add(conf);const dm=new THREE.Object3D();
+ /* timeline */
+ const CD=2.3,PD=2.6,last=sticks[sticks.length-1].st+.8,tCar=last+.2,tBar=tCar+CD+.1,tPour=tBar+.9,tFull=tPour+PD,T=tFull+3.4;
+ let W=1,H=1,band=[0,1],raf=0,t0=0,lastT=0,boom=false,lastF=0,ptr=[0,0],pe=[0,0];
+ const sagAt=(x,S)=>x<=-9||x>=9?0:-S*Math.sin(Math.PI*(x+9)/18),V=new THREE.Vector3();
+ function place(s,t,S,live){const p=cl((t-s.st)/.8,0,1);const out=t>T-1.6?eio(cl((t-(T-1.6))/1.3,0,1)):0;
+  if(p<=0||out>=1){s.m.visible=false;return}s.m.visible=true;
+  const ax=s.a[0],ay=s.a[1]+sagAt(s.a[0],S),bx=s.b[0],by=s.b[1]+sagAt(s.b[0],S);let mx=(ax+bx)/2,my=(ay+by)/2,mz=s.z,rz=s.across?0:Math.atan2(by-ay,bx-ax),rx=0,ry=0;
+  const e=p<1?bk(p):1,f=1-e+out;mx+=s.ox*f;my+=s.oy*f;mz+=s.oz*f;rx=s.r0[0]*f;ry=s.r0[1]*f;rz+=s.r0[2]*f;
+  s.m.position.set(mx,my,mz);s.m.rotation.set(rx,ry,rz);
+  if(live&&p>=1&&!s.on){s.on=1;burst(mx,my,mz)}}
+ function burst(x,y,z){let n=0;for(let i=0;i<NS&&n<8;i++){const k=kv[i];if(k.l>0)continue;n++;Object.assign(k,{x,y,z,vx:(rnd()-.5)*8,vy:rnd()*7,vz:(rnd()-.5)*8,l:.55})}}
+ function frame(t,live,dt){const S=.42*cl((t-tPour)/PD,0,1)*1.0;
+  sticks.forEach(s=>place(s,t,S,live));
+  const built=t>last&&t<T-1.6;road.material.opacity=built?.85*cl((t-last)/.5,0,1):Math.max(0,road.material.opacity-dt*2);road.visible=road.material.opacity>.01;
+  /* car */
+  if(t>tCar&&t<tCar+CD){car.visible=true;const u=eio(cl((t-tCar)/CD,0,1)),x=-34+68*u;car.position.set(x,-0.19+sagAt(x,S)+Math.sin(t*30)*.015,0);car.wheels.forEach(w=>w.rotation.z=-x/.5)}else car.visible=false;
+  /* bar + bucket */
+  const hy=0.62+sagAt(0,S);if(t>tBar&&t<T-1.6){bar.visible=true;const d=eo(cl((t-tBar)/.5,0,1));bar.position.set(0,hy+(1-d)*6,0);
+   const len=d<1?0:2.2*eo(cl((t-tBar-.5)/.6,0,1));rope.visible=bucket.visible=len>.05;rope.scale.y=Math.max(.01,len);rope.position.set(0,hy-len/2,0);bucket.position.set(0,hy-len-1.92,0)}
+  else{bar.visible=rope.visible=bucket.visible=false}
+  const lt=cl((t-tPour)/PD,0,1),lv=eo(lt),LB=(typeof PR==='object'&&PR&&PR.lb)||70;
+  sand.visible=lv>0;sand.scale.set(1.8+.35*lv,Math.max(.02,3.6*lv),1.8+.35*lv);sand.position.y=-4.05+sand.scale.y/2;
+  const by=bucket.position.y,sx=3.0,sy=by+2.6;
+  if(t>tPour-.4&&t<tFull+.4){scoop.visible=true;const a=cl((t-tPour+.4)/.5,0,1)*(t>tFull?cl(1-(t-tFull)/.4,0,1):1);scoop.position.set(sx+(1-a)*3,sy+(1-a)*2,0);scoop.rotation.z=1.9*a;
+   if(live&&t>tPour&&t<tFull)for(let j=0,n=0;j<NP&&n<7;j++){const q=pv[j];if(q.l>0)continue;n++;Object.assign(q,{x:sx-.9+rnd()*.25,y:sy+.6+rnd()*.2,z:(rnd()-.5)*.5,vx:-2.3-rnd()*.4,vy:.3,vz:(rnd()-.5)*.3,l:1.6,k:by})}}else scoop.visible=false;
+  for(let j=0;j<NP;j++){const q=pv[j];if(q.l<=0){pPos[j*3+1]=-999;continue}q.l-=dt;q.vy-=26*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.z+=q.vz*dt;
+   if(q.y<q.k+.8*(-4.05+sand.scale.y)&&Math.hypot(q.x,q.z)<1.7)q.l=0;pPos[j*3]=q.x;pPos[j*3+1]=q.l>0?q.y:-999;pPos[j*3+2]=q.z}pGeo.attributes.position.needsUpdate=true;
+  for(let j=0;j<NS;j++){const k=kv[j];if(k.l<=0){kPos[j*3+1]=-999;continue}k.l-=dt;k.vy-=20*dt;k.x+=k.vx*dt;k.y+=k.vy*dt;k.z+=k.vz*dt;kPos[j*3]=k.x;kPos[j*3+1]=k.y;kPos[j*3+2]=k.z}kGeo.attributes.position.needsUpdate=true;
+  /* confetti */
+  if(live&&t>tFull&&!boom){boom=true;conf.visible=true;cv.forEach(c=>{const a=rnd()*TAU,v=6+rnd()*10;Object.assign(c,{x:0,y:hy+1,z:0,vx:Math.cos(a)*v*.7,vy:9+rnd()*12,vz:Math.sin(a)*v*.7,r:[rnd()*6,rnd()*6,rnd()*6],l:3.2})})}
+  if(conf.visible){let any=false;cv.forEach((c,i)=>{if(c.l>0){any=true;c.l-=dt;c.vy-=14*dt;c.vx*=.985;c.vz*=.985;c.x+=c.vx*dt;c.y+=c.vy*dt;c.z+=c.vz*dt;c.r[0]+=dt*5;c.r[1]+=dt*4}
+    dm.position.set(c.x,c.l>0?c.y:-999,c.z);dm.rotation.set(c.r[0],c.r[1],c.r[2]);dm.updateMatrix();conf.setMatrixAt(i,dm.matrix)});conf.instanceMatrix.needsUpdate=true;if(!any)conf.visible=false}
+  /* camera: slow swing, a little parallax from the pointer */
+  pe[0]+=(ptr[0]-pe[0])*.04;pe[1]+=(ptr[1]-pe[1])*.04;
+  const th=(RM?.32:.3+.2*Math.sin(t*TAU/T))+pe[0]*.1,ph=.15+pe[1]*.04+(RM?0:.025*Math.sin(t*.7)),tgt=new THREE.Vector3(0,-1.5,0);
+  const d=camD;cam.position.set(tgt.x+d*Math.cos(ph)*Math.sin(th),tgt.y+d*Math.sin(ph),tgt.z+d*Math.cos(ph)*Math.cos(th));cam.lookAt(tgt);cam.updateMatrixWorld();
+  /* the weight readout */
+  if(t>tPour-.2&&t<T-1.6){V.set(2.4,by-1.7,0).project(cam);const x=(V.x+1)/2*W,y=(1-V.y)/2*H;lbEl.hidden=false;lbEl.style.transform=`translate(${x}px,${y}px) translateY(-50%)`;
+   const fin=t>=tFull;lbEl.textContent=fin?`Held ${LB} lb ✅`:`🪣 ${Math.round(LB*lv)} lb`;lbEl.classList.toggle('fin',fin)}else lbEl.hidden=true;
+  R.render(scene,cam)}
+ let camD=60;
+ function resize(){W=innerWidth||800;H=innerHeight||600;R.setSize(W,H,false);cam.aspect=W/H;
+  const tb=document.getElementById('spTop').getBoundingClientRect(),bb=document.getElementById('spBot').getBoundingClientRect();
+  const side=W>=900&&W/H>=1.25&&Math.max(tb.right||0,bb.right||0)<W*.62;let x0=0,x1=W,y0,y1;
+  if(side){x0=Math.max(tb.right,bb.right)+16;x1=W-16;y0=0;y1=H}else{y0=tb.bottom+8;y1=bb.top-8;if(!(y1-y0>=140)){y0=H*.3;y1=H*.8}}
+  band=[y0,y1];const xc=(x0+x1)/2,yc=(y0+y1)/2,fw=(x1-x0)/W,fh=(y1-y0)/H,th=Math.tan(15*Math.PI/180);
+  camD=Math.max(11.5/(th*cam.aspect*fw),6.3/(th*fh),28);
+  cam.setViewOffset(W,H,W/2-xc,H/2-yc,W,H);cam.updateProjectionMatrix()}
+ function loop(now){if(!raf)return;if(host.closest('.splash').hidden){raf=0;return}const dt=Math.min(.05,(now-lastF)/1000||.016);lastF=now;let t=((now-t0)/1000)%T;if(t<lastT){boom=false;sticks.forEach(s=>s.on=0);pv.forEach(q=>q.l=0)}lastT=t;frame(t,true,dt);raf=requestAnimationFrame(loop)}
+ host.parentNode.addEventListener('pointermove',e=>{ptr=[e.clientX/W*2-1,e.clientY/H*2-1]});
+ return{start(){resize();if(RM){frame(tFull+.6,false,0);return}if(raf)cancelAnimationFrame(raf);t0=performance.now();lastF=t0;lastT=0;boom=false;sticks.forEach(s=>s.on=0);raf=requestAnimationFrame(loop)},
+  stop(){if(raf)cancelAnimationFrame(raf);raf=0},resize(){resize();if(RM)frame(tFull+.6,false,0)},frameAt(t){resize();frame(t,false,0)},R,scene,cam}}
 (()=>{const sp=$('#splash'),go1=$('#goStart'),ov=$('#goOver'),cv=$('#spCv');
-let cx=null;try{cx=cv.getContext('2d')}catch(e){}
+let S3=null;try{S3=sp3Init($('#sp3'),$('#sp3lb'))}catch(e){S3=null}
+let cx=null;if(!S3){try{cx=cv.getContext('2d')}catch(e){}}else{cv.style.display='none';sp.classList.add('is3d')}
 const RM=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
 const T=11.9,cl=(v,a,b)=>v<a?a:v>b?b:v,eo=t=>1-Math.pow(1-t,3),eio=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,
  bk=t=>{const c=1.6;t-=1;return 1+(c+1)*t*t*t+c*t*t};
@@ -1685,7 +1856,7 @@ function draw(t,live){const x=cx,g=G;if(!x||!g)return;x.setTransform(DPR,0,0,DPR
   if(p.sand&&p.y>p.sand&&(Math.abs(p.x-p.mx)<p.bw*.5||p.y>p.sand+p.bw))return false;
   x.globalAlpha=cl(p.l*2,0,1);x.fillStyle=p.c;if(p.cf){x.save();x.translate(p.x,p.y);x.rotate(p.r+=.15);x.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);x.restore()}else x.fillRect(p.x,p.y,p.s,p.s);return true});x.globalAlpha=1}
 function frame(now){if(sp.hidden||!cx){raf=0;return}const t=Math.max(0,(now-t0)/1000)%T;if(t<lastT){fx=[];if(G){G.S.forEach(s=>s.on=0);G.boom=0}}lastT=t;draw(t,true);raf=requestAnimationFrame(frame)}
-function run(){if(!cx)return;layout();if(RM){draw(9.4,false);return}if(!raf){t0=performance.now();lastT=0;fx=[];raf=requestAnimationFrame(frame)}}
+function run(){if(S3){S3.start();return}if(!cx)return;layout();if(RM){draw(9.4,false);return}if(!raf){t0=performance.now();lastT=0;fx=[];raf=requestAnimationFrame(frame)}}
 function label(){if(cur>0){go1.textContent='Keep going ▶';ov.hidden=false}else{go1.textContent='Start ▶';ov.hidden=true}}
 function show(){try{hush()}catch(e){}document.querySelectorAll('.sheet').forEach(s=>s.hidden=true);label();sp.hidden=false;if(raf){cancelAnimationFrame(raf);raf=0}run();go1.focus()}
 label();
@@ -1694,8 +1865,8 @@ go1.onclick=start;ov.onclick=()=>{sp.hidden=true;go(0)};
 $('#goBoard').onclick=()=>{sp.hidden=true;openBoard()};$('#goShare').onclick=()=>openShare();
 const hb=$('#openHome');if(hb)hb.onclick=show;
 sp.addEventListener('pointermove',e=>{tpx=e.clientX/W*2-1;tpy=e.clientY/H*2-1});
-addEventListener('resize',()=>{if(!sp.hidden){layout();if(RM)draw(9.4,false)}});
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!sp.hidden){layout();if(RM)draw(9.4,false)}}).catch(()=>{});
+addEventListener('resize',()=>{if(!sp.hidden){if(S3){S3.resize();return}layout();if(RM)draw(9.4,false)}});
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{if(!sp.hidden){if(S3){S3.resize();return}layout();if(RM)draw(9.4,false)}}).catch(()=>{});
 if(!sp.hidden)run();
 go1.focus();
 addEventListener('keydown',e=>{if(!sp.hidden&&e.key==='Enter'&&document.activeElement===document.body){e.preventDefault();start()}});
