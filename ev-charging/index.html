@@ -252,8 +252,8 @@
   .specstrip .k{font-size:9.5px;font-weight:800;letter-spacing:.035em;text-transform:uppercase;color:var(--faint);margin-top:1px;white-space:nowrap;line-height:1.2}
   .statusline{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--muted)}
   #nowPill{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .dot{width:9px;height:9px;border-radius:50%;background:var(--green2);flex:none}
-  .dot.peak{background:var(--amber)}
+  .dot{width:9px;height:9px;border-radius:50%;background:var(--tier-off);flex:none}
+  .dot.peak{background:var(--tier-peak)}
 
   .soc{display:flex;align-items:baseline;gap:12px;margin-top:5px}
   .soc .pct{font-size:52px;line-height:1;font-weight:800;letter-spacing:-.045em}
@@ -300,7 +300,8 @@
   .verdict{display:flex;align-items:center;gap:8px;font-size:15.5px;font-weight:800;letter-spacing:-.01em;flex-wrap:wrap}
   .verdict .bolt{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--green);color:#fff}
   html[data-theme="dark"] .verdict .bolt{color:#0c1712}
-  .verdict.wait .bolt{background:var(--amber);color:#fff}
+  html[data-theme="dark"] .verdict.wait .bolt{color:#fff}
+  .verdict.wait .bolt{background:var(--tier-peak);color:#fff}
   .verdict span{color:var(--muted);font-weight:600;font-size:12.5px}
   .big2{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}
   .big2>div+div{border-left:1px solid var(--line);padding-left:18px}
@@ -313,8 +314,8 @@
 
   .chart{display:flex;align-items:flex-end;gap:3px;height:170px;margin-top:8px}
   .chart button{flex:1;height:100%;display:flex;align-items:flex-end;padding:0;min-width:0}
-  .bar{width:100%;border-radius:4px 4px 2px 2px;background:var(--chart);min-height:8px}
-  .bar.cheap{background:var(--green2)} .bar.pricy{background:var(--amber)}
+  .bar{width:100%;border-radius:4px 4px 2px 2px;background:var(--tier-off);min-height:8px}
+  .bar.cheap{background:var(--tier-super)} .bar.pricy{background:var(--tier-peak)}
   .chart button.sel .bar{outline:2.5px solid var(--ink);outline-offset:1.5px}
   .chart-x{position:relative;height:18px;margin-top:7px;color:var(--faint);font-size:11px;font-weight:700}
   .chart-x span{position:absolute;transform:translateX(-50%);white-space:nowrap}
@@ -686,8 +687,8 @@
   #planList .opt>span:nth-child(2){flex:1;min-width:0}
   #planList .tick{width:18px;flex:none;color:var(--green);font-weight:800;text-align:center}
   .nowchip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:800;color:var(--ink);margin-bottom:8px}
-  .nowchip i{width:8px;height:8px;border-radius:50%;background:var(--green2);flex:none}
-  .nowchip.peak i{background:var(--amber)}
+  .nowchip i{width:8px;height:8px;border-radius:50%;background:var(--tier-off);flex:none}
+  .nowchip.peak i{background:var(--tier-peak)}
   .raterow{display:flex;align-items:center;gap:10px;background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:3px 15px;margin-top:8px}
   .raterow span{color:var(--muted);font-size:13.5px;font-weight:700;flex:1;min-width:0}
   .raterow input{width:84px;background:none;border:0;color:var(--ink);font:inherit;font-weight:800;font-size:16px;text-align:right;min-height:46px;outline:none}
@@ -730,7 +731,7 @@
   .mini-when-btn{flex:none;min-height:46px;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:0 16px;font-weight:800;font-size:13.5px;color:var(--green)}
   .mini-chart{display:flex;align-items:flex-end;gap:3px;height:112px;margin-top:14px}
   .mini-chart span{flex:1;min-width:0;border-radius:4px 4px 2px 2px;background:var(--chart);min-height:8px;position:relative}
-  .mini-chart span.cheap{background:var(--green2)} .mini-chart span.pricy{background:var(--amber)}
+  .mini-chart span.cheap{background:var(--tier-super)} .mini-chart span.pricy{background:var(--tier-peak)}
   .mini-chart span.now{outline:2.5px solid var(--ink);outline-offset:1.5px}
 
   /* Picker preview pane (tablet and up): the car you tapped, large,
@@ -1026,9 +1027,9 @@
   .volt-row.hi .track i{background:var(--amber)}
   .volt-row b{text-align:right;white-space:nowrap}
   .day-strip{display:flex;gap:2px;margin-top:15px}
-  .day-strip span{flex:1;height:34px;border-radius:5px;background:var(--green2);opacity:.75}
-  .day-strip span.peak{background:var(--amber);opacity:1}
-  .day-strip span.part{background:var(--blue)} .day-strip span.super{background:var(--green)}
+  .day-strip span{flex:1;height:34px;border-radius:5px;background:var(--tier-off)}
+  .day-strip span.peak{background:var(--tier-peak)}
+  .day-strip span.part{background:var(--tier-part)} .day-strip span.super{background:var(--tier-super)}
   .cold-row{display:grid;grid-template-columns:58px 1fr 48px;gap:11px;align-items:center;margin-top:11px;font-size:12.5px;font-weight:800}
   .cold-row .track{height:13px;border-radius:99px;background:var(--track);overflow:hidden}
   .cold-row .track i{display:block;height:100%;background:var(--blue);border-radius:99px}
@@ -2060,11 +2061,11 @@
   .money-side.ev{border-color:var(--green);background:transparent}
   .coin{background:transparent;border:1.8px solid var(--ink);color:var(--ink);box-shadow:none}
   .money-side.ev .coin{background:transparent;border-color:var(--green2);color:var(--green)}
-  .night-bars i{background:var(--chart)}
-  .night-bars i.peak{background:var(--ink)}
-  .night-bars i.part{background:var(--muted)}
-  .night-bars i.super{background:var(--green2)}
-  .night-bars i.selected{outline-color:var(--green)}
+  .night-bars i{background:var(--tier-off)}
+  .night-bars i.peak{background:var(--tier-peak)}
+  .night-bars i.part{background:var(--tier-part)}
+  .night-bars i.super{background:var(--tier-super)}
+  .night-bars i.selected{outline-color:var(--ink)}
   .cold-track{background:var(--soft);border:1px solid var(--line)}
   .cold-track i{background:var(--green2);box-shadow:none}
   .hose-line{background:var(--green2);box-shadow:none}
@@ -2445,7 +2446,7 @@
   .choice.on small,.home-seg button.on small{color:var(--sel-ink);opacity:.82}
   .learn-dots i.current{background:var(--sel);border-color:var(--sel)}
   .range-bar .had{background:var(--muted)}
-  .night-bars i.peak{background:var(--amber)}
+  .night-bars i.peak{background:var(--tier-peak)}
   #filterToggle{background:var(--raised);border:1.5px solid var(--line);color:var(--ink)}
   #filterToggle svg{color:var(--green)}
   #tourPrompt{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
@@ -3141,12 +3142,13 @@
   }
 
   /* ---- Utility plan explainer (v45): tap a plan, see its day ---- */
-  :root{--tier-super:#067a5b;--tier-super-ink:#ffffff;--tier-off:#c4e4d3;--tier-off-ink:#123528;
-    --tier-part:#f0bd4a;--tier-part-ink:#3d2c00;--tier-peak:#c0392b;--tier-peak-ink:#ffffff;
-    --tier-flat:#8fb4d6;--tier-flat-ink:#12293d;--tier-sep:rgba(0,0,0,.16)}
-  html[data-theme="dark"]{--tier-super:#1d9e75;--tier-super-ink:#04150e;--tier-off:#2c5747;--tier-off-ink:#dff5ea;
-    --tier-part:#c9932f;--tier-part-ink:#1d1400;--tier-peak:#d9534a;--tier-peak-ink:#ffffff;
-    --tier-flat:#3d6a96;--tier-flat-ink:#eaf3fb;--tier-sep:rgba(255,255,255,.2)}
+  /* v80 rate tiers: red and green only, solid fills, white bold
+     text. Contrast vs white: peak 7.5:1, part-peak 5.4:1,
+     off-peak/flat 5.4:1, super off-peak 8.1:1. Same solids in
+     dark mode, where they sit on near-black. */
+  :root{--tier-super:#045c3f;--tier-super-ink:#ffffff;--tier-off:#0a7a4b;--tier-off-ink:#ffffff;
+    --tier-part:#c0392b;--tier-part-ink:#ffffff;--tier-peak:#a61c14;--tier-peak-ink:#ffffff;
+    --tier-flat:#0a7a4b;--tier-flat-ink:#ffffff;--tier-sep:rgba(255,255,255,.4)}
   .plan-row{border-top:1px solid var(--line)}
   .plan-row .opt{border-top:0}
   .plan-chev{flex:none;color:var(--faint);display:grid;place-items:center;transition:transform .18s ease}
@@ -3159,7 +3161,7 @@
   .plan-now{font-size:17px;font-weight:800;letter-spacing:-.01em;line-height:1.3}
   .plan-now .pn-cents{color:var(--green)}
   .plan-now .pn-cents.peak{color:var(--red)}
-  .plan-now .pn-cents.part{color:var(--amber)}
+  .plan-now .pn-cents.part{color:var(--red)}
   .plan-now-sub{color:var(--muted);font-size:12.5px;font-weight:600;margin-top:2px;line-height:1.5}
   .plan-toggles{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0 2px}
   .plan-seg{display:flex;flex:1 1 158px;background:var(--panel2);border-radius:12px;padding:3px;gap:3px}
@@ -3169,7 +3171,8 @@
   .plan-seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.14)}
   .plan-seg button.on small{color:var(--green)}
   .tier-wrap{position:relative;margin-top:24px}
-  .tier-bar{display:flex;height:48px;border-radius:12px;overflow:hidden;border:1px solid var(--line)}
+  .tier-bar{display:flex;height:48px;border-radius:12px;overflow:hidden;border:1px solid var(--line);
+    background:var(--tier-off)}
   .tier-bar.mini{height:12px;border-radius:6px;margin-top:7px}
   .tier-seg{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:0;
     overflow:hidden;text-align:center;padding:0 2px}
@@ -3177,11 +3180,10 @@
   .tier-seg.super{background:var(--tier-super);color:var(--tier-super-ink)}
   .tier-seg.off{background:var(--tier-off);color:var(--tier-off-ink)}
   .tier-seg.part{background:var(--tier-part);color:var(--tier-part-ink)}
-  .tier-seg.peak{background:var(--tier-peak);color:var(--tier-peak-ink);
-    background-image:repeating-linear-gradient(45deg,transparent 0 7px,rgba(255,255,255,.18) 7px 14px)}
+  .tier-seg.peak{background:var(--tier-peak);color:var(--tier-peak-ink)}
   .tier-seg.flat{background:var(--tier-flat);color:var(--tier-flat-ink)}
-  .tier-seg .tl{font-size:9.5px;font-weight:800;letter-spacing:.05em;text-transform:uppercase;white-space:nowrap}
-  .tier-seg .tc{font-size:14.5px;font-weight:800;white-space:nowrap;line-height:1.2}
+  .tier-seg .tl{font-size:10px;font-weight:900;letter-spacing:.06em;text-transform:uppercase;white-space:nowrap;line-height:1.25}
+  .tier-seg .tc{font-size:15px;font-weight:900;white-space:nowrap;line-height:1.2;letter-spacing:-.01em}
   .tier-ticks{position:relative;height:18px;margin-top:5px;color:var(--faint);font-size:11px;font-weight:700}
   .tier-ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
   .tier-ticks span:first-child{transform:none}
@@ -3198,8 +3200,7 @@
   .tier-leg .sw{width:15px;height:15px;border-radius:5px;flex:none;border:1px solid var(--tier-sep)}
   .tier-leg .sw.super{background:var(--tier-super)} .tier-leg .sw.off{background:var(--tier-off)}
   .tier-leg .sw.part{background:var(--tier-part)} .tier-leg .sw.flat{background:var(--tier-flat)}
-  .tier-leg .sw.peak{background:var(--tier-peak);
-    background-image:repeating-linear-gradient(45deg,transparent 0 4px,rgba(255,255,255,.25) 4px 8px)}
+  .tier-leg .sw.peak{background:var(--tier-peak)}
   .tier-leg .ll{font-weight:800;white-space:nowrap}
   .tier-leg .lw{color:var(--muted);font-weight:600;flex:1;min-width:0}
   .tier-leg .lc{font-weight:800;white-space:nowrap}
@@ -3557,7 +3558,7 @@
   .uf-bar{height:12px;border-radius:6px;background:var(--panel2);overflow:hidden;min-width:0}
   .uf-bar i{display:block;height:100%;border-radius:6px;background:var(--green2)}
   .uf-bar i.peak{background:var(--tier-peak)}
-  .uf-bar i.spread{background:var(--amber)}
+  .uf-bar i.spread{background:var(--tier-peak)}
   .uf-val{grid-column:2;color:var(--muted);font-size:12.5px;font-weight:700;line-height:1.4;min-width:0}
   .uf-val b{color:var(--ink)}
   .util-rank{background:var(--panel);border:1px solid var(--line);border-radius:18px;
@@ -3731,9 +3732,9 @@
 
   /* ---- v58: collapsible shell + visual Utilities ---- */
   :root{--util-1:var(--green);--util-2:var(--blue);--util-3:var(--amber);
-    --util-4:#7c5cbf;--session-shade:rgb(37 99 168 / .20);
-    --session-line:var(--blue)}
-  html[data-theme="dark"]{--util-4:#b79cff;--session-shade:rgb(125 179 232 / .24)}
+    --util-4:#7c5cbf;--session-shade:transparent;
+    --session-line:var(--ink)}
+  html[data-theme="dark"]{--util-4:#b79cff}
   .layout-toggle,.header-art,.header-compact,.side-collapse,#focusExit{display:none}
   .nav-label{min-width:0}
 
@@ -3755,7 +3756,7 @@
      vertically; each row still labels that utility's local clock. */
   .util-bar-wrap{position:relative;min-width:0}
   .util-bar{position:relative;display:flex;height:20px;border:1px solid var(--line);
-    border-radius:7px;overflow:hidden;background:var(--panel2)}
+    border-radius:7px;overflow:hidden;background:var(--tier-off)}
   .util-bar.large{height:42px;border-radius:11px}
   .util-bar .tier-seg{height:100%}
   .util-bar .tier-seg .tc{font-size:12.5px}
@@ -3771,9 +3772,8 @@
   .util-now-line::before{content:"";position:absolute;top:-1px;left:-5px;width:8px;height:8px;
     border-radius:50%;background:var(--ink);border:2px solid var(--panel)}
   .util-bookend{position:absolute;top:-24px;z-index:5;transform:translateX(-50%);
-    padding:2px 7px;border-radius:999px;background:var(--session-line);color:#fff;
+    padding:2px 7px;border-radius:999px;background:var(--session-line);color:var(--bg);
     font-size:10.5px;font-weight:850;line-height:1.25;white-space:nowrap;pointer-events:none}
-  html[data-theme="dark"] .util-bookend{color:#07131f}
   .util-bookend.end{background:var(--panel);color:var(--session-line);
     border:1.5px solid var(--session-line)}
   .util-bookend.edge-l{transform:translateX(-8%)}
@@ -3815,6 +3815,7 @@
   .util-legend .lg-session{width:24px;height:11px;background:var(--session-shade);
     border-left:2.5px solid var(--session-line);border-right:2.5px solid var(--session-line)}
   .util-legend .lg-peak{width:13px;height:11px;border-radius:3px;background:var(--tier-peak)}
+  .util-legend .lg-off{width:13px;height:11px;border-radius:3px;background:var(--tier-off)}
   .util-legend .lg-cheap{width:13px;height:11px;border-radius:3px;background:var(--tier-super)}
 
   /* Compare board: one column per plan, one visual row per variable. */
@@ -3868,10 +3869,10 @@
   .ub-cell.pos3 .ub-meter i{background:var(--util-3)}
   .ub-cell.pos4 .ub-meter i{background:var(--util-4)}
   .ub-meter i.peak{background:var(--tier-peak)!important}
-  .ub-meter i.spread{background:var(--amber)!important}
+  .ub-meter i.spread{background:var(--tier-peak)!important}
   .ub-meter i.cheap{background:var(--tier-super)!important}
   .ub-strip{position:relative;display:flex;height:15px;border:1px solid var(--line);
-    border-radius:5px;overflow:hidden;background:var(--panel2);margin-top:8px}
+    border-radius:5px;overflow:hidden;background:var(--tier-off);margin-top:8px}
   .ub-strip i{display:block;height:100%;min-width:0}
   .ub-strip i.super{background:var(--tier-super)} .ub-strip i.off{background:var(--tier-off)}
   .ub-strip i.part{background:var(--tier-part)} .ub-strip i.peak{background:var(--tier-peak)}
@@ -5736,19 +5737,19 @@
      bookend times, now line, cheapest tick. Drag the span (or
      tap the bar) to move the start; width is the duration. */
   .front-bar{position:relative;display:flex;height:56px;margin-top:26px;
-    border-radius:12px;touch-action:pan-y;cursor:grab}
+    border-radius:12px;touch-action:pan-y;cursor:grab;background:var(--tier-off)}
   .front-bar:active{cursor:grabbing}
   .front-bar .tier-seg{height:100%}
   .front-bar .tier-seg:first-child{border-radius:12px 0 0 12px}
   .front-bar .tier-seg:last-of-type{border-radius:0 12px 12px 0}
   .front-span{position:absolute;top:-7px;bottom:-7px;z-index:3;
     border:3px solid var(--ink);border-radius:10px;
-    background:color-mix(in srgb,var(--panel) 26%,transparent);
-    box-shadow:0 4px 14px rgb(8 14 11/.28);cursor:grab;
+    background:transparent;
+    box-shadow:0 0 0 2px var(--panel),0 4px 14px rgb(8 14 11/.28);cursor:grab;
     min-width:14px}
   .front-span::after{content:"";position:absolute;inset:0;margin:auto;
     width:26px;height:5px;border-radius:99px;background:var(--ink);
-    opacity:.75}
+    box-shadow:0 0 0 2px var(--panel)}
   .front-bookend{position:absolute;top:-24px;z-index:4;
     transform:translateX(-50%);font-size:12px;font-weight:900;
     color:var(--ink);white-space:nowrap;pointer-events:none}
@@ -5812,8 +5813,9 @@
   .front-bar .front-span,.front-bar .front-bookend,
   .front-bar .front-now,.front-bar .front-cheap{position:absolute;
     flex:none;min-height:0;background:none;border-radius:0}
-  .front-bar .front-span{border-radius:10px;background:
-    color-mix(in srgb,var(--panel) 26%,transparent)}
+  .front-bar .front-span{border-radius:10px;background:transparent}
+  .front-bar .tier-seg .tl,.front-bar .tier-seg .tc{
+    background:none;flex:none;min-height:0;border-radius:0;position:static}
   .front-bar .front-now{background:var(--ink)}
   @media (max-width:767px){
     #s-charge .charge-when{height:auto!important}
@@ -6226,10 +6228,11 @@
       <span style="left:2%">12a</span><span style="left:27%">6a</span><span style="left:52%">12p</span><span style="left:77%">6p</span><span style="left:98%">11p</span>
     </div>
     <div class="legend when-legend">
-      <span><i style="background:var(--green2)"></i>Cheapest</span>
-      <span><i style="background:var(--amber)"></i>Expensive start</span>
+      <span><i style="background:var(--tier-super)"></i>Cheapest</span>
+      <span><i style="background:var(--tier-off)"></i>Off-peak</span>
+      <span><i style="background:var(--tier-peak)"></i>Expensive start</span>
       <span id="nowLegend"></span>
-      <span><i style="background:transparent;border:2.5px solid var(--blue)"></i>Selected start · drag chart</span>
+      <span><i style="background:transparent;border:2.5px solid var(--ink)"></i>Selected start · drag chart</span>
       <button class="mini-when-btn" id="whenStartNow" type="button" hidden style="min-height:36px;padding:0 12px">Plug in now</button>
     </div>
     <div class="answer when-answer">
@@ -6458,7 +6461,8 @@
       <span><i class="lg-now"></i>Now</span>
       <span><i class="lg-session"></i><span id="utilLegendSess">This session if you plug in now</span></span>
       <span><i class="lg-peak"></i>Peak</span>
-      <span><i class="lg-cheap"></i>Cheapest</span>
+      <span><i class="lg-off"></i>Off-peak</span>
+      <span><i class="lg-cheap"></i>Super off-peak</span>
       <span><i class="lg-cheapstart"></i>Cheapest start</span>
     </div>
     <p class="note" id="utilNote"></p>
@@ -6718,7 +6722,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v79 &middot; Updated Dec 2026</div>
+    <div class="about-version">v80 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -8128,7 +8132,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("planMark").innerHTML=utilityMark(pl);
     $("planName").textContent=planTitle(pl);
     $("planMeta").textContent=(pl.state?pl.state+" · ":"")+pl.peak+" · "+pl.basis;
-    $("planInfo").innerHTML='<span class="nowchip'+(per.kind==="peak"?" peak":"")+'"><i></i>'+
+    $("planInfo").innerHTML='<span class="nowchip'+(per.kind==="peak"||per.kind==="part"?" peak":"")+'"><i></i>'+
       esc(per.label)+' now · '+cents(per.cents/100)+'/kWh</span>'+
       '<div class="d" style="margin-top:0">'+esc(per.season)+' · cheapest '+
       esc(prices[0].label.toLowerCase())+' '+cents(prices[0].cents/100)+
@@ -10123,7 +10127,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("carMeta").textContent=car.year+" "+car.model+(car.model.indexOf(car.drive)>=0?"":" · "+car.drive);
     $("specStrip").innerHTML=specStrip(car);
     renderHeaderArt(car);
-    $("nowDot").className="dot"+(per.kind==="peak"?" peak":"");
+    $("nowDot").className="dot"+(per.kind==="peak"||per.kind==="part"?" peak":"");
     $("nowPill").textContent=per.label+" · "+cents(per.cents/100)+"/kWh · "+planTitle(per.plan);
     $("socPct").textContent=from;
     $("socMi").innerHTML="<b>"+Math.round(from/100*car.range*f)+" mi</b>";
@@ -10476,7 +10480,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("planLabel").innerHTML=utilityMark(pl,"sm")+"<span>"+esc(planTitle(pl)+" · "+day.season.n+" · "+DAYS[now.getUTCDay()])+"</span>";
     $("windows").innerHTML=order.map(function(w){
       return '<div class="row"><span class="sw" style="background:'+
-        (w.kind==="peak"?"var(--amber)":w.kind==="part"?"var(--blue)":"var(--green2)")+'"></span>'+
+        ("var(--tier-"+(w.kind||"off")+")")+'"></span>'+
         '<div><div class="t">'+esc(w.label)+'</div><div class="d">'+esc(w.wins.join(" · "))+'</div></div>'+
         '<div class="r">'+cents(w.cents/100)+'<small>per kWh</small></div></div>';
     }).join("");
