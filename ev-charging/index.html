@@ -5896,6 +5896,107 @@
   .dm-t b{font-size:18px}
   .dm-mode{padding:20px 4px 6px}
 
+  /* ---- v81: clear NOW, inline Learn, annotated Curves, menu everywhere ---- */
+  .front-cheap{display:none!important}
+  .front-now{top:-6px;bottom:-6px;width:3px;opacity:1;z-index:4;
+    box-shadow:0 0 0 1.5px var(--panel)}
+  .front-now-label{position:absolute;top:0;z-index:5;pointer-events:none;
+    transform:translate(-50%,-50%);background:var(--ink);color:var(--bg);
+    font-size:9.5px;font-weight:900;letter-spacing:.09em;line-height:1;
+    padding:4px 7px;border-radius:999px;white-space:nowrap;
+    box-shadow:0 0 0 2px var(--panel)}
+  .front-now-label.edge-l{transform:translate(-8%,-50%)}
+  .front-now-label.edge-r{transform:translate(-92%,-50%)}
+  .front-bar .front-now-label{position:absolute;flex:none;min-height:0}
+  .mini-when-head{align-items:flex-start}
+  .mini-when-head>div{min-width:0;flex:1}
+  #miniWhenText,#easyWhenText{line-height:1.45}
+  #miniWhenText .mw-line,#easyWhenText .mw-line{display:block;white-space:nowrap}
+  #miniWhenText .mw-line b,#easyWhenText .mw-line b{color:var(--ink)}
+  .charge-when .label{white-space:normal}
+  @media (max-width:767px){
+    .charge-when #miniWhenText{font-size:13px;white-space:normal;
+      overflow:visible;text-overflow:clip}
+    #miniWhenText .mw-line{white-space:normal}
+    .mini-when-head .mini-when-btn{flex:none}
+  }
+  /* Plan line never clips: it wraps instead of truncating. */
+  .statusline{height:auto!important;min-height:20px;align-items:center}
+  #nowPill{white-space:normal;overflow:visible;text-overflow:clip;
+    line-height:1.3;min-width:0}
+  @media (max-width:767px){.statusline{font-size:11.5px;letter-spacing:0}}
+
+  /* Menu pill lives in the persistent header (full app) and the
+     persistent Easy top, so it is on every page, not just Charge. */
+  #appHeader .menu-pill{margin:10px 0 2px}
+  @media (min-width:768px){
+    #appHeader .menu-pill{grid-column:1/-1;max-width:420px}
+    body[data-header="compact"] #appHeader .menu-pill{margin-top:8px}
+  }
+  @media (max-width:767px){
+    #appHeader .menu-pill{min-height:44px;margin:8px 0 0}
+  }
+  .easy-menu-row{flex:none;padding:8px var(--pad-r) 2px var(--pad-l)}
+  .easy-menu-row .menu-pill{margin:0;max-width:none}
+  .learn-menu-row{margin:0 52px 14px 0}
+  .learn-menu-row .menu-pill{margin:0;max-width:420px}
+  .lesson-menu-btn{display:inline-flex;align-items:center;gap:6px;min-height:42px;
+    padding:6px 12px;border-radius:999px;background:var(--raised);
+    border:1px solid var(--line);font-size:12.5px;font-weight:850;color:var(--ink)}
+  .lesson-menu-btn svg{color:var(--green)}
+  .dm-list button{min-height:72px}
+  .dm-t small{font-size:13px}
+  .wel-pick .q{font-size:14.5px;line-height:1.2}
+
+  /* Learn: the explanation is on the lesson, the takeaway in the
+     footer where More used to be. No popup. */
+  .lesson-copy .lesson-say{margin:7px 0 0;color:var(--muted);
+    font-size:15px;font-weight:650;line-height:1.45;max-width:640px}
+  .lesson-foot .take-chip{flex:1}
+  @media (max-width:767px){
+    .lesson-copy h1{font-size:31px}
+    .lesson-copy .lesson-say{font-size:14px;line-height:1.42}
+    .lesson-foot{gap:7px}
+    .lesson-foot .take-chip{font-size:12px;padding:7px 10px;min-height:48px}
+    .lesson-foot .back-btn,.lesson-foot .next-btn{flex:none}
+  }
+  @media (max-height:700px) and (max-width:767px){
+    .lesson-copy .lesson-say{font-size:13px;line-height:1.35}
+  }
+  @media (min-width:768px){
+    .lesson-copy .lesson-say{font-size:16.5px}
+  }
+
+  /* Curves: one annotated chart, explanation beside/under it.
+     The four stat boxes and KPI strip are gone. */
+  .curve-main{display:block}
+  .curve-explain{margin-top:14px;display:flex;flex-direction:column;gap:0}
+  .curve-explain h3{margin:0 0 4px;font-size:15px;letter-spacing:-.01em}
+  .ce-row{display:flex;gap:11px;padding:10px 2px;border-top:1px solid var(--line);
+    align-items:flex-start}
+  .ce-row:first-of-type{border-top:0}
+  .ce-no{flex:none;width:24px;height:24px;border-radius:50%;display:grid;
+    place-items:center;background:var(--green);color:#fff;
+    font-size:12.5px;font-weight:900;margin-top:1px}
+  html[data-theme="dark"] .ce-no{background:var(--green2);color:#06130d}
+  .ce-row p{margin:0;color:var(--muted);font-size:13.5px;font-weight:620;
+    line-height:1.5;min-width:0}
+  .ce-row p b{color:var(--ink)}
+  .ce-foot{margin:2px 0 0;padding:11px 13px;border-radius:14px;
+    background:var(--soft);color:var(--muted);font-size:13px;
+    font-weight:650;line-height:1.5}
+  .ce-foot b{color:var(--ink)}
+  .curve-card .takeaway{font-size:16.5px;line-height:1.4}
+  @media (min-width:1024px){
+    #s-curves .curve-card{grid-column:1/-1}
+    .curve-main{display:grid;grid-template-columns:minmax(0,1.62fr) minmax(270px,.72fr);
+      gap:8px 30px;align-items:start}
+    .curve-explain{margin-top:6px}
+    #s-curves .curves-label{grid-column:1}
+    #s-curves .curves-table{grid-column:1}
+    #curveNote{grid-column:2}
+  }
+
 </style>
 
 <script>
@@ -6094,15 +6195,15 @@
     </button>
     <div class="header-art" id="headerCarArt" aria-hidden="true"></div>
     <div class="specstrip" id="specStrip"></div>
+    <button class="menu-pill" type="button" data-menu-open aria-haspopup="dialog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      <span>What do you want to do?</span><span class="mp-go" aria-hidden="true">›</span>
+    </button>
   </header>
 
   <!-- CHARGE -->
   <section class="screen on" id="s-charge">
     <div class="charge-group charge-now">
-    <button class="menu-pill" type="button" data-menu-open aria-haspopup="dialog">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-      <span>What do you want to do?</span><span class="mp-go" aria-hidden="true">›</span>
-    </button>
     <button class="statusline plan-link" type="button" data-settings aria-label="Change your electric plan"><span class="dot" id="nowDot"></span><span id="nowPill">—</span><span class="pl-change">Change ›</span></button>
 
     <div class="soc">
@@ -6172,7 +6273,7 @@
     </div>
     <div class="charge-group charge-when">
       <div class="mini-when-head">
-        <div><p class="label">Drag span to move start</p><p id="miniWhenText">—</p></div>
+        <div><p class="label">Drag outline to move start</p><p id="miniWhenText">—</p></div>
         <button class="mini-when-btn" id="chargeStartNow" type="button" hidden>Now</button>
         <button class="mini-when-btn" id="goWhen">All hours ›</button>
       </div>
@@ -6192,17 +6293,16 @@
       <p class="takeaway" id="curveTakeaway">—</p>
       <p class="sub" id="curveSub">—</p>
       <div class="curve-chips" id="curveChips"></div>
-      <div id="curveSvg"></div>
+      <div class="curve-main">
+        <div id="curveSvg"></div>
+        <aside class="curve-explain" id="curveExplain" aria-label="How to read this curve"></aside>
+      </div>
       <div class="scrub-row" id="curveScrubRow">
         <span class="sk">Scrub</span>
         <input type="range" autocomplete="off" class="thin" id="curveScrub" min="0" max="100" step="1" value="50" aria-label="Read the curve at a battery percent">
         <span id="curveRead">—</span>
       </div>
-      <div class="legend" id="curveLegend"></div>
-      <button class="whatis" data-learn="learn-curve"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>What is this curve?</button>
-      <div class="kpi-strip" id="curveKpis"></div>
     </div>
-    <div class="stats" id="curveStats"></div>
     <p class="label curves-label">Specs</p>
     <div class="card curves-table" style="margin-top:0;padding-top:2px;padding-bottom:6px"><table class="spec-table" id="specTable"></table></div>
     <p class="note" id="curveNote"></p>
@@ -6722,7 +6822,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v80 &middot; Updated Dec 2026</div>
+    <div class="about-version">v81 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -6792,6 +6892,12 @@
     <button class="helpbtn" id="easyHelp" type="button" aria-label="Show me how this works">?</button>
     <button class="full-btn" id="easyFullTop" type="button">Full app</button>
   </div>
+  <div class="easy-menu-row">
+    <button class="menu-pill" type="button" data-menu-open aria-haspopup="dialog">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
+      <span>What do you want to do?</span><span class="mp-go" aria-hidden="true">›</span>
+    </button>
+  </div>
 
   <section class="easy-screen on" id="easy-charge" aria-label="Charge">
     <button class="easy-car" id="easyCar" type="button" aria-haspopup="dialog">
@@ -6800,10 +6906,6 @@
         <span class="easy-car-name" id="easyCarName">—</span>
         <span class="easy-car-sub">Tap to change car ›</span>
       </span>
-    </button>
-    <button class="menu-pill" type="button" data-menu-open aria-haspopup="dialog">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>
-      <span>What do you want to do?</span><span class="mp-go" aria-hidden="true">›</span>
     </button>
 
     <div id="easyNow">
@@ -6825,8 +6927,9 @@
     <div class="easy-answer" id="easyAnswer" aria-live="polite"></div>
 
     <div class="easy-rate">
-      <div class="er-head"><span>Drag span to move start</span>
+      <div class="er-head"><span>Drag outline to move start</span>
         <button class="mini-when-btn" id="easyStartNow" type="button" hidden>Now</button></div>
+      <p id="easyWhenText" style="margin:4px 0 0;color:var(--muted);font-size:13.5px;font-weight:600">—</p>
       <div class="front-bar" id="easyRateBar" tabindex="0" role="slider" aria-label="Session start time. Drag the span across the hours, or use left and right arrow keys. Home returns to now." aria-valuemin="0" aria-valuemax="1425" aria-valuenow="0" aria-valuetext="Now"></div>
       <div class="chart-x" aria-hidden="true">
         <span style="left:2%">12a</span><span style="left:27%">6a</span><span style="left:52%">12p</span><span style="left:77%">6p</span><span style="left:98%">11p</span>
@@ -6927,14 +7030,14 @@
     <button class="wel-x" id="doMenuClose" type="button" aria-label="Close the menu"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   </div>
   <div class="dm-list" role="group" aria-label="What do you want to do">
-    <button type="button" data-menu-go="tonight" aria-label="Tonight: price this charge"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></span><span class="dm-t"><b>Tonight</b></span></button>
-    <button type="button" data-menu-go="when" aria-label="Cheapest: when to plug in"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="dm-t"><b>Cheapest</b></span></button>
-    <button type="button" data-menu-go="cars" aria-label="Compare cars"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 6 9.5A2 2 0 0 1 8 8h8a2 2 0 0 1 2 1.5L20 16M3 16h18v3h-2.5M3 19h2.5"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/></svg></span><span class="dm-t"><b>Compare cars</b></span></button>
-    <button type="button" data-menu-go="utilities" aria-label="Compare utilities"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class="dm-t"><b>Utilities</b></span></button>
-    <button type="button" data-menu-go="learn" aria-label="Learn"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg></span><span class="dm-t"><b>Learn</b></span></button>
+    <button type="button" data-menu-go="tonight" aria-label="Tonight's cost: what this charge costs and when it is ready"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></span><span class="dm-t"><b>Tonight's cost</b><small>What this charge costs, and when it's ready</small></span><span class="dm-go" aria-hidden="true">›</span></button>
+    <button type="button" data-menu-go="when" aria-label="Cheapest time: when to plug in for the lowest price"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span><span class="dm-t"><b>Cheapest time</b><small>When to plug in for the lowest price</small></span><span class="dm-go" aria-hidden="true">›</span></button>
+    <button type="button" data-menu-go="cars" aria-label="Compare cars"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 6 9.5A2 2 0 0 1 8 8h8a2 2 0 0 1 2 1.5L20 16M3 16h18v3h-2.5M3 19h2.5"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/></svg></span><span class="dm-t"><b>Compare cars</b><small>Range, speed and cost, side by side</small></span><span class="dm-go" aria-hidden="true">›</span></button>
+    <button type="button" data-menu-go="utilities" aria-label="Compare plans: 17 electric plans ranked by price"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class="dm-t"><b>Compare plans</b><small>17 electric plans, ranked by price</small></span><span class="dm-go" aria-hidden="true">›</span></button>
+    <button type="button" data-menu-go="learn" aria-label="Learn basics: tank, hose, plugs and winter in plain words"><span class="dm-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg></span><span class="dm-t"><b>Learn basics</b><small>Tank, hose, plugs and winter, in plain words</small></span><span class="dm-go" aria-hidden="true">›</span></button>
   </div>
   <button class="dm-mode" type="button" data-menu-go="mode" aria-pressed="false" aria-label="Easy mode">
-    <span class="dm-t"><b id="doMenuModeT">Easy</b></span>
+    <span class="dm-t"><b id="doMenuModeT">Easy mode</b><small id="doMenuModeS">Plain words, just tonight's answer</small></span>
     <span class="switch" aria-hidden="true"><i></i></span>
   </button>
 </aside>
@@ -6950,17 +7053,17 @@
     <div class="wel-cards">
       <button class="wel-pick" type="button" data-wel-go="tonight" aria-label="Tonight: price this charge">
         <span class="wel-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></span>
-        <span class="q">Tonight</span>
+        <span class="q">Tonight's cost</span>
         <span class="live" id="welTonight"></span>
       </button>
       <button class="wel-pick" type="button" data-wel-go="cheapest" aria-label="Cheapest time and plan">
         <span class="wel-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-        <span class="q">Cheapest</span>
+        <span class="q">Cheapest time</span>
         <span class="live" id="welCheapest"></span>
       </button>
       <button class="wel-pick" type="button" data-wel-go="compare" aria-label="Compare cars">
         <span class="wel-ic" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 6 9.5A2 2 0 0 1 8 8h8a2 2 0 0 1 2 1.5L20 16M3 16h18v3h-2.5M3 19h2.5"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/></svg></span>
-        <span class="q">Compare</span>
+        <span class="q">Compare cars</span>
         <span class="live" id="welCompare"></span>
       </button>
     </div>
@@ -10267,14 +10370,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function classCar(kw){return {dc:kw,shape:"n",kwh:85,_g:1}}
   function renderCurves(car,from,to,temp,f,now){
     lastCurve=[car,from,to,temp,f,now];
-    $("curvesSub").textContent=from+"% → "+to+"% shaded · home AC to scale";
+    $("curvesSub").textContent="How fast a DC fast charger fills your "+car.base+", by battery percent. Your "+from+"% → "+to+"% is shaded.";
     var W=520,H=262,L=42,R=98,T=16,B=30;
     if(!car.dc){
       $("curveTitle").textContent="DC fast charging";
       $("curveTakeaway").textContent="No published DC peak yet.";
       $("curveSub").textContent="";
-      $("curveSvg").innerHTML="";$("curveLegend").innerHTML="";$("curveStats").innerHTML="";
-      $("curveChips").innerHTML="";$("curveKpis").innerHTML="";$("curveScrubRow").hidden=true;
+      $("curveSvg").innerHTML="";$("curveExplain").innerHTML="";
+      $("curveChips").innerHTML="";$("curveScrubRow").hidden=true;
     }else{
       $("curveScrubRow").hidden=false;
       var b=st.carB,showB=!!(b&&b.dc&&b!==car),
@@ -10308,6 +10411,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(ends.length)ends[ends.length-1].y=Math.min(ends[ends.length-1].y,H-B-2);
       for(var i2=ends.length-2;i2>=0;i2--)if(ends[i2+1].y-ends[i2].y<15)ends[i2].y=ends[i2+1].y-15;
       var soc=curveState.soc,pw=dcPower(car,soc);
+      var p80=Math.round(dcPower(car,80)),knee=100,peakSoc=10;
+      for(var s3=10;s3<=100;s3++)if(dcPower(car,s3)<=car.dc*.8){knee=s3;break}
+      for(var s4=5;s4<=60;s4+=5)if(dcPower(car,s4)>dcPower(car,peakSoc))peakSoc=s4;
+      var t1080=dcTime(car,10,80,dcGamma(car)),t80100=dcTime(car,80,100,dcGamma(car)),
+          avg=(.7*car.kwh)/t1080;
+      function anno(n,at,kw,lab,anchor,dx,dy){
+        return '<circle cx="'+X(at)+'" cy="'+Y(kw)+'" r="10" fill="var(--green)"/>'+
+          '<text x="'+X(at)+'" y="'+(Y(kw)+4)+'" text-anchor="middle" font-size="11" '+
+          'font-weight="900" fill="#ffffff">'+n+'</text>'+
+          '<text x="'+(X(at)+dx)+'" y="'+(Y(kw)+dy)+'" text-anchor="'+anchor+'" '+
+          'font-size="11.5" font-weight="800" fill="var(--ink)" '+
+          'style="paint-order:stroke;stroke:var(--panel);stroke-width:3.5px">'+lab+'</text>';
+      }
+      var annos=anno(1,peakSoc,dcPower(car,peakSoc),"peak "+car.dc+" kW","middle",0,-16)+
+        anno(2,knee,dcPower(car,knee),"knee "+knee+"%","middle",0,-16)+
+        anno(3,80,p80,"80% · "+p80+" kW","end",-14,-12)+
+        (to>from?'<text x="'+X((from+to)/2)+'" y="'+(T+13)+'" text-anchor="middle" '+
+          'font-size="10.5" font-weight="800" fill="var(--green)" '+
+          'style="paint-order:stroke;stroke:var(--panel);stroke-width:3px">your '+
+          from+"→"+to+"%</text>":"");
       $("curveSvg").innerHTML='<svg viewBox="0 '+0+' '+W+' '+H+'" role="img" aria-label="DC charging power by state of charge. '+esc(car.base)+' peaks at '+car.dc+' kilowatts and is at '+Math.round(dcPower(car,80))+' kilowatts by 80 percent. Grey lines are '+(series.length?esc(series.map(function(x){return x.lab}).join(", ")):"none")+'.">'+
         shade+g+
         series.map(function(x){
@@ -10316,18 +10439,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<path d="'+ac+'" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="2 3" stroke-linejoin="round"/>'+
         '<line x1="'+X(soc)+'" x2="'+X(soc)+'" y1="'+T+'" y2="'+(H-B)+'" stroke="var(--ink)" stroke-width="1"/>'+
         '<path d="'+line(car)+'" fill="none" stroke="var(--green)" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"/>'+
-        '<circle cx="'+X(soc)+'" cy="'+Y(pw)+'" r="6" fill="var(--panel)" stroke="var(--green)" stroke-width="3"/>'+
+        '<circle cx="'+X(soc)+'" cy="'+Y(pw)+'" r="6" fill="var(--panel)" stroke="var(--green)" stroke-width="3"/>'+annos+
         ends.map(function(x){
           return '<text x="'+(W-R+7)+'" y="'+(x.y+4)+'" font-size="11.5" font-weight="'+(x.cls==="you"?800:600)+'" fill="'+(x.cls==="you"?"var(--green)":"var(--faint)")+'">'+esc(x.lab)+'</text>';
         }).join("")+
-        '<text x="'+(L+2)+'" y="'+(T-4)+'" font-size="10" fill="var(--faint)" font-family="var(--mono)">kW</text></svg>';
+        '<text x="'+(L+2)+'" y="'+(T-4)+'" font-size="10" fill="var(--faint)" font-family="var(--mono)">kW · charging speed</text></svg>';
       $("curveTitle").innerHTML="DC fast charging"+(car.meas?'<span class="tag meas">EVKX measured</span>':'<span class="tag">Modeled curve</span>');
-      var p80=Math.round(dcPower(car,80));
-      $("curveTakeaway").innerHTML="<b>"+car.dc+" kW</b> peak · <b>"+p80+" kW</b> at 80%.";
+      $("curveTakeaway").innerHTML="Fast when empty, slow near full. Your "+esc(car.base)+
+        " peaks at <b>"+car.dc+" kW</b>, is down to <b>"+p80+" kW</b> by 80%, and does "+
+        "10–80% in about <b>"+fmtDur(t1080)+"</b>.";
       $("curveSub").textContent=car.meas
-        ? "Shape calibrated to EVKX's measured 10–80% time for this exact pack."
-        : car.t1080 ? "Modeled from the "+car.dc+" kW peak, calibrated to the published "+Math.round(car.t1080)+" min 10–80%."
-                    : "Modeled from the "+car.dc+" kW peak and this platform's taper. Not a measured session.";
+        ? "Calibrated to EVKX's measured 10–80% time for this pack."
+        : "Modeled from the published peak, not a measured session. Grey lines are context; tap a chip to hide one.";
       function chip(key,lab,on,cls){
         return '<button data-curve="'+key+'" class="'+cls+(on?" on":"")+'" aria-pressed="'+!!on+'"><i></i>'+esc(lab)+'</button>';
       }
@@ -10342,31 +10465,26 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           renderCurves.apply(null,lastCurve);
         });
       });
-      $("curveLegend").innerHTML='<span><i style="background:var(--green)"></i>'+esc(car.base)+' · peak '+car.dc+' kW</span>'+
-        '<span><i style="background:var(--faint)"></i>Grey · context, tap a chip to hide</span>'+
-        '<span><i style="background:var(--muted)"></i>Dotted · home AC '+fmtKW(homePower(car))+' kW</span>';
       var scrub=$("curveScrub");
       if(+scrub.value!==soc)scrub.value=soc;
       paint(scrub);
       $("curveRead").innerHTML=soc+"% · "+Math.round(pw)+' kW <small>· ~'+Math.round(pw*car.range/car.kwh)+" EPA mi/hr</small>";
-      var knee=100;
-      for(var s3=10;s3<=100;s3++)if(dcPower(car,s3)<=car.dc*.8){knee=s3;break}
-      var t1080=dcTime(car,10,80,dcGamma(car)),avg=(.7*car.kwh)/t1080;
-      $("curveKpis").innerHTML=[
-        [car.dc+'<small> kW</small>',"Peak"],
-        [knee+'<small>%</small>',"Knee · below 80% of peak"],
-        [p80+'<small> kW</small>',"At 80%"],
-        [fmtDur(t1080),"10–80%"+(car.meas?" · EVKX":"")]
-      ].map(function(x){return '<div><div class="v">'+x[0]+'</div><div class="k">'+x[1]+'</div></div>'}).join("");
       var sess=to>from?dcTime(car,from,to,dcGamma(car)):0;
       var soc10=10,mins=0;
       while(mins<10&&soc10<100){var dt=(car.kwh/100)/dcPower(car,soc10)*60;mins+=dt;soc10++;}
-      $("curveStats").innerHTML=[
-        [Math.round(avg)+" kW","Average 10–80%"],
-        [to>from?fmtDur(sess):"—","DC "+from+"–"+to+"% (selected)"],
-        ["+"+Math.round((soc10-10)/100*car.range)+" mi","EPA miles in 10 min from 10%"],
-        [Math.round(homePower(car)/(car.combE/100))+" mi/hr","Home AC, for scale"]
-      ].map(function(x){return '<div class="stat"><div class="v">'+x[0]+'</div><div class="k">'+x[1]+'</div></div>'}).join("");
+      $("curveExplain").innerHTML="<h3>How to read it</h3>"+
+        '<div class="ce-row"><span class="ce-no">1</span><p><b>Peak, early.</b> '+
+        car.dc+" kW while the battery is low. That is the headline number, not the average.</p></div>"+
+        '<div class="ce-row"><span class="ce-no">2</span><p><b>The knee, near '+knee+'%.</b> '+
+        "From here the car eases off to protect the battery, so every extra percent takes longer.</p></div>"+
+        '<div class="ce-row"><span class="ce-no">3</span><p><b>80% is the exit.</b> Down to '+
+        p80+" kW, and 80→100% alone takes about "+fmtDur(t80100)+
+        ". On a road trip, unplug here and drive.</p></div>"+
+        '<p class="ce-foot">Average 10–80%: <b>'+Math.round(avg)+" kW</b>, about <b>+"+
+        Math.round((soc10-10)/100*car.range)+" mi</b> in 10 minutes from 10%."+
+        (to>from?" Your shaded "+from+"–"+to+"% takes <b>"+fmtDur(sess)+"</b> on DC.":"")+
+        " The dotted line near the bottom is home charging at "+fmtKW(homePower(car))+
+        " kW, for scale. Drag the slider to read any percent.</p>";
     }
     var rows=[
       ["EPA range",car.range+" mi",(car.yours||car.base.indexOf("Escalade")===0)?"Cadillac figure — missing from the EPA file":"FuelEconomy.gov, this configuration"],
@@ -10381,7 +10499,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     ];
     $("specTable").innerHTML=rows.map(function(r){
       return "<tr><th>"+r[0]+"</th><td>"+esc(r[1])+"<small>"+esc(r[2])+"</small></td></tr>"}).join("");
-    $("curveNote").textContent="DC power is what the car accepts with a warm, preconditioned battery on a station that can deliver it. A cold pack, a 150 kW station or a shared cabinet will sit below this line — especially above 80%, where every car here is tapering hard. The knee is the first point under 80% of peak.";
+    $("curveNote").textContent="Warm battery, strong station assumed. A cold pack or a weaker station sits below this line, especially past 80%.";
   }
   function renderWhen(car,from,to,now,needed){
     if(st.hour===null)st.hour=now.getUTCHours();
@@ -10435,11 +10553,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return '<span class="front-bookend '+cls+(h<2?" edge-l":h>22?" edge-r":"")+
         '" style="left:'+(h/24*100).toFixed(2)+'%">'+txt+"</span>";
     }
+    var nowH=now.getUTCHours()+now.getUTCMinutes()/60;
     var barHtml=segs+spans+
-      '<span class="front-now" style="left:'+((now.getUTCHours()+now.getUTCMinutes()/60)/24*100).toFixed(2)+'%"></span>'+
-      (needed&&mx-mn>=.05?'<span class="front-cheap" style="left:'+(cheap.h/24*100).toFixed(2)+
-        '%" title="Cheapest start '+fmtHour(cheap.h)+'"></span>':"")+
-      (needed?bookend(startH,startIsNow()?"Now":fmtMin(st.startMin),"")+
+      '<span class="front-now" style="left:'+(nowH/24*100).toFixed(2)+'%"></span>'+
+      '<span class="front-now-label'+(nowH<2?" edge-l":nowH>22?" edge-r":"")+
+        '" style="left:'+(nowH/24*100).toFixed(2)+'%">NOW</span>'+
+      (needed?bookend(startH,startIsNow()?fmtTime(now):fmtMin(st.startMin),"")+
         bookend(endH,fmtTime(r.s.end),"end"):"");
     [$("miniChart"),$("easyRateBar")].forEach(function(el){
       if(!el)return;
@@ -10451,11 +10570,16 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("whenStartNow").hidden=startIsNow();
     $("chargeStartNow").hidden=startIsNow();
     if($("easyStartNow"))$("easyStartNow").hidden=startIsNow();
-    $("miniWhenText").innerHTML=needed
-      ? (mx-mn>=.05?"Cheapest <b>"+fmtHour(cheap.h)+" · "+money(mn)+"</b>"
-          :"Same price all day · <b>"+money(mn)+"</b>")+
-        " · this start <b>"+money(r.s.cost)+"</b>"
+    var miniHtml=needed
+      ? (mx-mn>=.05
+          ? '<span class="mw-line">Cheapest start <b>'+fmtHour(cheap.h)+" · "+money(mn)+"</b></span>"+
+            '<span class="mw-line">This start <b>'+money(r.s.cost)+"</b>"+
+            (isCheap?" · that is the cheapest":" · <b>"+money(r.s.cost-mn)+"</b> more than cheapest")+"</span>"
+          : '<span class="mw-line">Same price all day · <b>'+money(mn)+"</b></span>"+
+            '<span class="mw-line">This start <b>'+money(r.s.cost)+"</b></span>")
       : "Raise the target to compare hours.";
+    $("miniWhenText").innerHTML=miniHtml;
+    if($("easyWhenText"))$("easyWhenText").innerHTML=miniHtml;
     $("whenTakeaway").innerHTML=needed
       ? (mx-mn>=.05
         ? "Cheapest: <b>"+fmtHour(cheap.h)+" · "+money(mn)+"</b>."
@@ -11057,14 +11181,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var learnState={hose:"l2",tankSoc:20,tankTime:0,race:0,plug:"nacs",port:"",
     curveSoc:50,nightHour:18,money:"cheap",coldTemp:31,preheat:true,load:1,more:false};
   var LESSONS=[
-    {title:"Tank and hose",sub:"kWh is size. kW is flow.",tile:"kWh vs. kW"},
-    {title:"Thirty minutes",sub:"Same stop. Three hoses.",tile:"Three speeds"},
-    {title:"Plugs that match",sub:"Tap a plug, then a port.",tile:"NACS · J1772 · CCS"},
-    {title:"Ease off at 80",sub:"Scrub the battery.",tile:"The charge curve"},
-    {title:"Sleep on it",sub:"Pick tonight's plug-in time.",tile:"Peak and off-peak"},
-    {title:"100 miles",sub:"Your plan versus gas.",tile:"Electric vs. gas"},
-    {title:"Cold shrinks range",sub:"Move the temperature.",tile:"Winter, honestly"},
-    {title:"Car powers house",sub:"Compatible EV, essentials first.",tile:"Blackout backup"}
+    {title:"Tank and hose",tile:"kWh vs. kW",
+     say:"Your battery is the tank, measured in kWh. The charger is the hose, measured in kW: a bigger hose fills the same tank faster. Tap a hose and fill it.",
+     take:"Big tank, longer fill. Big hose, faster fill."},
+    {title:"Thirty minutes",tile:"Three speeds",
+     say:"In the same 30 minutes, a wall outlet adds a few miles, home Level 2 adds a useful chunk, and DC fast adds road-trip miles. Start the race.",
+     take:"Level 1 sips. Level 2 is everyday. DC fast is for trips."},
+    {title:"Plugs that match",tile:"NACS · J1772 · CCS",
+     say:"The plug has to match the port on the car, or use an approved adapter. Tap a plug, then a port, and see what works.",
+     take:"Match the shapes first. Adapters only where approved."},
+    {title:"Ease off at 80",tile:"The charge curve",
+     say:"Fast charging is fastest when the battery is low and slows as it fills, like pouring into a glass. Past 80%, the last miles take the longest. Scrub the battery.",
+     take:"On road trips, unplug near 80% and drive."},
+    {title:"Sleep on it",tile:"Peak and off-peak",
+     say:"Electricity costs more in the evening peak and less overnight. Same charge, different price, just for picking a later start. Slide the plug-in time.",
+     take:"Plug in late, wake up full, pay less."},
+    {title:"100 miles",tile:"Electric vs. gas",
+     say:"100 miles on electricity at home usually costs a few dollars. The same 100 miles on gas costs whatever a gallon does to your mpg.",
+     take:"Cheap hours make the gap even bigger."},
+    {title:"Cold shrinks range",tile:"Winter, honestly",
+     say:"Cold weather shrinks range, and cabin heat spends battery too. Warming the car while it is plugged in lets the house pay for that heat.",
+     take:"Winter range is shorter. Preheat on the plug."},
+    {title:"Car powers house",tile:"Blackout backup",
+     say:"With the right car and hardware, the battery can run house essentials for hours or days, keeping some charge back so you can still drive.",
+     take:"Essentials first. Never backfeed a house."}
   ];
   /* Gemini wireframe heroes, one per lesson. */
   var LEARN_IMG={1:"learn-tank",2:"learn-speeds",3:"learn-plugs",4:"learn-taper",
@@ -11109,6 +11249,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function renderLearnHome(){
     var done=LESSONS.filter(function(_,i){return learnDone[i+1]}).length;
     $("learnApp").innerHTML='<div class="learn-home">'+TOUR_HELP+
+      '<div class="learn-menu-row"><button class="menu-pill" type="button" data-menu-open aria-haspopup="dialog">'+
+      '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>'+
+      '<span>What do you want to do?</span><span class="mp-go" aria-hidden="true">›</span></button></div>'+
       '<div class="learn-home-head"><div><p class="learn-kicker">EV basics · 8 scenes</p>'+
       '<h1>Charging,<br>without jargon.</h1><p>Touch each scene. Keep the idea.</p></div>'+
       '<div class="learn-progress" style="--done:'+done+'" aria-label="'+done+' of 8 lessons complete"><b>'+done+'/8</b></div></div>'+
@@ -11278,6 +11421,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   function lessonPlugs(car){
     var types=[["nacs","NACS"],["j1772","J1772"],["ccs","CCS"]],r=plugResult();
+    if(!learnState.port){
+      var portAt=PORTS[car.make+"|"+car.base]||PORTS[car.make];
+      if(portAt)r={cls:"",chain:"",
+        text:"Now tap the port on the car. Your "+car.base+" port is "+portAt+"."};
+
+    }
     function row(kind,selected){
       return '<div class="plug-row">'+types.map(function(x){
         var cls=selected===x[0]?(kind==="port"&&r.cls?r.cls:"on"):"";
@@ -11504,19 +11653,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     "Kia|EV6":"rear, passenger side","Kia|EV9":"rear, passenger side",
     "Volkswagen|ID.4":"rear, passenger side"
   };
-  function lessonMore(n,car){
-    var port=PORTS[car.make+"|"+car.base]||PORTS[car.make];
-    return [
-      '<p><b>kWh are gallons. kW are gallons per minute.</b> Volts are pressure, amps are flow, and volts × amps ÷ 1,000 = kW.</p><p>The wall box is a smart hose. The car’s onboard charger is the funnel, so a 19.2 kW box cannot push an 11.5 kW car faster. DC fast bypasses that funnel.</p><p><b>Torque</b> is the instant shove. <b>Power</b> is torque kept up at speed; 1 kW is about 1.34 hp.</p>',
-      '<p><b>Level 1</b> is the outlet already in the wall. <b>Level 2</b> is the everyday answer. <b>DC fast</b> is the road-trip stop, whatever people call it.</p><p>The station number is a ceiling. Your car, battery temperature and state of charge decide the real speed.</p>',
-      '<p><b>Big pins move energy. Small pins talk</b> and prove the plug is seated. NACS uses one slim face for AC and DC; CCS adds two fat DC pins under J1772.</p><p>'+(port?'Your '+esc(car.base)+' port is approximately <b>'+port+'</b>.':'Port position varies on this car; check before parking.')+' Open, inspect, align, seat until it clicks.</p><p>Blinking green usually means charging, solid green done, amber waiting or reduced, red fault. Your manual wins. Only use approved DC adapters.</p>',
-      '<p>A battery protects itself near full, just as you ease off near the top of a glass.</p><p><b>800 V cars</b> can move roughly double the power of 400 V cars at the same current, if the station can supply it. At home, the house hose is small either way.</p><p>Daily 20–90% is plenty for most people; follow your car’s own limit.</p>',
-      '<p><b>Peak</b> is electrical rush hour. Off-peak is the empty road. Scheduling in the car or charger app beats remembering at midnight.</p><p>Set a departure time when the car offers one: it can finish late, warm the cabin and still avoid the expensive hours.</p>',
-      '<p>Electric cost uses EPA wall consumption, losses included, at your selected plan. Gas uses the Compare car and price.</p><p>Fuel only. A bigger battery does not make a mile cheaper; efficiency and the hour you charge do.</p>',
-      '<p>Cold batteries release energy reluctantly and cabin heat takes real kWh. The range factors here come from Recurrent’s large U.S. EV study.</p><p>Precondition on the plug, keep tires inflated, and plan winter road trips around shorter legs.</p>',
-      '<p>Vehicle-to-home needs a compatible car, bidirectional charger and transfer hardware that safely islands the house. Never backfeed with an extension cord.</p><p>This estimate keeps 20% in the car and allows 10% conversion loss. Furnace fans, fridge and lights are one story; central air is another.</p>'
-    ][n-1];
-  }
   function renderLesson(car,now){
     var n=learnLesson,l=LESSONS[n-1];
     var view=[lessonTank,lessonRace,lessonPlugs,lessonCurve,
@@ -11525,19 +11661,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("learnApp").innerHTML='<div class="lesson">'+
       '<div class="lesson-top"><button class="lesson-back" id="lessonHome" aria-label="All lessons">'+
       '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m14.5 5.5-6.5 6.5 6.5 6.5"/></svg>Lessons</button>'+
-      lessonDots(n)+TOUR_HELP+'</div>'+
-      '<div class="lesson-copy"><p class="learn-kicker">Lesson '+n+' of 8</p><h1>'+l.title+'</h1><p>'+l.sub+'</p></div>'+
+      lessonDots(n)+
+      '<button class="lesson-menu-btn" type="button" data-menu-open aria-haspopup="dialog" aria-label="What do you want to do?">'+
+      '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg>Menu</button>'+
+      TOUR_HELP+'</div>'+
+      '<div class="lesson-copy"><p class="learn-kicker">Lesson '+n+' of 8</p><h1>'+l.title+'</h1><p class="lesson-say">'+l.say+'</p></div>'+
       view.scene+
       (view.controls?'<div class="lesson-controls">'+view.controls+'</div>':"")+
       '<div class="lesson-foot">'+
       '<button class="back-btn" id="lessonPrev" aria-label="'+
         (n===1?"Back to the lessons list":"Back to lesson "+(n-1))+'">‹ Back</button>'+
-      '<button class="more-btn" id="lessonMore">More</button>'+
+      '<div class="take-chip"><i aria-hidden="true"></i><span>'+l.take+'</span></div>'+
       (n===8?'<button class="replay-btn" id="lessonReplay" aria-label="Replay from start and reset lesson progress">↺ Replay</button>':"")+
       '<button class="next-btn" id="lessonNext">'+(n===8?"Finish":"Next")+' ›</button></div>'+
-      (learnState.more?'<div class="more-sheet" role="dialog" aria-label="More about '+esc(l.title)+'">'+
-        '<button class="more-close" id="moreClose" aria-label="Close more">✕</button><h2>'+l.title+'</h2>'+
-        lessonMore(n,car)+'</div>':"")+
       '</div>';
     view.bind();
     $("lessonHome").addEventListener("click",function(){navLesson(0)});
@@ -11545,8 +11681,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if($("lessonReplay"))$("lessonReplay").addEventListener("click",function(){
       resetLearnProgress(); navLesson(1);
     });
-    $("lessonMore").addEventListener("click",function(){navLearnMore()});
-    if($("moreClose"))$("moreClose").addEventListener("click",function(){navBack()});
     $("lessonNext").addEventListener("click",function(){
       learnDone[n]=true;
       try{localStorage.setItem("ev-charging-lessons",JSON.stringify(learnDone))}catch(e){}
@@ -13541,7 +13675,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ecard:Math.round(navNum(x.ecard,0,0,4)),
       esheet:easy&&["cars","charger"].indexOf(x.esheet)>=0?x.esheet:"",
       esearch:navText(x.esearch,200),
-      more:!easy&&lesson>0&&x.more===true,
+      more:false,
       tour:TOUR_IDS.indexOf(x.tour)>=0?x.tour:"",
       scroll:navNum(x.scroll,0,0,1000000),layers:easy?[]:layers};
   }
@@ -13621,7 +13755,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     navCurrent=navClone(state);
     navStack[state.n]=navClone(state);
     learnLesson=state.lesson||0;
-    learnState.more=!!state.more;
+    learnState.more=false;
     navShowTab(state.tab,state.cmp);
     if(state.mode==="full"&&state.tab==="learn"){try{renderLearn(st.car,planNow(),true);}catch(e){}}
     closeSheets();
@@ -13819,12 +13953,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       "learn-plugs":3,"learn-lights":3,"learn-curve":4,"learn-voltage":4,
       "learn-rates":5,"learn-cost":6,"learn-cold":7,"learn-v2h":8};
     return navLesson(map[id]||0);
-  }
-  function navLearnMore(){
-    if(!navReady||!navCurrent.lesson||navCurrent.more)return false;
-    navSync();
-    var next=navClone(navCurrent); next.more=true;
-    return navPush(next);
   }
   function navMapRegion(r){
     if(!navReady||!r)return false;
@@ -14277,6 +14405,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function menuModePaint(){
     document.querySelector("[data-menu-go=\"mode\"]")
       .setAttribute("aria-pressed",easyMode?"true":"false");
+    $("doMenuModeT").textContent=easyMode?"Full app":"Easy mode";
+    $("doMenuModeS").textContent=easyMode
+      ?"Every chart, plan and number":"Plain words, just tonight's answer";
   }
   function openMenu(){
     menuReturnFocus=document.activeElement;
@@ -14294,8 +14425,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       menuReturnFocus.focus({preventScroll:true});
     menuReturnFocus=null;
   }
-  document.querySelectorAll("[data-menu-open]").forEach(function(b){
-    b.addEventListener("click",openMenu);});
+  document.addEventListener("click",function(e){
+    if(e.target.closest&&e.target.closest("[data-menu-open]"))openMenu();
+  });
   $("doMenuClose").addEventListener("click",closeMenu);
   $("menuScrim").addEventListener("click",closeMenu);
   $("doMenu").addEventListener("keydown",function(e){
@@ -14360,10 +14492,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ["#curveSvg","Speed over the battery","The green line is your car on a DC fast charger. It eases off as the battery fills."],
       ["#curveChips","Context","Tap a chip to show or hide the comparison car and the charger classes."],
       ["#curveScrubRow","Scrub it","Drag to read the charging speed at any percent."],
-      ["#curveKpis","The short version","Peak, the knee where it bends, speed at 80%, and the 10 to 80 time."]];
+      ["#curveExplain","How to read it","Peak early, easing off at the knee, slow past 80%. That is why road-trip stops end near 80%."]];
     if(id==="when")return [
       ["#whenSoc","Your charge","Starting charge and Charge to, same sliders as Charge. The cheapest hour follows them."],
-      ["#chart","Every start hour","Tap an hour. Green is cheapest, amber is the expensive start."],
+      ["#chart","Every start hour","Tap an hour. Green is cheapest, red is the expensive start."],
       [".when-answer","That start","What the charge costs from there, and when it is done."],
       ["#windows","Your plan today","The peak and off-peak windows of the utility plan you picked."],
       ["#whenMapBtn","Utility map","Utility coverage on one map. Zoom in, or use your location, then tap your area."]];
@@ -14375,7 +14507,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(id==="learn")return learnLesson?[
       [".lesson-copy","One idea","One scene, one idea, in plain words."],
       [".lesson-controls,.scene-action","Touch it","Change the hose, drag the slider, pick the plug. The scene answers."],
-      [".lesson-foot","Back, More, Next","Back steps to the previous lesson. More has the engineering. Next keeps the story going."]]:[
+      [".lesson-foot","The takeaway","The one line to keep, then Next. No homework, no popup."]]:[
       [".lesson-tile","One idea per scene","Eight short scenes, each with one thing to touch. Start with the tank and hose."],
       [".learn-progress","Progress sticks","Finished lessons stay checked on this device."],
       [".learn-home .helpbtn","Help lives here","The question mark explains whatever screen you are on."]];
