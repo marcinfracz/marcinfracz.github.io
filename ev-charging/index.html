@@ -6266,6 +6266,172 @@
   html[data-hatch-view="widget"] nav,
   html[data-hatch-view="widget"] #easyApp{display:none!important}
 
+  /* ================================================================
+     v83: one fixed top, sheets that behave.
+     Root causes fixed here, all leftovers of the retired sidebar
+     shell that v82's redesign did not out-specify:
+     - --side still reserved 214-234px, so scrims started a sidebar
+       width in from the left (the dark band) and sheets centered
+       in the space right of a sidebar that no longer exists.
+     - Desktop Charge's header kept pointer-events:none from the
+       overlap era, and only the old .top class was re-enabled, so
+       Easy / ? / theme / settings / share were dead on Tonight.
+     - Non-Charge screens kept taller spec-strip padding and a
+       header rule, Learn kept a wider measure, so the figure,
+       "302 mi" and "EPA RANGE" changed spacing on every toggle.
+     The chrome now has one geometry per breakpoint, identical on
+     every section, and the top can be pinned on tablet/desktop.
+     ================================================================ */
+  :root,body,body[data-sidebar],body[data-focus]{--side:0px!important}
+
+  /* ---- Header: same box, same spacing, every section ---- */
+  body[data-screen] #appHeader{display:block!important;position:relative;
+    width:min(560px,100%)!important;margin:0 auto!important;
+    padding:calc(10px + env(safe-area-inset-top,0px)) var(--pad-r) 0 var(--pad-l)!important;
+    border:0!important;background:var(--bg);pointer-events:auto!important}
+  #appHeader .topbar{height:48px;min-height:48px;pointer-events:auto!important}
+  #appHeader .topbar button,#appHeader .carpick{pointer-events:auto!important}
+  #appHeader .carbar{margin-top:6px}
+  #appHeader .carpick{height:64px;min-height:64px;padding:0 2px!important}
+  #appHeader .cartext{display:flex;flex-direction:column;justify-content:center;gap:1px}
+  #appHeader .carpick .brand{line-height:1.15}
+  #appHeader .carpick .name{line-height:1.08}
+  #appHeader .carpick .trim{line-height:1.25;margin-top:1px}
+  body[data-screen] #appHeader .specstrip{display:grid!important;
+    grid-template-columns:repeat(4,1fr)!important;
+    height:56px;min-height:56px;margin:0!important;padding:0!important;
+    background:transparent;border:0!important;
+    border-top:1px solid var(--line)!important;
+    border-bottom:1px solid var(--line)!important;border-radius:0}
+  #appHeader .specstrip>div{display:flex;flex-direction:column;
+    justify-content:center;gap:3px;min-width:0;
+    padding:0 8px 0 0!important;border:0!important}
+  #appHeader .specstrip .v{font-size:16px;line-height:1.1;
+    margin:0!important;padding:0!important}
+  #appHeader .specstrip .k{font-size:8.5px;line-height:1.15;
+    margin:0!important;padding:0!important}
+  .pinbtn{display:none}
+
+  /* ---- Page measure: identical on every section ---- */
+  body[data-screen] .screen,body[data-screen] #s-learn,
+  body[data-screen="charge"] #s-charge.on{
+    width:min(560px,100%)!important;margin:0 auto!important;
+    padding:14px var(--pad-r) 30px var(--pad-l)!important}
+  h1.screen-title{margin:6px 0 2px!important}
+  .hero{margin:0!important}
+  .hero-copy h1{margin-top:6px!important}
+  .learn-home{padding:0 0 8px!important}
+  .lesson{padding:0 0 8px!important}
+  /* The car figure gets one fixed box, so it never reflows the
+     page when the image lands or the car changes. */
+  .hero-car{height:148px;margin:8px -4px 0}
+  .hero-car .chiclet{height:100%}
+  .hero-car .pf-img{width:100%;height:100%;max-height:none!important;
+    object-fit:contain;object-position:center bottom}
+
+  /* ---- Sheets: full scrim, centered, closable ---- */
+  .scrim,.easy-scrim,#filterScrim{inset:0!important;left:0!important}
+  .sheet,.easy-sheet,#filterPanel{left:50%!important;
+    max-width:calc(100vw - 24px)!important}
+  .sheet{box-shadow:0 24px 70px rgb(8 18 12/.28)}
+  .sheet h2{padding-right:56px}
+  /* The sheet's transform makes it the containing block for fixed
+     children, so this close rides the sheet's top corner and stays
+     visible however far the sheet is scrolled. */
+  .sheet-close{position:fixed;top:12px;right:12px;z-index:8;
+    width:40px;height:40px;border-radius:50%;display:grid;
+    place-items:center;background:var(--panel);color:var(--ink);
+    border:1px solid var(--line);box-shadow:0 4px 14px rgb(8 18 12/.14)}
+  .sheet:not(.on) .sheet-close{pointer-events:none}
+  .sheet.on .sheet-close{pointer-events:auto}
+  .sheet-close:focus-visible,.pinbtn:focus-visible{
+    outline:2.5px solid var(--green);outline-offset:2px}
+
+  @media (min-width:768px){
+    body[data-screen] #appHeader{width:min(1020px,100%)!important;
+      padding:18px 30px 0!important}
+    #appHeader .carbar{display:grid!important;height:80px;margin-top:8px;
+      grid-template-columns:minmax(280px,.9fr) minmax(340px,1.1fr);
+      gap:10px 40px;align-items:center}
+    #appHeader .carpick{height:80px;min-height:80px}
+    body[data-screen] #appHeader .specstrip{height:66px;min-height:66px;
+      padding:0 18px!important;align-self:center;
+      background:var(--panel);border:1px solid var(--line)!important;
+      border-radius:16px}
+    #appHeader .specstrip .v{font-size:18px}
+    #appHeader .specstrip .k{font-size:9px}
+    body[data-screen] nav{position:static!important;transform:none!important;
+      left:auto!important;right:auto!important;bottom:auto!important;
+      width:min(1020px,100%)!important;height:auto!important;
+      margin:14px auto 0!important;padding:8px 30px!important;
+      background:transparent;border:0!important;
+      border-top:1px solid var(--line)!important;
+      border-bottom:1px solid var(--line)!important;
+      pointer-events:auto!important}
+    body[data-screen] nav button[data-s]{flex:1;height:52px;min-height:52px!important;
+      padding:0 8px!important;flex-direction:row!important;
+      justify-content:center!important;gap:8px;font-size:14px;
+      pointer-events:auto!important}
+    body[data-screen] .screen,body[data-screen] #s-learn,
+    body[data-screen="charge"] #s-charge.on{
+      width:min(1020px,100%)!important;padding:20px 30px 42px!important}
+    .hero-car{height:196px;margin:0}
+    .sheet{bottom:16px;max-height:calc(100dvh - 32px);
+      width:min(760px,calc(100vw - 32px));padding:20px 26px 26px}
+    #sheet-settings{width:min(880px,calc(100vw - 48px))}
+    #sheet-cars{width:min(1180px,calc(100vw - 48px));
+      height:calc(100dvh - 32px)}
+    #sheet-chargers,#sheet-plans{width:min(860px,calc(100vw - 48px))}
+    #sheet-utilpick{width:min(680px,calc(100vw - 48px))}
+    #sheet-quick-charger,#sheet-rivals{width:min(560px,calc(100vw - 48px))}
+    #sheet-temp{width:min(520px,calc(100vw - 48px))}
+    .sheet-close{top:16px;right:16px}
+
+    /* Pin the top: brand row + section tabs stay, car bar scrolls
+       away with the page. Off unless the pin is tapped. */
+    .pinbtn{display:grid;width:38px;height:38px;flex:none;
+      border-radius:50%;border:1px solid var(--line);
+      background:var(--panel);place-items:center;color:var(--muted)}
+    .pinbtn[aria-pressed="true"]{background:var(--green);
+      border-color:var(--green);color:#fff}
+    html[data-theme="dark"] .pinbtn[aria-pressed="true"]{
+      background:var(--green2);border-color:var(--green2);color:#06130d}
+    body[data-pin="1"] #appHeader{position:sticky;top:0;z-index:36;
+      padding:10px 30px 8px!important}
+    body[data-pin="1"] #appHeader .carbar{display:none!important}
+    body[data-pin="1"] nav{position:sticky!important;top:66px;z-index:35;
+      margin-top:0!important;padding:6px 30px!important;background:var(--bg)}
+    body[data-pin="1"] nav button[data-s]{height:46px;min-height:46px!important}
+    /* Board identity heads pin below the pinned top, not under it. */
+    body[data-pin="1"] .board-head,
+    body[data-pin="1"] .car-rank-head,
+    body[data-pin="1"] .util-rank-head{top:126px!important}
+    body[data-pin="1"] .vs-sticky,
+    body[data-pin="1"] .util-sticky{top:134px!important}
+    body[data-pin="1"] .util-sec.stick,
+    body[data-pin="1"] #s-utilities .util-fold>summary{top:200px!important}
+  }
+  @media (min-width:1024px){
+    body[data-screen] #appHeader{width:min(1340px,100%)!important;
+      padding:22px 38px 0!important}
+    #appHeader .carbar{height:86px;
+      grid-template-columns:minmax(320px,.85fr) minmax(420px,1.15fr)}
+    #appHeader .carpick{height:86px;min-height:86px}
+    body[data-screen] #appHeader .specstrip{height:70px;min-height:70px}
+    body[data-screen] nav{width:min(1340px,100%)!important;
+      padding:8px 38px!important}
+    body[data-screen] nav button[data-s]{font-size:14.5px}
+    body[data-screen] .screen,body[data-screen] #s-learn,
+    body[data-screen="charge"] #s-charge.on{
+      width:min(1340px,100%)!important;padding:24px 38px 48px!important}
+    .hero-car{height:224px}
+    .sheet{bottom:24px;max-height:calc(100dvh - 48px)}
+    #sheet-cars{height:calc(100dvh - 48px)}
+    body[data-pin="1"] #appHeader{padding:10px 38px 8px!important}
+    body[data-pin="1"] nav{padding:6px 38px!important}
+  }
+  html[data-hatch-view="widget"] .pinbtn{display:none!important}
+
 </style>
 
 <script>
@@ -6428,8 +6594,9 @@
 
 <div id="app">
 
-  <!-- v82 chrome: slim top bar + car bar, in the page flow.
-       Nothing here sticks; it scrolls away with the content. -->
+  <!-- Chrome: slim top bar + car bar, in the page flow. It scrolls
+       away unless the pin (tablet/desktop) keeps the top bar and
+       section tabs in place. -->
   <header id="appHeader">
     <div class="topbar">
       <button class="brandmark" id="brandHome" type="button" aria-label="EV Charging, go to tonight's cost">
@@ -6440,6 +6607,9 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
         Home · <span id="clock">—</span>
       </span>
+      <button class="pinbtn" id="pinTop" type="button" aria-pressed="false" aria-label="Pin the top bar so it stays while you scroll" title="Pin the top bar">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M9 3h6l1 7 3 3H5l3-3 1-7z"/></svg>
+      </button>
       <button class="easy-pill" id="easyPill" type="button" aria-label="Switch to the easy version">Easy</button>
       <button class="helpbtn" data-tour-help aria-label="Show me around this screen">?</button>
       <button class="iconbtn" data-theme-btn aria-label="Switch light or dark mode"></button>
@@ -6988,10 +7158,10 @@
   </div>
 </div>
 <div class="sheet" id="sheet-rivals" role="dialog" aria-label="Choose a gas car">
-  <div class="grab"></div><h2>Compare with</h2><div id="rivalList"></div>
+  <div class="grab"></div><button class="sheet-close" type="button" data-sheet-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><h2>Compare with</h2><div id="rivalList"></div>
 </div>
 <div class="sheet" id="sheet-settings" role="dialog" aria-label="Charging settings">
-  <div class="grab"></div><h2>Settings</h2>
+  <div class="grab"></div><button class="sheet-close" type="button" data-sheet-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button><h2>Settings</h2>
   <button class="easy-setting" id="easySetting" type="button" role="switch" aria-checked="false">
     <span><span class="t">Easy mode</span><span class="d">Three screens, plain words, big buttons. When will it be ready, what does it cost, how many miles — nothing else.</span></span>
     <span class="switch" id="easySettingSwitch" aria-hidden="true"><i></i></span>
@@ -7106,11 +7276,11 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v82 &middot; Updated Dec 2026</div>
+    <div class="about-version">v83 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
-  <div class="grab"></div>
+  <div class="grab"></div><button class="sheet-close" type="button" data-sheet-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   <h2>Charge with</h2>
   <p class="sub" id="quickChargerSub">This session only.</p>
   <div class="quick-list" id="quickChargerList"></div>
@@ -7120,7 +7290,7 @@
   </div>
 </div>
 <div class="sheet" id="sheet-temp" role="dialog" aria-label="Outside temperature">
-  <div class="grab"></div>
+  <div class="grab"></div><button class="sheet-close" type="button" data-sheet-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   <h2>Outside temperature</h2>
   <p class="sub">Not live weather, and the app isn't reading your location. 31°F was checked Dec 16, 2026. Set your own and every range, time and cost-per-mile number follows it.</p>
   <div class="temp-now"><b id="tempBig">31°F</b><span id="tempSource">Dec 16 snapshot</span></div>
@@ -7137,7 +7307,7 @@
   <button id="tempReset" type="button" hidden>Back to the Dec snapshot · 31°F</button>
 </div>
 <div class="sheet" id="sheet-chargers" role="dialog" aria-label="Choose a home charger">
-  <div class="grab"></div>
+  <div class="grab"></div><button class="sheet-close" type="button" data-sheet-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   <button class="backbtn" id="chargersBack">‹ Settings</button>
   <h2 id="chargersTitle">Home charger</h2>
   <p class="sub" id="chargersSub">Pick what's on the wall. Installed amps comes next — the same charger runs slower on a smaller breaker.</p>
@@ -7146,7 +7316,7 @@
   <div id="chargerList"></div>
 </div>
 <div class="sheet" id="sheet-plans" role="dialog" aria-label="Choose a utility plan">
-  <div class="grab"></div>
+  <div class="grab"></div><button class="sheet-close" type="button" data-sheet-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   <button class="backbtn" id="plansBack">‹ Back</button>
   <h2>Utility plan</h2>
   <p class="sub">Published EV and time-of-use rates, December 2026. Tap a plan to see what it charges, hour by hour. Not here? Custom plan at the bottom works anywhere.</p>
@@ -7162,7 +7332,7 @@
 
 
 <div class="sheet" id="sheet-utilpick" role="dialog" aria-label="Pick a plan to compare">
-  <div class="grab"></div>
+  <div class="grab"></div><button class="sheet-close" type="button" data-sheet-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   <button class="backbtn" id="utilPickBack" type="button">‹ Utilities</button>
   <h2 id="utilPickTitle">Compare plan</h2>
   <input class="search" id="utilPickSearch" type="search" placeholder="Search — PG&amp;E, Duke, Michigan…" aria-label="Search plans" style="margin-top:12px">
@@ -11942,6 +12112,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("filterToggle").setAttribute("aria-expanded","false"); filterDraft=null;
   }
   $("scrim").addEventListener("click",function(){navCloseTop()});
+  document.querySelectorAll("[data-sheet-close]").forEach(function(b){
+    b.addEventListener("click",function(){navCloseTop()});
+  });
   document.addEventListener("keydown",function(e){
     if(e.key!=="Escape")return;
     if(tourState)endTour(false);
@@ -13405,19 +13578,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if($("focusToggle"))$("focusToggle").addEventListener("click",toggleFocus);
     if($("focusExit"))$("focusExit").addEventListener("click",function(){
       layoutState.focus=false;applyLayout(true);});
-    document.addEventListener("keydown",function(e){
-      if(e.defaultPrevented||e.metaKey||e.ctrlKey)return;
-      var t=e.target,typing=t&&(t.tagName==="INPUT"||t.tagName==="TEXTAREA"||
-        t.tagName==="SELECT"||t.isContentEditable);
-      if(e.key==="Escape"&&layoutState.focus){
-        layoutState.focus=false;applyLayout(true);return;
-      }
-      if(typing||!e.altKey)return;
-      var k=(e.key||"").toLowerCase();
-      if(k==="b"){e.preventDefault();toggleSidebar();}
-      else if(k==="h"){e.preventDefault();toggleHeader();}
-      else if(k==="f"){e.preventDefault();toggleFocus();}
-    });
+    /* v83: Alt+B/H/F belonged to the retired sidebar shell. They
+       must not hide the top or bring the sidebar back. */
     applyLayout(false);
   }
   /* Never display a wireframe wider than its source can support:
@@ -14234,7 +14396,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     navSync();
     var next=navClone(navCurrent),
         layer={type:type,base:navCurrent.n,scroll:0};
-    if(type==="settings"||type==="rivals")layer.scroll=$(NAV_SHEETS[type]).scrollTop||0;
+    /* v83: a fresh open starts at the top. Back/Forward still
+       restore the scroll saved in the history entry. */
     if(type==="utilpick")layer.slot=utilState.pickSlot||1;
     if(type==="plans"){
       layer.search=$("planSearch").value||"";
@@ -14451,6 +14614,35 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       else navTab("compare",go);
     });
   });
+  /* ---- v83: pin the top, only if asked ---- */
+  var pinTopBtn=$("pinTop");
+  function setPinTop(on,save){
+    document.body.dataset.pin=on?"1":"0";
+    if(pinTopBtn){
+      pinTopBtn.setAttribute("aria-pressed",on?"true":"false");
+      pinTopBtn.setAttribute("aria-label",on?
+        "Unpin the top bar":"Pin the top bar so it stays while you scroll");
+      pinTopBtn.title=on?"Unpin the top bar":"Pin the top bar";
+    }
+    if(save){try{localStorage.setItem("ev-charging-pin-top",on?"1":"0");}catch(e){}}
+  }
+  if(pinTopBtn){
+    var pinSaved=false;
+    try{pinSaved=localStorage.getItem("ev-charging-pin-top")==="1";}catch(e){}
+    setPinTop(pinSaved,false);
+    pinTopBtn.addEventListener("click",function(){
+      var app=$("app"),before=app?app.scrollTop:0,
+          chrome=[$("appHeader"),document.querySelector('nav[aria-label="App"]')],
+          chromeH=function(){return chrome.reduce(function(t,el){
+            return t+(el?el.offsetHeight+
+              (parseFloat(getComputedStyle(el).marginTop)||0):0);},0);},
+          hBefore=chromeH();
+      setPinTop(document.body.dataset.pin!=="1",true);
+      /* Keep the content under the finger where it was: pinning
+         compacts the header, unpinning grows it back. */
+      if(app)app.scrollTop=Math.max(0,before+(chromeH()-hBefore));
+    });
+  }
   var brandHome=$("brandHome");
   if(brandHome)brandHome.addEventListener("click",function(){
     if(navCurrent&&navCurrent.tab==="charge"&&!navCurrent.layers.length)
@@ -14876,6 +15068,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function easyOpenSheet(id){
     easyCloseSheets();
     $("easyScrim").classList.add("on"); $(id).classList.add("on");
+    $(id).scrollTop=0;
   }
   function easyCloseSheets(){
     $("easyScrim").classList.remove("on");
