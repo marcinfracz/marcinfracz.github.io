@@ -6432,6 +6432,210 @@
   }
   html[data-hatch-view="widget"] .pinbtn{display:none!important}
 
+  /* ================================================================
+     v84: Home picks the job. Tonight does the job.
+     Home is a launcher only: car, headline, priced task tiles.
+     Tonight is one phone screen: chips, Now, Charge to, plug-in
+     drag on the red/green bar, cost/ready/range big. No hero, no
+     launcher, no scroll hunt. Utility is its own picker screen.
+     Header geometry is v83's, untouched: same box every section,
+     pin still optional on tablet/desktop.
+     ================================================================ */
+
+  /* ---- Home launcher ---- */
+  #s-curves h1::before,#s-when h1::before,#s-compare h1::before,
+  #s-learn h1::before,#s-home h1::before{display:none;content:none}
+  #s-home .hero-car{overflow:hidden}
+  #s-home .hero-car .chiclet{overflow:hidden}
+  #s-home .hero-car .pf-img{max-height:100%}
+  #s-home .hero-copy p{display:none}
+  #s-home .hero-copy h1{font-size:32px;margin-top:2px}
+  #s-home .hero-car{height:122px;margin:2px -4px 0}
+  #s-home .launch{margin-top:10px;gap:8px}
+  #s-home .launch-tile{min-height:86px;padding:11px 12px;gap:7px}
+  #s-home .launch-tile.primary{min-height:72px;flex-direction:row;align-items:center}
+  #s-home .launch-tile.primary .lt-v{margin-top:0;font-size:20px}
+  #s-home .lt-ic{width:36px;height:36px;border-radius:11px}
+  #s-home .lt-t b{font-size:15px}
+  #s-home .lt-t small{font-size:12px;margin-top:1px}
+  #s-home .lt-v{font-size:14.5px}
+
+  /* ---- Tonight: one screen, visual first ---- */
+  body[data-screen="charge"] #s-charge.on{gap:10px;padding-top:10px}
+  #s-charge .tonight-chips{display:grid;grid-template-columns:repeat(4,1fr);
+    gap:7px;order:0}
+  #s-charge .charge-now{order:1}
+  #s-charge .charge-target{order:2}
+  #s-charge .charge-when{order:3}
+  #s-charge .charge-result{order:4}
+  .tchip{position:relative;display:flex;flex-direction:column;align-items:flex-start;
+    justify-content:center;gap:2px;min-width:0;min-height:54px;
+    padding:8px 22px 8px 11px;text-align:left;background:var(--panel);
+    border:1.5px solid var(--line);border-radius:15px;color:var(--ink)}
+  .tchip:hover,.tchip:active{border-color:var(--green2)}
+  .tchip:focus-visible{outline:2.5px solid var(--green);outline-offset:2px}
+  .tchip .tc-k{display:flex;align-items:center;gap:5px;color:var(--faint);
+    font-size:9.5px;font-weight:850;letter-spacing:.07em;text-transform:uppercase;
+    white-space:nowrap;overflow:hidden;max-width:100%}
+  .tchip .tc-v,.tchip .sc-name,.tchip #tempChipV{display:block;max-width:100%;
+    font-size:13.5px;font-weight:850;letter-spacing:-.01em;line-height:1.15;
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tchip .tc-chev{position:absolute;right:8px;top:50%;transform:translateY(-50%);
+    color:var(--faint);font-size:17px;font-weight:800}
+  .tchip .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--tier-off)}
+  .tchip .dot.peak{background:var(--tier-peak)}
+  /* Charger/temp chips reuse their buttons; strip the old furniture. */
+  #sessionCharger .sc-ic,#sessionCharger .sc-change,#sessionCharger .sc-kw,
+  #sessionCharger .sc-tag,#tempChip>svg,#tempChip .tc-chev,#tempChipS{display:none}
+  #sessionCharger .sc-text{display:block;min-width:0;max-width:100%}
+  #tempChip .tc-vwrap{display:block;min-width:0}
+  #tempChip::after{content:"›";position:absolute;right:8px;top:50%;
+    transform:translateY(-50%);color:var(--faint);font-size:17px;font-weight:800}
+  #sessionCharger::after{content:"›";position:absolute;right:8px;top:50%;
+    transform:translateY(-50%);color:var(--faint);font-size:17px;font-weight:800}
+
+  #s-charge .charge-now,#s-charge .charge-target{
+    background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:10px 14px 8px}
+  #s-charge .soc{height:auto;margin:0;align-items:center;gap:10px}
+  #s-charge .soc .pct{font-size:38px}
+  #s-charge .soc .pct small{font-size:20px}
+  #s-charge .soc-meta{display:flex;align-items:baseline;gap:8px}
+  #s-charge .soc-label{color:var(--faint);font-size:10px;font-weight:850;
+    letter-spacing:.07em;text-transform:uppercase}
+  #s-charge .soc .mi b{display:inline;font-size:14px;color:var(--muted)}
+  #s-charge .ticks{display:none}
+  #s-charge .slider-wrap{margin-top:2px}
+  #s-charge .target-head{display:flex;align-items:center;gap:10px}
+  #s-charge .target-label{height:auto;color:var(--faint);font-size:10px;
+    font-weight:850;letter-spacing:.07em;text-transform:uppercase;margin-right:auto}
+  #s-charge .target-cluster{display:flex;align-items:center;gap:5px}
+  #s-charge .target-preset{height:36px;min-width:52px;padding:0 10px;
+    border-radius:11px;font-size:13.5px}
+  #s-charge .target-preset small{display:none}
+  #s-charge .target-divider,#s-charge .target-cluster .step{display:none}
+  #s-charge .target-val{min-width:52px;font-size:20px}
+  #s-charge .charge-when{background:var(--panel);border:1px solid var(--line);
+    border-radius:18px;padding:10px 14px 8px}
+  #s-charge .mini-when-head{align-items:center;gap:8px}
+  #s-charge .mini-when-head .label{margin:0;color:var(--faint);font-size:10px;
+    font-weight:850;letter-spacing:.07em;text-transform:uppercase}
+  #s-charge #miniWhenText{font-size:13px;margin-top:1px}
+  #s-charge .mini-when-btn{min-height:34px;padding:0 11px;font-size:12.5px}
+  #s-charge .front-bar{height:52px;margin-top:22px}
+  #s-charge .chart-x{margin-top:3px}
+  #s-charge .answer{margin-top:0;padding:12px 14px 10px}
+  #s-charge .ans-head,#s-charge .range-bar,#s-charge .range-sub{display:none}
+  #s-charge .verdict{font-size:15px}
+  #s-charge .big3{margin-top:6px}
+  #s-charge .big3 .v{font-size:27px}
+  #s-charge .alt{margin-top:8px;padding:7px 12px;font-size:12.5px}
+  #s-charge .charge-more-btn{margin-top:6px}
+
+  /* ---- Utility picker: rows you tap, like the car list ---- */
+  #s-utility .search{width:100%;margin-top:6px}
+  .util-quick-row{display:flex;align-items:center;gap:12px;width:100%;
+    min-height:62px;padding:10px 14px;margin-top:8px;text-align:left;
+    background:var(--panel);border:1.5px solid var(--line);
+    border-radius:16px;color:var(--ink)}
+  .util-quick-row:hover,.util-quick-row:active{border-color:var(--green2)}
+  .util-quick-row:focus-visible{outline:2.5px solid var(--green);outline-offset:2px}
+  .util-quick-row.on{border-color:var(--green);background:var(--soft)}
+  .util-quick-row .uq-t{flex:1;min-width:0}
+  .util-quick-row .uq-t b{display:block;font-size:15px;font-weight:850;
+    line-height:1.2}
+  .util-quick-row .uq-t small{display:block;color:var(--muted);font-size:12px;
+    font-weight:650;margin-top:2px;line-height:1.3}
+  .util-quick-row .uq-r{flex:none;text-align:right;font-size:15px;
+    font-weight:900;color:var(--green);font-variant-numeric:tabular-nums}
+  .util-quick-row .uq-r small{display:block;color:var(--faint);font-size:10px;
+    font-weight:800;letter-spacing:.05em;text-transform:uppercase}
+  .util-quick-row .uq-check{flex:none;width:26px;height:26px;border-radius:50%;
+    display:grid;place-items:center;background:var(--green);color:#fff;
+    font-size:14px;font-weight:900}
+  html[data-theme="dark"] .util-quick-row .uq-check{background:var(--green2);color:#06130d}
+  .util-quick-row .uq-chev{flex:none;color:var(--faint);font-size:19px;font-weight:800}
+  .util-compare-link{display:flex;align-items:center;justify-content:space-between;
+    width:100%;min-height:52px;padding:0 14px;margin-top:14px;
+    background:transparent;border:1.5px dashed var(--line);border-radius:16px;
+    color:var(--green);font-size:14.5px;font-weight:850}
+  .util-compare-link i{font-style:normal;font-size:18px}
+
+  /* ---- Text cuts, Full mode ---- */
+  .screen-sub{font-size:13.5px}
+  @media (max-width:767px){
+    .cmp-sec .bar-seg button{font-size:12px}
+    #s-compare .cmp-sec.lineup span{display:none}
+    .compare-entry small{display:none}
+  }
+
+  @media (min-width:768px){
+    #s-home.on{display:block}
+    #s-home .hero{width:100%}
+    #s-home .hero-copy h1{font-size:46px}
+    #s-home .hero-car{height:196px}
+    #s-home .launch{grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px}
+    #s-home .launch-tile{min-height:118px;padding:14px}
+    #s-home .launch-tile.primary{grid-column:1/-1;min-height:84px}
+    #s-home .launch-tile.primary .lt-v{font-size:24px}
+    body[data-screen="charge"] #s-charge.on{gap:14px}
+    .tchip{min-height:60px;padding-left:14px}
+    .tchip .tc-v,.tchip .sc-name,.tchip #tempChipV{font-size:15px}
+    #s-charge .soc .pct{font-size:46px}
+    #s-charge .front-bar{height:64px}
+    #s-charge .big3 .v{font-size:34px}
+    /* Home backup keeps the old Home two-column board */
+    #s-system.on{display:grid;grid-auto-rows:max-content;align-content:start;
+      grid-template-columns:minmax(0,1.35fr) minmax(280px,.85fr);
+      gap:0 30px;align-items:start}
+    #s-system .backbtn,#s-system h1,#s-system .screen-sub{grid-column:1/-1}
+    #s-system #homeTakeaway{grid-column:1/-1}
+    #s-system #homeUtilities{grid-column:1/-1;margin-top:10px}
+    #s-system #flow{grid-column:1;margin-top:12px}
+    #s-system #homeSetup{grid-column:2;margin-top:12px}
+    #s-system #backupSection{grid-column:2}
+    #s-system #homeNote{grid-column:2}
+    #s-system details{grid-column:1/-1}
+    #s-system details ul{columns:2;column-gap:42px}
+    #s-system details li{break-inside:avoid}
+  }
+  @media (min-width:1024px){
+    #s-home .hero-copy h1{font-size:54px}
+    #s-home .hero-car{height:224px}
+    #s-home .launch{grid-template-columns:repeat(4,1fr)}
+    #s-home .launch-tile.primary{grid-column:span 2}
+    body[data-screen="charge"] #s-charge.on{display:grid;align-items:start;
+      grid-template-columns:minmax(380px,1.02fr) minmax(360px,.98fr);
+      gap:14px 28px}
+    #s-charge .tonight-chips{grid-column:1/-1;order:initial}
+    #s-charge .charge-now{grid-column:1;order:initial}
+    #s-charge .charge-target{grid-column:1;order:initial}
+    #s-charge .charge-when{grid-column:1;order:initial}
+    #s-charge .charge-result{grid-column:2;grid-row:2/5;order:initial;
+      align-self:start}
+    #s-charge .answer{padding:18px 20px 14px}
+    #s-charge .big3 .v{font-size:38px}
+    #s-charge .front-bar{height:72px}
+  }
+  @media (max-width:767px){
+    body[data-screen="charge"] #s-charge.on{gap:8px;padding-top:8px}
+    .tchip{min-height:50px;padding:7px 20px 7px 10px}
+    #s-charge .charge-now,#s-charge .charge-target,
+    #s-charge .charge-when{padding:8px 14px 6px}
+    #s-charge .soc .pct{font-size:34px}
+    #s-charge .soc-meta{flex-direction:column;align-items:flex-start;gap:0}
+    #s-charge .target-preset{height:32px}
+    #s-charge .front-bar{height:44px;margin-top:18px}
+    #s-charge .answer{padding:10px 14px 8px}
+    #s-charge .big3 .v{font-size:25px}
+    #s-charge .alt{padding:6px 12px}
+    #s-charge #miniWhenText{white-space:nowrap;overflow:hidden;
+      text-overflow:ellipsis}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .tchip,.util-quick-row{transition:none}
+  }
+
 </style>
 
 <script>
@@ -6520,7 +6724,7 @@
   else document.addEventListener("DOMContentLoaded", banner);
 })();
 </script></head>
-<body data-screen="charge" data-sidebar="open" data-header="open" data-focus="0">
+<body data-screen="home" data-sidebar="open" data-header="open" data-focus="0">
 
 
 <svg width="0" height="0" style="display:none" aria-hidden="true"><defs>
@@ -6599,7 +6803,7 @@
        section tabs in place. -->
   <header id="appHeader">
     <div class="topbar">
-      <button class="brandmark" id="brandHome" type="button" aria-label="EV Charging, go to tonight's cost">
+      <button class="brandmark" id="brandHome" type="button" aria-label="EV Charging, go home">
         <span class="brand-bolt" aria-hidden="true"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
         <span class="brand-text"><b>EV Charging</b><small>Home charging</small></span>
       </button>
@@ -6637,7 +6841,9 @@
   </header>
 
   <nav aria-label="App">
-    <button data-s="charge" class="on">
+    <button data-s="home" class="on">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 10.5 8.5-7 8.5 7M5.5 9v11h13V9"/></svg><span class="nav-label">Home</span></button>
+    <button data-s="charge">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg><span class="nav-label">Tonight</span></button>
     <button data-s="when">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span class="nav-label">Cheapest</span></button>
@@ -6647,57 +6853,29 @@
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M3 20V4"/><path d="M5 16c3-8 5-10 8-9 3 1 4 5 7 7"/></svg><span class="nav-label">Curves</span></button>
     <button data-s="learn">
       <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.4 6 10.5a6 6 0 1 1-12 0C6 10.4 8.5 7.2 12 3z"/></svg><span class="nav-label">Learn</span></button>
-    <button data-s="home">
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 10.5 8.5-7 8.5 7M5.5 9v11h13V9"/></svg><span class="nav-label">Home</span></button>
   </nav>
 
   <!-- CHARGE -->
-  <section class="screen on" id="s-charge">
-    <div class="hero">
-      <div class="hero-copy">
-        <h1>Charge for less,<br><em>every night.</em></h1>
-        <p>What tonight costs, when to plug in, and how your car stacks up.</p>
-      </div>
-      <div class="hero-car" id="headerCarArt" aria-hidden="true"></div>
-      <div class="launch" role="group" aria-label="What do you want to do">
-        <button class="launch-tile primary" type="button" data-launch="tonight">
-          <span class="lt-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></span>
-          <span class="lt-t"><b>Tonight's cost</b><small>Price this charge</small></span>
-          <span class="lt-v" id="heroTonight">—</span>
-        </button>
-        <button class="launch-tile" type="button" data-launch="when">
-          <span class="lt-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
-          <span class="lt-t"><b>Cheapest time</b><small>When to plug in</small></span>
-          <span class="lt-v" id="heroCheapest">—</span>
-        </button>
-        <button class="launch-tile" type="button" data-launch="cars">
-          <span class="lt-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 6 9.5A2 2 0 0 1 8 8h8a2 2 0 0 1 2 1.5L20 16M3 16h18v3h-2.5M3 19h2.5"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/></svg></span>
-          <span class="lt-t"><b>Compare cars</b><small>Range, speed, cost</small></span>
-          <span class="lt-v" id="heroCompare">—</span>
-        </button>
-        <button class="launch-tile" type="button" data-launch="utilities">
-          <span class="lt-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
-          <span class="lt-t"><b>Compare plans</b><small>17 electric plans</small></span>
-          <span class="lt-v">Ranked</span>
-        </button>
-        <button class="launch-tile" type="button" data-launch="learn">
-          <span class="lt-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.4 6 10.5a6 6 0 1 1-12 0C6 10.4 8.5 7.2 12 3z"/></svg></span>
-          <span class="lt-t"><b>Learn basics</b><small>Tank, hose, plugs</small></span>
-          <span class="lt-v">8 scenes</span>
-        </button>
-      </div>
+  <section class="screen" id="s-charge">
+    <div class="tonight-chips" role="group" aria-label="This charge">
+      <button class="tchip" id="chipCar" type="button" aria-haspopup="dialog" aria-label="Change car"><span class="tc-k">Car</span><span class="tc-v" id="chipCarV">—</span><span class="tc-chev" aria-hidden="true">›</span></button>
+      <button class="tchip session-charger" id="sessionCharger" type="button" aria-haspopup="dialog" aria-label="Change the charger for this session">
+        <span class="sc-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v5"/></svg></span>
+        <span class="tc-k">Charger</span><span class="sc-text" id="sessionChargerText"></span>
+        <span class="sc-change">Change ›</span>
+      </button>
+      <button class="tchip temp-chip" id="tempChip" type="button" aria-haspopup="dialog" aria-label="Change the outside temperature">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 4a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0z"/><circle cx="12" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>
+        <span class="tc-k">Outside</span><span class="tc-vwrap"><b id="tempChipV">31°F</b><small id="tempChipS">Dec snapshot</small></span>
+        <span class="tc-chev" aria-hidden="true">›</span>
+      </button>
+      <button class="tchip" id="chipUtility" type="button" aria-label="Change utility plan"><span class="tc-k"><span class="dot" id="nowDot"></span><span id="chipUtilK">Utility</span></span><span class="tc-v" id="chipUtilV">—</span><span class="tc-chev" aria-hidden="true">›</span><span id="nowPill" hidden></span></button>
     </div>
     <div class="charge-group charge-now">
-    <button class="statusline plan-link" type="button" data-settings aria-label="Change your electric plan"><span class="dot" id="nowDot"></span><span id="nowPill">—</span><span class="pl-change">Change ›</span></button>
 
     <div class="soc">
       <div class="pct"><span id="socPct">30</span><small>%</small></div>
-      <div class="soc-meta"><span class="soc-label">Starting charge</span><div class="mi" id="socMi">—</div></div>
-      <button class="temp-chip" id="tempChip" type="button" aria-haspopup="dialog" aria-label="Change the outside temperature">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M14 4a2 2 0 1 0-4 0v9.3a4.5 4.5 0 1 0 4 0z"/><circle cx="12" cy="18" r="1.6" fill="currentColor" stroke="none"/></svg>
-        <span><b id="tempChipV">31°F</b><small id="tempChipS">Dec snapshot</small></span>
-        <span class="tc-chev" aria-hidden="true">›</span>
-      </button>
+      <div class="soc-meta"><span class="soc-label">Now</span><div class="mi" id="socMi">—</div></div>
     </div>
     <div class="slider-wrap">
       <input type="range" autocomplete="off" id="socStart" min="0" max="100" step="1" value="30" aria-label="Starting charge, percent">
@@ -6747,19 +6925,14 @@
         <div class="glance" id="aGlance"></div>
         <div class="fine" id="aFine"></div>
       </div>
-      <button class="session-charger" id="sessionCharger" type="button" aria-haspopup="dialog" aria-label="Change the charger for this session">
-        <span class="sc-ic" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v3a6 6 0 0 1-12 0V8zM12 17v5"/></svg></span>
-        <span class="sc-text" id="sessionChargerText"></span>
-        <span class="sc-change">Change ›</span>
-      </button>
     </div>
     
     </div>
     <div class="charge-group charge-when">
       <div class="mini-when-head">
-        <div><p class="label">Drag outline to move start</p><p id="miniWhenText">—</p></div>
+        <div><p class="label">Plug in · drag</p><p id="miniWhenText">—</p></div>
         <button class="mini-when-btn" id="chargeStartNow" type="button" hidden>Now</button>
-        <button class="mini-when-btn" id="goWhen">All hours ›</button>
+        <button class="mini-when-btn" id="goWhen">Hours ›</button>
       </div>
       <div class="mini-chart front-bar" id="miniChart" tabindex="0" role="slider" aria-label="Session start time. Drag the span across the hours, or use left and right arrow keys. Home returns to now." aria-valuemin="0" aria-valuemax="1425" aria-valuenow="0" aria-valuetext="Now"></div>
       <div class="chart-x" aria-hidden="true">
@@ -6897,9 +7070,58 @@
     <div id="learnApp"></div>
   </section>
 
-  <!-- HOME -->
-  <section class="screen" id="s-home">
-    <h1 class="screen-title">Home system</h1>
+  <!-- HOME: launcher only. Tasks, priced live. Nothing else. -->
+  <section class="screen on" id="s-home">
+    <div class="hero">
+      <div class="hero-copy">
+        <h1>Charge for less,<br><em>every night.</em></h1>
+        
+      </div>
+      <div class="hero-car" id="headerCarArt" aria-hidden="true"></div>
+      <div class="launch" role="group" aria-label="What do you want to do">
+        <button class="launch-tile primary" type="button" data-launch="tonight">
+          <span class="lt-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></span>
+          <span class="lt-t"><b>Tonight</b><small>30% → 80%</small></span>
+          <span class="lt-v" id="heroTonight">—</span>
+        </button>
+        <button class="launch-tile" type="button" data-launch="when">
+          <span class="lt-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <span class="lt-t"><b>Cheapest</b><small>Best start</small></span>
+          <span class="lt-v" id="heroCheapest">—</span>
+        </button>
+        <button class="launch-tile" type="button" data-launch="cars">
+          <span class="lt-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 6 9.5A2 2 0 0 1 8 8h8a2 2 0 0 1 2 1.5L20 16M3 16h18v3h-2.5M3 19h2.5"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/></svg></span>
+          <span class="lt-t"><b>Cars</b><small>Compare</small></span>
+          <span class="lt-v" id="heroCompare">—</span>
+        </button>
+        <button class="launch-tile" type="button" data-launch="utilities">
+          <span class="lt-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span>
+          <span class="lt-t"><b>Plans</b><small>17 utilities</small></span>
+          <span class="lt-v" id="heroPlans">—</span>
+        </button>
+        <button class="launch-tile" type="button" data-launch="learn">
+          <span class="lt-ic" aria-hidden="true"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3c3.5 4.2 6 7.4 6 10.5a6 6 0 1 1-12 0C6 10.4 8.5 7.2 12 3z"/></svg></span>
+          <span class="lt-t"><b>Learn</b><small>8 scenes</small></span>
+          <span class="lt-v">Start ›</span>
+        </button>
+        <button class="launch-tile" type="button" data-launch="curves">
+          <span class="lt-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20h18M3 20V4"/><path d="M5 16c3-8 5-10 8-9 3 1 4 5 7 7"/></svg></span>
+          <span class="lt-t"><b>Curves</b><small>DC speed</small></span>
+          <span class="lt-v" id="heroCurves">—</span>
+        </button>
+        <button class="launch-tile" type="button" data-launch="system">
+          <span class="lt-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="m3.5 10.5 8.5-7 8.5 7M5.5 9v11h13V9"/></svg></span>
+          <span class="lt-t"><b>Backup</b><small>Car powers home</small></span>
+          <span class="lt-v" id="heroBackup">V2H</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOME BACKUP (was Home) -->
+  <section class="screen" id="s-system">
+    <button class="backbtn" id="systemBack" type="button">&#8249; Home</button>
+    <h1 class="screen-title">Home backup</h1>
     <p class="screen-sub" id="homeSub">Your car, charger and backup.</p>
     <p class="takeaway" id="homeTakeaway">—</p>
     <div id="homeUtilities"></div>
@@ -6979,13 +7201,23 @@
        absolute timeline in your plan's time zone, so the NOW line and
        the plug-in-now session bookends align; local clocks are labeled
        on each plan. Ranked rows keep identity small and bars dominant. -->
+  <!-- UTILITY: one tap in, one tap to pick. Like changing car. -->
+  <section class="screen" id="s-utility">
+    <button class="backbtn" id="utilityBack" type="button">&#8249; Tonight</button>
+    <h1 class="screen-title">Utility</h1>
+    <p class="screen-sub">Tap your plan. Every price updates.</p>
+    <input class="search" id="utilQuickSearch" type="search" placeholder="Search — DTE, PG&amp;E, Michigan…" aria-label="Search utility plans">
+    <div id="utilQuickList"></div>
+    <button class="util-compare-link" id="utilQuickCompare" type="button"><span>Compare all 17 plans</span><i>›</i></button>
+  </section>
+
   <section class="screen" id="s-utilities">
     <button class="backbtn" id="utilBack" type="button">&#8249; Back</button>
     <div class="util-head">
       <div class="compare-head"><h1 class="screen-title">Compare</h1>
       <div class="compare-seg" role="group" aria-label="Compare cars or utilities"><button type="button" data-compare-mode="cars">Cars<small>2–4 vehicles</small></button><button type="button" data-compare-mode="utilities">Utilities<small>17 plans</small></button></div></div>
       <p class="label" style="margin-top:14px">Utilities</p>
-      <p class="screen-sub">Pick 2–4 plans. Drag a shaded session to move its start.</p>
+      <p class="screen-sub">Pick 2–4. Drag a session to move it.</p>
     </div>
     <div class="util-session" id="utilSession">
       <div class="usess-main">
@@ -7269,14 +7501,14 @@
     <div class="about-text">
       <div class="t">Made by Marcin Fracz</div>
       <div class="d">What home charging costs, how long it takes and how many miles it adds, for any EV, priced on your utility plan.</div>
-      <div class="src">Data: EPA / FuelEconomy.gov, manufacturer and EVKX figures, published utility tariffs, December 2026. Full notes in Home &rsaquo; Where the data comes from.</div>
+      <div class="src">Data: EPA / FuelEconomy.gov, manufacturer and EVKX figures, published utility tariffs, December 2026. Full notes in Home &rsaquo; Backup &rsaquo; Where the data comes from.</div>
     </div>
     <div class="about-actions">
       <a class="about-link" href="https://marcinfracz.ai" target="_blank" rel="noopener">marcinfracz.ai <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v83 &middot; Updated Dec 2026</div>
+    <div class="about-version">v84 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -7319,7 +7551,7 @@
   <div class="grab"></div><button class="sheet-close" type="button" data-sheet-close aria-label="Close"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
   <button class="backbtn" id="plansBack">‹ Back</button>
   <h2>Utility plan</h2>
-  <p class="sub">Published EV and time-of-use rates, December 2026. Tap a plan to see what it charges, hour by hour. Not here? Custom plan at the bottom works anywhere.</p>
+  <p class="sub">Dec 2026 rates. Tap a plan for its hours.</p>
 <button class="whatis" data-learn="learn-rates"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>What is peak / off-peak?</button>
   <div class="plan-layout">
     <div class="panel map-panel" id="planMapPanel"></div>
@@ -10675,7 +10907,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         rangeAt=Math.round(to/100*car.range*f),
         epaAt=Math.round(to/100*car.range);
     $("aRange").innerHTML=rangeAt+'<small> mi</small>';
-    $("aRangeK").textContent="Range · "+temp+"°F";
+    $("aRangeK").textContent="Range";
     $("aRangeBar").innerHTML='<i class="had" style="width:'+from+'%"></i>'+
       '<i class="adds" style="width:'+Math.max(0,to-from)+'%"></i>';
     $("aRangeSub").innerHTML=(needed
@@ -10701,9 +10933,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       v.className="verdict"+(go?"":" wait");
       v.innerHTML=BOLT+(startIsNow()?(go?"Charge now":esc(per.kind==="peak"?"Peak pricing":per.label))
         :"Start "+fmtMin(st.startMin))+
-        '<span class="cold-note">'+(s.coldPct>=2
-          ? "Cold +"+s.coldPct+"% time · losses incl."
-          : "Charging losses incl.")+'</span>';
+        (s.coldPct>=2?'<span class="cold-note">Cold +'+s.coldPct+"% time</span>":"");
       $("aCost").textContent=money(s.cost);
       $("aTime").textContent=fmtTime(s.end);
       $("aTimeK").textContent="Ready by"+(dayNote(startAt,s.end)?" "+dayNote(startAt,s.end):"");
@@ -10711,9 +10941,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         "<span><b>"+fmtDur(s.hours)+"</b> charging</span>"+
         "<span><b>"+s.wall.toFixed(1)+" kWh</b></span>"+
         "<span>"+(s.peakShare>.01?"<b>"+Math.round(s.peakShare*100)+"%</b> peak":"Off-peak")+"</span>";
+      $("altBox").style.display=go?"none":"";
       $("altBox").innerHTML=go
-        ? "<span>Cheapest start <b>"+(startIsNow()?"now":fmtMin(st.startMin))+"</b> · done <b>"+fmtTime(s.end)+"</b></span><span class=\"save2\">"+money(s.cost)+"</span>"
-        : "<span>"+(startIsNow()?"Wait":"Cheaper")+" <b>"+fmtTime(best.at)+"</b> "+dayNote(now,best.at)+" · <b>"+money(best.cost)+"</b> · done "+fmtTime(best.s.end)+"</span>"+
+        ? "<span>Cheapest start</span><span class=\"save2\">"+money(s.cost)+"</span>"
+        : "<span>Wait till <b>"+fmtTime(best.at)+"</b> · <b>"+money(best.cost)+"</b></span>"+
           '<span class="save2">Save '+money(extra)+"</span>";
     }
     var timeEl=$("aTime");
@@ -10730,7 +10961,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(scr==="curves")renderCurves(car,from,to,temp,f,now);
     if(scr==="charge"||scr==="when")renderWhen(car,from,to,now,needed);
     if(scr==="compare")renderCompare(car,from,to,temp,f,now);
-    if(scr==="home")renderHome(now,per,car);
+    if(scr==="system")renderHome(now,per,car);
+    if(scr==="utility")renderUtilQuick();
     if(scr==="utilities")renderUtilities(car);
     if(scr==="learn")renderLearn(car,now);
 
@@ -10760,6 +10992,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var ht=$("heroTonight"),hc=$("heroCheapest"),hcmp=$("heroCompare");
     if(ht)ht.textContent=money(s.cost);
     if(hc)hc.textContent=money(best.cost);
+    var hSub=document.querySelector('[data-launch="tonight"] .lt-t small');
+    if(hSub)hSub.textContent=from+"% → "+to+"% · ready "+fmtTime(s.end);
+    var hcSub=document.querySelector('[data-launch="when"] .lt-t small');
+    if(hcSub)hcSub.textContent="Start "+fmtTime(best.at);
+    var hp=$("heroPlans");
+    if(hp)hp.textContent=cents(rateAt(st.plan,now))+"/kWh";
+    var hcu=$("heroCurves");
+    if(hcu)hcu.textContent=car.dc?car.dc+" kW":"—";
+    var hb=$("heroBackup");
+    if(hb)hb.textContent=st.home&&st.home.mode==="full"?"Full V2H":
+      st.home&&st.home.mode==="bidirectional"?"Bidirectional":"V2H";
+    var ccv=$("chipCarV"); if(ccv)ccv.textContent=car.base;
+    var cuv=$("chipUtilV"),cuk=$("chipUtilK");
+    if(cuv)cuv.textContent=per.plan.utility;
+    if(cuk)cuk.textContent=cents(per.cents/100);
+    var scn=document.querySelector("#sessionCharger .sc-name");
+    if(scn)scn.textContent=setup.dc?"DC fast":setup.amps?setup.amps+" A":setupName(setup);
+    var tv=$("targetVal");
+    if(tv)tv.style.visibility=[80,90,100].indexOf(to)>=0?"hidden":"visible";
+    if(chipUtility)chipUtility.setAttribute("aria-label",
+      "Utility "+planTitle(per.plan)+", "+per.label+" "+cents(per.cents/100)+
+      " per kWh. Change plan");
     if(hcmp){
       var wall=best.s&&best.s.wall,
         rate=wall>0?best.cost/wall:rateAt(st.plan,now);
@@ -10776,7 +11030,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function classCar(kw){return {dc:kw,shape:"n",kwh:85,_g:1}}
   function renderCurves(car,from,to,temp,f,now){
     lastCurve=[car,from,to,temp,f,now];
-    $("curvesSub").textContent="How fast a DC fast charger fills your "+car.base+", by battery percent. Your "+from+"% → "+to+"% is shaded.";
+    $("curvesSub").textContent=car.base+" DC speed · "+from+"% → "+to+"% shaded";
     var W=520,H=262,L=42,R=98,T=16,B=30;
     if(!car.dc){
       $("curveTitle").textContent="DC fast charging";
@@ -10916,8 +11170,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     for(var h=0;h<24;h++)runs.push({h:h,s:session(st.plan,new Date(mid.getTime()+h*3600000),from,to,car,setup)});
     var costs=runs.map(function(r){return r.s.cost});
     var mn=Math.min.apply(null,costs),mx=Math.max.apply(null,costs);
-    $("whenSub").textContent=needed?"Tap or drag to set the start. "+car.base+" "+from+"% → "+to+"%, "+DAYS[now.getUTCDay()]+" on "+planTitle(planOf(st.plan))+(st.chargeWith?" · "+setupName(setup)+(setup.dc?", cost at home rate":""):"")+"."
-                                   :"Target is where the battery is — slide Charge to up.";
+    $("whenSub").textContent=needed?car.base+" "+from+"% → "+to+"% · "+planTitle(planOf(st.plan)):"Raise the target.";
     $("chart").innerHTML=runs.map(function(r){
       var hgt=mx>0?10+90*(r.s.cost/mx):10;
       var cls=needed&&r.s.cost<=mn+.02?"cheap":needed&&mx>mn&&r.s.cost>=mn+(mx-mn)*.62?"pricy":"";
@@ -10964,7 +11217,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<span class="front-now" style="left:'+(nowH/24*100).toFixed(2)+'%"></span>'+
       '<span class="front-now-label'+(nowH<2?" edge-l":nowH>22?" edge-r":"")+
         '" style="left:'+(nowH/24*100).toFixed(2)+'%">NOW</span>'+
-      (needed?bookend(startH,startIsNow()?fmtTime(now):fmtMin(st.startMin),"")+
+      (needed?(startIsNow()?"":bookend(startH,fmtMin(st.startMin),""))+
         bookend(endH,fmtTime(r.s.end),"end"):"");
     [$("miniChart"),$("easyRateBar")].forEach(function(el){
       if(!el)return;
@@ -10978,12 +11231,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if($("easyStartNow"))$("easyStartNow").hidden=startIsNow();
     var miniHtml=needed
       ? (mx-mn>=.05
-          ? '<span class="mw-line">Cheapest start <b>'+fmtHour(cheap.h)+" · "+money(mn)+"</b></span>"+
-            '<span class="mw-line">This start <b>'+money(r.s.cost)+"</b>"+
-            (isCheap?" · that is the cheapest":" · <b>"+money(r.s.cost-mn)+"</b> more than cheapest")+"</span>"
-          : '<span class="mw-line">Same price all day · <b>'+money(mn)+"</b></span>"+
-            '<span class="mw-line">This start <b>'+money(r.s.cost)+"</b></span>")
-      : "Raise the target to compare hours.";
+          ? '<span class="mw-line">Cheapest <b>'+fmtHour(cheap.h)+" · "+money(mn)+"</b></span>"
+          : '<span class="mw-line">Same price all day · <b>'+money(mn)+"</b></span>")
+      : "Raise the target.";
     $("miniWhenText").innerHTML=miniHtml;
     if($("easyWhenText"))$("easyWhenText").innerHTML=miniHtml;
     $("whenTakeaway").innerHTML=needed
@@ -13958,7 +14208,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      first entry into the root: the setup stays in the hash for
      reloads, the first Back after any move stays in the app, and
      only Back at the root, nothing open, leaves. */
-  var NAV_TABS=["charge","curves","when","compare","learn","home"];
+  var NAV_TABS=["home","charge","curves","when","compare","learn","system","utility"];
   var TOUR_IDS=NAV_TABS.concat(["utilities","picker","easy"]);
   var NAV_SHEETS={cars:"sheet-cars",rivals:"sheet-rivals",settings:"sheet-settings",
     chargers:"sheet-chargers",plans:"sheet-plans",quick:"sheet-quick-charger",temp:"sheet-temp",
@@ -14052,7 +14302,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
                  (layers[1].type==="chargers"||layers[1].type==="plans"))||
               (layers[0].type==="quick"&&layers[1].type==="chargers"))
         ?layers.slice(0,2):layers.slice(0,1);
-    var tab=x.tab==="utilities"?"compare":NAV_TABS.indexOf(x.tab)>=0?x.tab:"charge",
+    var tab=x.tab==="utilities"?"compare":NAV_TABS.indexOf(x.tab)>=0?x.tab:"home",
         cmp=(x.tab==="utilities"||x.cmp==="utilities")?"utilities":"cars",
         easy=x.mode==="easy",
         lesson=tab==="learn"?Math.round(navNum(x.lesson,0,0,8)):0;
@@ -14094,8 +14344,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(tab==="compare")document.body.dataset.compareMode=cmp||"cars";
     else delete document.body.dataset.compareMode;
     syncCompareSeg(cmp||"cars");
+    var navTabName=tab==="utility"?"charge":tab==="system"?"home":tab;
     document.querySelectorAll("nav button[data-s]").forEach(function(x){
-      var on=x.dataset.s===tab;
+      var on=x.dataset.s===navTabName;
       x.classList.toggle("on",on);
       if(on)x.setAttribute("aria-current","page"); else x.removeAttribute("aria-current");
     });
@@ -14134,7 +14385,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   }
   function navApply(state){
-    state=navState(state)||navState({ev:1,n:0,tab:"charge",scroll:0,layers:[]});
+    state=navState(state)||navState({ev:1,n:0,tab:"home",scroll:0,layers:[]});
     clearTimeout(navSyncTimer);
     navApplying=true;
     navCurrent=navClone(state);
@@ -14299,7 +14550,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     else if(next.more)next.more=false;
     else if(next.tab==="compare"&&next.cmp==="utilities")next.cmp="cars";
     else if(next.mode==="easy"&&next.etab!=="charge"){next.etab="charge";next.ecard=0;}
-    else if(next.tab!=="charge"){next.tab="charge";next.cmp="cars";next.lesson=0;}
+    else if(next.tab==="utility"){next.tab="charge";next.cmp="cars";next.lesson=0;}
+    else if(next.tab!=="home"){next.tab="home";next.cmp="cars";next.lesson=0;}
     else return false;
     next.scroll=0;
     navCurrent=navState(next);
@@ -14542,7 +14794,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       navApply(existing);
     }else{
       /* The seeded root, in whichever mode this device opens in. */
-      navCurrent=navState({ev:1,n:0,tab:"charge",scroll:0,layers:[],
+      navCurrent=navState({ev:1,n:0,tab:"home",scroll:0,layers:[],
         mode:easyMode?"easy":"full",etab:"charge",ecard:0});
       navWrite("replace",navCurrent);
       navApply(navCurrent);
@@ -14605,15 +14857,66 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.querySelectorAll("[data-launch]").forEach(function(btn){
     btn.addEventListener("click",function(){
       var go=btn.dataset.launch;
-      if(go==="tonight"){
-        var t=document.querySelector(".charge-now");
-        if(t)t.scrollIntoView({behavior:"smooth",block:"start"});
-      }
-      else if(go==="when")navTab("when");
-      else if(go==="learn")navTab("learn");
-      else navTab("compare",go);
+      if(go==="tonight")navTab("charge");
+      else if(go==="cars"||go==="utilities")navTab("compare",go);
+      else navTab(go);
     });
   });
+  /* v84 chips: car / charger / outside / utility, one tap each.
+     Utility opens its own picker screen, as easy as changing car:
+     tap a plan and you are back on Tonight, repriced. */
+  var chipCar=$("chipCar");
+  if(chipCar)chipCar.addEventListener("click",function(){
+    var b=$("openCars"); if(b)b.click();});
+  var chipUtility=$("chipUtility");
+  if(chipUtility)chipUtility.addEventListener("click",function(){navTab("utility");});
+  var utilityBack=$("utilityBack");
+  if(utilityBack)utilityBack.addEventListener("click",function(){navBack();});
+  var systemBack=$("systemBack");
+  if(systemBack)systemBack.addEventListener("click",function(){navBack();});
+  var utilQuickCompare=$("utilQuickCompare");
+  if(utilQuickCompare)utilQuickCompare.addEventListener("click",function(){
+    navTab("compare","utilities");});
+  function renderUtilQuick(){
+    var list=$("utilQuickList"); if(!list)return;
+    var q=(($("utilQuickSearch")||{}).value||"").toLowerCase().trim();
+    var all=PLAN_LIST.concat([customPlanDef()]);
+    function hit(pl){
+      if(!q)return true;
+      var hay=(pl.utility+" "+pl.name+" "+pl.state+" "+pl.group+" "+pl.peak).toLowerCase();
+      return q.split(/\s+/).every(function(w){return hay.indexOf(w)>=0});
+    }
+    var groups=[];
+    all.forEach(function(pl){if(groups.indexOf(pl.group)<0)groups.push(pl.group)});
+    list.innerHTML=groups.map(function(g){
+      var rows=all.filter(function(pl){return pl.group===g&&hit(pl)});
+      if(!rows.length)return "";
+      return '<p class="ch-group">'+esc(g)+'</p>'+rows.map(function(pl){
+        var cheap=Math.min.apply(null,pl.seasons.reduce(function(a,se){
+          return a.concat(se.wd.concat(se.we||[]).filter(function(x){return x[0]!==x[1]})
+            .map(function(x){return x[3]*(pl.tax||1)}));
+        },[]));
+        var yours=pl.id===st.plan;
+        return '<button type="button" class="util-quick-row'+(yours?" on":"")+
+          '" data-util-quick="'+pl.id+'" aria-pressed="'+yours+'">'+
+          utilityMark(pl,"",yours)+
+          '<span class="uq-t"><b>'+esc(planTitle(pl))+'</b><small>'+
+          esc((pl.state?pl.state+" · ":"")+pl.peak)+'</small></span>'+
+          '<span class="uq-r">'+cents(cheap/100)+'<small>cheapest</small></span>'+
+          (yours?'<span class="uq-check" aria-hidden="true">✓</span>'
+                :'<span class="uq-chev" aria-hidden="true">›</span>')+'</button>';
+      }).join("");
+    }).join("")||'<p class="plan-empty">No match. Try Custom plan.</p>';
+  }
+  var utilQuickList=$("utilQuickList");
+  if(utilQuickList)utilQuickList.addEventListener("click",function(e){
+    var row=e.target.closest("[data-util-quick]"); if(!row)return;
+    setPlan(row.dataset.utilQuick,true); render();
+    if(row.dataset.utilQuick==="custom"){navOpen("settings");return;}
+    navBack();
+  });
+  var utilQuickSearch=$("utilQuickSearch");
+  if(utilQuickSearch)utilQuickSearch.addEventListener("input",renderUtilQuick);
   /* ---- v83: pin the top, only if asked ---- */
   var pinTopBtn=$("pinTop");
   function setPinTop(on,save){
@@ -14645,9 +14948,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   var brandHome=$("brandHome");
   if(brandHome)brandHome.addEventListener("click",function(){
-    if(navCurrent&&navCurrent.tab==="charge"&&!navCurrent.layers.length)
+    if(navCurrent&&navCurrent.tab==="home"&&!navCurrent.layers.length)
       $("app").scrollTo({top:0,behavior:"smooth"});
-    else navTab("charge");
+    else navTab("home");
   });
 
   /* ---- Guided tour ----
@@ -14676,7 +14979,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       [".charge-result .answer","The answer","Range, cost and time for this charge, priced minute by minute. The cheapest start sits above the charger."],
       ["#tempChip","Temperature","31 degrees is a December snapshot, not live weather. Tap to use room temp or your own number — range, time and cost per mile follow."],
       ["#sessionCharger","Try another charger","Tap here to price this session on a 120 V outlet, Level 2 or a DC fast charger. Your saved home setup stays put."],
-      ["nav","The rest of the app","Curves for road trips, When for the clock, then Compare, Learn and your Home system."]];
+      ["#chipUtility","Utility","Tap to change plan. One tap on a plan and you are back here, repriced."],
+      ["nav","The rest","Home picks the job. Cheapest, Compare, Curves and Learn are one tap away."]];
     if(id==="curves")return [
       ["#curveSvg","Speed over the battery","The green line is your car on a DC fast charger. It eases off as the battery fills."],
       ["#curveChips","Context","Tap a chip to show or hide the comparison car and the charger classes."],
@@ -14701,6 +15005,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       [".learn-progress","Progress sticks","Finished lessons stay checked on this device."],
       [".learn-home .helpbtn","Help lives here","The question mark explains whatever screen you are on."]];
     if(id==="home")return [
+      [".launch-tile.primary","Tonight","What this charge costs. Tap in, drag the start, done."],
+      [".launch","Pick a job","Cheapest time, cars, plans, curves, learn, backup. Each tile is priced live."],
+      ["#openCars","Your car","Tap here to change car. Every number follows it."],
+      ["nav","Tabs","Home picks the job. Tonight does the charging."]];
+    if(id==="utility")return [
+      ["#utilQuickList .util-quick-row","Tap your plan","One tap and Tonight reprices. No settings hunt."],
+      ["#utilQuickSearch","Search","Utility, plan or state."],
+      ["#utilQuickCompare","Compare all","All 17 plans side by side, ranked."]];
+    if(id==="system")return [
       ["#homeVehicle","Your setup","Your car and the charger on your wall. Tap either row to change it."],
       ["#v2hSeg","Vehicle to home","Tell it what you actually have. Backup hours only appear for a full V2H system."],
       ["#flow .node","The chain","Grid to car, with the limit at each step."],
@@ -14849,7 +15162,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   $("tourPromptStart").addEventListener("click",function(){
     dismissTourPrompt();
-    startTour("charge");
+    startTour("home");
   });
   $("tourPromptSkip").addEventListener("click",dismissTourPrompt);
   document.addEventListener("scroll",dismissTourPrompt,true);
@@ -14859,7 +15172,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(document.documentElement.dataset.hatchView==="widget")return;
     setTimeout(function(){
       if(easyMode||tourFlags.prompted||tourFlags.done||tourState||!navCurrent)return;
-      if(navCurrent.tab!=="charge"||navCurrent.layers.length||navCurrent.tour)return;
+      if(navCurrent.tab!=="home"||navCurrent.layers.length||navCurrent.tour)return;
       $("tourPrompt").hidden=false;
       if(tourPromptTimer)clearTimeout(tourPromptTimer);
       tourPromptTimer=setTimeout(dismissTourPrompt,12000);
