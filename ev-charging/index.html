@@ -6905,6 +6905,207 @@
     #s-charge .charge-hours .compare-entry b{font-size:13px}
   }
 
+
+  /* ================================================================
+     v87: Charge dashboard. One plug-in drag bar (cheapest/priciest
+     priced on it), no every-start duplicate. Left card fills with
+     the car, its specs and session facts; bottom-right is the
+     mini charge curve, session timeline, savings vs peak/gas and
+     the plan windows, compact. Pin is a labelled pill so pinned
+     vs unpinned reads at a glance. Curves tab stays.
+     ================================================================ */
+
+  /* ---- Pin pill: Pinned (filled) vs Pin (outline, tilted) ---- */
+  @media (min-width:768px){
+    .pinbtn{display:inline-flex;width:auto;height:38px;padding:0 13px;
+      gap:6px;border-radius:99px;font:inherit;font-size:12.5px;
+      font-weight:800;letter-spacing:.01em;place-items:center}
+    .pinbtn svg{flex:none;transition:transform .18s ease}
+    .pinbtn[aria-pressed="false"]{background:transparent;
+      border:1.5px dashed var(--faint);color:var(--muted)}
+    .pinbtn[aria-pressed="false"] svg{transform:rotate(38deg);opacity:.75}
+    .pinbtn[aria-pressed="true"]{box-shadow:0 2px 10px rgb(5 107 79/.28)}
+  }
+
+  /* ---- Plug-in card: car, specs, facts, then the bar ---- */
+  #s-charge .charge-when{display:flex;flex-direction:column}
+  .plug-car{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);
+    gap:6px 16px;align-items:end;margin-top:8px}
+  .plug-car-art{height:76px;min-width:0}
+  .plug-car-art .chiclet{height:100%;display:block}
+  .plug-car-art .pf-img{width:100%;height:100%;max-height:none!important;
+    object-fit:contain;object-position:center bottom}
+  .plug-specs{display:grid;grid-template-columns:1fr 1fr;gap:7px 12px;
+    padding-bottom:4px}
+  .plug-specs .v{font-size:16px;font-weight:850;line-height:1.1;color:var(--ink)}
+  .plug-specs .k{font-size:10px;font-weight:750;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--faint)}
+  .plug-facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+  .plug-facts .v{font-size:15.5px;font-weight:850;line-height:1.15;color:var(--ink);
+    white-space:nowrap}
+  .plug-facts .k{font-size:10px;font-weight:700;line-height:1.3;color:var(--faint)}
+  #s-charge .charge-when .front-bar{margin-top:22px}
+  .plug-legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin:7px 0 0;
+    font-size:11px;font-weight:650;color:var(--muted)}
+  .plug-legend span{display:inline-flex;align-items:center;gap:5px}
+  .plug-legend i{width:11px;height:11px;border-radius:3px;flex:none}
+  .plug-legend .sw-peak{background:var(--tier-peak)}
+  .plug-legend .sw-off{background:var(--tier-off)}
+  #s-charge #miniWhenText{white-space:normal}
+
+  /* ---- Bottom-right dashboard ---- */
+  #s-charge .charge-dash{display:flex;flex-direction:column;margin:0}
+  .dash-head{gap:8px}
+  .dash-head .map-open{flex:none}
+  .dash-curve{margin-top:6px}
+  .dash-curve svg{display:block;width:100%;height:auto;max-height:132px}
+  .dash-curve-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));
+    gap:8px;padding:8px 0 10px;border-bottom:1px solid var(--line)}
+  .dash-curve-stats .v{font-size:15.5px;font-weight:850;line-height:1.15;
+    color:var(--ink);white-space:nowrap}
+  .dash-curve-stats .k{font-size:10px;font-weight:700;line-height:1.3;color:var(--faint)}
+  .dash-save{padding:10px 0 2px}
+  .dash-empty{margin:0;font-size:13px;color:var(--muted)}
+  .dash-timeline{display:flex;align-items:center;gap:12px;margin-bottom:9px}
+  .dash-timeline>span{display:flex;flex-direction:column;flex:none}
+  .dash-timeline b{font-size:15px;line-height:1.1;color:var(--ink)}
+  .dash-timeline small{font-size:10px;font-weight:700;letter-spacing:.05em;
+    text-transform:uppercase;color:var(--faint)}
+  .dash-timeline .dt-end{text-align:right;align-items:flex-end}
+  .dt-track{flex:1;position:relative;align-items:center}
+  .dt-track i{display:block;width:100%;height:5px;border-radius:99px;
+    background:linear-gradient(90deg,var(--tier-off),var(--green))}
+  .dt-track em{font-style:normal;font-size:11px;font-weight:750;
+    color:var(--muted);margin-top:4px;white-space:nowrap}
+  .dash-bar{display:grid;grid-template-columns:104px minmax(0,1fr) auto;
+    align-items:center;gap:10px;padding:3.5px 0}
+  .db-lab{font-size:12px;font-weight:750;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .db-track{display:block;height:13px;border-radius:4px;background:var(--panel2);
+    overflow:hidden}
+  .db-track i{display:block;height:100%;border-radius:4px}
+  .db-track i.you{background:var(--tier-off)}
+  .db-track i.peak{background:var(--tier-peak)}
+  .db-track i.gas{background:var(--faint)}
+  .db-val{font-size:13.5px;font-weight:850;color:var(--ink);white-space:nowrap}
+  .db-val small{font-size:11px;font-weight:750;color:var(--green)}
+  html[data-theme="dark"] .db-val small{color:var(--green2)}
+  .dash-plan-head{display:flex;align-items:center;gap:10px;margin-top:8px}
+  .dash-plan-head #planLabel{flex:1;min-width:0;margin:0!important;
+    display:flex;align-items:center;gap:7px}
+  .dash-learn{flex:none;min-height:30px!important;margin:0!important;
+    padding:4px 10px 4px 8px!important;font-size:12px}
+  #s-charge .charge-dash #windows{margin:2px 0 0!important}
+  #s-charge .charge-dash #windows .row{padding:5px 0}
+  #s-charge .charge-dash #planNote{margin-top:5px;font-size:11px;
+    line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden}
+
+  /* ---- Desktop/tablet: bottom row fills, no void, one screen ---- */
+  @media (min-width:768px){
+    body[data-screen="charge"] #s-charge .charge-when{grid-column:1;grid-row:4}
+    body[data-screen="charge"] #s-charge .charge-dash{grid-column:2;grid-row:4;
+      padding:12px 16px 11px}
+    #s-charge .charge-when .mini-when-head{margin-bottom:0}
+    #s-charge .charge-when .front-bar{flex:none;height:clamp(58px,8.5dvh,84px);
+      margin-top:24px}
+    #s-charge .charge-when .chart-x{margin-bottom:0}
+    .plug-car-art{height:clamp(62px,9dvh,88px)}
+    .dash-curve svg{max-height:clamp(96px,15dvh,132px)}
+    #s-charge .charge-dash #windows{display:grid;
+      grid-template-columns:1fr 1fr;gap:0 26px}
+    #s-charge .charge-dash #windows .row{border-top:0;
+      border-bottom:1px solid var(--line);align-items:baseline}
+    #s-charge .charge-dash #windows .row>div:nth-child(2){
+      display:flex;align-items:baseline;gap:8px;min-width:0}
+    #s-charge .charge-dash #windows .t{font-size:13.5px;white-space:nowrap}
+    #s-charge .charge-dash #windows .d{margin:0;font-size:11.5px;white-space:nowrap}
+    #s-charge .charge-dash #windows .r{font-size:13.5px}
+    #s-charge .charge-dash #windows .r small{display:inline;margin-left:4px;
+      font-size:10px}
+  }
+  @media (min-width:768px) and (max-height:860px){
+    .plug-car-art{height:56px}
+    .plug-specs{gap:5px 12px}
+    .plug-specs .v{font-size:14.5px}
+    .plug-facts{margin-top:8px;padding-top:8px}
+    .plug-facts .v,.dash-curve-stats .v{font-size:14px}
+    #s-charge .charge-when .front-bar{height:54px;margin-top:20px}
+    .dash-curve svg{max-height:92px}
+    .dash-curve-stats{padding:6px 0 8px}
+    .dash-save{padding-top:8px}
+    .dash-bar{padding:2.5px 0}
+    .db-track{height:11px}
+    .dash-plan-head{margin-top:6px}
+  }
+
+  /* ---- Phone: same dashboard, stacked and compact ---- */
+  @media (max-width:767px){
+    .plug-car{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4px 12px}
+    .plug-car-art{height:58px}
+    .plug-specs .v{font-size:13.5px}
+    .plug-facts{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px}
+    .plug-facts .v{font-size:14px}
+    #s-charge .charge-when .front-bar{margin-top:20px}
+    #s-charge .charge-dash{padding:10px 12px}
+    .dash-head{flex-wrap:wrap}
+    .dash-curve svg{max-height:108px}
+    .dash-curve-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .dash-bar{grid-template-columns:88px minmax(0,1fr) auto;gap:8px}
+    #s-charge .charge-dash #windows .row{padding:5px 0}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .pinbtn svg{transition:none}
+  }
+
+
+  /* v87 fit pass: car art actually fills its column (the base
+     chiclet is an 88px tile), and the whole Charge dashboard
+     fits one desktop screen at laptop heights. */
+  .plug-car-art .chiclet.car-profile{width:100%;height:100%;
+    background:transparent;border-radius:0;display:block}
+  .plug-car-art .chiclet.car-profile .pf-img{width:100%;height:100%;
+    max-width:none!important;object-fit:contain;object-position:center bottom}
+  @media (min-width:768px){
+    .dash-head .map-open{min-height:34px;padding:5px 12px}
+    .dash-curve svg{max-height:96px}
+    .dash-curve-stats{padding:6px 0 8px}
+    .dash-save{padding-top:8px}
+    .dash-timeline{margin-bottom:7px}
+    .dash-bar{padding:2.5px 0}
+    .db-track{height:11px}
+    .dash-plan-head{margin-top:6px}
+    #s-charge .charge-dash #planNote{-webkit-line-clamp:1}
+    .plug-car-art{height:clamp(66px,9dvh,86px)}
+  }
+  @media (min-width:1024px) and (max-height:980px){
+    body[data-screen="charge"] #s-charge.on{gap:8px 18px;
+      padding-top:10px;padding-bottom:12px}
+    #s-charge .tonight-chips>.tchip{height:50px;min-height:50px}
+    body[data-screen="charge"] #s-charge .charge-now,
+    body[data-screen="charge"] #s-charge .charge-target{padding:8px 16px 7px}
+    #s-charge .soc .pct{font-size:34px}
+    #s-charge .target-preset{height:31px}
+    body[data-screen="charge"] #s-charge .charge-result .answer{padding:11px 18px 10px}
+    body[data-screen="charge"] #s-charge .big3 .v{font-size:29px}
+    .plug-car{margin-top:5px}
+    .plug-car-art{height:64px}
+    .plug-specs{gap:5px 12px}
+    .plug-specs .v{font-size:14.5px}
+    .plug-facts{margin-top:8px;padding-top:8px}
+    .plug-facts .v,.dash-curve-stats .v{font-size:14px}
+    #s-charge .charge-when .front-bar{height:56px;margin-top:20px}
+    .dash-curve svg{max-height:84px}
+  }
+  @media (max-width:767px){
+    /* Specs already sit above the chips on phone; the car gets
+       the full width instead of repeating them. */
+    .plug-car{grid-template-columns:minmax(0,1fr)}
+    .plug-specs{display:none}
+    .plug-car-art{height:66px}
+  }
+
 </style>
 
 <script>
@@ -7080,8 +7281,8 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
         Home · <span id="clock">—</span>
       </span>
-      <button class="pinbtn" id="pinTop" type="button" aria-pressed="true" aria-label="Unpin the top bar" title="Unpin the top bar">
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M9 3h6l1 7 3 3H5l3-3 1-7z"/></svg>
+      <button class="pinbtn" id="pinTop" type="button" aria-pressed="true" aria-label="Top bar pinned. Tap to unpin it" title="Pinned — tap to unpin">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M9 3h6l1 7 3 3H5l3-3 1-7z"/></svg><span id="pinTopLabel">Pinned</span>
       </button>
       <button class="easy-pill" id="easyPill" type="button" aria-label="Switch to the easy version">Easy</button>
       <button class="helpbtn" data-tour-help aria-label="Show me around this screen">?</button>
@@ -7199,33 +7400,32 @@
         <button class="mini-when-btn" id="chargeStartNow" type="button" hidden>Now</button>
         <button class="mini-when-btn cheapest-btn" id="goCheapest" type="button">Cheapest</button>
       </div>
+      <div class="plug-car">
+        <div class="plug-car-art" id="plugCarArt" aria-hidden="true"></div>
+        <div class="plug-specs" id="plugSpecs" aria-label="Car figures"></div>
+      </div>
+      <div class="plug-facts" id="plugFacts" aria-label="This session"></div>
       <div class="mini-chart front-bar" id="miniChart" tabindex="0" role="slider" aria-label="Session start time. Drag the span across the hours, or use left and right arrow keys. Home returns to now." aria-valuemin="0" aria-valuemax="1425" aria-valuenow="0" aria-valuetext="Now"></div>
       <div class="chart-x" aria-hidden="true">
         <span style="left:2%">12a</span><span style="left:27%">6a</span><span style="left:52%">12p</span><span style="left:77%">6p</span><span style="left:98%">11p</span>
       </div>
+      <p class="plug-legend"><span><i class="sw-peak"></i>Peak</span><span><i class="sw-off"></i>Off-peak</span><span>Outlined span = your session · drag it</span></p>
     </div>
-    <div class="charge-group charge-hours">
-      <div class="hours-head">
-        <div><p class="label">Every start hour</p><p class="takeaway" id="whenTakeaway">—</p></div>
+    <div class="charge-group charge-hours charge-dash">
+      <div class="hours-head dash-head">
+        <div><p class="label">Charge curve</p><p class="takeaway" id="dashCurveTitle">—</p></div>
         <button class="map-open" id="whenMapBtn" type="button">Utility map</button>
+        <button class="map-open dash-curves-btn" type="button" data-launch="curves">Curves ›</button>
       </div>
-      <div class="chart" id="chart" role="group" aria-label="Start time"></div>
-      <div class="chart-x" aria-hidden="true">
-        <span style="left:2%">12a</span><span style="left:27%">6a</span><span style="left:52%">12p</span><span style="left:77%">6p</span><span style="left:98%">11p</span>
+      <div class="dash-curve" id="dashCurve"></div>
+      <div class="dash-curve-stats" id="dashCurveStats"></div>
+      <div class="dash-save" id="dashSave" aria-label="Session timeline and savings"></div>
+      <div class="dash-plan-head">
+        <p class="label" id="planLabel">DTE today</p>
+        <button class="whatis when-learn dash-learn" data-learn="learn-rates"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>Peak vs. off-peak</button>
       </div>
-      <div class="legend when-legend">
-        <span><i style="background:var(--tier-super)"></i>Cheapest</span>
-        <span><i style="background:var(--tier-off)"></i>Off-peak</span>
-        <span><i style="background:var(--tier-peak)"></i>Expensive start</span>
-        <span id="nowLegend"></span>
-        <span><i style="background:transparent;border:2.5px solid var(--ink)"></i>Selected start · tap an hour</span>
-        <button class="mini-when-btn" id="whenStartNow" type="button" hidden style="min-height:36px;padding:0 12px">Plug in now</button>
-      </div>
-      <div class="compare-entry-row" role="group" aria-label="Compare"><button type="button" class="compare-entry" data-compare-entry="cars"><span class="ce-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16 6 9.5A2 2 0 0 1 8 8h8a2 2 0 0 1 2 1.5L20 16M3 16h18v3h-2.5M3 19h2.5"/><circle cx="7.5" cy="19" r="1.8"/><circle cx="16.5" cy="19" r="1.8"/></svg></span><span class="ce-t"><b>Compare cars</b><small>2–4 side by side</small></span><span class="ce-go">›</span></button><button type="button" class="compare-entry" data-compare-entry="utilities"><span class="ce-ic" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4.5 13.5H11L9.5 22 19 10h-6.5L13 2z"/></svg></span><span class="ce-t"><b>Compare utilities</b><small>17 plans · map · ranked</small></span><span class="ce-go">›</span></button></div>
-      <p class="label" id="planLabel">DTE today</p>
       <div class="card" id="windows" style="margin-top:0"></div>
       <p class="note" id="planNote"></p>
-      <button class="whatis when-learn" data-learn="learn-rates"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.8 9.2A2.4 2.4 0 1 1 12 12v1.2"/><circle cx="12" cy="17" r=".7" fill="currentColor"/></svg>Peak vs. off-peak</button>
     </div>
   </section>
 
@@ -7751,7 +7951,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v86 &middot; Updated Dec 2026</div>
+    <div class="about-version">v87 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -11395,6 +11595,103 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("curveNote").textContent="Warm battery, strong station assumed. A cold pack or a weaker station sits below this line, especially past 80%.";
   }
   var cheapStartMin=null;
+
+  /* v87 dashboard pieces for the Charge screen: car visual + specs
+     and session facts fill the plug-in card; the bottom-right card
+     carries a mini charge curve, the session timeline, savings vs
+     peak rate and vs gas, then the plan windows (rendered below). */
+  function renderChargeDash(car,from,to,now,needed,s,startAt,setup){
+    var art=$("plugCarArt");
+    if(art){
+      var key=[car.year,car.make,car.model,car.drive,car.range].join("|");
+      if(art.dataset.key!==key){art.dataset.key=key;
+        art.innerHTML=carProfile(car,null,true);
+        capProfileImgs(art,Math.min(2,Math.max(1.5,window.devicePixelRatio||1.5)));}
+    }
+    var specs=$("plugSpecs"); if(specs)specs.innerHTML=specStrip(car);
+    var facts=$("plugFacts");
+    if(facts){
+      var avg=needed&&s.wall>0?s.cost/s.wall*100:0;
+      facts.innerHTML=needed?[
+        [cents(avg/100)+"/kWh","Avg rate this session"],
+        [s.wall.toFixed(1)+" kWh","From the wall"],
+        ["+"+s.batt.toFixed(1)+" kWh","Into the battery"],
+        [s.peakShare>.01?Math.round(s.peakShare*100)+"% peak":"Off-peak","When it charges"]
+      ].map(function(x){return '<div><div class="v">'+x[0]+'</div><div class="k">'+x[1]+'</div></div>'}).join("")
+      :'<div><div class="v">—</div><div class="k">Raise the target</div></div>';
+    }
+    /* Mini curve: the car's DC shape, your from→to shaded. Cars
+       with no published DC peak get their home AC line instead. */
+    var dc=!!car.dc,peak=dc?car.dc:homePower(car);
+    var ymax=dc?Math.ceil(peak*1.08/50)*50:Math.max(4,Math.ceil(peak*1.15));
+    var W=520,H=148,L=34,R=14,T=14,B=22;
+    function X(v){return L+(W-L-R)*v/100}
+    function Y(v){return T+(H-T-B)*(1-v/ymax)}
+    function pw(v){return dc?dcPower(car,v):homePower(car)*acFactor(v)}
+    var d="";for(var v=0;v<=100;v+=2)d+=(v?"L":"M")+X(v).toFixed(1)+" "+Y(pw(v)).toFixed(1)+" ";
+    var grid="";
+    [0,ymax/2,ymax].forEach(function(g){
+      grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="var(--line)"/>'+
+        '<text x="'+(L-5)+'" y="'+(Y(g)+3.5)+'" text-anchor="end" font-size="10" fill="var(--faint)" font-family="var(--mono)">'+Math.round(g)+'</text>';});
+    [0,50,100].forEach(function(g){
+      grid+='<text x="'+X(g)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="var(--faint)" font-family="var(--mono)">'+g+'%</text>';});
+    var shade=needed?'<rect x="'+X(from)+'" y="'+T+'" width="'+(X(to)-X(from))+'" height="'+(H-T-B)+'" fill="var(--green)" opacity="0.10"/>'+
+      '<circle cx="'+X(from)+'" cy="'+Y(pw(from))+'" r="4.5" fill="var(--panel)" stroke="var(--green)" stroke-width="2.6"/>'+
+      '<circle cx="'+X(to)+'" cy="'+Y(pw(to))+'" r="4.5" fill="var(--green)"/>':"";
+    var curveEl=$("dashCurve");
+    if(curveEl)curveEl.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="'+
+      (dc?esc(car.base)+' DC charging curve, peak '+car.dc+' kilowatts, '+from+' to '+to+' percent shaded'
+         :esc(car.base)+' home charging power, about '+fmtKW(peak)+' kilowatts')+'">'+
+      shade+grid+
+      '<path d="'+d+'" fill="none" stroke="var(--green)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>'+
+      '<text x="'+(L+2)+'" y="'+(T-4)+'" font-size="10" fill="var(--faint)" font-family="var(--mono)">kW</text></svg>';
+    var title=$("dashCurveTitle");
+    if(title)title.innerHTML=dc
+      ?esc(car.base)+' · peak <b>'+car.dc+' kW</b>'
+      :esc(car.base)+' · home <b>'+fmtKW(peak)+' kW</b>';
+    var stats=$("dashCurveStats");
+    if(stats)stats.innerHTML=(dc?[
+        [car.dc+" kW","DC peak"],
+        [Math.round(dcPower(car,80))+" kW","At 80%"],
+        ["~"+fmtDur(dcTime(car,10,80,dcGamma(car))),"10–80% DC"],
+        [needed?"~"+fmtDur(dcTime(car,from,to,dcGamma(car))):"—","Your "+from+"→"+to+"% on DC"]
+      ]:[
+        [fmtKW(homePower(car))+" kW","Home AC"],
+        [car.range+" mi","EPA range"],
+        [(car.kwh%1?car.kwh.toFixed(1):car.kwh)+" kWh","Battery"],
+        ["No DC figure","Published peak"]
+      ]).map(function(x){return '<div><div class="v">'+x[0]+'</div><div class="k">'+x[1]+'</div></div>'}).join("");
+    /* Timeline + savings vs the plan's peak rate and vs gas. */
+    var save=$("dashSave");
+    if(save){
+      if(!needed){save.innerHTML='<p class="dash-empty">Raise the target and the session, its savings and the plan windows price themselves here.</p>';}
+      else{
+        var pl=planOf(st.plan),day=dayPeriods(pl,now),maxC=0;
+        day.periods.forEach(function(x){maxC=Math.max(maxC,x[3]*(pl.tax||1))});
+        var peakCost=s.wall*maxC/100;
+        var milesAdded=Math.max(0,Math.round(to/100*car.range*rangeFactor(outsideTemp()))-
+          Math.round(from/100*car.range*rangeFactor(outsideTemp())));
+        var rivalMpg=st.rival?(st.rival.id==="custom"?+$("customMpg").value:st.rival.mpg):0;
+        var gasCost=rivalMpg>0?milesAdded/rivalMpg*(+$("gasPrice").value||0):0;
+        var top=Math.max(s.cost,peakCost,gasCost,.01);
+        function bar(lab,val,cls,note){
+          return '<div class="dash-bar"><span class="db-lab">'+lab+'</span>'+
+            '<span class="db-track"><i class="'+cls+'" style="width:'+Math.max(3,val/top*100).toFixed(1)+'%"></i></span>'+
+            '<span class="db-val">'+money(val)+(note?' <small>'+note+'</small>':"")+'</span></div>';
+        }
+        save.innerHTML=
+          '<div class="dash-timeline"><span><b>'+(startIsNow()?"Now":fmtMin(st.startMin))+'</b><small>Plug in</small></span>'+
+          '<span class="dt-track"><i></i><em>'+fmtDur(s.hours)+' · '+s.wall.toFixed(1)+' kWh</em></span>'+
+          '<span class="dt-end"><b>'+fmtTime(s.end)+'</b><small>Ready</small></span></div>'+
+          bar("This session",s.cost,"you","")+
+          bar("At peak rate",peakCost,"peak",
+            peakCost-s.cost>=.05?"save "+money(peakCost-s.cost):"same price")+
+          (gasCost>0?bar("Gas · "+esc(st.rival.short),gasCost,"gas",
+            gasCost-s.cost>=.05?"save "+money(gasCost-s.cost):
+            s.cost-gasCost>=.05?money(s.cost-gasCost)+" more":"about even"):"");
+      }
+    }
+  }
   function renderWhen(car,from,to,now,needed){
     if(st.hour===null)st.hour=now.getUTCHours();
     var startAt=sessionStart(now),
@@ -11404,17 +11701,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     for(var h=0;h<24;h++)runs.push({h:h,s:session(st.plan,new Date(mid.getTime()+h*3600000),from,to,car,setup)});
     var costs=runs.map(function(r){return r.s.cost});
     var mn=Math.min.apply(null,costs),mx=Math.max.apply(null,costs);
-    $("chart").innerHTML=runs.map(function(r){
-      var hgt=mx>0?10+90*(r.s.cost/mx):10;
-      var cls=needed&&r.s.cost<=mn+.02?"cheap":needed&&mx>mn&&r.s.cost>=mn+(mx-mn)*.62?"pricy":"";
-      return '<button data-h="'+r.h+'" class="'+(r.h===selHour?"sel":"")+'" aria-label="Start '+fmtHour(r.h)+(r.h===now.getUTCHours()?" (now)":"")+", "+money(r.s.cost)+'">'+(r.h===now.getUTCHours()?'<span class="nowdot"></span>':"")+'<span class="bar '+cls+'" style="height:'+hgt.toFixed(1)+'%"></span></button>';
-    }).join("");
-    document.querySelectorAll("#chart button").forEach(function(b){
-      b.addEventListener("click",function(){
-        if(+($("chart").dataset.suppress||0)>Date.now())return;
-        setStartMin(+b.dataset.h*60);render();});
-    });
-    $("nowLegend").innerHTML='<i style="background:var(--ink);border-radius:50%"></i>Now · '+fmtTime(now);
+    /* v87: no every-start chart. It duplicated the plug-in bar;
+       cheapest / priciest / savings now ride on the bar itself and
+       the bottom-right card is a dashboard (curve, timeline,
+       savings, plan windows). */
+    var pricy=runs.reduce(function(a,b){return b.s.cost>a.s.cost?b:a},runs[0]);
     var r={s:session(st.plan,startAt,from,to,car,setup)},
         /* Earliest start from now that hits the minimum, matching
            the result box's wait-till line - not midnight by default. */
@@ -11463,21 +11754,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       el.setAttribute("aria-valuetext",
         startIsNow()?"Now, "+fmtTime(now):fmtMin(st.startMin));
     });
-    $("whenStartNow").hidden=startIsNow();
     $("chargeStartNow").hidden=startIsNow();
     if($("easyStartNow"))$("easyStartNow").hidden=startIsNow();
     var miniHtml=needed
       ? (mx-mn>=.05
-          ? '<span class="mw-line">Cheapest <b>'+fmtHour(cheap.h)+" · "+money(mn)+"</b></span>"
+          ? '<span class="mw-line">Cheapest <b>'+fmtHour(cheap.h)+" · "+money(mn)+
+            '</b> · priciest <b>'+fmtHour(pricy.h)+" · "+money(mx)+
+            "</b> · save up to <b>"+money(mx-mn)+"</b></span>"
           : '<span class="mw-line">Same price all day · <b>'+money(mn)+"</b></span>")
       : "Raise the target.";
     $("miniWhenText").innerHTML=miniHtml;
     if($("easyWhenText"))$("easyWhenText").innerHTML=miniHtml;
-    $("whenTakeaway").innerHTML=needed
-      ? (mx-mn>=.05
-        ? "Cheapest: <b>"+fmtHour(cheap.h)+" · "+money(mn)+"</b>."
-        : "Same price all day: <b>"+money(mn)+"</b>.")
-      : "Raise the target to compare hours.";
+    renderChargeDash(car,from,to,now,needed,r.s,startAt,setup);
     cheapStartMin=needed?cheap.h*60:null;
     var cb=$("goCheapest");
     if(cb){
@@ -14193,8 +14481,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       window.removeEventListener("pointercancel",up);
       window.removeEventListener("blur",up);
       document.body.classList.remove("session-dragging");
-      if(startDrag&&(startDrag.moved||startDrag.mode==="absolute"))
-        $("chart").dataset.suppress=Date.now()+300;
       startDrag=null;
     }
     window.addEventListener("pointermove",move);
@@ -14239,12 +14525,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("utilStartNow").addEventListener("click",function(){setStartMin(null);render();});
   $("utilStartCheap").addEventListener("click",function(){
     setStartMin(+this.dataset.cheapMin||0); render();});
-  $("whenStartNow").addEventListener("click",function(){setStartMin(null);render();});
   $("chargeStartNow").addEventListener("click",function(){setStartMin(null);render();});
-  $("chart").addEventListener("pointerdown",function(e){
-    if(e.button!==undefined&&e.button>0)return;
-    beginStartDrag(e,this.getBoundingClientRect(),"absolute");
-  });
   /* Front rate bars: grab the span to move it, tap the bar to
      jump the start there. Charge and Easy share the gesture. */
   ["miniChart","easyRateBar"].forEach(function(id){
@@ -15138,15 +15419,17 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
   var utilQuickSearch=$("utilQuickSearch");
   if(utilQuickSearch)utilQuickSearch.addEventListener("input",renderUtilQuick);
-  /* ---- v83 pin, v86: pinned by default, unpinning is remembered ---- */
+  /* ---- v83 pin, v86 pinned by default, v87 labelled states ---- */
   var pinTopBtn=$("pinTop");
   function setPinTop(on,save){
     document.body.dataset.pin=on?"1":"0";
     if(pinTopBtn){
       pinTopBtn.setAttribute("aria-pressed",on?"true":"false");
       pinTopBtn.setAttribute("aria-label",on?
-        "Unpin the top bar":"Pin the top bar so it stays while you scroll");
-      pinTopBtn.title=on?"Unpin the top bar":"Pin the top bar";
+        "Top bar pinned. Tap to unpin it":
+        "Top bar unpinned. Tap to pin it so it stays while you scroll");
+      pinTopBtn.title=on?"Pinned — tap to unpin":"Unpinned — tap to pin";
+      var pinLab=$("pinTopLabel"); if(pinLab)pinLab.textContent=on?"Pinned":"Pin";
     }
     if(save){try{localStorage.setItem("ev-charging-pin-top",on?"1":"0");}catch(e){}}
   }
@@ -15201,7 +15484,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ["#tempChip","Temperature","31 degrees is a December snapshot, not live weather. Tap to use room temp or your own number — range, time and cost per mile follow."],
       ["#sessionCharger","Try another charger","Tap here to price this session on a 120 V outlet, Level 2 or a DC fast charger. Your saved home setup stays put."],
       ["#chipUtility","Utility","Tap to change plan. One tap on a plan and you are back here, repriced."],
-      ["#chart","Every start hour","Tap an hour, or hit Cheapest. Green is the cheap start, red is the expensive one."],
+      ["#miniChart","Plug in · drag","Drag the outlined session across the day, or hit Cheapest. Green is off-peak, red is peak, and the cheapest and priciest starts are priced right above the bar."],
+      [".charge-dash","The dashboard","Your charge curve, the session timeline, what you save versus peak rate and gas, and your plan's windows."],
       ["nav","The rest","Charge, Compare, Curves and Learn. Your car up top goes home."]];
     if(id==="curves")return [
       ["#curveSvg","Speed over the battery","The green line is your car on a DC fast charger. It eases off as the battery fills."],
