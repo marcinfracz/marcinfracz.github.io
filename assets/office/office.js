@@ -920,12 +920,13 @@ function build3D(){
     if (img){ const s = Math.max(w/img.width, (h - TB)/img.height); g.drawImage(img, 0, TB, img.width*s, img.height*s); }
     lapTex.needsUpdate = true; wake && wake();
   }
-  // a page is picked once per visit; at night it shows the site's dark version, or a site that has one
+  // a page is picked once per visit; at night it shows the site's dark version, or a site that has one;
+  // by day and at dusk only a light page (round 32: MIT Technology Review exists only as a dark picture, so it shows at night only)
   function lapPick(){
-    if (!PUBS.length) return;
-    const dark = state.t === "night";
-    if (!lapPub || (dark && !lapPub.D)){ const pool = PUBS.filter(p => !dark || p.D); lapPub = pool[(Math.random()*pool.length)|0]; }
-    const key = dark ? lapPub.D : (lapPub.L || lapPub.D); if (key === lapKey) return; lapKey = key;
+    const dark = state.t === "night", pool = PUBS.filter(p => PUBIMG[dark ? p.D : p.L]);
+    if (!pool.length) return;
+    if (!lapPub || !PUBIMG[dark ? lapPub.D : lapPub.L]) lapPub = pool[(Math.random()*pool.length)|0];
+    const key = dark ? lapPub.D : lapPub.L; if (key === lapKey) return; lapKey = key;
     lapDraw(null);
     const im = new Image(); im.decoding = "async"; im.onload = () => { if (lapKey === key) lapDraw(im); }; im.src = PUBIMG[key];
   }
