@@ -7279,6 +7279,167 @@
     .ur-conds{gap:5px 8px}
   }
 
+  /* ================================================================
+     v89: no voids, matching sliders, slim compare header,
+     columns instead of the old vertical bars.
+     Charge: the result card stretched to the two slider cards
+     with its numbers pooled top and bottom (More numbers was
+     collapsed under 1024px and the cheapest line hid itself).
+     Now every number shows at tablet width up, the range bar
+     and cheapest/savings line are always in, and the sections
+     space evenly over the card. Both percents are one size,
+     both slider cards share head, track and visual heights.
+     Compare phone: the sticky header was a name plus a 46px
+     arrows-and-text switch on one side and a text note on the
+     other. Now both sides are one slim row - name plus a Main
+     pill, or name plus tappable dots. The lineup switch is
+     dots in the slot row, no extra row, no arrows, and the
+     name/spec reserves shrink so slot 1 is not white space.
+     Vertical becomes compact columns: % of largest on top,
+     gridlines behind, winner solid, the rest tinted.
+     ================================================================ */
+
+  /* ---- Charge sliders: one percent size, common geometry ---- */
+  #s-charge{--pct:34px}
+  #s-charge .soc .pct,#s-charge .target-val{
+    font-size:var(--pct);font-weight:900;letter-spacing:-.035em;
+    line-height:1;color:var(--ink);font-variant-numeric:tabular-nums}
+  #s-charge .soc .pct small{font-size:1em;font-weight:900}
+  #s-charge .target-val{min-width:2.4em;text-align:right}
+  #s-charge .target-cluster{margin-left:auto}
+  #s-charge .target-preset{min-width:42px;padding:0 6px}
+  #s-charge .soc,#s-charge .target-head{min-height:40px;
+    display:flex;align-items:center}
+  #s-charge .charge-now,#s-charge .charge-target{padding:11px 16px 10px}
+  #s-charge .slider-wrap{height:30px;margin-top:2px}
+  #s-charge input[type=range]{margin:11px 0 0}
+  #s-charge .detents i{top:15px}
+  #s-charge .soc-visual,#s-charge .target-visual{min-height:74px;
+    margin-top:8px;padding-top:8px;display:flex;flex-direction:column;
+    justify-content:center}
+  #s-charge .ladder{height:14px;margin-top:32px}
+  #s-charge .ladder .mark b{bottom:18px}
+  #s-charge .ladder .mark.m90 b{bottom:30px}
+  #s-charge .ladder-facts{margin-top:6px}
+  #s-charge .pack{height:38px}
+
+  /* ---- Charge result: filled, evenly spaced, always ---- */
+  #s-charge .charge-result .answer{gap:10px}
+  #s-charge .alt{margin-top:0}
+  @media (min-width:768px){
+    #s-charge{--pct:38px}
+    /* Every number out at tablet width up, not just desktop. */
+    #s-charge #chargeMore{display:block!important}
+    #s-charge .charge-more-btn{display:none}
+    #s-charge .range-bar{display:flex;height:7px;margin-top:0}
+    #s-charge .range-sub{display:flex;margin-top:-4px}
+    #s-charge .charge-result .answer{padding:16px 20px 14px;
+      justify-content:space-between}
+    #s-charge .verdict{font-size:16px}
+    #s-charge .big3{margin-top:0}
+    #s-charge .alt{padding:11px 14px;font-size:13.5px}
+    #s-charge .glance{margin-top:0;padding-top:11px}
+    #s-charge .glance .v{font-size:22px}
+    #s-charge .fine{margin-top:8px;padding-top:8px;font-size:13px}
+  }
+  @media (min-width:1024px){
+    body[data-screen="charge"] #s-charge .big3 .v{font-size:36px}
+  }
+  @media (min-width:768px) and (max-height:980px){
+    #s-charge{--pct:34px}
+    #s-charge .soc,#s-charge .target-head{min-height:36px}
+    #s-charge .soc-visual,#s-charge .target-visual{min-height:68px}
+    #s-charge .ladder{margin-top:28px}
+    #s-charge .ladder .mark b{bottom:17px}
+    #s-charge .ladder .mark.m90 b{bottom:28px}
+    #s-charge .pack{height:32px}
+    body[data-screen="charge"] #s-charge .big3 .v{font-size:31px}
+    #s-charge .glance .v{font-size:20px}
+  }
+  @media (max-width:767px){
+    #s-charge{--pct:32px}
+    #s-charge .soc,#s-charge .target-head{min-height:38px}
+    #s-charge .charge-now,#s-charge .charge-target{padding:10px 14px 9px}
+    #s-charge .soc-visual,#s-charge .target-visual{min-height:82px}
+    #s-charge .ladder{margin-top:50px}
+    #s-charge .ladder .mark b{bottom:18px}
+    #s-charge .ladder .mark.m90 b{bottom:32px}
+    #s-charge .ladder .mark.m80 b{bottom:46px}
+    #s-charge .pack{height:30px}
+  }
+  @media (max-width:374px){
+    #s-charge .target-label{display:none}
+    #s-charge .target-val{min-width:2.3em}
+  }
+
+  /* ---- Challenger switch: dots only, one slim pill ---- */
+  .pair-dots{display:inline-flex;align-items:center;gap:5px;flex:none}
+  .pair-dots i{width:7px;height:7px;border-radius:50%;flex:none;
+    background:transparent;
+    border:1.5px solid color-mix(in srgb,var(--pos,var(--green2)) 70%,transparent)}
+  .pair-dots i.on{width:10px;height:10px;
+    background:var(--pos,var(--green2));border-color:transparent}
+  .pair-dots-btn{flex:none;display:inline-flex;align-items:center;
+    height:26px;padding:0 10px;margin-left:auto;border-radius:999px;
+    border:1.5px solid color-mix(in srgb,var(--pos,var(--green2)) 65%,transparent);
+    background:color-mix(in srgb,var(--pos,var(--green2)) 13%,var(--panel));
+    cursor:pointer}
+  .pair-dots-btn:active{background:
+    color-mix(in srgb,var(--pos,var(--green2)) 26%,var(--panel))}
+  .pair-dots-btn:focus-visible{outline:3px solid var(--green2);
+    outline-offset:1px}
+  .pair-main-tag{flex:none;display:inline-flex;align-items:center;
+    height:26px;padding:0 9px;margin-left:auto;border-radius:999px;
+    border:1.5px solid var(--head-line,var(--line));
+    color:var(--head-muted,var(--muted));font-size:9.5px;font-weight:900;
+    letter-spacing:.07em;text-transform:uppercase;white-space:nowrap}
+  .util-sticky-in .pair-dots-btn,.util-sticky-in .pair-main-tag{
+    margin-left:2px}
+  .pair-switch .pair-dots-btn{margin-left:0}
+
+  /* ---- Compare phone: compact equal sticky header + lineup ---- */
+  @media (max-width:767px){
+    .board-head .vs-sticky-in{min-height:0}
+    .board-head .vs-sticky-in .ss,.util-sticky-in .us-cell{
+      flex-wrap:nowrap;align-items:center;min-height:42px;
+      padding:7px 12px}
+    .board-head .vs-sticky-in .ss .ss-t{white-space:nowrap;
+      overflow:hidden;text-overflow:ellipsis}
+    /* Half a phone: model name only, the pill says the rest. */
+    .board-head .vs-sticky-in .ss-make{display:none}
+    .util-sticky-in .us-t b,.util-sticky-in .us-t small{
+      white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    /* Lineup: dots ride the slot row; name/spec reserves match
+       the two visible columns, not four squeezed ones. */
+    #compareCarsHead .cc-pos{height:26px}
+    #compareCarsHead[data-n="3"] .vs-name,
+    #compareCarsHead[data-n="4"] .vs-name{min-height:2.3em}
+    #compareCarsHead[data-n="3"] .vs-spec,
+    #compareCarsHead[data-n="4"] .vs-spec{min-height:2.7em}
+    .pair-switch{padding:8px 10px;gap:6px}
+    .pair-switch .ps-hint{display:none}
+  }
+
+  /* ---- Columns (was Vertical): compact, % on top, gridlines ---- */
+  .bars-v .cb-vbar{height:auto;margin-top:auto;padding:8px 0 0;
+    display:flex;flex-direction:column;align-items:center;gap:2px;
+    justify-content:flex-end!important;border-bottom:0}
+  .cb-vpct{font-size:10.5px;font-weight:850;color:var(--faint);
+    font-variant-numeric:tabular-nums;line-height:1}
+  .cb-vbar.win .cb-vpct{color:var(--green)}
+  .cb-vplot{width:100%;height:38px;display:flex;align-items:flex-end;
+    justify-content:center;border-bottom:2px solid var(--line);
+    background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),
+      var(--line) calc(25% - 1px) 25%)}
+  .bars-v .cb-vplot i{display:block;flex:none;width:36px;max-width:64%;
+    min-height:3px;border-radius:6px 6px 0 0;
+    background:var(--pos,var(--green2));opacity:.45}
+  .bars-v .cb-vbar.win .cb-vplot i{opacity:1}
+  @media (max-width:767px){
+    .cb-vplot{height:32px}
+    .bars-v .cb-vplot i{width:30px}
+  }
+
 </style>
 
 <script>
@@ -7652,7 +7813,7 @@
         <button data-settings>Plan &amp; charger</button>
       </div>
     </div>
-    <div class="cmp-sec"><h2>Results</h2><span class="best-note">✓ best in row</span><span class="bar-seg" role="group" aria-label="Compare view"><button type="button" data-bar-mode="h">Horizontal</button><button type="button" data-bar-mode="v">Vertical</button><button type="button" data-bar-mode="dots">Dots</button><button type="button" data-bar-mode="rings">Rings</button><button type="button" data-bar-mode="delta">Delta</button></span></div>
+    <div class="cmp-sec"><h2>Results</h2><span class="best-note">✓ best in row</span><span class="bar-seg" role="group" aria-label="Compare view"><button type="button" data-bar-mode="h">Horizontal</button><button type="button" data-bar-mode="v">Columns</button><button type="button" data-bar-mode="dots">Dots</button><button type="button" data-bar-mode="rings">Rings</button><button type="button" data-bar-mode="delta">Delta</button></span></div>
     <p class="bar-note" id="barModeNote"></p>
     <div class="card compare-results">
       <div class="board-head" id="vsSticky" aria-hidden="true"><div class="vs-sticky-in" id="vsStickyIn"></div></div>
@@ -8121,7 +8282,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v88 &middot; Updated Dec 2026</div>
+    <div class="about-version">v89 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -11677,9 +11838,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         "<span><b>"+fmtDur(s.hours)+"</b> charging</span>"+
         "<span><b>"+s.wall.toFixed(1)+" kWh</b></span>"+
         "<span>"+(s.peakShare>.01?"<b>"+Math.round(s.peakShare*100)+"%</b> peak":"Off-peak")+"</span>";
-      $("altBox").style.display=go?"none":"";
+      /* Always in: cheapest is a result, not a blank. */
+      $("altBox").style.display="";
       $("altBox").innerHTML=go
-        ? "<span>Cheapest start</span><span class=\"save2\">"+money(s.cost)+"</span>"
+        ? "<span>Cheapest start · <b>"+fmtTime(best.at)+"</b></span>"+
+          '<span class="save2">'+(worst.cost-s.cost>=.05
+            ?"Save "+money(worst.cost-s.cost)+" vs priciest"
+            :"Same price all day")+"</span>"
         : "<span>Wait till <b>"+fmtTime(best.at)+"</b> · <b>"+money(best.cost)+"</b></span>"+
           '<span class="save2">Save '+money(extra)+"</span>";
     }
@@ -11743,7 +11908,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var scn=document.querySelector("#sessionCharger .sc-name");
     if(scn)scn.textContent=setup.dc?"DC fast":setup.amps?setup.amps+" A":setupName(setup);
     var tv=$("targetVal");
-    if(tv)tv.style.visibility=[80,90,100].indexOf(to)>=0?"hidden":"visible";
+    if(tv)tv.style.visibility="visible";
     if(chipUtility)chipUtility.setAttribute("aria-label",
       "Utility "+planTitle(per.plan)+", "+per.label+" "+cents(per.cents/100)+
       " per kWh. Change plan");
@@ -12300,6 +12465,13 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   function renderCompare(car,from,to,temp,f,now){
     var cars=compareCars(),n=cars.length;
+    /* v89: on a phone only main + one challenger show, so bars,
+       percents and the best check scale to that pair, never to
+       a car hidden in another slot. */
+    var visIdx=(window.matchMedia&&
+        matchMedia("(max-width:767px)").matches&&n>2)
+      ?[0,Math.min(n-1,Math.max(1,+document.body.dataset.pairCar||1))]
+      :cars.map(function(_,i){return i});
     document.querySelectorAll("[data-bar-mode]").forEach(function(b){
       var on=b.dataset.barMode===barState.mode;
       b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
@@ -12348,7 +12520,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     stickyIn.innerHTML='<span class="ss-lead">Compare</span>'+cars.map(function(c,i){
       return '<span class="ss" style="--pos:var(--pos'+i+')"><i></i>'+
         brandMark(c.make,"xs")+
-        '<span class="ss-t"><b>'+esc(c.make)+'</b> '+esc(c.base)+'</span></span>';
+        '<span class="ss-t"><span class="ss-make"><b>'+esc(c.make)+
+        '</b> </span>'+esc(c.base)+'</span></span>';
     }).join("");
 
     function sess(c){return session(st.plan,sessionStart(now),from,to,c)}
@@ -12377,7 +12550,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         if(v.bar==null)return "";
         var bp=Math.max(2,Math.min(100,v.bar));
         return mode==="v"
-          ?'<div class="cb-vbar" aria-hidden="true"><i style="height:'+bp+'%"></i></div>'
+          ?'<div class="cb-vbar'+(ctx.win===i?" win":"")+'" aria-hidden="true">'+
+           '<span class="cb-vpct">'+Math.round(bp)+'%</span>'+
+           '<span class="cb-vplot"><i style="height:'+bp+'%"></i></span></div>'
           :'<div class="cb-bar" aria-hidden="true"><i style="width:'+bp+'%"></i></div>';
       }
       var pctMax=ctx.max>0?v.num/ctx.max*100:0;
@@ -12427,25 +12602,30 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '</div>';
     }
     function row(label,sub,learn,dir,vals,allNeeded){
-      var win=(!dir||(allNeeded&&vals.some(function(v){return v.num==null})))?-1:
-        bestIdx(vals.map(function(v){return v.num}),dir);
-      var nums=vals.map(function(v){return v.num})
+      var visVals=visIdx.map(function(i){return vals[i]});
+      var winLocal=(!dir||(allNeeded&&
+          visVals.some(function(v){return v.num==null})))?-1:
+        bestIdx(visVals.map(function(v){return v.num}),dir);
+      var win=winLocal<0?-1:visIdx[winLocal];
+      var nums=visVals.map(function(v){return v.num})
         .filter(function(x){return x!=null&&isFinite(x)});
       var main=vals[0]&&vals[0].num!=null?vals[0].num:null;
       var ctx={dir:dir,win:win,main:main,
         max:nums.length?Math.max.apply(null,nums):0,
         best:nums.length?(dir<0?Math.min.apply(null,nums)
           :Math.max.apply(null,nums)):null,
-        maxAbsPct:main?Math.max.apply(null,[0].concat(vals.slice(1).map(
-          function(v){return v.num==null?0:
-            Math.abs((v.num-main)/Math.abs(main)*100)}))):0};
+        maxAbsPct:main?Math.max.apply(null,[0].concat(
+          visIdx.slice(1).map(function(i){var v=vals[i];
+            return v.num==null?0:
+              Math.abs((v.num-main)/Math.abs(main)*100)}))):0};
       return '<div class="cb-row" style="--n:'+n+'"><div class="cb-label"><b>'+label+'</b>'+
         (sub?'<small>'+sub+'</small>':"")+
         (learn?'<button type="button" class="cb-learn" data-cc-learn="'+learn[0]+'">? '+learn[1]+'</button>':"")+
         '</div>'+vals.map(function(v,i){return cell(v,i===win,i,ctx)}).join("")+'</div>';
     }
     function scaled(vals,fmt,subFn){
-      var mx=Math.max.apply(null,vals.map(function(v){return v||0}).concat([1]));
+      var mx=Math.max.apply(null,visIdx.map(function(i){
+        return vals[i]||0}).concat([1]));
       return vals.map(function(v,i){return{num:v,text:fmt(v,cars[i]),fmt:fmt,
         sub:subFn?subFn(v,cars[i]):"",bar:v==null?null:v/mx*100}});
     }
@@ -12506,7 +12686,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("vsBars").dataset.n=n;
     $("barModeNote").textContent={
       h:"Bar = value vs the largest in its row. \u2713 is best.",
-      v:"Columns meet at the seam: height = value vs the largest in its row. \u2713 is best.",
+      v:"Column height = value vs the largest in its row, % on top. \u2713 is best.",
       dots:"Dot = value on a shared scale. The tick is your main car. \u2713 is best.",
       rings:"Ring = percent of the best in its row. A full ring wins.",
       delta:"Difference vs slot 1, your main car. Green beats it, red trails it."
@@ -12569,7 +12749,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return '<div class="cb-cell '+cls+'" style="--pos:'+pos+'">'+
         '<div class="cb-val">'+v.text+(win?'<span class="chk" title="Best here">✓</span>':"")+'</div>'+
         (v.sub?'<div class="cb-sub">'+v.sub+'</div>':"")+
-        (v.bar!=null?(barState.mode==="v"?'<div class="cb-vbar" aria-hidden="true"><i style="height:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>':'<div class="cb-bar" aria-hidden="true"><i style="width:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>'):"")+
+        (v.bar!=null?(barState.mode==="v"?'<div class="cb-vbar'+(win?" win":"")+'" aria-hidden="true"><span class="cb-vpct">'+Math.round(Math.max(2,Math.min(100,v.bar)))+'%</span><span class="cb-vplot"><i style="height:'+Math.max(2,Math.min(100,v.bar))+'%"></i></span></div>':'<div class="cb-bar" aria-hidden="true"><i style="width:'+Math.max(2,Math.min(100,v.bar))+'%"></i></div>'):"")+
         '</div>';
     }
     function grow(label,sub,dir,a,b){
@@ -14758,6 +14938,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       barState.mode=b.dataset.barMode;
       try{localStorage.setItem("ev-compare-bars",barState.mode)}catch(e){}
       render();});});
+  /* Phone challenger switched: bars rescale to the new pair. */
+  document.addEventListener("pairchange",function(){render();});
   /* Session strip edits the Charge session itself: same sliders,
      same charger override, so every tab reprices together. */
   function utilSetSession(from,to){
@@ -16603,23 +16785,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   /* The switch itself: prev / next arrows around dots and the
      words that say what tapping does. One per challenger dot. */
+  /* v89: dots only. The arrows + "Slot 2 of 4 · tap to switch"
+     bar ate the sticky header; a slim dots pill says the same
+     thing and tapping it (or the header, or swiping) cycles. */
   function pairBar(kind,n,compact){
     var cur=pair[kind],dots="";
     for(var i=1;i<n;i++)
       dots+='<i class="'+(i===cur?"on":"")+'"></i>';
-    return '<span class="pair-bar'+(compact?" sticky":"")+
-      '" style="--pos:'+pairColor(kind,cur)+
-      '" role="group" aria-label="Switch challenger">'+
-      '<button type="button" class="pair-arrow" data-pair-step="'+kind+
-      ':-1" aria-label="Previous challenger">&#8249;</button>'+
-      '<button type="button" class="pair-bar-main" data-pair-cycle="'+kind+
+    return '<button type="button" class="pair-dots-btn" data-pair-cycle="'+
+      kind+'" style="--pos:'+pairColor(kind,cur)+
       '" aria-label="Showing slot '+(cur+1)+" of "+n+
       '. Tap to switch challenger.">'+
-      '<span class="pair-dots" aria-hidden="true">'+dots+"</span>"+
-      '<span class="pair-bar-txt">Slot '+(cur+1)+" of "+n+
-      '</span><span class="pair-bar-sub">tap to switch</span></button>'+
-      '<button type="button" class="pair-arrow" data-pair-step="'+kind+
-      ':1" aria-label="Next challenger">&#8250;</button></span>';
+      '<span class="pair-dots" aria-hidden="true">'+dots+"</span></button>";
   }
   function chips(host,kind,label,hint,names,colors,barHtml){
     if(!host)return;
@@ -16655,14 +16832,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(active&&cells[pair[kind]])
       cells[pair[kind]].setAttribute("data-pair-cycle",kind);
     var dsig=active?n+"|"+pair[kind]:"off";
-    var hasBar=!!document.querySelector(innerSel+" .pair-bar");
+    var hasBar=!!document.querySelector(innerSel+" .pair-dots-btn");
     if(dsig===decoSig[kind]&&(!active||hasBar))return false;
     decoSig[kind]=dsig;
-    all(innerSel+" .pair-bar,"+innerSel+" .pair-main-note")
+    all(innerSel+" .pair-bar,"+innerSel+" .pair-main-note,"+
+        innerSel+" .pair-dots-btn,"+innerSel+" .pair-main-tag")
       .forEach(function(el){el.remove()});
     if(active){
       if(cells[0])cells[0].insertAdjacentHTML("beforeend",
-        '<span class="pair-main-note">'+mainNote+"</span>");
+        '<span class="pair-main-tag">'+mainNote+"</span>");
       if(cells[pair[kind]])cells[pair[kind]].insertAdjacentHTML(
         "beforeend",pairBar(kind,n,true));
     }
@@ -16674,6 +16852,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var slots=all(".ccar[data-cc-slot]",head),n=slots.length;
     if(prev.car&&n>prev.car)pair.car=n-1; /* newly added car shows */
     prev.car=n;clamp("car",n);
+    if(document.body.dataset.pairCar!==String(pair.car)){
+      document.body.dataset.pairCar=pair.car;
+      document.dispatchEvent(new Event("pairchange"));
+    }
     var vis=function(i){return !phone()||i===0||i===pair.car};
     slots.forEach(function(el,i){el.classList.toggle("pair-hide",!vis(i))});
     all("#vsStickyIn .ss").forEach(function(el,i){
@@ -16692,23 +16874,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     });
     chips(document.getElementById("carPairSwitch"),"car",
       "Main vs challenger",
-      "Tap a name to show it beside your main car. "+
-      "The switch is also on the challenger card and in the "+
-      "Results header - or swipe the board.",
+      "Tap a name, the dots, or swipe the board.",
       slots.map(function(el){
         var t=el.querySelector(".vs-name span");
         return t?t.textContent.trim():"Car";}),
       slots.map(function(el,i){return "var(--pos"+i+")"}),"");
-    decorateSticky("car",n,"vsSticky","#vsStickyIn",".ss",
-      "Slot 1 · main · stays put");
-    /* Lineup card switch, above Change / Main. Re-added whenever
-       a re-render wipes it; removed when it should not show. */
+    decorateSticky("car",n,"vsSticky","#vsStickyIn",".ss","Main");
+    /* Lineup switch: dots in the slot row itself, so the
+       challenger card is no taller than slot 1. Re-added
+       whenever a re-render wipes it. */
     var active=phone()&&n>2,card=slots[pair.car],
-        lineupBar=head.querySelector(".pair-bar");
+        lineupBar=head.querySelector(".pair-dots-btn");
     if(active&&card&&(!lineupBar||!card.contains(lineupBar))){
       if(lineupBar)lineupBar.remove();
-      var actions=card.querySelector(".cc-actions");
-      if(actions)actions.insertAdjacentHTML("beforebegin",
+      var grip=card.querySelector(".cc-grip");
+      if(grip)grip.insertAdjacentHTML("beforebegin",
         pairBar("car",n,false));
       else card.insertAdjacentHTML("beforeend",pairBar("car",n,false));
     }else if(!active&&lineupBar){
@@ -16741,16 +16921,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return el.textContent.trim()});
     chips(document.getElementById("utilPairSwitch"),"util",
       "Your plan vs challenger",
-      "Tap a name to show it beside your plan. "+
-      "The switch is also in the header that sticks while you "+
-      "scroll - or swipe the board.",
+      "Tap a name, the dots, or swipe the board.",
       slotNames.length===n?slotNames:heads.map(function(el){
         var t=el.querySelector(".ub-util");
         return t?t.textContent.trim():"Plan";}),
       heads.map(function(el,i){return "var(--util-"+(i+1)+")"}),
       phone()&&n>2?pairBar("util",n,false):"");
     decorateSticky("util",n,"utilSticky","#utilStickyIn",".us-cell",
-      "Your plan · stays put");
+      "Yours");
   }
   var queued=false;
   function apply(){
