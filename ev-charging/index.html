@@ -7106,6 +7106,179 @@
     .plug-car-art{height:66px}
   }
 
+  /* ================================================================
+     v88: all conditions at once. Charge explains an all-green
+     weekend bar with the other three season/day bars under it,
+     each priced for the same session; Compare Utilities drops
+     the season/day toggles and shows all four per plan. The
+     slider cards fill with a battery pack and a range ladder
+     instead of white space.
+     ================================================================ */
+
+  /* ---- Slider-card visuals: pack cells + range ladder ---- */
+  .soc-visual,.target-visual{margin-top:9px;padding-top:9px;
+    border-top:1px solid var(--line)}
+  .pack-row{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+    gap:14px;align-items:center}
+  .pack{display:flex;align-items:stretch;gap:3px;height:34px;padding:4px;
+    border:2px solid var(--muted);border-radius:9px;position:relative;
+    margin-right:9px}
+  .pack::after{content:"";position:absolute;right:-9px;top:50%;
+    transform:translateY(-50%);width:5px;height:16px;border-radius:0 3px 3px 0;
+    background:var(--muted)}
+  .pack i{flex:1;border-radius:3px;background:var(--panel2);position:relative;
+    overflow:hidden}
+  .pack i::before{content:"";position:absolute;left:0;top:0;bottom:0;
+    width:var(--fill,0%);background:var(--tier-off)}
+  .pack.low i::before{background:var(--tier-part)}
+  .pack.crit i::before{background:var(--tier-peak)}
+  .pack-facts{display:grid;grid-template-columns:1fr 1fr;gap:4px 12px;min-width:0}
+  .pack-facts .v{font-size:15px;font-weight:850;line-height:1.12;
+    color:var(--ink);white-space:nowrap}
+  .pack-facts .k{font-size:9.5px;font-weight:750;letter-spacing:.04em;
+    text-transform:uppercase;color:var(--faint);line-height:1.3}
+  .ladder{position:relative;height:16px;border-radius:6px;
+    background:var(--panel2);overflow:visible;margin-top:38px}
+  .ladder .had,.ladder .adds{position:absolute;top:0;bottom:0}
+  .ladder .had{left:0;background:var(--muted);border-radius:6px 0 0 6px}
+  .ladder .adds{background:var(--tier-off)}
+  .ladder .adds.end{border-radius:0 6px 6px 0}
+  .ladder .mark{position:absolute;top:-3px;bottom:-3px;width:2px;
+    background:var(--panel);transform:translateX(-50%)}
+  /* 80/90/100 sit 10% apart, so their labels stagger two rows
+     above the bar; the 100% label right-aligns inside the card. */
+  .ladder .mark b{position:absolute;bottom:21px;left:50%;
+    transform:translateX(-50%);font-size:10px;font-weight:800;
+    color:var(--faint);white-space:nowrap}
+  .ladder .mark.m90 b{bottom:35px}
+  .ladder .mark.m100 b{left:auto;right:-1px;transform:none}
+  .ladder .mark.on b{color:var(--green)}
+  .ladder-facts{display:flex;flex-wrap:wrap;gap:3px 16px;margin-top:8px;
+    font-size:12px;font-weight:700;color:var(--muted)}
+  .ladder-facts b{color:var(--ink)}
+  .ladder-facts .gain{color:var(--green);font-weight:850}
+  @media (max-width:767px){
+    .soc-visual,.target-visual{margin-top:7px;padding-top:7px}
+    .pack-row{gap:10px}
+    .pack{height:28px}
+    .pack-facts .v{font-size:13px}
+    .pack-facts .k{font-size:8.5px}
+    .ladder{height:13px;margin-top:50px}
+    .ladder .mark b{font-size:9.5px;bottom:18px}
+    .ladder .mark.m90 b{bottom:32px}
+    .ladder .mark.m80 b{bottom:46px}
+    .ladder-facts{margin-top:7px;font-size:11px;gap:2px 11px}
+  }
+
+  /* ---- Charge: four condition mini bars under the drag bar ---- */
+  .cond-head{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;
+    margin-top:9px}
+  .cond-head .ch-t{font-size:11px;font-weight:850;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--faint)}
+  .cond-head .ch-note{font-size:11px;font-weight:700;color:var(--muted)}
+  .cond-head .plug-legend{margin:0 0 0 auto}
+  .plug-conditions{display:grid;grid-template-columns:1fr 1fr;gap:7px;
+    margin-top:7px}
+  .cond-cell{border:1px solid var(--line);border-radius:11px;
+    padding:6px 9px 7px;min-width:0;background:var(--panel)}
+  .cond-cell.current{border-color:var(--green);
+    box-shadow:inset 0 0 0 1.5px var(--green);background:var(--soft)}
+  .cond-top{display:flex;align-items:center;gap:6px;min-width:0}
+  .cond-top .ct-lab{font-size:11.5px;font-weight:800;color:var(--muted);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .cond-top .lab-short{display:none}
+  .cond-cell.current .ct-lab{color:var(--ink)}
+  .cond-top .ct-today{flex:none;font-size:9px;font-weight:900;
+    letter-spacing:.05em;text-transform:uppercase;color:#fff;
+    background:var(--tier-off);border-radius:99px;padding:1.5px 6px}
+  .cond-top b{margin-left:auto;font-size:13.5px;font-weight:900;
+    color:var(--ink);white-space:nowrap}
+  .cond-bar{position:relative;display:flex;height:15px;margin-top:5px;
+    border-radius:5px;overflow:visible;background:var(--tier-off)}
+  .cond-bar .tier-seg{height:100%}
+  .cond-bar .tier-seg:first-child{border-radius:5px 0 0 5px}
+  .cond-bar .tier-seg:last-of-type{border-radius:0 5px 5px 0}
+  .cond-span{position:absolute;top:-2.5px;bottom:-2.5px;z-index:3;
+    border:2px solid var(--ink);border-radius:4px;pointer-events:none;
+    background:transparent}
+  .cond-now{position:absolute;top:-2.5px;bottom:-2.5px;z-index:4;width:0;
+    border-left:2px solid var(--ink);pointer-events:none}
+  .cond-sub{margin-top:4px;font-size:10px;font-weight:700;
+    color:var(--faint);white-space:nowrap;overflow:hidden;
+    text-overflow:ellipsis}
+  /* Room for the mini bars without growing the dashboard much. */
+  @media (min-width:768px){
+    .plug-car-art{height:clamp(48px,7dvh,66px)}
+    #s-charge .charge-when .front-bar{height:clamp(48px,7dvh,64px);
+      margin-top:20px}
+    .dash-plan-head{margin-top:auto;padding-top:8px}
+    /* Result numbers spread over the card instead of pooling at
+       the top and bottom with a void between. */
+    #s-charge .charge-result .answer{justify-content:space-between}
+    #s-charge .charge-result #chargeMore{margin-top:0}
+  }
+  @media (min-width:1024px) and (max-height:980px){
+    .plug-car-art{height:48px}
+    #s-charge .charge-when .front-bar{height:48px;margin-top:18px}
+    .cond-cell{padding:5px 8px 6px}
+    .cond-bar{height:13px}
+    .cond-sub{display:none}
+  }
+  @media (max-width:767px){
+    .plug-car-art{height:52px}
+    .plug-conditions{gap:6px}
+    .cond-cell{padding:5px 7px 6px}
+    .cond-top .ct-lab{font-size:10.5px}
+    .cond-top .lab-full{display:none}
+    .cond-top .lab-short{display:inline}
+    .cond-top{gap:4px}
+    .cond-top .ct-today{font-size:8.5px;padding:1.5px 5px}
+    .cond-top b{font-size:12px}
+    .cond-bar{height:13px}
+    .cond-sub{font-size:9.5px}
+    .cond-head .plug-legend{display:none}
+  }
+
+  /* ---- Compare Utilities: four condition rows per plan ---- */
+  .util-bar.cond{height:32px;border-radius:9px}
+  .ub-cond-cell{padding-top:9px!important;padding-bottom:9px!important}
+  .ub-cond-cell .ub-value{font-size:16px}
+  .ub-cond-cell .ub-sub{margin:2px 0 7px}
+  .ub-cond-cell.current{background:var(--soft);
+    box-shadow:inset 0 0 0 2px var(--green)}
+  .ub-today{display:inline-block;vertical-align:2px;margin-left:7px;
+    font-size:9.5px;font-weight:900;letter-spacing:.05em;
+    text-transform:uppercase;color:#fff;background:var(--tier-off);
+    border-radius:99px;padding:2px 7px}
+  .cond-bar-wrap .util-drag{top:-4px;bottom:-4px}
+  .cond-bar-wrap .util-session-span{top:-3px;bottom:-3px}
+  .cond-bar-wrap .util-now-line{top:-5px;bottom:-5px}
+  /* Ranked rows: 2x2 condition strips, current outlined. */
+  .ur-conds{display:grid;grid-template-columns:1fr 1fr;gap:6px 10px;
+    min-width:0;padding:2px 0}
+  .ur-cond{min-width:0;border:1px solid transparent;border-radius:8px;
+    padding:3px 5px 4px}
+  .ur-cond.current{border-color:var(--green);background:var(--soft)}
+  .ur-cond-top{display:flex;align-items:baseline;gap:5px;min-width:0}
+  .ur-cond-top small{font-size:9.5px;font-weight:850;letter-spacing:.03em;
+    text-transform:uppercase;color:var(--faint);white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .ur-cond.current .ur-cond-top small{color:var(--green)}
+  .ur-cond-top b{margin-left:auto;font-size:11.5px;font-weight:900;
+    color:var(--ink);white-space:nowrap}
+  .ur-cond .util-bar-wrap{margin-top:3px}
+  .ur-cond .util-bar{height:11px;border-radius:4px}
+  .ur-cond .util-session-span{top:-2px;bottom:-2px;border-left-width:2px;
+    border-right-width:2px}
+  .ur-cond .util-session-span::before,.ur-cond .util-session-span::after{
+    display:none}
+  .ur-cond .util-now-line{top:-3px;bottom:-3px;border-left-width:2px}
+  .ur-cond .util-now-line::before{display:none}
+  @media (max-width:767px){
+    .util-bar.cond{height:30px}
+    .ur-conds{gap:5px 8px}
+  }
+
 </style>
 
 <script>
@@ -7347,6 +7520,7 @@
       <input type="range" autocomplete="off" id="socStart" min="0" max="100" step="1" value="30" aria-label="Starting charge, percent">
       <div class="ticks" id="startTicks" aria-hidden="true"><span data-tick="0" style="left:0">0</span><span data-tick="25" style="left:calc(25% + 7.5px)">25</span><span data-tick="50" style="left:50%">50</span><span data-tick="75" style="left:calc(75% - 7.5px)">75</span><span data-tick="100" style="left:100%">100</span></div>
     </div>
+    <div class="soc-visual" id="socVisual" aria-label="Battery right now"></div>
 
     </div>
 
@@ -7368,6 +7542,7 @@
       <input type="range" autocomplete="off" id="socTarget" min="0" max="100" step="1" value="80" aria-label="Charge target, percent. Snaps to 80, 90 and 100.">
       <div class="ticks" id="targetTicks" aria-hidden="true"><span data-tick="0" style="left:0">0</span><span data-tick="50" style="left:50%">50</span><span data-tick="80" style="left:calc(80% - 9px)">80</span><span data-tick="90" style="left:calc(90% - 12px)">90</span><span data-tick="100" style="left:100%">100</span></div>
     </div>
+    <div class="target-visual" id="targetVisual" aria-label="Range at the target"></div>
 
     </div>
 
@@ -7409,7 +7584,12 @@
       <div class="chart-x" aria-hidden="true">
         <span style="left:2%">12a</span><span style="left:27%">6a</span><span style="left:52%">12p</span><span style="left:77%">6p</span><span style="left:98%">11p</span>
       </div>
-      <p class="plug-legend"><span><i class="sw-peak"></i>Peak</span><span><i class="sw-off"></i>Off-peak</span><span>Outlined span = your session · drag it</span></p>
+      <div class="cond-head">
+        <span class="ch-t">All conditions</span>
+        <span class="ch-note" id="condNote">Same session, same start</span>
+        <p class="plug-legend"><span><i class="sw-peak"></i>Peak</span><span><i class="sw-off"></i>Off-peak</span><span>Outlined span = your session · drag it</span></p>
+      </div>
+      <div class="plug-conditions" id="plugConditions" aria-label="This session under all four season and day conditions"></div>
     </div>
     <div class="charge-group charge-hours charge-dash">
       <div class="hours-head dash-head">
@@ -7703,16 +7883,6 @@
     </div>
     <div id="utilSlots" class="util-slots" role="group" aria-label="Plans being compared"></div>
     <div class="pair-switch" id="utilPairSwitch" hidden></div>
-    <div class="util-toggles">
-      <div class="plan-seg" role="group" aria-label="Season">
-        <button type="button" data-util-season="summer">Summer</button>
-        <button type="button" data-util-season="winter">Winter</button>
-      </div>
-      <div class="plan-seg" role="group" aria-label="Day type">
-        <button type="button" data-util-day="wd">Weekday</button>
-        <button type="button" data-util-day="we">Weekend</button>
-      </div>
-    </div>
     <div class="util-sticky" id="utilSticky" aria-hidden="true"><div class="util-sticky-in" id="utilStickyIn"></div></div>
     <div class="util-sec"><h2>Compare plans</h2><span>✓ best in row</span></div>
     <div id="utilGrid"></div>
@@ -7951,7 +8121,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v87 &middot; Updated Dec 2026</div>
+    <div class="about-version">v88 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -9511,11 +9681,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      12,000 miles at that session's average rate. Summer means the
      season that contains July, winter the one that contains January,
      so SRP's July-August peak and FPL's Apr-Oct season land where a
-     reader expects; each card names the season it actually used. */
-  var utilNow0=planNow();
+     reader expects; each card names the season it actually used.
+     v88: no season/day toggles anywhere on this page — all four
+     conditions render at once per plan, today outlined. */
   var utilState={ids:null,
-    season:(utilNow0.getUTCMonth()+1>=6&&utilNow0.getUTCMonth()+1<=9)?"summer":"winter",
-    weekend:!(utilNow0.getUTCDay()>=1&&utilNow0.getUTCDay()<=5),
     rank:"session",slot:1,auto:true,pickSlot:1,openRank:null,perkOpen:{},cardOpen:{}};
   var UTIL_STATE_NAMES={MI:"Michigan",CA:"California",IL:"Illinois",MN:"Minnesota",
     CO:"Colorado",AZ:"Arizona",NC:"North Carolina",GA:"Georgia",FL:"Florida",VA:"Virginia"};
@@ -9634,6 +9803,45 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function utilWindows(pieces,pred){
     return pieces.filter(pred).map(function(pc){return fmtWindow(pc.a,pc.b)}).join(", ");
   }
+  /* v88: the four conditions every rate bar now shows together —
+     summer/winter (the July / January seasons) by weekday/weekend,
+     same session at the same start time in each. */
+  var CONDITION_DEFS=[
+    {season:"summer",weekend:false,label:"Summer weekday",short:"Summer wkdy"},
+    {season:"summer",weekend:true,label:"Summer weekend",short:"Summer wknd"},
+    {season:"winter",weekend:false,label:"Winter weekday",short:"Winter wkdy"},
+    {season:"winter",weekend:true,label:"Winter weekend",short:"Winter wknd"}
+  ];
+  /* Which of the four is today on this plan's own clock. Season
+     names carry it (SRP's Summer, FPL's Apr–Oct / Nov–Mar); an
+     all-year plan falls back to the calendar. */
+  function planConditionNow(pl){
+    var now=nowInTz(pl.tz),name=seasonOf(pl,now).n.toLowerCase(),bucket;
+    if(name.indexOf("summer")>=0||name.indexOf("apr")>=0)bucket="summer";
+    else if(name.indexOf("winter")>=0||name.indexOf("nov")>=0)bucket="winter";
+    else{var mo=now.getUTCMonth()+1;bucket=mo>=6&&mo<=9?"summer":"winter";}
+    return {season:bucket,weekend:!(now.getUTCDay()>=1&&now.getUTCDay()<=5),
+      now:now};
+  }
+  function conditionMetrics(pl,car){
+    var cur=planConditionNow(pl);
+    return CONDITION_DEFS.map(function(def){
+      var m=utilMetrics(pl,def.season,def.weekend,car);
+      m.cond=def;
+      m.condCurrent=def.season===cur.season&&def.weekend===cur.weekend;
+      return m;
+    });
+  }
+  /* One-line read of a condition bar: where peak sits, or that
+     there is none — the line that explains an all-green weekend. */
+  function conditionSub(m){
+    var peak=m.pieces.filter(function(pc){return pc.kind==="peak";});
+    if(peak.length)return "Peak "+utilWindows(m.pieces,function(pc){
+      return pc.kind==="peak";})+" · "+cents(m.dear.cents/100)+"/kWh";
+    if(m.cheap.cents===m.dear.cents)
+      return esc(m.cheap.label)+" all day · "+cents(m.cheap.cents/100)+"/kWh";
+    return "No peak · cheapest "+cents(m.cheap.cents/100)+"/kWh "+esc(m.cheapWin);
+  }
   /* The one session every Utilities number prices: the Charge
      session (start, target, charger override), not a fixed 30-80. */
   function utilSession(){
@@ -9681,7 +9889,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(!tierSeen[key]){tierSeen[key]=1;tierCount++;}
     });
     var perk=UTIL_PERK_METRICS[UTIL_PERK_KEY[pl.id]]||UTIL_PERK_METRICS.custom;
-    return {pl:pl,season:season,weekend:we,pieces:pieces,cheap:cheap,dear:dear,
+    return {pl:pl,season:season,seasonName:seasonName,condWeekend:!!weekend,
+      weekend:we,pieces:pieces,cheap:cheap,dear:dear,
       cheapWin:utilWindows(pieces,function(pc){return pc.cents===cheap.cents}),
       dearWin:utilWindows(pieces,function(pc){return pc.cents===dear.cents}),
       peakHours:peakHours,superHours:superHours,cheapHours:cheapHours,
@@ -9769,12 +9978,12 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     return out;
   }
-  function utilBarHtml(m,large){
+  function utilBarHtml(m,large,condLabel){
     var shifted=utilShiftPieces(m.pieces,-m.clock.offset);
     var segs=shifted.map(function(pc){
       var w=(pc.b-pc.a)/24*100,inner="";
-      if(large&&w>=27)inner='<span class="tl">'+esc(pc.label)+'</span><span class="tc">'+cents(pc.cents/100)+'</span>';
-      else if(large&&w>=12.5)inner='<span class="tc">'+cents(pc.cents/100)+'</span>';
+      if((large||condLabel)&&w>=27)inner='<span class="tl">'+esc(pc.label)+'</span><span class="tc">'+cents(pc.cents/100)+'</span>';
+      else if((large||condLabel)&&w>=12.5)inner='<span class="tc">'+cents(pc.cents/100)+'</span>';
       return '<div class="tier-seg '+esc(pc.kind)+'" style="width:'+w.toFixed(2)+'%" title="'+
         esc(pc.label+" "+fmtWindow(pc.a,pc.b)+" your time · "+cents(pc.cents/100)+"/kWh")+'">'+inner+"</div>";
     }).join("");
@@ -9803,16 +10012,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         snapStartMin(m.sessNow.startRefMin)+'" aria-valuetext="'+
         (startIsNow()?"Now, "+fmtMin(m.sessNow.startRefMin):fmtMin(st.startMin))+
         '" title="Drag to move the session start"></span>';
+    }else if(condLabel){
+      /* v88 condition bars drag too, without bookend clutter. */
+      drag='<span class="util-drag" data-util-drag tabindex="0" role="slider"'+
+        ' aria-label="Session start time on the '+esc(m.pl.utility)+" "+
+        esc(condLabel)+' bar. Drag, or use left and right arrow keys. '+
+        'Home returns to now." aria-valuemin="0" aria-valuemax="1425"'+
+        ' aria-valuenow="'+snapStartMin(m.sessNow.startRefMin)+
+        '" aria-valuetext="'+
+        (startIsNow()?"Now, "+fmtMin(m.sessNow.startRefMin):fmtMin(st.startMin))+
+        '" title="Drag to move the session start"></span>';
     }
-    var label=m.pl.utility+" "+m.pl.name+". Local time "+fmtTime(m.clock.local)+
+    var label=(condLabel?condLabel+". ":"")+m.pl.utility+" "+m.pl.name+
+      ". Local time "+fmtTime(m.clock.local)+
       " "+tzAbbr(m.pl.tz)+", "+m.nowPiece.label+" at "+cents(m.nowPiece.cents/100)+
       " per kWh. "+(startIsNow()?"Plug in now: ":"Start "+fmtMin(st.startMin)+" your time: ")+
       money(m.sessNow.cost)+", done "+fmtTime(m.sessNow.end)+
       " local. Cheapest session "+money(m.sess.cost)+" starting "+
       (m.cheapStartRefMin!==undefined?fmtMin(m.cheapStartRefMin)+" your time"
         :fmtHour(m.cheap.a)+" local")+ ".";
-    return '<div class="util-bar-wrap" role="'+(large?"group":"img")+'" aria-label="'+esc(label)+'">'+
-      '<div class="util-bar'+(large?" large":"")+'">'+segs+"</div>"+spans+
+    return '<div class="util-bar-wrap'+(condLabel?" cond-bar-wrap":"")+
+      '" role="'+(large||condLabel?"group":"img")+'" aria-label="'+esc(label)+'">'+
+      '<div class="util-bar'+(large?" large":condLabel?" cond":"")+'">'+segs+"</div>"+spans+
       '<span class="util-now-line" style="left:'+(m.clock.refHour/24*100).toFixed(2)+'%"></span>'+
       cheapMark+bookends+drag+"</div>";
   }
@@ -9826,8 +10047,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<span class="axis-now" style="left:'+(refHour/24*100).toFixed(2)+'%">NOW</span>';
   }
   function utilCheap(pl){
-    var season=utilSeason(pl,utilState.season);
-    var pieces=planPieces(pl,season,!!(utilState.weekend&&season.we));
+    var cur=planConditionNow(pl),season=utilSeason(pl,cur.season);
+    var pieces=planPieces(pl,season,!!(cur.weekend&&season.we));
     return Math.min.apply(null,pieces.map(function(pc){return pc.cents}));
   }
   /* Default compare slot: the cheapest off-peak plan in another
@@ -9932,14 +10153,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var utilCheapCache={};
   function utilBestStart(m,car,us){
     var setup=us.setup;
-    var key=[m.pl.id,utilState.season,utilState.weekend,us.from,us.to,
+    var key=[m.pl.id,m.seasonName,m.condWeekend,us.from,us.to,
       car.year,car.make,car.model,car.drive,$("temp").value,
       setup.dc?"dc":setup.id+":"+setup.amps,
       m.pl.id==="custom"?JSON.stringify(st.custom):""].join("|");
     if(utilCheapCache[key])return utilCheapCache[key];
-    var day=utilState.season==="summer"?(utilState.weekend?18:15)
-      :(utilState.weekend?17:14);
-    var month=utilState.season==="summer"?6:0,best=null,cands=[];
+    var day=m.seasonName==="summer"?(m.condWeekend?18:15)
+      :(m.condWeekend?17:14);
+    var month=m.seasonName==="summer"?6:0,best=null,cands=[];
     for(var ref=0;ref<1440;ref+=15){
       var local=((ref+m.clock.offset*60)%1440+1440)%1440;
       var s=session(m.pl.id,new Date(Date.UTC(2026,month,day,0,local)),
@@ -9958,17 +10179,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     car=car||st.car;
     if(!$("utilGrid"))return;
     var ids=utilEnsure();
-    document.querySelectorAll("[data-util-season]").forEach(function(b){
-      var on=b.dataset.utilSeason===utilState.season;
-      b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
-    document.querySelectorAll("[data-util-day]").forEach(function(b){
-      var on=(b.dataset.utilDay==="we")===utilState.weekend;
-      b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
     document.querySelectorAll("[data-util-rank]").forEach(function(b){
       var on=b.dataset.utilRank===utilState.rank;
       b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});
-    var mets=ids.map(function(id){
-      return utilMetrics(planOf(id),utilState.season,utilState.weekend,car);});
+    /* v88: all four conditions per plan, computed once and shared
+       by the board and the ranked list. mets is each plan's today
+       condition, which the Now/session rows price. */
+    var condCache={};
+    function condsFor(pl){
+      if(!condCache[pl.id])condCache[pl.id]=conditionMetrics(pl,car);
+      return condCache[pl.id];
+    }
+    function currentOf(pl){
+      return condsFor(pl).filter(function(m){return m.condCurrent;})[0];
+    }
+    var mets=ids.map(function(id){return currentOf(planOf(id));});
     var refHour=mets[0].clock.refHour;
     var us=utilSession(),mine=mets[0].sessNow;
     mets.forEach(function(m){
@@ -10084,7 +10309,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           (row.sub?"<small>"+esc(row.sub)+"</small>":"")+"</div>"+
           row.cells.map(function(c,i){
             var win=best!==null&&c.score===best;
-            return '<div class="ub-cell '+(row.cls||"")+' pos'+(i+1)+'">'+
+            return '<div class="ub-cell '+(row.cls||"")+" "+(c.cls||"")+
+              ' pos'+(i+1)+'">'+
               (c.value?'<div class="ub-value">'+c.value+
               (win?'<span class="ub-win" aria-label="Best in row">✓</span>':"")+"</div>":"")+
               (c.sub?'<div class="ub-sub">'+c.sub+"</div>":"")+(c.visual||"")+"</div>";
@@ -10141,12 +10367,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var maxSessNow=maxOf(mets.map(function(m){return m.sessNow.cost;}));
     var maxSessCheap=maxOf(mets.map(function(m){return m.sess.cost;}));
     var maxAnnual=maxOf(mets.map(function(m){return m.annual;}));
-    var barRow={label:"24 hours",sub:"your time",cls:"ub-bar-cell",cells:mets.map(function(m){
-      return {value:"",sub:"",visual:utilBarHtml(m,true)+
-        '<div class="util-axis" aria-hidden="true">'+utilAxisHtml(refHour)+"</div>",
-        score:0};
-    })};
-    /* The bar row needs taller cells for bookend labels. */
+    /* v88: the 24h bar is now four rows — summer/winter by
+       weekday/weekend, every plan, same session at the same
+       start. Today's condition on each plan's clock is outlined;
+       any bar drags the start. Axis rides the last row. */
+    var conditionRows=CONDITION_DEFS.map(function(def,di){
+      return {label:def.label,
+        sub:di===0?"24 hours · your time · session $":"session $",
+        cls:"ub-cond-cell",dir:-1,
+        cells:ids.map(function(id){
+          var m=condsFor(planOf(id))[di];
+          return {value:money(m.sessNow.cost)+
+              (m.condCurrent?'<span class="ub-today">Today</span>':""),
+            sub:conditionSub(m),
+            visual:utilBarHtml(m,false,def.label)+
+              (di===CONDITION_DEFS.length-1
+                ?'<div class="util-axis" aria-hidden="true">'+
+                  utilAxisHtml(refHour)+"</div>":""),
+            cls:m.condCurrent?"current":"",
+            score:m.sessNow.cost};
+        })};
+    });
     var compareRows=[
       {label:"Now",sub:"¢/kWh local",dir:-1,cells:mets.map(function(m){
         return {value:cents(m.nowPiece.cents/100)+"<small>/kWh</small>",
@@ -10197,15 +10438,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       return {value:i===0?'<button class="ub-use" disabled>Your plan ✓</button>'
         :'<button class="ub-use primary" data-util-use="'+m.pl.id+'">Use this plan</button>',
         sub:"",visual:"",score:0};})});
-    $("utilGrid").innerHTML=boardHtml(planHead(false),[barRow].concat(compareRows),
-      "Drag a shaded session to move the start. Annual at the cheapest start.");
+    $("utilGrid").innerHTML=boardHtml(planHead(false),
+      conditionRows.concat(compareRows),
+      "All four conditions at the same start — outlined is today on that "+
+      "plan's clock. Drag any shaded session to move the start. "+
+      "Annual at the cheapest start.");
     $("utilNote").textContent=us.from+"→"+us.to+"% · "+car.year+" "+car.make+" "+car.base+
       " · "+mine.wall.toFixed(1)+" kWh · "+fmtDur(mine.hours)+
-      (startIsNow()?" · plug in now":" · starts "+fmtMin(st.startMin));
+      (startIsNow()?" · plug in now":" · starts "+fmtMin(st.startMin))+
+      " · today on your plan is "+mets[0].cond.label.toLowerCase()+".";
 
     /* Ranked: small identity, dominant bar, Now and Session columns. */
     var ranked=PLAN_LIST.map(function(pl){
-      var m=utilMetrics(pl,utilState.season,utilState.weekend,car);
+      var m=currentOf(pl);
       var best=utilBestStart(m,car,us);
       m.cheapStartRefMin=best.refMin; m.sess=best.sess;
       if(best.sess.wall)m.annual=12000*car.combE/100*best.sess.cost/best.sess.wall;
@@ -10286,7 +10531,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<span class="ur-local"><i class="'+esc(m.nowPiece.kind)+'"></i>'+
             fmtTime(m.clock.local)+" "+esc(tzAbbr(pl.tz))+" · "+esc(m.nowPiece.label)+
           "</span></span></span>"+
-        '<span class="ur-bar">'+utilBarHtml(m,false)+"</span>"+
+        '<span class="ur-bar ur-conds" aria-label="All four conditions, session cost each">'+
+          condsFor(pl).map(function(cm){
+            return '<span class="ur-cond'+(cm.condCurrent?" current":"")+'">'+
+              '<span class="ur-cond-top"><small>'+esc(cm.cond.short)+
+              (cm.condCurrent?" · now":"")+'</small><b>'+
+              money(cm.sessNow.cost)+'</b></span>'+
+              utilBarHtml(cm,false)+"</span>";
+          }).join("")+"</span>"+
         '<span class="ur-metric ur-now"><b>'+cents(m.nowPiece.cents/100)+"</b>"+
           "<small>¢/kWh now</small>"+
           '<span class="ur-meter"><i class="'+esc(m.nowPiece.kind)+'" style="width:'+
@@ -10311,8 +10563,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("utilRank").innerHTML=
       '<div class="util-rank-head" aria-hidden="true">'+
       '<span class="rh-id">'+rankList.length+' ranked</span>'+
-      '<span class="rh-bar"><small>24h bars · your-time axis</small>'+
-        '<span class="util-rank-axis">'+utilAxisHtml(refHour)+"</span></span>"+
+      '<span class="rh-bar"><small>All conditions · summer/winter × weekday/weekend · session $</small></span>'+
       '<span class="rh-now">Now ¢/kWh</span><span class="rh-sess">'+
         (utilState.rank==="now"?"Session":rankM.t)+'</span></div>'+
       rankRows.join("");
@@ -10345,8 +10596,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             cents(x.wi.cheap.cents/100)+" · peak "+cents(x.su.dear.cents/100)+" / "+
             cents(x.wi.dear.cents/100),
           visual:meter(x.swing,maxSwing,"spread"),score:x.swing};})},
-      {label:"Weekend peak",sub:"hours/day",dir:-1,cells:mets.map(function(m){
-        var se=utilSeason(m.pl,utilState.season);
+      {label:"Weekend peak",sub:"hours/day, this season",dir:-1,cells:mets.map(function(m){
+        var se=m.season;
         var we=se.we?planPieces(m.pl,se,true):m.pieces;
         var hrs=0; we.forEach(function(pc){if(pc.kind==="peak")hrs+=pc.b-pc.a;});
         return {value:hrs?hrs+" h":"None",
@@ -10627,7 +10878,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var data={};
     PLAN_LIST.forEach(function(pl){
       if(util){
-        var m=utilMetrics(pl,utilState.season,utilState.weekend,st.car);
+        var cur=planConditionNow(pl);
+        var m=utilMetrics(pl,cur.season,cur.weekend,st.car);
         data[pl.id]={pl:pl,cheap:m.cheap.cents,dear:m.dear.cents,
                 cheapLab:m.cheap.label,dearLab:m.dear.label};
       }else{
@@ -11268,6 +11520,53 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderQueued=true;
     requestAnimationFrame(function(){renderQueued=false;render();});
   }
+  /* v88 slider-card visuals: a segmented pack for where the
+     battery is, a range ladder for where it is going. Both price
+     range at today's temperature, EPA beside it. */
+  function renderSliderVisuals(car,from,to,temp,f,s,needed){
+    var socEl=$("socVisual");
+    if(socEl){
+      var cells="";
+      for(var i=0;i<10;i++){
+        var fill=Math.max(0,Math.min(100,from-i*10))*10;
+        cells+='<i style="--fill:'+fill+'%"></i>';
+      }
+      var inPack=from/100*car.kwh,fullToday=Math.round(car.range*f);
+      socEl.innerHTML='<div class="pack-row">'+
+        '<div class="pack'+(from<12?" crit":from<25?" low":"")+
+        '" role="img" aria-label="Battery '+from+' percent, '+
+        inPack.toFixed(1)+' of '+car.kwh+' kilowatt hours">'+cells+"</div>"+
+        '<div class="pack-facts">'+
+        '<div><div class="v">'+inPack.toFixed(1)+" / "+car.kwh+' kWh</div>'+
+        '<div class="k">In the pack</div></div>'+
+        '<div><div class="v">'+fullToday+" mi</div>"+
+        '<div class="k">Full at '+temp+"°F · "+car.range+" EPA</div></div>"+
+        "</div></div>";
+    }
+    var tgtEl=$("targetVisual");
+    if(tgtEl){
+      var rangeFrom=Math.round(from/100*car.range*f),
+          rangeAt=Math.round(to/100*car.range*f),
+          epaAt=Math.round(to/100*car.range);
+      var marks=[80,90,100].map(function(p){
+        return '<span class="mark m'+p+(p===to?" on":"")+'" style="left:'+p+'%">'+
+          "<b>"+p+"% · "+Math.round(p/100*car.range*f)+" mi</b></span>";
+      }).join("");
+      tgtEl.innerHTML='<div class="ladder" role="img" aria-label="Charging from '+
+        from+" to "+to+" percent adds "+Math.max(0,rangeAt-rangeFrom)+
+        " miles, to "+rangeAt+' miles at '+temp+' degrees">'+
+        '<span class="had" style="width:'+from+'%"></span>'+
+        '<span class="adds'+(to>=100?" end":"")+'" style="left:'+from+
+        "%;width:"+Math.max(0,to-from)+'%"></span>'+marks+"</div>"+
+        '<div class="ladder-facts">'+
+        (needed
+          ?'<span class="gain">+'+(rangeAt-rangeFrom)+" mi</span>"+
+           "<span><b>+"+s.batt.toFixed(1)+" kWh</b> into the battery</span>"+
+           "<span><b>"+rangeAt+" mi</b> at "+to+"% · "+epaAt+" EPA</span>"
+          :"<span><b>"+rangeAt+" mi</b> at "+to+"% · raise the target to add miles</span>")+
+        "</div>";
+    }
+  }
   function render(){
     syncGas();
     var now=planNow(),car=st.car,from=+$("socStart").value,temp=+$("temp").value;
@@ -11350,6 +11649,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ? '<span class="added">+'+(rangeAt-rangeFrom)+' mi added</span>'
         : '<span>No miles added</span>')+
       "<span>· "+(f>=.995?"EPA rated":epaAt+" mi EPA")+" at "+to+"%</span>";
+    renderSliderVisuals(car,from,to,temp,f,s,needed);
     $("ansHeadT").textContent="Session · "+from+" → "+to+"%"+
       (startIsNow()?"":" · starts "+fmtMin(st.startMin));
     $("aCostK").textContent=startIsNow()?"Cost now":"Cost · "+fmtMin(st.startMin);
@@ -11692,6 +11992,54 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }
     }
   }
+  /* v88: the four conditions under the drag bar. A winter Saturday
+     on DTE is off-peak all day, so the main bar is honestly all
+     green — these mini bars show the peak that weekday and summer
+     sessions would pay, same session at the same start, today
+     outlined. */
+  function renderPlugConditions(car,from,to,now,needed,startH){
+    var host=$("plugConditions"); if(!host)return;
+    var pl=planOf(st.plan),conds=conditionMetrics(pl,car);
+    var cur=conds.filter(function(m){return m.condCurrent;})[0];
+    var note=$("condNote");
+    if(note){
+      var flat=conds.every(function(m){
+        return Math.abs(m.sessNow.cost-cur.sessNow.cost)<0.005;});
+      var curPeak=cur.pieces.some(function(pc){return pc.kind==="peak";});
+      note.textContent=flat
+        ?"Same price in every condition"
+        :!curPeak
+          ?"Today is "+cur.cond.label.toLowerCase()+" — no peak, so the bar above is all green"
+          :"Today is "+cur.cond.label.toLowerCase()+" · same session, same start";
+    }
+    var nowH=now.getUTCHours()+now.getUTCMinutes()/60;
+    host.innerHTML=conds.map(function(m){
+      var segs=m.pieces.map(function(pc){
+        return '<div class="tier-seg '+esc(pc.kind)+'" style="width:'+
+          ((pc.b-pc.a)/24*100).toFixed(2)+'%" title="'+
+          esc(pc.label+" "+fmtWindow(pc.a,pc.b)+" · "+
+            cents(pc.cents/100)+"/kWh")+'"></div>';
+      }).join("");
+      var spans=needed?utilSpanPieces(startH,m.sessNow.hours).map(function(sp){
+        return '<span class="cond-span" style="left:'+(sp.a/24*100).toFixed(2)+
+          "%;width:"+((sp.b-sp.a)/24*100).toFixed(2)+'%"></span>';
+      }).join(""):"";
+      return '<div class="cond-cell'+(m.condCurrent?" current":"")+
+        '" role="img" aria-label="'+esc(m.cond.label)+
+        (m.condCurrent?", today":"")+", session "+money(m.sessNow.cost)+
+        ". "+esc(conditionSub(m).replace(/<[^>]*>/g,""))+'">'+
+        '<div class="cond-top"><span class="ct-lab"><span class="lab-full">'+
+        esc(m.cond.label)+'</span><span class="lab-short">'+
+        esc(m.cond.short)+"</span></span>"+
+        (m.condCurrent?'<span class="ct-today">Today</span>':"")+
+        "<b>"+money(m.sessNow.cost)+"</b></div>"+
+        '<div class="cond-bar" aria-hidden="true">'+segs+spans+
+        '<span class="cond-now" style="left:'+(nowH/24*100).toFixed(2)+
+        '%"></span></div>'+
+        '<div class="cond-sub" aria-hidden="true">'+conditionSub(m)+"</div>"+
+        "</div>";
+    }).join("");
+  }
   function renderWhen(car,from,to,now,needed){
     if(st.hour===null)st.hour=now.getUTCHours();
     var startAt=sessionStart(now),
@@ -11766,6 +12114,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("miniWhenText").innerHTML=miniHtml;
     if($("easyWhenText"))$("easyWhenText").innerHTML=miniHtml;
     renderChargeDash(car,from,to,now,needed,r.s,startAt,setup);
+    renderPlugConditions(car,from,to,now,needed,startH);
     cheapStartMin=needed?cheap.h*60:null;
     var cb=$("goCheapest");
     if(cb){
@@ -14401,12 +14750,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   $("settingsUtilities").addEventListener("click",function(){navCompareMode("utilities")});
   $("utilBack").addEventListener("click",function(){
     if(!navBack())navCompareMode("cars");});
-  document.querySelectorAll("[data-util-season]").forEach(function(b){
-    b.addEventListener("click",function(){
-      utilState.season=b.dataset.utilSeason; renderUtilities();});});
-  document.querySelectorAll("[data-util-day]").forEach(function(b){
-    b.addEventListener("click",function(){
-      utilState.weekend=b.dataset.utilDay==="we"; renderUtilities();});});
   document.querySelectorAll("[data-util-rank]").forEach(function(b){
     b.addEventListener("click",function(){
       utilState.rank=b.dataset.utilRank; renderUtilities();});});
