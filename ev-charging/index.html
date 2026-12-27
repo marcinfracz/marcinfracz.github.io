@@ -7635,6 +7635,38 @@
     .cond-head .ch-note{display:none}
   }
 
+  /* ================================================================
+     v92: the segmented battery pack under the From slider is
+     gone; one facts line stays, spread across the card. The
+     height it freed goes back into both slider cards (bigger
+     percent, more air around the tracks) so the result card
+     still sets the rows and Charge stays on one desktop screen
+     with no pooled white space.
+     ================================================================ */
+  #s-charge .soc-visual .visual-facts{margin-top:0;
+    justify-content:space-between}
+  @media (min-width:1024px){
+    #s-charge{--pct:33px}
+    #s-charge .charge-now,#s-charge .charge-target{padding:10px 16px 9px}
+    #s-charge .soc,#s-charge .target-head{min-height:38px}
+    #s-charge .slider-wrap{height:27px;margin-top:3px}
+    #s-charge input[type=range]{margin-top:9px}
+    #s-charge .detents i{top:13px}
+    #s-charge .soc-visual,#s-charge .target-visual{
+      margin-top:6px;padding-top:7px}
+    #s-charge .ladder{height:15px}
+  }
+  @media (min-width:1024px) and (max-height:860px){
+    #s-charge .charge-now,#s-charge .charge-target{padding:10px 14px 9px}
+    #s-charge .soc,#s-charge .target-head{min-height:38px}
+    #s-charge .slider-wrap{height:27px}
+    #s-charge input[type=range]{margin-top:9px}
+    #s-charge .detents i{top:13px}
+    #s-charge .soc-visual,#s-charge .target-visual{
+      margin-top:6px;padding-top:7px}
+    #s-charge .ladder{height:15px}
+  }
+
 </style>
 
 <script>
@@ -8467,7 +8499,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v91 &middot; Updated Dec 2026</div>
+    <div class="about-version">v92 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -11866,22 +11898,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     renderQueued=true;
     requestAnimationFrame(function(){renderQueued=false;render();});
   }
-  /* v88 slider-card visuals: a segmented pack for where the
-     battery is, a range ladder for where it is going. Both price
-     range at today's temperature, EPA beside it. */
+  /* Slider-card visuals: one facts line under From (v92: the
+     segmented battery pack is gone, it said the same thing as
+     the slider above it), a range ladder under Charge to. Both
+     price range at today's temperature. */
   function renderSliderVisuals(car,from,to,temp,f,s,needed){
     var socEl=$("socVisual");
     if(socEl){
-      var cells="";
-      for(var i=0;i<10;i++){
-        var fill=Math.max(0,Math.min(100,from-i*10))*10;
-        cells+='<i style="--fill:'+fill+'%"></i>';
-      }
       var inPack=from/100*car.kwh,fullToday=Math.round(car.range*f);
       socEl.innerHTML=
-        '<div class="pack'+(from<12?" crit":from<25?" low":"")+
-        '" role="img" aria-label="Battery '+from+' percent, '+
-        inPack.toFixed(1)+' of '+car.kwh+' kilowatt hours">'+cells+"</div>"+
         '<div class="visual-facts">'+
         "<span><b>"+inPack.toFixed(1)+" / "+car.kwh+" kWh</b> in the pack</span>"+
         "<span><b>"+fullToday+" mi</b> full at "+temp+"°F</span>"+
