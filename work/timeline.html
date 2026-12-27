@@ -964,6 +964,173 @@ html[data-theme="dark"] .stl-peek{box-shadow:0 12px 30px -18px rgba(0,0,0,.8)}
 .m-zh [lang="zh-CN"]{font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Zen Hei",sans-serif;font-weight:500}
 .m-zh b{font-weight:800;color:var(--ink)}
 .m-zhg{font-size:12.5px;color:var(--muted)}
+/* v106: a role fits one screen. The career strip is small and sits in the header; under it one short text and one large graphic;
+   the stories close the page as one calm row. The highlights moved into the story bubbles, so nothing is told twice. */
+.sheet.fit{width:min(1240px,max(1100px,calc(100vw - 190px)),100%)}
+.fit .m-top{padding:16px 118px 14px 30px}
+.fit .m-hgrid{grid-template-columns:auto minmax(0,1fr) minmax(230px,330px);gap:18px;padding-right:0;align-items:center}
+.fit .m-top .tile:not(.flag):not(.mono){height:56px;min-width:56px;max-width:140px;grid-row:auto}
+.fit .m-top .tile:not(.flag):not(.mono) img{max-height:56px;max-width:140px}
+.fit .m-top .tile:not(.flag):not(.mono).wide img{max-height:36px;max-width:140px}
+.fit .m-role{margin-top:3px}
+.fit .chips{margin-top:4px}
+.fit .m-zh{margin-top:3px;font-size:13px}.fit .m-zhg{display:none}
+.mini{min-width:0}.mini svg{display:block;width:100%;height:auto;overflow:visible}
+.mini .r{opacity:.42;transition:opacity .15s}.mini .r.on,.mini .c-hit:hover .r{opacity:1}
+.mini .c-hit{cursor:pointer}
+.mini text{font:600 10.5px var(--font);fill:var(--muted)}.mini text.me{font-weight:800;fill:var(--acc-ink)}
+.mini .ptr{fill:var(--acc-ink)}
+.fit .m-body{display:flex;flex-direction:column;gap:14px;padding:16px 30px 16px}
+.rl{display:grid;grid-template-columns:minmax(0,.52fr) minmax(0,1fr);gap:44px}
+.rl-t{display:flex;flex-direction:column;justify-content:center;gap:18px;min-width:0}
+.fit .m-sum{font-size:17px;line-height:1.45;max-width:none;text-wrap:pretty}
+.fcts{display:grid;gap:7px;margin:0;padding:0;list-style:none}
+.fcts li{display:grid;grid-template-columns:78px minmax(0,1fr);gap:12px;align-items:baseline;font-size:13.5px;line-height:1.35;color:var(--ink2)}
+.fcts b{font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--acc-ink);white-space:nowrap}
+.fit .m-acts{margin:0;gap:8px 16px;align-items:center;flex-wrap:wrap}
+.fit .m-acts .lnk{font-size:13px;white-space:nowrap}
+.sc.big{min-height:0}
+.sc.big>*{position:absolute;inset:0}.big .card{height:auto}
+.big .hbars{gap:clamp(12px,2.4vh,26px)}.big .hb{grid-template-columns:132px minmax(0,1fr) 92px;font-size:14px}.big .hb-t{height:clamp(18px,3.6vh,34px)}.big .hb b{font-size:16px}.big .note{display:none}
+.big .ppl{flex:none;gap:clamp(16px,3.4vh,34px)}.big .ppl-row{grid-template-columns:70px minmax(0,1fr) 54px;font-size:14px}.big .ppl-row em{font-size:clamp(30px,4.6vh,46px)}.big .ppl-ic{gap:clamp(4px,.8vw,12px);flex-wrap:nowrap}.big .ppl-ic svg{flex:0 1 72px;width:auto;height:auto;min-width:0}
+.big .idx{gap:clamp(16px,3.4vh,36px)}.big .ix-h,.big .ix-h b{font-size:15px}.big .ix-h b{font-size:20px}.big .ix-b .c-bar{height:clamp(16px,3vh,30px)}
+.big .card{justify-content:center}.big .map{width:100%;flex:0 1 auto;min-height:0;height:auto}.sc.big .places{gap:3px 16px;padding-top:8px;font-size:12.5px;justify-content:flex-start}
+/* the story row: dots and titles; the bubble carries the figure */
+.fit .stl{padding:0;margin:0}
+.fit .stl-stage{margin-bottom:14px}
+.fit .stl-node{gap:7px;padding-left:3px;padding-right:3px}
+.fit .stl-t{font-size:13px;font-weight:600;color:var(--ink2);max-width:none}
+.fit .stl-node.on .stl-t{color:var(--acc-ink);font-weight:700}
+.stl-peek{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 16px;align-items:center;padding:11px 16px}
+.stl-peek:empty{display:none}
+.stl-k{font-size:23px;line-height:1.1;font-weight:800;letter-spacing:-.025em;color:var(--acc-ink);white-space:nowrap}
+.stl-pq{font-size:14px;line-height:1.38;color:var(--ink);text-wrap:pretty}
+.stl-pq .stl-pm{display:inline-block;margin-left:6px;white-space:nowrap}
+@media (min-width:768px){
+  .sheet.fit{height:min(100%,860px);display:flex;flex-direction:column}
+  .sheet.fit>*{flex:none}
+  .sheet.fit>.m-body{flex:1 0 auto}
+  .rl{flex:1 1 auto;min-height:200px}
+}
+@media (min-width:768px) and (max-width:1000px){
+  .fit .m-top{padding-left:24px}.fit .m-body{padding-left:24px;padding-right:24px}
+  .fit .m-hgrid{grid-template-columns:auto minmax(0,1fr);gap:12px 18px}.mini{grid-column:1/-1;margin-right:-94px}
+  .rl{grid-template-columns:minmax(0,.7fr) minmax(0,1fr);gap:30px}.fit .stl-t{font-size:12.5px;text-wrap:balance}
+}
+@media (min-width:768px) and (max-width:1340px){.fit .chip.tag{display:none}.fit .chip:not(.tag):has(+.tag)::after{display:none}}
+@media (min-width:768px) and (max-aspect-ratio:1/1){.sheet.fit{height:min(100%,820px)}#sheet.fit.has-low .m-body{padding-bottom:20px}}
+@media (min-width:768px) and (min-aspect-ratio:1/1){#sheet.fit.has-low .m-body{padding-bottom:72px}}
+@media (min-width:768px) and (max-height:700px){
+  .fit .m-top{padding-top:12px;padding-bottom:10px}.fit .m-body{gap:10px;padding-top:12px;padding-bottom:12px}
+  .rl-t{gap:11px}.fit .m-sum{font-size:15.5px;line-height:1.4}.fcts{gap:4px}.fcts b{font-size:18px}.fcts li{font-size:13px}.fit .stl-stage{margin-bottom:12px}.fit .stl-t{font-size:12.5px;letter-spacing:-.01em}
+}
+@media (max-width:767px){
+  .fit .m-top{padding:14px 18px 12px}
+  .fit .m-hgrid{grid-template-columns:auto minmax(0,1fr);gap:0 14px}
+  .fit .m-hgrid>div:nth-child(2){display:contents}
+  .fit .m-hgrid .eyebrow,.fit .m-role{grid-column:2;padding-right:88px}
+  .fit .m-role{font-size:18px;margin-top:2px;padding-right:0}
+  .fit .eyebrow{font-size:10px;letter-spacing:.09em;line-height:1.35}
+  .fit .m-top .tile:not(.flag):not(.mono){height:44px;min-width:44px;max-width:70px;grid-row:1/span 2;align-self:start}
+  .fit .m-top .tile:not(.flag):not(.mono) img{max-height:44px;max-width:70px}.fit .m-top .tile:not(.flag):not(.mono).wide img{max-width:70px}
+  .fit .chips,.fit .m-zh{grid-column:1/-1;margin-top:8px}
+  .fit .m-zh{margin-top:6px}.fit .chip.tag{display:none}.fit .chip:not(.tag):has(+.tag)::after{display:none}
+  .mini{grid-column:1/-1;margin-top:10px}
+  .fit .m-body{padding:12px 18px 14px;gap:14px}
+  .rl{display:contents}.rl-t{display:contents}
+  .fit .m-sum{font-size:15px;line-height:1.42;order:0}
+  .fit .stl{order:1}.sc.big{order:2;height:250px;flex:none;margin-top:4px}.fcts{order:3}.fit .m-acts{order:4;margin-bottom:6px}
+  .big .hb{grid-template-columns:100px minmax(0,1fr) 78px;font-size:12.5px}.big .hb b{font-size:13.5px;white-space:nowrap}
+  .fit .stl-track>li{flex:1 0 96px}
+  .fit .stl-t{font-size:12.5px;max-width:13ch}
+  .stl-peek{padding:11px 14px;grid-template-columns:minmax(0,1fr)}.stl-k{font-size:20px}.stl-pq{font-size:15px}
+}
+/* color logos were being inverted in dark mode (SAIC-GM turned orange) */
+html[data-theme="dark"] .fit .tile.clr:not(.mono):not(.flag) img,html[data-theme="dark"] .scn .tile.clr:not(.mono):not(.flag) img{filter:brightness(0) invert(1)}
+html[data-theme="dark"] .fit .tile.keep:not(.mono):not(.flag) img,html[data-theme="dark"] .scn .tile.keep:not(.mono):not(.flag) img{filter:none;opacity:1}
+html[data-theme="dark"] .sheet.fit,html[data-theme="dark"] .sv.scn{--cap-bg:#23609f}
+/* the opened story */
+.sv.scn{width:min(1240px,max(1100px,calc(100vw - 190px)),100%);height:var(--svh,min(100%,900px));display:flex;flex-direction:column;animation:svopen .42s cubic-bezier(.2,.85,.25,1) both;transform-origin:var(--ox,50%) var(--oy,80%)}
+@keyframes svopen{from{opacity:0;transform:scale(.25)}40%{opacity:1}to{opacity:1;transform:none}}
+.scn .sv-top{flex:none;display:flex;align-items:center;gap:16px;padding:18px 70px 14px 30px;border-bottom:0;background:none}
+.scn .tile:not(.flag):not(.mono){height:48px;min-width:48px;max-width:120px;flex:none}.scn .tile:not(.flag):not(.mono) img{max-height:48px;max-width:120px}.scn .tile:not(.flag):not(.mono).wide img{max-height:32px}
+.scn .sv-t{margin:2px 0 0;font-size:clamp(23px,2.5vw,34px)}
+.scn .sv-back{margin:0 0 0 auto;flex:none;height:34px;padding:0 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);white-space:nowrap}
+.scn .sv-back:hover{text-decoration:none;border-color:var(--acc-ink)}
+.scn .sv-main{flex:1 1 auto;min-height:0;display:grid;grid-template-columns:minmax(0,1.62fr) minmax(0,1fr);gap:40px;padding:8px 30px 6px;align-items:stretch}
+.sc{position:relative;min-height:240px;min-width:0;display:grid;place-items:center;overflow:hidden}
+.sc svg{display:block;overflow:visible;font-family:var(--font)}
+.sc>svg{position:absolute;inset:0}
+.bts{display:flex;flex-direction:column;justify-content:center;gap:20px;min-width:0}
+.bt{display:block;width:100%;border:0;background:none;padding:0;margin:0;text-align:left;font:inherit;color:var(--ink);cursor:pointer;transition:opacity .45s}
+.bt.dim{opacity:.22}
+.bt i{display:block;font-style:normal;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:4px}
+.bt span{display:block;font-size:17px;line-height:1.42;font-weight:500;text-wrap:pretty}
+.bt.res span{font-size:clamp(21px,2vw,28px);line-height:1.22;font-weight:700;letter-spacing:-.012em}
+.bt.res span b{color:var(--acc-ink);font-weight:800}
+.bt:focus-visible{outline:2px solid var(--acc-ink);outline-offset:6px;border-radius:6px}
+.sv-more{margin:0;padding:14px 0 0;border-top:1px solid var(--line);list-style:none;display:grid;gap:5px;font-size:14px;line-height:1.4;color:var(--ink2)}
+.scn .st-marks{margin-top:0}
+.sv-re{align-self:flex-start;border:0;background:none;padding:0;font:700 13px var(--font);color:var(--acc-ink);cursor:pointer}
+.sv-re:hover{text-decoration:underline;text-underline-offset:4px}
+.sv-ft{flex:none;display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:10px;padding:8px 22px 16px}
+.sv-ar{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer;display:grid;place-items:center;padding:0}
+.sv-ar svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.sv-ar:hover{border-color:var(--acc-ink);color:var(--acc-ink)}.sv-ar:disabled{visibility:hidden}
+.sv-ft .stl-track{--stl-line:color-mix(in srgb,var(--ink) 28%,transparent)}
+.sv-ft .stl-track>li::before{top:12px}
+.sv-ft .stl-dot{width:26px;height:26px;font-size:11.5px}
+.sv-ft .stl-node{gap:6px}.sv-ft .stl-t{font-size:12px;font-weight:600;color:var(--ink2);max-width:none}
+/* scene parts */
+.sc .ti{fill:var(--ink)}.sc .tm{fill:var(--muted)}.sc .ta{fill:var(--acc-ink)}.sc .tw{fill:#fff}
+.sc .fa{fill:var(--acc)}.sc .nd{fill:var(--surface);stroke:color-mix(in srgb,var(--ink) 30%,transparent);stroke-width:1.6}
+.sc .cell{fill:color-mix(in srgb,var(--ink) 13%,var(--surface));transition:opacity .5s,fill .5s,transform .5s;transition-delay:calc(var(--i,0)*30ms);transform-box:fill-box;transform-origin:center}
+.sc .ln{fill:none;stroke:var(--acc-ink);stroke-width:2.6;stroke-linecap:round}.sc .ln.t{stroke:color-mix(in srgb,var(--ink) 30%,transparent)}.sc .ln.ds{stroke-dasharray:3 6}
+.sc .ln.bad{stroke:#d14343}.sc .fbad{fill:#d14343}.sc .sbad{fill:var(--surface);stroke:#d14343;stroke-width:1.8}
+.sc .ic path,.sc .ic circle,.sc .ic rect{fill:none;stroke:var(--ink);stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}.sc .ic.w *{stroke:#fff}.sc .ic.ac *{stroke:var(--acc-ink)}.sc .ic.mu *{stroke:var(--muted)}
+.sc .plate{fill:color-mix(in srgb,var(--ink) 16%,var(--surface));stroke:color-mix(in srgb,var(--ink) 42%,var(--surface));stroke-width:1.4}
+.sc .plate2{fill:color-mix(in srgb,var(--acc) 14%,var(--surface));stroke:var(--acc-ink);stroke-width:2.4;stroke-linejoin:round}
+.sc .crk{fill:none;stroke:#d14343;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+.sc .area{fill:color-mix(in srgb,var(--acc) 12%,transparent)}
+.sc .dots{fill:none;stroke:var(--acc-ink);stroke-linecap:round}.sc .pp{fill:var(--acc-ink)}
+.sc .scrn{fill:var(--acc)}.sc .curt{fill:#a32638;transition:transform 1.1s cubic-bezier(.5,0,.2,1);transform-box:fill-box}.sc .curt.l{transform-origin:left}.sc .curt.r{transform-origin:right}
+.sc[data-b="2"] .curt,.sc[data-b="3"] .curt{transform:scaleX(.22)}
+.sc .roof{fill:#07090d}
+.sc image.lite{filter:brightness(1.75) saturate(.8)}
+.sc .a2,.sc .a3{opacity:0;transition:opacity .5s,transform .55s cubic-bezier(.2,.9,.3,1.1),stroke-dashoffset .7s ease}
+.sc[data-b="2"] .a2,.sc[data-b="3"] .a2,.sc[data-b="3"] .a3{opacity:1;transition-delay:calc(var(--i,0)*90ms)}
+.sc .cell.a3,.sc .cell.a2{opacity:0}.sc[data-b="2"] .cell.a2,.sc[data-b="3"] .cell.a2,.sc[data-b="3"] .cell.a3{opacity:1}
+.sc .dr{stroke-dasharray:1;stroke-dashoffset:1}.sc .dr:not(.a2):not(.a3){stroke-dashoffset:0}
+.sc[data-b="2"] .dr.a2,.sc[data-b="3"] .dr.a2,.sc[data-b="3"] .dr.a3{stroke-dashoffset:0}
+.sc .pop{transform:scale(.5);transform-box:fill-box;transform-origin:center}.sc[data-b="2"] .a2.pop,.sc[data-b="3"] .a2.pop,.sc[data-b="3"] .a3.pop{transform:none}
+.sc .pop:not(.a2):not(.a3){transform:none}
+.sc .rise.a2,.sc .rise.a3{transform:translateY(40px)}.sc[data-b="2"] .rise.a2,.sc[data-b="3"] .rise{transform:none}
+.sc .wipe.a2,.sc .wipe.a3{transform:scaleX(0);transform-box:fill-box;transform-origin:left}.sc[data-b="2"] .wipe.a2,.sc[data-b="3"] .wipe{transform:none}
+.sc .ln2,.sc .ln3{fill:var(--ink);transition:fill .3s;transition-delay:calc(var(--i,0)*90ms + 120ms)}.sc[data-b="2"] .ln2,.sc[data-b="3"] .ln2,.sc[data-b="3"] .ln3{fill:#fff}
+.sc .drv{transform:translateX(-46px)}.sc[data-b="3"] .drv{transform:none}
+.sc .x2h,.sc .x3h{transition:opacity .35s}.sc[data-b="2"] .x2h,.sc[data-b="3"] .x2h,.sc[data-b="3"] .x3h{opacity:0}
+.sc[data-b="2"] .gone,.sc[data-b="3"] .gone{opacity:.0;transform:scale(.3)}.sc[data-b="2"] .lit,.sc[data-b="3"] .lit{fill:var(--acc)}
+.sc .card{width:100%;height:100%;display:flex;flex-direction:column;justify-content:center}.sc .card-h{display:none}.sc .places{justify-content:center;font-size:13px;padding-top:12px}
+.sc-pics{position:absolute;inset:0}.sc-pics img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0;transform:scale(.97);transition:opacity .7s,transform 1.2s;border-radius:12px}.sc-pics img.on{opacity:1;transform:none}
+.sc-pics img.art{padding:0 4%;box-sizing:border-box}html[data-theme="dark"] .sc-pics img.art{filter:invert(1)}
+.sc-pics .dkp{display:none}html[data-theme="dark"] .sc-pics .dkp{display:block}html[data-theme="dark"] .sc-pics .lt{display:none}
+.sc-cap{position:absolute;left:0;right:0;bottom:0;margin:0;text-align:center;font-size:12.5px;color:var(--muted)}
+@media (max-width:1000px){.scn .sv-main{gap:26px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}.bt span{font-size:16px}}
+@media (min-width:768px) and (max-aspect-ratio:1/1){.scn .sv-main{grid-template-columns:1fr;grid-template-rows:minmax(300px,1.25fr) auto;gap:24px}}
+@media (max-width:767px){
+  .sv.scn{width:100%;height:100%;max-height:100%;border-radius:18px}
+  .scn .sv-top{padding:14px 58px 6px 18px;gap:12px}.scn .sv-back{display:none}.scn .sv-h{display:block}
+  .scn .tile:not(.flag):not(.mono){height:38px;min-width:38px;max-width:70px}.scn .tile:not(.flag):not(.mono) img{max-height:38px;max-width:70px}
+  .scn .sv-t{font-size:22px}.scn .sv-top>div:not(.tile){min-width:0}.scn .eyebrow{font-size:10px;letter-spacing:.08em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .scn .sv-main{display:flex;flex-direction:column;gap:14px;padding:6px 18px 8px;flex:1 0 auto}
+  .sc{flex:1 1 250px;min-height:250px;max-height:380px}
+  .bts{gap:11px;justify-content:flex-start}.bt span{font-size:15.5px;line-height:1.38}.bt i{margin-bottom:2px;font-size:12px}.bt.res span{font-size:21px}
+  .sv-more{padding-top:10px;font-size:13.5px}
+  .sv-ft{position:sticky;bottom:0;background:var(--surface);padding:8px 14px calc(env(safe-area-inset-bottom,0px) + 12px);border-top:1px solid var(--line)}
+  .sv-ft .stl-track{display:flex;justify-content:center;overflow:visible}.sv-ft .stl-track>li{flex:0 1 44px}.sv-ft .stl-t{display:none}
+}
+@media (max-width:767px) and (max-height:760px){.sc{flex-basis:218px;min-height:218px}.bt span{font-size:15px}.bt.res span{font-size:19.5px}.scn .sv-main{gap:10px}}
+@media (prefers-reduced-motion:reduce){.sv.scn{animation:none}.sc *{transition:none!important}}
 </style>
 <!-- Owner switch: ?me=1 keeps this browser out of analytics, ?me=0 turns it back on -->
 <script>
@@ -1952,12 +2119,12 @@ const PX = (lat, lon) => [(lon + 180) / DOTS.S, (DOTS.LAT0 - lat) / DOTS.S];
 function mapHTML(list, note, wide) {
   const pts = list.map(([n, la, lo, o = {}]) => ({ n, o, xy: PX(la, lo) }));
   let x0 = Math.min(...pts.map(p => p.xy[0])), x1 = Math.max(...pts.map(p => p.xy[0])), y0 = Math.min(...pts.map(p => p.xy[1])), y1 = Math.max(...pts.map(p => p.xy[1]));
-  const AR = wide ? 3.6 : 2.6; let w = Math.max(x1 - x0 + 18, wide ? 64 : 46), h = Math.max(y1 - y0 + 12, wide ? 16 : 20);
+  const num = typeof wide === 'number' ? wide : 0; if (num) wide = false; const AR = num || (wide ? 3.6 : 2.6); let w = Math.max(x1 - x0 + (num ? 12 : 18), wide ? 64 : num ? 34 : 46), h = Math.max(y1 - y0 + (num ? 8 : 12), wide ? 16 : num ? 12 : 20);
   if (w / h < AR) w = h * AR; else h = w / AR;
   w = Math.min(w, DOTS.cols); h = Math.min(h, DOTS.rows);
   let vx = (x0 + x1) / 2 - w / 2, vy = (y0 + y1) / 2 - h / 2;
   vx = Math.max(0, Math.min(DOTS.cols - w, vx)); vy = Math.max(-1, Math.min(DOTS.rows - h, vy));
-  const k = w / (wide ? 1000 : 480) * 6.5, home = pts.findIndex(p => p.o.home);
+  const k = w / (wide ? 1000 : num ? 760 : 480) * 6.5, home = pts.findIndex(p => p.o.home);
   const arc = (a, b) => { const [ax, ay] = a.xy, [bx, by] = b.xy, mx = (ax + bx) / 2, my = Math.max(vy + 1.5, (ay + by) / 2 - Math.hypot(bx - ax, by - ay) * .2); return `<path class="arc" d="M${ax.toFixed(2)} ${ay.toFixed(2)}Q${mx.toFixed(2)} ${my.toFixed(2)} ${bx.toFixed(2)} ${by.toFixed(2)}" style="stroke-width:${(.3 * k).toFixed(2)};stroke-dasharray:${(1.1 * k).toFixed(2)} ${(.8 * k).toFixed(2)}"/>`; };
   const arcs = pts.map((p, i) => p.o.home ? '' : p.o.to != null ? arc(p, pts[p.o.to]) : arc(pts[p.o.from != null ? p.o.from : home], p)).join('');
   const mks = pts.map((p, i) => { const [x, y] = p.xy, r = (p.o.home ? 1.25 : 1.05) * k;
@@ -2041,7 +2208,7 @@ function chartHTML(id) {
   }
   if (c === 'team') {
     const row = (lbl, n, on) => `<div class="ppl-row${on ? ' on' : ''}"><span>${lbl}</span><span class="ppl-ic">${Array.from({ length: n }, (_, i) => PERSON.replace('<svg', `<svg style="animation-delay:${i * 70}ms"`)).join('')}</span><em>${n}</em></div>`;
-    return `<div class="card"><div class="card-h"><b>Strategy team</b><span>Connected and OTA services</span></div><div class="ppl">${row('Start', 2)}${row('Built to', 7, 1)}</div><p class="note">Grew the business strategy team from 2 to 7.</p></div>`;
+    return `<div class="card"><div class="card-h"><b>Strategy team</b><span>Connected and OTA services</span></div><div class="ppl">${row('Start', 2)}${row('Built to', 7, 1)}</div></div>`;
   }
   return `<div class="card"><div class="card-h"><b>${esc(c.t)}</b><span>Index</span></div><div class="idx">${c.rows.map(([n, a, b, d], i) =>
     `<div class="ix"><div class="ix-h"><span>${esc(n)}</span><b class="${b < a ? 'dn' : 'up'}">${esc(d)}</b></div>
@@ -2052,30 +2219,23 @@ function chartHTML(id) {
 
 const stickHTML = (tile, eyebrow, title) => `<div class="m-stick"><div class="m-sbar">${tile}<div><p class="eyebrow">${eyebrow}</p><b>${esc(title)}</b></div><button class="m-x" type="button" data-close aria-label="Close" tabindex="-1">×</button></div></div>`;
 function roleHTML(id) {
-  const s = STOP[id] || {}, p = PROF[id] || {}, e = ERA[s.era];
+  const s = STOP[id] || {}, p = PROF[id] || {};
   const home = (SLOT[id] || {}).flag; /* v41: an international posting shows its flag beside the city, not on a second line */
   const flags = (s.flags || []).filter(([c]) => c !== home).map(([c, when, what, cities]) => `<li class="chip" title="${esc(what || '')}"><img src="${flagURL(c)}" alt="">${esc(COUNTRY[c] || c)} · ${esc(when)}</li>`).join('');
-  const chips = [s.place && `<li class="chip">${home ? `<img src="${flagURL(home)}" alt="${esc(COUNTRY[home] || home)}">` : ico('pin')}${esc(s.place)}</li>`, s.span && `<li class="chip">${ico('cal')}${esc(s.span)}</li>`,
-    ...(TAGS[id] || [`<i></i>${esc(focusName(id))}`]).map(t => TAGS[id] ? `<li class="chip tag">${esc(t)}</li>` : `<li class="chip tag">${t}</li>`), e && `<li class="chip tag">Chapter ${e.n} · ${esc(e.short || e.label)}</li>`].filter(Boolean).join('') + flags;
-  /* v89: stories as problem, what I did, result cards; a click opens the story view. Trips abroad get their own short list */
-  const all = storiesOf(id), stories = all.map(storyCard).join(''), nStories = all.length;
-  const trips = TRIPS.filter(tr => tr.role === id && !tr.told).map(tr => `<li><img src="${flagURL(tr.c)}" alt=""><div><b>${esc(tr.t)} · ${esc(tr.sub)}</b><p>${esc(tr.text)}</p></div></li>`).join('');
-  const work = (WORK[id] || []).map(x => `<a class="lnk" href="${esc(x.href.replace(/^work\//, ''))}" title="${esc(x.text)} (synthetic data)">${esc(x.pill === 'Kit' ? 'Everyday kit' : 'Live demo: ' + x.title)}${ico('ext')}</a>`).join('');
-  const m = s.more, more = m && m.blocks ? `<details class="m-more"><summary>${esc(m.title || 'More')}</summary>${m.blocks.map(b => `<h4>${esc(b.h)}</h4><p>${esc(b.p)}</p>`).join('')}${m.sources && m.sources.length ? '<div class="src">' + m.sources.map(x => `<a href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.label)}</a>`).join('') + '</div>' : ''}</details>` : '';
+  const chips = [s.place && `<li class="chip">${home ? `<img src="${flagURL(home)}" alt="${esc(COUNTRY[home] || home)}">` : ico('pin')}${esc(s.place)}</li>`, s.span && `<li class="chip">${ico('cal')}${esc(s.span)}</li>`, flags,
+    ...(TAGS[id] || [`<i></i>${esc(focusName(id))}`]).map(t => TAGS[id] ? `<li class="chip tag">${esc(t)}</li>` : `<li class="chip tag">${t}</li>`)].filter(Boolean).join('');
+  const all = storiesOf(id);
+  const work = (WORK[id] || []).map(x => `<a class="lnk" href="${esc(x.href.replace(/^work\//, ''))}" title="${esc(x.text)} (synthetic data)">${esc(x.pill === 'Kit' ? 'Everyday kit' : x.title)}${ico('ext')}</a>`).join('');
   const i = ORDER.indexOf(id), pv = ORDER[i - 1], nx = ORDER[i + 1];
-  const chart = chartHTML(id), map = PLACES[id] ? mapHTML(PLACES[id], id === 'onstar' ? '8 export regions' : '', !chart && PLACES[id].length > 4) : '';
-  const arc = arcHTML([id], '', innerWidth < 600 ? 480 : AW);
   return `${stickHTML(tileHTML(id), `${esc(p.company || s.title)}${p.group ? ' · ' + esc(p.group) : ''}`, s.role || s.title)}${X_BTN}<header class="m-top"><div class="m-hgrid">${tileHTML(id)}<div>
       <p class="eyebrow">${esc(p.company || s.title)}${p.group ? ' · ' + esc(p.group) : ''}</p>
       <h2 class="m-role" id="m-title">${esc(s.role || s.title)}</h2>${ZH[id] ? `<p class="m-zh"><span lang="zh-CN"><b>${ZH[id].n}</b> · ${ZH[id].t.split('，').map((x, i, a) => `<span class="zh-nw">${x}${i < a.length - 1 ? '，' : ''}</span>`).join('')}</span><span class="m-zhg">${esc(ZH[id].g)}</span></p>` : ''}
       <ul class="chips">${chips}</ul></div>
-      <div class="m-acts"><a class="btn pri" href="../road.html#${esc(id)}" target="_top">${ico('car')}See it on the Road</a>${work}</div></div></header>
+      ${miniHTML(id)}</div></header>
     <div class="m-body">
-      ${p.summary ? `<p class="m-sum">${esc(p.summary)}</p>` : ''}
-      ${p.hl && p.hl.length ? `<p class="m-h">Highlights</p><div class="kpis" style="--n:${Math.min(4, p.hl.length)}">${kpisHTML(p)}</div>` : ''}
-      <p class="m-h">At a glance</p><div class="viz">${chart}${map}${arc}</div>
-      ${nStories ? `<p class="m-h">Stories</p>${storyLine(all)}` : ''}
-      ${trips ? `<p class="m-h">Trips abroad</p><ul class="trips">${trips}</ul>` : ''}
+      <div class="rl"><div class="rl-t"><p class="m-sum">${esc(SHORT[id] || p.summary || '')}</p>${factsHTML(id)}<div class="m-acts"><a class="btn pri" href="../road.html#${esc(id)}" target="_top">${ico('car')}See it on the Road</a>${work}</div></div>
+        <div class="sc big" data-b="3"></div></div>
+      ${all.length ? storyLine(all) : ''}
     </div>
     <nav class="m-nav" aria-label="Roles">${pv ? `<button type="button" data-step="-1">‹ Previous<b>${esc(navName(pv))}</b></button>` : '<span></span>'}${nx ? `<button type="button" class="nx" data-step="1">Next ›<b>${esc(navName(nx))}</b></button>` : ''}</nav>`;
 }
@@ -2109,6 +2269,131 @@ function syncStick() { const sh = $('#sheet'), top = sh.querySelector('.m-top');
 $('#sheet').addEventListener('pointerover', e => { const el = e.target.closest('[data-pt]'); const card = e.target.closest('.card'); if (!card) return;
   card.querySelectorAll('.hot').forEach(n => n.classList.remove('hot')); if (el) card.querySelectorAll(`[data-pt="${el.dataset.pt}"]`).forEach(n => n.classList.add('hot')); });
 function animateCharts() { requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll('#sheet .gauge-arc').forEach(a => a.style.strokeDashoffset = a.dataset.to))); }
+/* v106: one short line per role for the pop-up (the Road keeps its longer text in road-content.js) */
+const SHORT = {
+  'fm-coop': 'Four years of paid co-op on production engine sealing, alternating with school terms at Kettering.',
+  kettering: 'A mechanical engineering degree, cum laude, with four years of paid co-op at Federal-Mogul along the way.',
+  'federal-mogul': 'Hired full time out of co-op. Ran value engineering, then owned gasket design, analysis and validation for automotive and heavy-duty engines.',
+  chrysler: 'Owned design release for every sealing part on the 3.6L Pentastar V6 across Chrysler and Fiat, from supply strategy to warranty.',
+  'johnson-controls': 'Led complete seat systems for Nissan\'s full-size Titan and Armada with a 12-member cross-functional team and 2 direct reports.',
+  ross: 'An evening MBA in Marketing & Strategy, earned while working full time, to move from engineering into business leadership.',
+  traverse: 'Shaped content and pricing strategy for the Chevrolet Traverse, the first rotation of GM\'s leadership development program.',
+  'customer-experience': 'Benchmarked GM\'s best service market in Ecuador, then built a global dealer culture program with the Disney Institute.',
+  mexico: 'International assignment: led the national rollout of Business Development Centers, the dealer teams that follow up every sales lead. Completed the program and was promoted.',
+  equinox: 'Built one content and pricing plan for GM\'s compact and mid crossovers across the US, Canada and Korea.',
+  'trailblazer-encore': 'Took two new Korea-built crossovers, the Buick Encore GX and Chevrolet Trailblazer, from plan to launch through the COVID supply crisis.',
+  connected: 'Set business strategy across five value streams: remote services, connected cameras, driver assist, vehicle performance and personalization.',
+  shanghai: 'Helped stand up a multi-thousand-person software org at GM\'s joint venture in China, and set a market-first strategy for driver assist and the cockpit.',
+  onstar: 'Owned OnStar connected services for China-built GM export vehicles across 8 regions, aligning OnStar, GM\'s regions and the Chinese JV partners.'
+};
+const FL = c => flagURL(c), RD = '../assets/road/';
+/* v106: per story, in the order storiesOf() returns them: k = the figure under the dot, v = the scene, m = facts worth keeping beside it.
+   t, p, d, r here replace the text in PDR where a story was split or tightened */
+const PLAY = {
+  'fm-coop': [
+    { k: '5.7L', t: 'HEMI gaskets', v: ['path', { s: [['layers', 'Cross-sections'], ['cpu', 'Finite element analysis'], ['gear', 'Skokie plant', 'Illinois'], ['check', 'Mexico plant', 'Built and installed']] }] },
+    { k: '5 makers', v: ['hub', { ring: 1, rev: 1, c: 'Engine seals', in: ['GM', 'Volkswagen', 'Ford', 'Cummins', 'International'] }] }
+  ],
+  kettering: [
+    { k: 'Cum laude', v: ['tracks', { a: 'Kettering, school terms', b: 'Federal-Mogul, paid co-op terms', c: 'BSME 2007', l: ['School', 'Work'] }] },
+    { k: '4 years', v: ['hub', { ring: 1, rev: 1, c: 'Co-op sealing work', in: ['GM', 'Volkswagen', 'Ford', 'Cummins'] }] }
+  ],
+  'federal-mogul': [
+    { k: '3.6L', v: ['gasket', { b: 3, crack: 1, t: ['The earlier design, cracking from fatigue', 'Multi-layer steel'] }] },
+    { k: '$3M / yr', v: ['hub', { c: 'Value engineering', in: ['Engineering', 'Sales', 'Operations', 'Purchasing', 'Suppliers'] }], m: ['Worked under the business\'s technology vice president'] },
+    { k: '$500k', v: ['gasket', { b: 4, t: ['GM 1.4L, four cylinders', 'GM 1.4L, new design'] }] }
+  ],
+  chrysler: [
+    { k: 'Every seal', v: ['ramp'], m: ['Across 16 models', 'Designed its head gasket first, at the supplier'] },
+    { k: 'Line stopped', v: ['stop'] },
+    { k: '$700k / yr', v: ['hub', { c: 'One global strategy', in: ['Chrysler', 'Fiat'] }], m: ['Sealing best practices adopted company-wide'] }
+  ],
+  'johnson-controls': [
+    { k: '2.2% a seat', v: ['seat'], m: ['12-member cross-functional team, 2 direct reports'] },
+    { k: '$240k', v: ['path', { s: [['layers', 'Too many trim combinations'], ['users', 'Simplified with Nissan'], ['dollar', '$240k saved']] }] }
+  ],
+  ross: [
+    { k: 'MBA', v: ['tracks', { a: 'Nissan seat programs', b: 'Michigan Ross classes', c: 'MBA 2014' }] },
+    { k: 'Victoria, BC', v: ['path', { s: [['pin', 'A week on site', 'Fall 2012'], ['search', 'Five Forces, SWOT, VRIO'], ['shield', 'Risk analysis'], ['layers', 'Weighted decision matrix'], ['present', 'CEO and VP', 'Board-style']] }] },
+    { k: 'Into GM', v: ['path', { s: [['gear', 'Engineering', '2003 to 2014'], ['cap', 'Ross MBA', '2014'], ['tag', 'Product marketing', 'First rotation'], ['spark', 'Customer experience'], ['globe', 'Mexico assignment']] }] }
+  ],
+  traverse: [
+    { k: '+6%', t: 'Traverse lineup', p: 'The Traverse needed a price that got more buyers to consider it.', d: 'Added a "starting at" price trim and created the Graphite Edition.', r: '<b>6%</b> higher consideration at launch', v: ['bars', { b: 106, l: ['Before', 'At launch, 2017'], t: '+6%' }] },
+    { k: '−10%', p: 'No one could see which combinations buyers skipped.', r: '<b>10%</b> fewer build combinations', v: ['grid', { n: 10 }], m: ['2016 Traverse'] }
+  ],
+  'customer-experience': [
+    { k: '#1 in GM', v: ['path', { s: [['store', 'Customer comes in'], ['car', 'Watches the repair'], ['search', 'Nothing hidden', 'Transparent service'], ['shield', 'Trust']] }] },
+    { k: 'Worldwide', v: ['hub', { c: 'One culture program', in: ['Ecuador lessons', 'Disney Institute', 'On site in Orlando'] }], m: ['#EverydayHero'] },
+    { k: 'Detroit HQ', v: ['opera'] }
+  ],
+  mexico: [
+    { k: '70%', v: ['grid', { n: 70, lit: 1 }], m: ['350+ dealer visits', '20 training sessions'] },
+    { k: 'Every lead', v: ['path', { s: [['users', 'Sales lead'], ['store', 'Development center', 'At the dealer'], ['clock', 'Follow-up'], ['trend', 'Tracked', 'Results to the MD']] }] },
+    { k: 'Web + video', v: ['screen'] }
+  ],
+  equinox: [
+    { k: '5% less', v: ['hub', { c: 'One content plan', in: [['US', FL('US')], ['Canada', FL('CA')], ['Korea', FL('KR')]] }], m: ['Supported $200 per-vehicle profit gains on Equinox and Traverse', '2017: manufacturing efficiency project in Canada'] },
+    { k: 'China, 2018', v: ['pic', { art: 1, pic: [RD + 'art-equinox.png'] }] }
+  ],
+  'trailblazer-encore': [
+    { k: 'On time', v: ['duo'], m: ['When the hero color wasn\'t ready, show cars got off-line paint'] },
+    { k: '6 months', v: ['roof'] },
+    { k: 'Approved', v: ['hub', { c: 'One business case', pic: RD + 'trailblazer-cutout.png', in: ['Profit', 'Emissions', 'Marketing'] }] }
+  ],
+  connected: [
+    { k: '2 to 7', v: ['lanes', { s: [['Remote services'], ['Connected cameras'], ['Driver assist'], ['Vehicle performance'], ['Personalization']] }] },
+    { k: '~$30M', v: ['steps', { s: [['Super Cruise', 'L2+, all brands'], ['Ultra Cruise', 'Next generation'], ['In-market trial', 'Approved']] }], m: ['Pioneered the L2++ strategy'] },
+    { k: 'After the sale', v: ['pic', { art: 1, pic: [RD + 'art-connected.png'] }] }
+  ],
+  shanghai: [
+    { k: '~2,500', v: ['crowd', { n: 2500, k: ['GM board', 'SAIC board', 'SAIC-GM board'] }], m: ['Led the communication that won board buy-in', 'Co-designed team structures, processes and hiring'] },
+    { k: 'Nine-figure', v: ['path', { s: [['search', 'Vendor and study design'], ['users', 'Drivers in several cities'], ['present', 'Board pre-read'], ['wheel', 'L2++ funding', 'Nine-figure']] }] },
+    { k: 'One AI plan', v: ['hub', { c: 'Model Integrator', out: 'Intelligent cockpit', in: ['Voice', 'Vision'] }] },
+    { k: 'Cadillac', v: ['cross', { a: 'Traditional luxury', b: 'Technology and experience' }], m: ['Realigned workstreams to launch cockpit and driving features faster'] },
+    { k: 'Board approved', v: ['path', { s: [['cpu', 'Over-the-air products'], ['dollar', 'Monetization strategy'], ['users', 'JV board'], ['check', 'Approved']] }] },
+    { k: '49 people', v: ['crowd', { n: 49, k: ['Customers', 'Competitors', 'Market'] }] }
+  ],
+  onstar: [
+    { k: '8 regions', v: ['map', { p: PLACES.onstar }] },
+    { k: '4 models', v: ['lanes', { s: [['Chevrolet Aveo'], ['Chevrolet Spark EUV'], ['Chevrolet Captiva'], ['Cadillac XT5']] }] },
+    { k: 'L2 to L2++', v: ['steps', { s: [['L2'], ['L2+'], ['L2++']] }], m: ['Oct 2026: GM said hands-free highway driving will expand'] },
+    { k: '40+ users', v: ['pic', { dk: 1, pic: ['world', 'timeline', 'zoom'].map(x => `../assets/portfolio/pmv/app-${x}.webp`), cap: 'The public demo, with made-up data' }], m: ['200+ programs, 50+ markets, any view in seconds', '11 apps that spread by word of mouth to directors and VPs'] },
+    { k: '3 vehicles', v: ['hub', { c: 'One minimum viable offer', in: ['SAIC-GM', 'SAIC-GM-Wuling', 'SAIC, Maxus brand', 'OnStar teams', 'Vehicle brands'] }] },
+    { k: 'One view', v: ['matrix'] },
+    { k: 'Auto-checked', v: ['gate'] }
+  ]
+};
+/* v106: the role's own graphic, one per role, drawn large; and up to three figures beside the text */
+const MAPS = { ross: [['Ann Arbor', 42.28, -83.74, { home: 1 }], ['Victoria, BC', 48.43, -123.37]] };
+const BIG = { kettering: ['terms'], 'trailblazer-encore': ['cars'] };
+const FACTS = {
+  'fm-coop': [['4 yrs', 'of paid co-op terms'], ['5.7L', 'HEMI gaskets helped finish'], ['PTFE', 'and elastomeric seals']],
+  kettering: [['BSME', 'cum laude, 2007'], ['4 yrs', 'of paid engineering co-op'], ['Minor', 'business management']],
+  ross: [['MBA', 'earned while working full time'], ['2014', 'graduated'], ['1 week', 'on site in Victoria, BC']],
+  'customer-experience': [['Ecuador', 'benchmark market, on site'], ['Orlando', 'Walt Disney World'], ['Detroit', 'HQ workshops, Opera House']],
+  mexico: [['70%', 'of GM Mexico dealers trained'], ['350+', 'dealer visits'], ['20', 'training sessions']],
+  equinox: [['$200', 'per-vehicle profit gains supported'], ['5%', 'less post-refresh price decay'], ['3', 'markets on one content plan']],
+  'trailblazer-encore': [['2', 'launches kept moving'], ['On time', 'show cars, under budget'], ['Korea', 'where both are built']],
+  shanghai: [['3 yrs', 'as Deputy Director in Shanghai'], ['1000s', 'in the software org stood up'], ['9-figure', 'driver-assist investment supported']],
+  onstar: [['8', 'export regions'], ['200+', 'programs across 50+ markets'], ['11', 'AI-built apps, 40+ monthly users']]
+};
+const factsHTML = id => FACTS[id] ? `<ul class="fcts">${FACTS[id].map(([b, t]) => `<li><b>${esc(b)}</b><span>${esc(t)}</span></li>`).join('')}</ul>` : '';
+function drawBig() {
+  const box = $('#sheet .big'); if (!box) return; const id = curId, W = Math.floor(box.clientWidth), H = Math.floor(box.clientHeight);
+  if (BIG[id]) box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc((STOP[id] || {}).role || '')}">${SC[BIG[id][0]](W, H, BIG[id][1] || {})}</svg>`;
+  else if (CHART[id] && CHART[id] !== 'gauge') { box.innerHTML = chartHTML(id); }
+  else { const p = MAPS[id] || PLACES[id], rows = p.length > 5 ? (W < 560 ? 4 : 2) : 1; box.innerHTML = mapHTML(p, ' ', Math.max(1.1, W / Math.max(80, H - rows * 22 - 8))); }
+}
+let bigR = 0; addEventListener('resize', () => { clearTimeout(bigR); bigR = setTimeout(() => { if (!$('#modal').hidden) drawBig(); }, 160); });
+/* the whole career in one thin strip, this role lit, every bar a link */
+function miniHTML(id) {
+  const w = innerWidth > 1000 ? 330 : innerWidth > 767 ? innerWidth - 84 : innerWidth > 600 ? innerWidth - 72 : innerWidth - 36, y = 6, h = 13, end = ARC_END(), ax = v => (v - AX0) / (end - AX0) * w, me = SLOT[id], deg = PIN[id];
+  const bars = ROLES.map(s => { const x = ax(s.from), bw = Math.max(3, ax(s.to) - x - 2); return `<g class="c-hit" data-open="${s.id}" data-tt="${esc((STOP[s.id] || {}).role || s.label)}" data-ts="${esc((PROF[s.id] || {}).company || s.co)} · ${esc(s.years)}"><rect x="${x.toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${y + h + 6}" fill="transparent"/><rect class="r${s.id === id ? ' on' : ''}" x="${x.toFixed(1)}" y="${s.id === id ? y - 3 : y}" width="${bw.toFixed(1)}" height="${s.id === id ? h + 6 : h}" rx="3" fill="${s.id === id ? 'var(--acc)' : 'var(--f-' + s.focus + ')'}"/></g>`; }).join('');
+  const cx = me ? (ax(me.from) + ax(me.to) - 2) / 2 : ax(deg ? deg.at : end), a = cx < 62 ? 'start' : cx > w - 62 ? 'end' : 'middle', lx = a === 'start' ? Math.max(0, cx - 24) : a === 'end' ? w : cx, lab = me ? me.years : 'Degree, ' + Math.floor(deg.at);
+  const pin = deg ? `<circle cx="${cx.toFixed(1)}" cy="${y + h / 2}" r="7.5" fill="var(--cap-bg)" stroke="var(--cap-fg)" stroke-width="2.5"/>` : '';
+  return `<div class="mini"><svg viewBox="0 0 ${w} 38" role="img" aria-label="Career, 2003 to today, this role lit">${bars}${pin}${cx > 92 ? `<text x="0" y="36">2003</text>` : ''}${cx < w - 96 ? `<text x="${w}" y="36" text-anchor="end">Today</text>` : ''}<text class="me" x="${lx.toFixed(1)}" y="36" text-anchor="${a}">${esc(lab)}</text></svg></div>`;
+}
+
 /* v89: a role's stories, in order: the Road's callouts first (rewritten as problem, what I did, result), then extras */
 function storiesOf(id) {
   const s = STOP[id] || {}, p = PROF[id] || {}, list = PDR[id] || [], base = list.filter(x => !x.x), extra = list.filter(x => x.x);
@@ -2116,7 +2401,7 @@ function storiesOf(id) {
     const [t, lede] = splitCallout(c.text), b = base[k] || {}, full = b.full || (p.stories && p.stories[k]) || lede;
     return { t: b.t || t, p: b.p || '', d: b.d || '', r: b.r || '', full, marks: b.marks || (p.storyMarks && p.storyMarks[k]) || [] };
   });
-  return out.concat(extra.map(x => ({ t: x.t, p: x.p, d: x.d, r: x.r, full: x.full || '', marks: x.marks || [] })));
+  return out.concat(extra.map(x => ({ t: x.t, p: x.p, d: x.d, r: x.r, full: x.full || '', marks: x.marks || [] }))).map((x, k) => Object.assign(x, (PLAY[id] || [])[k]));
 }
 const glue = t => String(t).replace(/ (?=\S+$)/, ' ');
 function marksOf(ms) {
@@ -2151,8 +2436,8 @@ function stlPick(el) {
   if (!stlBag.length) { stlBag = ok.slice(); for (let i = stlBag.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [stlBag[i], stlBag[j]] = [stlBag[j], stlBag[i]]; } }
   return stlBag.shift();
 }
-const stlBody = (x, k) => `<b class="stl-pt"><small>${LET(k)}</small>${esc(x.t)}</b>${x.r ? `<span class="stl-pr">${glue(x.r)}</span>` : ''}<span class="stl-pm">${stlPhone() ? 'Tap to read' : 'Read the story'}<span aria-hidden="true"> →</span></span>`;
-const stlW = st => stlPhone() ? st.clientWidth : Math.min(380, st.clientWidth);
+const stlBody = (x, k) => `<span class="stl-k">${esc(x.k || x.t)}</span><span class="stl-pq">${esc(x.p)} <span class="stl-pm">See how<span aria-hidden="true"> →</span></span></span>`;
+const stlW = st => stlPhone() ? st.clientWidth : Math.min(520, st.clientWidth);
 function stlSize(el) { /* the stage is as tall as the tallest story, so the box never jumps */
   const st = el.querySelector('.stl-stage'), pk = st.querySelector('.stl-peek'), keep = pk.innerHTML, all = storiesOf(curId);
   pk.style.width = stlW(st) + 'px'; let h = 0;
@@ -2217,26 +2502,205 @@ document.addEventListener('scroll', e => { const t = e.target; if (t && t.classL
 addEventListener('resize', () => { const el = stlEl(); if (!el) return; stlSize(el); if (stlK >= 0) stlShow(stlK); });
 document.addEventListener('visibilitychange', () => { if (!document.hidden && stlEl() && !$('#modal').hidden && !stlHold) stlLoop(); });
 let svIdx = -1, svFrom = null;
+/* v106: the opened story is a scene. One big picture that plays in three beats (problem, what I did, result).
+   Every scene is drawn at the size of its box, so labels keep their size on a phone. Only facts already on the site. */
+const wrapT = (t, n) => { const out = ['']; String(t).split(' ').forEach(w => { const l = out[out.length - 1]; if (l && (l + ' ' + w).length > n) out.push(w); else out[out.length - 1] = l ? l + ' ' + w : w; }); return out; };
+const tx = (x, y, t, o = {}) => { const L = wrapT(t, o.n || 99), lh = o.lh || Math.round((o.s || 14) * 1.25), y0 = y - (o.mid ? (L.length - 1) * lh / 2 : 0);
+  return `<text class="${o.c || ''}" style="font-size:${o.s || 14}px${o.w ? ';font-weight:' + o.w : ''}${o.i != null ? ';--i:' + o.i : ''}" text-anchor="${o.a || 'middle'}">${L.map((l, k) => `<tspan x="${x}" y="${y0 + k * lh}">${esc(l)}</tspan>`).join('')}</text>`; };
+const icAt = (k, x, y, s, c = '', i) => `<g class="ic ${c}"${i != null ? ` style="--i:${i}"` : ''}><g transform="translate(${x - s / 2} ${y - s / 2}) scale(${s / 24})">${I[k] || I.check}</g></g>`;
+const im = (src, x, y, w, h, c = '') => `<image class="${c}" href="${src}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="xMidYMid meet"/>`;
+const range = n => Array.from({ length: n }, (_, i) => i);
+const SC = {
+  /* steps along one line; the last one is the result */
+  path(W, H, o) {
+    const n = o.s.length, last = n - 1, bt = k => k === last ? 'a3' : k === 0 ? '' : 'a2';
+    if (W < 560) {
+      const st = (H - 8) / n, r = Math.min(20, st * .4), x = 30;
+      return o.s.map(([ic, t, sub], k) => { const y = 4 + st * (k + .5), L = k === last;
+        return `${k ? `<path class="ln dr ${bt(k)}" pathLength="1" style="--i:${k}" d="M${x} ${y - st + r}V${y - r}"/>` : ''}<g class="${bt(k)}" style="--i:${k}"><circle class="${L ? 'fa' : 'nd'}" cx="${x}" cy="${y}" r="${r}"/>${icAt(ic, x, y, r * 1.05, L ? 'w' : '')}${tx(x + r + 14, y + (sub ? -4 : 5), t, { a: 'start', s: 15, w: L ? 800 : 700, c: L ? 'ta' : 'ti' })}${sub ? tx(x + r + 14, y + 13, sub, { a: 'start', s: 12.5, c: 'tm' }) : ''}</g>`; }).join('');
+    }
+    const st = W / n, r = Math.min(56, st * .31), y = H * .42, fs = st > 160 ? 17 : 15, nc = Math.floor(st / (fs * .56));
+    return o.s.map(([ic, t, sub], k) => { const x = st * (k + .5), L = k === last, tl = wrapT(t, nc).length;
+      return `${k ? `<path class="ln dr ${bt(k)}" pathLength="1" style="--i:${k}" d="M${x - st + r + 6} ${y}H${x - r - 6}"/>` : ''}<g class="${bt(k)}" style="--i:${k}"><circle class="${L ? 'fa' : 'nd'}" cx="${x}" cy="${y}" r="${r}"/>${icAt(ic, x, y, r * .9, L ? 'w' : '')}${tx(x, y + r + 30, t, { n: nc, s: fs, w: L ? 800 : 700, c: L ? 'ta' : 'ti' })}${sub ? tx(x, y + r + 32 + tl * 21, sub, { n: nc + 2, s: 13.5, c: 'tm' }) : ''}</g>`; }).join('');
+  },
+  /* many into one (or one out to many) */
+  hub(W, H, o) {
+    const sm = W < 560, n = o.in.length, R = Math.min(sm ? 58 : 84, H * .3), cx = o.pic && !sm ? W * .56 : W * (sm ? .74 : .7), cy = H * (o.out ? .44 : .5), gap = Math.min(sm ? 52 : 74, (H - 20) / n), x0 = sm ? 4 : W * .05, w = sm ? W * .4 : W * .27, h = Math.min(gap - 10, 46);
+    const rows = o.in.map((it, k) => { const [t, fl] = [].concat(it), y = cy + (k - (n - 1) / 2) * gap, yy = Math.max(h / 2 + 4, Math.min(H - h / 2 - 4, y)), x1 = x0 + w, c = o.rev ? 'a3' : '';
+      const p = `M${x1 + 4} ${yy}C${x1 + (cx - R - x1) * .55} ${yy} ${cx - R - (cx - R - x1) * .45} ${cy} ${cx - R - 5} ${cy}`;
+      return `<path class="ln dr a2" pathLength="1" style="--i:${k}" d="${p}"/><g class="${c}" style="--i:${k}"><rect class="nd" x="${x0}" y="${yy - h / 2}" width="${w}" height="${h}" rx="${Math.min(14, h / 2)}"/>${fl ? im(fl, x0 + 9, yy - 10, 20, 20) : ''}${tx(x0 + (fl ? 36 : w / 2), yy + 5, t, { a: fl ? 'start' : 'middle', n: Math.floor((w - (fl ? 40 : 14)) / 7), s: sm ? 13 : 14.5, w: 700, c: 'ti', mid: 1 })}</g>`; }).join('');
+    const mid = o.ring ? `<circle class="ln t" cx="${cx}" cy="${cy}" r="${R}" style="stroke-width:9"/><circle class="ln ac" cx="${cx}" cy="${cy}" r="${R - 11}" style="stroke-width:4"/>` : `<circle class="fa" cx="${cx}" cy="${cy}" r="${R}"/>`;
+    return `${rows}<g class="${o.rev ? '' : 'a2'} pop" style="--i:${n}">${mid}${tx(cx, cy + 6, o.c, { n: sm ? 11 : 12, s: sm ? 14 : 17, w: 800, c: o.ring ? 'ti' : 'tw', mid: 1 })}</g>
+      ${o.out ? tx(cx, Math.min(H - 20, cy + R + (sm ? 26 : 38)), o.out, { n: sm ? 17 : 24, s: sm ? 15 : 20, w: 800, c: 'ta a3' }) : ''}${o.pic && !sm ? im(o.pic, W * .7, cy - 80, W * .3, 160, 'a3') : ''}`;
+  },
+  /* 100 marks: some drop out, or some light up */
+  grid(W, H, o) {
+    const lab = o.t ? 62 : 6, fit = k => Math.min((W - 8) / k, (H - lab) / (100 / k)), cols = fit(20) > fit(10) ? 20 : 10, rows = 100 / cols, c = fit(cols), g = c * .2, ox = (W - c * cols) / 2, set = new Set(range(o.n).map(k => o.lit ? k : (k * 37 + 11) % 100));
+    return range(100).map(k => { const x = ox + (k % cols) * c + g / 2, y = Math.floor(k / cols) * c + g / 2, on = set.has(k);
+      return `<rect class="cell${o.lit ? (on ? ' lit' : '') : on ? ' gone' : ''}" style="--i:${o.lit ? k * .3 : (k % cols) * .5}" x="${x}" y="${y}" width="${c - g}" height="${c - g}" rx="${c * .16}"/>`; }).join('') + (o.t ? tx(W / 2, H - 14, o.t, { s: W < 560 ? 17 : 22, w: 800, c: 'ta a3' }) : '');
+  },
+  /* before 100, after n */
+  bars(W, H, o) {
+    const sm = W < 560, bw = Math.min(130, W * .24), base = H - 44, full = base - 56, z = v => full * (.62 + (v - 100) * .045), x1 = W * .3 - bw / 2, x2 = W * .7 - bw / 2, h1 = z(100), h2 = z(o.b);
+    return `<path class="ln t" d="M${W * .08} ${base}H${W * .92}"/><rect class="cell" x="${x1}" y="${base - h1}" width="${bw}" height="${h1}" rx="10"/><rect class="fa grow v a2" x="${x2}" y="${base - h2}" width="${bw}" height="${h2}" rx="10"/><path class="ln t ds" d="M${x1 + bw} ${base - h1}H${x2 + bw + 16}"/>
+      ${tx(W * .3, base + 26, o.l[0], { s: 14, w: 600, c: 'tm' })}${tx(W * .7, base + 26, o.l[1], { s: 14, w: 700, c: 'ti a2' })}${tx(W * .7, base - Math.max(h1, h2) - 18, o.t, { s: sm ? 26 : 38, w: 800, c: 'ta a3' })}${tx(W * .3, base - h1 - 14, '100', { s: 15, w: 700, c: 'tm' })}`;
+  },
+  /* a head gasket: the cracked one, then the layered one */
+  gasket(W, H, o) {
+    const n = o.b, w = Math.min(W * .84, 560), h = w * .34, x = (W - w) / 2, br = Math.min(h * .33, w / n * .36);
+    const plate = (y, c, i) => { const cy = y + h / 2, hole = (hx, hy, r) => `M${hx - r} ${hy}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0z`;
+      const bores = range(n).map(k => hole(x + w * (k + .5) / n, cy, br)).join(''), bolts = range(n + 1).map(k => { const bx = x + 16 + (w - 32) * k / n; return hole(bx, y + 13, 5) + hole(bx, y + h - 13, 5); }).join('');
+      return `<g class="${c}" style="--i:${i}"><path fill-rule="evenodd" class="plate" d="M${x + 14} ${y}H${x + w - 14}a14 14 0 0 1 14 14V${y + h - 14}a14 14 0 0 1 -14 14H${x + 14}a14 14 0 0 1 -14 -14V${y + 14}a14 14 0 0 1 14 -14z${bores}${bolts}"/>${range(n).map(k => `<circle class="ln ac" cx="${x + w * (k + .5) / n}" cy="${cy}" r="${br + 5}" style="stroke-width:2.5"/>`).join('')}</g>`; };
+    const cr = x + w / n, cy = H / 2 - 16, sp = Math.min(86, H * .2), at = (dy, c, i, x2 = '') => `<g class="${c}" style="--i:${i}"><g transform="translate(${W / 2} ${cy + dy}) skewX(-24) scale(.9 .62) translate(${-W / 2} ${-h / 2})">${plate(0, '', 0)}${x2}</g></g>`;
+    return `<g class="x2h">${at(0, '', 0, o.crack ? `<path class="crk" d="M${cr - 3} 18l8 ${h * .2}l-13 ${h * .16}l12 ${h * .2}l-9 ${h * .24}"/>` : '')}</g>${at(sp, 'a2', 0)}${at(0, 'a2', 2)}${at(-sp, 'a2', 4)}
+      ${tx(W / 2, H - 12, o.t[0], { s: 15, w: 700, c: 'tm x2h' })}${tx(W / 2, H - 12, o.t[1], { s: 15, w: 700, c: 'ti a2' })}`;
+  },
+  ramp(W, H, o) {
+    const x0 = 24, x1 = W - 30, b = H - 46, t = 56, xm = x0 + (x1 - x0) * .2, ym = b - (b - t) * .1;
+    return `<path class="ln t" d="M${x0} ${b}H${x1}"/><path class="area a3" d="M${x0} ${b}Q${xm - 20} ${b - 4} ${xm} ${ym}L${x1} ${t}V${b}z"/><path class="ln ac dr a2" pathLength="1" style="stroke-width:4" d="M${x0} ${b}Q${xm - 20} ${b - 4} ${xm} ${ym}L${x1} ${t}"/>
+      <g class="a2" style="--i:4"><circle class="fa" cx="${xm}" cy="${ym}" r="7"/>${tx(xm - 6, ym - 34, '1 million', { s: 17, w: 800, c: 'ti' })}${tx(xm - 6, ym - 15, '18 months', { s: 13, c: 'tm' })}</g>
+      <g class="a3" style="--i:6"><circle class="fa" cx="${x1}" cy="${t}" r="9"/>${tx(x1 + 6, t - 24, '10 million', { s: W < 560 ? 22 : 30, w: 800, c: 'ta', a: 'end' })}</g>${tx(x0, b + 26, 'Launch', { s: 13, c: 'tm', a: 'start' })}${tx(x1, b + 26, '2019', { s: 13, c: 'tm', a: 'end' })}`;
+  },
+  /* a line that gets stopped */
+  stop(W, H) {
+    const y = H * .52, n = W < 560 ? 5 : 8, st = W / n, r = Math.min(30, st * .3), k0 = Math.floor(n * .55);
+    return `<path class="ln t" style="stroke-width:3" d="M8 ${y + r + 10}H${W - 8}"/>${range(Math.ceil(W / 26)).map(k => `<circle class="nd" cx="${13 + k * 26}" cy="${y + r + 20}" r="7"/>`).join('')}
+      <g class="belt">${range(n).map(k => { const x = st * (k + .5), bad = k === k0 - 1 || k === k0 - 2; return `<g><circle class="ln ${bad ? 'bad' : 'ac'}" cx="${x}" cy="${y}" r="${r}" style="stroke-width:7"/><circle class="ln ${bad ? 'bad' : 'ac'}" cx="${x}" cy="${y}" r="${r - 10}" style="stroke-width:2"/></g>`; }).join('')}</g>
+      <g class="a2"><path class="ln bad" style="stroke-width:6" d="M${st * k0} ${y - r - 46}V${y + r + 8}"/><rect class="fbad" x="${st * k0 - 42}" y="${y - r - 74}" width="84" height="32" rx="8"/>${tx(st * k0, y - r - 52, 'STOP', { s: 16, w: 800, c: 'tw' })}</g>
+      ${tx(W / 2, H - 16, 'Suspect rear main seals arrive', { s: 14, c: 'tm x2h' })}`;
+  },
+  seat(W, H) {
+    const k = Math.min(W / 520, (H - 40) / 300), ox = W / 2 - 235 * k, seat = (x, c, i) => `<g class="${c}" style="--i:${i}" transform="translate(${x} 0)"><rect class="plate2" x="22" y="14" width="66" height="46" rx="18" transform="rotate(-9 55 37)"/><path class="plate2" d="M14 74q-8 -14 10 -18l58 -8q16 0 20 16l24 112q2 18 -16 20l-44 6q-16 0 -20 -16z"/><path class="plate2" d="M44 196l116 -10q26 0 26 22t-24 24l-104 6q-22 0 -22 -22t8 -20z"/><path class="ln t" style="stroke-width:7" d="M60 240l-10 34M150 234l14 40M34 276H184"/></g>`;
+    return `<g transform="translate(${ox} 6) scale(${k})">${seat(260, '', 0)}${seat(24, 'a2', 1)}</g>${tx(W / 2 + 140 * k, 300 * k + 8, 'Front', { s: 13, c: 'tm' })}${tx(W / 2 - 100 * k, 300 * k + 8, 'Rear', { s: 13, c: 'tm a2' })}`;
+  },
+  /* two things run side by side, then meet */
+  tracks(W, H, o) {
+    const x0 = 6, x1 = W * .74, y1 = H * .26, y2 = H * .62, h = Math.min(58, H * .17), cy = (y1 + y2) / 2 + h / 2, R = Math.min(52, W * .12), cx = W - R - 6;
+    return `<rect class="cell" x="${x0}" y="${y1}" width="${x1 - x0}" height="${h}" rx="14"/>${tx(x0 + 16, y1 + h / 2 + 5, o.a, { a: 'start', s: W < 560 ? 13.5 : 16, w: 700, c: 'ti' })}<g class="a2"><rect class="fa" x="${x0}" y="${y2}" width="${x1 - x0}" height="${h}" rx="14"/>${tx(x0 + 16, y2 + h / 2 + 5, o.b, { a: 'start', s: W < 560 ? 13.5 : 16, w: 700, c: 'tw' })}</g>
+      ${tx(x0, y1 - 12, (o.l || ['Days', 'Evenings'])[0], { a: 'start', s: 13, w: 700, c: 'tm' })}${tx(x0, y2 - 12, (o.l || ['Days', 'Evenings'])[1], { a: 'start', s: 13, w: 700, c: 'tm a2' })}<path class="ln dr a3" pathLength="1" d="M${x1 + 4} ${y1 + h / 2}Q${cx} ${y1 + h / 2} ${cx} ${cy - R - 4}M${x1 + 4} ${y2 + h / 2}Q${cx} ${y2 + h / 2} ${cx} ${cy + R + 4}"/>
+      <g class="a3 pop" style="--i:4"><circle class="fa" cx="${cx}" cy="${cy}" r="${R}"/>${tx(cx, cy + 6, o.c, { s: 16, w: 800, c: 'tw', n: 6, mid: 1 })}</g>`;
+  },
+  /* school and work terms, back to back for four years */
+  terms(W, H) {
+    const n = 16, sm = W < 560, cols = sm ? 8 : 16, st = (W - 8) / cols, h = Math.min(H * (sm ? .26 : .34), 120), y = r => H * (sm ? .1 : .24) + r * (h + 34);
+    return range(n).map(k => { const c = k % cols, r = Math.floor(k / cols), w = k % 2; return `<rect class="${w ? 'fa a2' : 'cell'}" style="--i:${k * .7}" x="${4 + c * st + 2}" y="${y(r) + (w ? 0 : h * .2)}" width="${st - 4}" height="${w ? h : h * .8}" rx="7"/>`; }).join('')
+      + tx(6, y(sm ? 1 : 0) + h + 30, '2003', { a: 'start', s: 14, w: 700, c: 'tm' }) + tx(W - 6, y(sm ? 1 : 0) + h + 30, '2007', { a: 'end', s: 14, w: 700, c: 'tm' })
+      + `<g>${`<rect class="cell" x="${W / 2 - 128}" y="${H - 34}" width="14" height="14" rx="4"/>`}${tx(W / 2 - 108, H - 22, 'School term', { a: 'start', s: 13.5, c: 'tm' })}<rect class="fa" x="${W / 2 + 14}" y="${H - 34}" width="14" height="14" rx="4"/>${tx(W / 2 + 34, H - 22, 'Paid co-op', { a: 'start', s: 13.5, c: 'tm' })}</g>`;
+  },
+  opera(W, H) {
+    const w = Math.min(W * .84, 560), h = H * .62, x = (W - w) / 2, y = 10, sr = Math.min(9, W / 60), rows = 3;
+    return `<path class="plate2" d="M${x} ${y + h}V${y + 60}Q${W / 2} ${y - 50} ${x + w} ${y + 60}V${y + h}z"/><rect class="scrn a2" x="${W / 2 - w * .2}" y="${y + h * .34}" width="${w * .4}" height="${h * .4}" rx="8"/>${tx(W / 2, y + h * .34 + h * .2 + 6, 'One culture program', { s: W < 560 ? 12 : 16, w: 800, c: 'tw a2', n: 14, mid: 1 })}
+      <path class="curt l" d="M${x + 4} ${y + 58}Q${x + w * .3} ${y + 12} ${W / 2} ${y + 6}V${y + h}H${x + 4}z"/><path class="curt r" d="M${x + w - 4} ${y + 58}Q${x + w * .7} ${y + 12} ${W / 2} ${y + 6}V${y + h}H${x + w - 4}z"/>
+      ${range(rows).map(r => { const n = 11 + r * 2, st = w * (.8 + r * .1) / n; return range(n).map(k => `<circle class="${(k + r) % 3 ? 'cell' : 'fa'} a3" style="--i:${r * 3 + k * .4}" cx="${W / 2 + (k - (n - 1) / 2) * st}" cy="${y + h + 26 + r * (sr * 2 + 12)}" r="${sr + r}"/>`).join(''); }).join('')}`;
+  },
+  screen(W, H) {
+    const w = Math.min(W * .72, 470), h = Math.min(w * .6, H * .7), x = (W - w) / 2, y = 10, n = 4, cw = (w - 40 - 30) / n;
+    return `<rect class="nd" x="${x}" y="${y}" width="${w}" height="${h}" rx="14"/><path class="ln t" style="stroke-width:8" d="M${x - 26} ${y + h + 8}H${x + w + 26}"/><circle class="cell" cx="${x + 20}" cy="${y + 16}" r="4"/><circle class="cell" cx="${x + 34}" cy="${y + 16}" r="4"/>
+      <rect class="fa a2" x="${x + 20}" y="${y + 32}" width="${w - 40}" height="${h * .48}" rx="10"/><path class="a2" fill="#fff" style="--i:3" d="M${W / 2 - 13} ${y + 32 + h * .24 - 17}l30 17l-30 17z"/>${range(n).map(k => `<rect class="cell a2" style="--i:${4 + k}" x="${x + 20 + k * (cw + 10)}" y="${y + 44 + h * .48}" width="${cw}" height="${h * .26}" rx="7"/>`).join('')}
+      ${range(9).map(k => icAt('store', W / 2 + (k - 4) * Math.min(56, W / 10), y + h + 48, Math.min(30, W / 14), 'a3 ac', k * .8)).join('')}`;
+  },
+  roof(W, H, o) {
+    const w = Math.min(W, (H - 50) * 1608 / 654), h = w * 654 / 1608, x = (W - w) / 2, y = (H - h) / 2 - 18, k = w / 1608;
+    return `${im('../assets/road/encore-gx-cutout.png', x, y, w, h, 'lite')}<g transform="translate(${x} ${y}) scale(${k})"><path class="roof a2" d="M168 58L176 52L300 38L345 20Q500 4 700 1Q820 2 850 18L890 36L932 52Q820 34 690 37Q520 38 398 57L388 66Q300 68 204 79z"/></g>
+      ${tx(W / 2, H - 14, 'Launched in body color', { s: 14.5, w: 600, c: 'tm x2h' })}`;
+  },
+  duo(W, H) {
+    const sm = W < 560, w = W * .5, h = w * 654 / 1608, y = H - h - 34;
+    return `${sm ? SC.path(W, H * .56, { s: [['users', 'Crews sent home'], ['gear', 'Small crews, fewer harness parts'], ['check', 'On time, under budget']] }) : SC.path(W, H * .62, { s: [['users', 'Harness crews sent home'], ['gear', 'Small supplier crews'], ['layers', 'Fewer harness parts'], ['check', 'On time, under budget']] })}
+      <g class="a3 drv">${im('../assets/road/encore-gx-cutout.png', sm ? 0 : W * .01, y + (sm ? 24 : 8), w * .94, h * .94, 'lite')}${im('../assets/road/trailblazer-cutout.png', W - w, y + (sm ? 24 : 8), w * .94, h * .94, 'lite')}</g>`;
+  },
+  cars(W, H) {
+    const w = Math.min(W * .49, (H - 70) * 1608 / 654), h = w * 654 / 1608, y = Math.max(0, H * .5 - h * .62), g = (W - 2 * w) / 3;
+    return `<path class="ln t" d="M0 ${y + h}H${W}"/>${im('../assets/road/encore-gx-cutout.png', g, y, w, h, 'lite')}${im('../assets/road/trailblazer-cutout.png', g * 2 + w, y, w, h, 'lite')}${tx(g + w / 2, y + h + 32, 'Buick Encore GX', { s: W < 560 ? 13.5 : 17, w: 800, c: 'ti' })}${tx(g * 2 + w * 1.5, y + h + 32, 'Chevrolet Trailblazer', { s: W < 560 ? 13.5 : 17, w: 800, c: 'ti' })}`;
+  },
+  lanes(W, H, o) {
+    const n = o.s.length, st = (H - 6) / n, h = Math.min(st - 14, 46), sm = W < 560;
+    return o.s.map(([t, sub, lg], k) => { const y = 3 + st * k + (st - h) / 2, e = W - 18;
+      return `<rect class="cell lo" x="0" y="${y}" width="${W}" height="${h}" rx="${h / 2}"/><g class="${o.b3 ? 'a3' : 'a2'} wipe" style="--i:${k * 2}"><rect class="fa" x="0" y="${y}" width="${W}" height="${h}" rx="${h / 2}"/><path d="M${e - 12} ${y + h / 2 - 7}l8 7l-8 7" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>${tx(20, y + h / 2 + 5.5, t, { a: 'start', s: sm ? 14.5 : 17, w: 700, c: o.b3 ? 'ln3' : 'ln2', i: k * 2 })}${sub ? tx(e - 26, y + h / 2 + 5, sub, { a: 'end', s: 13, c: o.b3 ? 'ln3' : 'ln2', i: k * 2 }) : ''}`; }).join('');
+  },
+  /* a climb, one marker per level */
+  steps(W, H, o) {
+    const n = o.s.length, st = W / n, sm = W < 560, r = sm ? 11 : 17, X = k => st * (k + .5), Y = k => H * .84 - H * .5 * k / (n - 1), nc = Math.floor(st / (sm ? 8.4 : 11));
+    const seg = k => `${X(k - 1)} ${Y(k - 1)}C${X(k - 1) + st * .5} ${Y(k - 1)} ${X(k) - st * .5} ${Y(k)} ${X(k)} ${Y(k)}`;
+    return `<path class="area a3" d="M${X(0)} ${H - 6}V${Y(0)}${range(n - 1).map(k => 'L' + seg(k + 1)).join('')}V${H - 6}z"/><path class="ln t" d="M0 ${H - 6}H${W}"/>
+      ${range(n - 1).map(k => `<path class="ln ac dr ${k === n - 2 ? 'a3' : 'a2'}" pathLength="1" style="stroke-width:${sm ? 4 : 6}" d="M${seg(k + 1)}"/>`).join('')}
+      ${o.s.map(([t, sub], k) => { const L = k === n - 1, c = !k ? '' : L ? 'a3' : 'a2', tl = wrapT(t, nc), sl = sub ? wrapT(sub, Math.floor(st / 7)) : [], y0 = Y(k) - r - 14 - sl.length * 17 - (tl.length - 1) * (sm ? 20 : 27);
+        return `<g class="${c} rise" style="--i:${k * 2 + 2}"><circle class="${L ? 'fa' : 'nd'}" cx="${X(k)}" cy="${Y(k)}" r="${L ? r * 1.25 : r}"${L ? '' : ' style="stroke-width:4;stroke:var(--acc-ink)"'}/>${tx(X(k), y0, t, { s: sm ? 16 : 22, w: 800, n: nc, lh: sm ? 20 : 27, c: L ? 'ta' : 'ti' })}${sub ? tx(X(k), y0 + (tl.length - 1) * (sm ? 20 : 27) + 20, sub, { s: 13, n: Math.floor(st / 7), lh: 17, c: 'tm' }) : ''}</g>`; }).join('')}`;
+  },
+  /* a crowd, one mark per person */
+  crowd(W, H, o) {
+    const n = o.n, top = 0, bot = 74, big = n > 100; let c = 0, cols = 1;
+    for (let k = 1; k <= n && k < W; k++) { const z = Math.min(W / k, (H - bot) / Math.ceil(n / k)); if (z > c) { c = z; cols = k; } }
+    const ox = (W - cols * c) / 2;
+    let body;
+    if (big) { const seg = i => { let d = ''; for (let k = Math.floor(n * i / 6); k < Math.floor(n * (i + 1) / 6); k++) d += `M${(ox + (k % cols + .5) * c).toFixed(1)} ${(top + (Math.floor(k / cols) + .5) * c).toFixed(1)}h0`; return d; }; body = range(6).map(i => `<path class="dots ${i ? 'a2' : ''}" style="stroke-width:${c * .62};--i:${i * 2.5}" d="${seg(i)}"/>`).join(''); }
+    else body = range(n).map(k => `<g class="${k < 2 ? '' : 'a2'}" style="--i:${k * .35}"><g class="pp" transform="translate(${ox + (k % cols) * c} ${top + Math.floor(k / cols) * c}) scale(${c / 25})"><circle cx="12" cy="7.5" r="3.6"/><path d="M4.5 21c0-4.2 3.3-7.2 7.5-7.2s7.5 3 7.5 7.2z"/></g></g>`).join('');
+    const m = o.k.length, st = W / m; return body + o.k.map((t, k) => `<g class="a3" style="--i:${k * 3}">${icAt('check', st * (k + .5), H - 48, 24, 'ac')}${tx(st * (k + .5), H - 14, t, { s: W < 560 ? 12.5 : 15, w: 700, c: 'ti' })}</g>`).join('');
+  },
+  /* where the premium went: direction only */
+  cross(W, H, o) {
+    const x0 = 10, x1 = W - 10, a = H * .24, b = H * .74;
+    return `<path class="ln t dr" pathLength="1" style="stroke-width:5" d="M${x0} ${a}C${W * .45} ${a} ${W * .5} ${b} ${x1} ${b}"/><path class="ln ac dr a2" pathLength="1" style="stroke-width:8" d="M${x0} ${b}C${W * .45} ${b} ${W * .5} ${a} ${x1} ${a}"/>
+      ${tx(x0, a - 18, o.a, { a: 'start', s: W < 560 ? 14 : 17, w: 700, c: 'tm' })}${tx(x1, a - 20, o.b, { a: 'end', s: W < 560 ? 14 : 20, w: 800, c: 'ta a3' })}${tx(W / 2, H - 6, 'Direction only, not to scale', { s: 12, c: 'tm' })}`;
+  },
+  /* vehicle by market, schematic */
+  matrix(W, H) {
+    const c = W < 560 ? 8 : 12, r = 5, lx = 64, st = (W - lx) / c, sh = (H - 60) / r, on = (i, j) => (i * 7 + j * 5 + i * j) % 4 !== 0;
+    return range(r).map(i => icAt('car', 28, 30 + sh * (i + .5), 34, 'mu') + range(c).map(j => { const x = lx + (j + .5) * st, y = 30 + (i + .5) * sh, q = Math.min(st, sh) * .32; return on(i, j) ? `<circle class="cell" cx="${x}" cy="${y}" r="${q}"/><circle class="fa a2" style="--i:${(i + j) * .9}" cx="${x}" cy="${y}" r="${q}"/>` : `<circle class="ln t" cx="${x}" cy="${y}" r="${q - 1}"/><circle class="ln gap a3" style="--i:${i + j}" cx="${x}" cy="${y}" r="${q - 1}"/>`; }).join('')).join('')
+      + icAt('globe', lx + st / 2, 14, 20, 'mu') + tx(lx + st + 2, 19, 'Markets', { a: 'start', s: 13, w: 700, c: 'tm' }) + tx(lx, H - 8, 'Schematic. Rings mark the gaps to decide.', { a: 'start', s: 12.5, c: 'tm a3' });
+  },
+  /* slides pass a check; the off-brand one does not */
+  gate(W, H) {
+    const y = H * .52, sw = Math.min(124, W * .175), sh = sw * .62, gx = W * .5;
+    const sl = (x, c, bad, i) => `<g class="${c}" style="--i:${i}"><rect class="${bad ? 'sbad' : 'nd'}" x="${x - sw / 2}" y="${y - sh / 2}" width="${sw}" height="${sh}" rx="7"/><rect class="${bad ? 'fbad' : 'fa'}" x="${x - sw / 2 + 9}" y="${y - sh / 2 + 9}" width="${sw * .42}" height="6" rx="3"/><path class="ln t" style="stroke-width:3" d="M${x - sw / 2 + 9} ${y + 2}h${sw * .7}M${x - sw / 2 + 9} ${y + 12}h${sw * .5}"/></g>`;
+    return `<path class="ln t" d="M6 ${y + sh / 2 + 14}H${W - 6}"/>${sl(W * .12, 'x3', 0, 0)}${sl(W * .32, 'x3h', 1, 0)}<g class="a2"><path class="fa" d="M${gx - 15} ${y - sh - 14}h30v${sh * 2 + 28 - 10}h-30z" opacity=".16"/><path class="ln ac" style="stroke-width:3" d="M${gx - 15} ${y - sh - 14}h30v${sh * 2 + 18}h-30z"/>${icAt('shield', gx, y - sh - 38, 38, 'ac')}</g>
+      <g class="a3">${sl(gx, '', 1, 0)}<circle class="fbad" cx="${gx + sw / 2}" cy="${y - sh / 2}" r="13"/>${tx(gx + sw / 2, y - sh / 2 + 6, '×', { s: 18, w: 800, c: 'tw' })}${sl(W * .7, '', 0, 2)}${sl(W * .89, '', 0, 4)}</g>`;
+  }
+};
+/* scenes made of real pictures or the footprint map */
+const picHTML = o => `<div class="sc-pics">${o.pic.map((s, k) => `<img class="${o.dk ? 'lt ' : ''}${o.art ? 'art ' : ''}${k ? '' : 'on'}" src="${s}" alt="">`).join('')}${o.dk ? o.pic.map((s, k) => `<img class="dkp ${k ? '' : 'on'}" src="${s.replace('.webp', '-dark.webp')}" alt="">`).join('') : ''}</div>${o.cap ? `<p class="sc-cap">${esc(o.cap)}</p>` : ''}`;
+let scT = [], scSpec = null;
+function drawScene(b) {
+  const box = $('#sv .sc'); if (!box || !scSpec) return;
+  const [kind, o = {}] = scSpec, W = Math.floor(box.clientWidth), H = Math.floor(box.clientHeight);
+  if (kind === 'pic') box.innerHTML = picHTML(o);
+  else if (kind === 'map') box.innerHTML = mapHTML(o.p, ' ', o.wide);
+  else box.innerHTML = `<svg viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="${esc(o.alt || 'Picture of the story')}">${SC[kind](W, H, o)}</svg>`;
+  if (b) box.dataset.b = b;
+}
+function setBeat(b) {
+  const box = $('#sv .sc'); if (!box) return; box.dataset.b = b;
+  $('#sv').querySelectorAll('.bt').forEach((x, i) => { x.classList.toggle('on', i + 1 === b); x.classList.toggle('dim', i + 1 > b); });
+  const im = box.querySelectorAll('.sc-pics img'); if (im.length > 2) { const n = im.length / 2, k = Math.min(n, b) - 1; im.forEach((m, i) => m.classList.toggle('on', i % n === k)); }
+}
+function playScene() {
+  scT.forEach(clearTimeout); scT = [];
+  if (stlRM()) { drawScene(3); setBeat(3); return; }
+  drawScene(1); setBeat(1); scT = [setTimeout(() => setBeat(2), 1700), setTimeout(() => setBeat(3), 3700)];
+}
+let scR = 0; addEventListener('resize', () => { clearTimeout(scR); scR = setTimeout(() => { const s = $('#sv .sc'); if (s && !$('#sv').hidden) { const b = +s.dataset.b || 3; drawScene(b); setBeat(b); } }, 160); });
 function storyHTML(id, k) {
   const all = storiesOf(id), x = all[k], s = STOP[id] || {}, p = PROF[id] || {}, n = all.length;
-  const pv = all[k - 1], nx = all[k + 1];
+  const bt = (l, t, c) => t ? `<button class="bt${c}" type="button"><i>${l}</i><span>${t}</span></button>` : '';
   return `<button class="m-x" type="button" data-svclose aria-label="Close story">×</button>
-    <header class="sv-top"><button class="sv-back" type="button" data-svclose>‹ All stories</button>
-      <div class="sv-h">${tileHTML(id)}<div><p class="eyebrow">${esc(p.company || s.title)} · ${esc(yrs(s))} · Story ${k + 1} of ${n}</p><h3 class="sv-t" id="sv-title">${esc(x.t)}</h3><p class="sv-role">${esc(s.role || s.title)}</p></div></div></header>
-    <div class="sv-body">
-      <div class="sv-pdr">${x.p ? `<section><i>Problem</i><p>${glue(esc(x.p))}</p></section>` : ''}${x.d ? `<section><i>What I did</i><p>${glue(esc(x.d))}</p></section>` : ''}${x.r ? `<section class="res"><i>Result</i><p>${glue(x.r)}</p></section>` : ''}</div>
-      ${x.full ? `<p class="m-h">The story</p><p class="sv-full">${esc(x.full)}</p>` : ''}
-      ${marksOf(x.marks)}
-    </div>
-    <nav class="sv-nav" aria-label="Stories">${pv ? `<button type="button" data-svstep="-1">‹ Previous story<b>${esc(pv.t)}</b></button>` : '<span></span>'}${nx ? `<button type="button" class="nx" data-svstep="1">Next story ›<b>${esc(nx.t)}</b></button>` : ''}</nav>`;
+    <header class="sv-top">${tileHTML(id)}<div><p class="eyebrow">${esc(s.role || s.title)} · ${esc(yrs(s))}</p><h3 class="sv-t" id="sv-title">${esc(x.t)}</h3></div><button class="sv-back" type="button" data-svclose>‹ Back to the role</button></header>
+    <div class="sv-main"><div class="sc" data-b="1"></div>
+      <div class="bts">${bt('Problem', glue(esc(x.p)), '')}${bt('What I did', glue(esc(x.d)), '')}${bt('Result', glue(x.r), ' res')}
+        ${x.m ? `<ul class="sv-more">${x.m.map(t => `<li>${glue(esc(t))}</li>`).join('')}</ul>` : ''}${marksOf(x.marks)}<button class="sv-re" type="button">Play it again</button></div></div>
+    <nav class="sv-ft" aria-label="Stories"><button class="sv-ar" type="button" data-svstep="-1" aria-label="Previous story"${k ? '' : ' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <ol class="stl-track" style="--n:${n}">${all.map((y, j) => `<li><button type="button" class="stl-node${j === k ? ' on' : ''}" data-svgo="${j}" aria-label="${esc('Story ' + (j + 1) + ': ' + y.t)}"${j === k ? ' aria-current="true"' : ''}><span class="stl-dot">${LET(j)}</span><span class="stl-t">${esc(y.t)}</span></button></li>`).join('')}</ol>
+      <button class="sv-ar" type="button" data-svstep="1" aria-label="Next story"${k < n - 1 ? '' : ' disabled'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></nav>`;
 }
 function openStory(k, from) {
   const all = storiesOf(curId); if (!all[k]) return;
   const sv = $('#sv'), modal = $('#modal');
   if (from) svFrom = from;
   svIdx = k; sv.style.setProperty('--acc', $('#sheet').style.getPropertyValue('--acc'));
+  const was = !sv.hidden, sr = $('#sheet').getBoundingClientRect(); sv.className = 'sv scn';
+  sv.style.setProperty('--svh', stlPhone() ? '100%' : Math.max(sr.height, Math.min(560, innerHeight - 36)) + 'px');
+  if (!was) { const d = $('#sheet').querySelectorAll('.stl-dot')[k], r = d && d.getBoundingClientRect(); sv.style.setProperty('--ox', r ? Math.max(0, r.left + r.width / 2 - sr.left) + 'px' : '50%'); sv.style.setProperty('--oy', r ? Math.max(0, Math.min(sr.height, r.top - sr.top)) + 'px' : '80%'); }
   sv.innerHTML = storyHTML(curId, k); sv.scrollTop = 0;
-  const was = !sv.hidden; sv.hidden = false; modal.classList.add('sv-on');
+  sv.hidden = false; modal.classList.add('sv-on'); scSpec = all[k].v; playScene();
   if (!was) { sv.style.animation = 'none'; void sv.offsetWidth; sv.style.animation = ''; }
   tip.classList.remove('on'); sv.focus({ preventScroll: true });
 }
@@ -2244,11 +2708,11 @@ function closeStory(quiet) {
   const sv = $('#sv'); if (!sv || sv.hidden) return;
   sv.hidden = true; sv.innerHTML = ''; $('#modal').classList.remove('sv-on');
   const li = !quiet && [...$('#sheet').querySelectorAll('.stl-node')][svIdx];
-  svIdx = -1; svFrom = null;
+  scT.forEach(clearTimeout); scSpec = null; svIdx = -1; svFrom = null;
   if (li) li.focus({ preventScroll: false });
 }
 function trapSv(e) {
-  const f = [...$('#sv').querySelectorAll('button,a[href]')].filter(x => x.offsetParent !== null);
+  const f = [...$('#sv').querySelectorAll('button,a[href]')].filter(x => x.offsetParent !== null && !x.disabled);
   if (!f.length) return; const a = f[0], z = f[f.length - 1];
   if (e.shiftKey && (document.activeElement === a || document.activeElement === $('#sv'))) { e.preventDefault(); z.focus(); }
   else if (!e.shiftKey && document.activeElement === z) { e.preventDefault(); a.focus(); }
@@ -2265,11 +2729,11 @@ function openModal(id, how) {
   else return;
   if (modal.hidden) lastFocus = document.activeElement;
   curId = id;
-  sheet.className = 'sheet' + (small ? ' sm' : '');  /* v39: also clears the pinned header */
+  sheet.className = 'sheet' + (small ? ' sm' : ' fit');  /* v39: also clears the pinned header */
   sheet.style.setProperty('--acc', accent);
-  sheet.innerHTML = html; sheet.scrollTop = 0; tip.classList.remove('on'); animateCharts(); stlKick();
+  sheet.innerHTML = html; sheet.scrollTop = 0; tip.classList.remove('on'); animateCharts();
   sheet.style.animation = 'none'; void sheet.offsetWidth; sheet.style.animation = '';
-  modal.hidden = false;
+  modal.hidden = false; if (!small) { stlKick(); requestAnimationFrame(drawBig); }
   document.title = 'Marcin Fracz · ' + ((CH[id] && CH[id].t) || (PIN[id] && PIN[id].kind === 'flag' && PIN[id].t) || (STOP[id] && (STOP[id].role || STOP[id].title)) || 'Work');
   if (how === 'push') history.pushState({ m: id }, '', '#' + id);
   else if (how === 'replace') history.replaceState(history.state, '', '#' + id);
@@ -2310,6 +2774,9 @@ document.addEventListener('click', e => {
   if (!$('#sv').hidden) { /* v89: clicks while a story is open */
     if (e.target.closest('[data-svclose]') || e.target.id === 'shade') { e.preventDefault(); closeStory(); return; }
     const ss = e.target.closest('[data-svstep]'); if (ss) { openStory(svIdx + +ss.dataset.svstep); return; }
+    const sg = e.target.closest('[data-svgo]'); if (sg) { if (+sg.dataset.svgo !== svIdx) openStory(+sg.dataset.svgo); return; }
+    if (e.target.closest('.sv-re')) { playScene(); return; }
+    const bt = e.target.closest('.bt'); if (bt) { scT.forEach(clearTimeout); setBeat([...bt.parentNode.querySelectorAll('.bt')].indexOf(bt) + 1); return; }
     if (e.target.closest('#sv')) return;
   }
   const sc = e.target.closest('[data-sv]');
