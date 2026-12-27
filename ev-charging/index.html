@@ -701,20 +701,14 @@
   #habit button{font-size:13px;padding:4px 4px}
   .plan-empty{color:var(--muted);font-size:13.5px;font-weight:600;padding:22px 4px;line-height:1.6}
 
-  /* Text detail + sorting in the picker. Clean is the visual list;
-     Selected puts specs on the chosen car and the group you opened;
-     Detailed is the old full spec line on every row. */
+  /* Sorting in the picker. Vehicle rows have one look: name, bar
+     and cost per mile, with specs behind the info button. */
   .side-brand,.side-foot,.charge-when,#pickerDetail{display:none}
   .picker-body,.picker-tools,.filter-grid,.filter-block,.settings-grid,.set-panel,.share-panel{display:contents}
   button:focus-visible,input:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--green2);outline-offset:2px}
   #filterPanel{flex:none;overflow-y:auto;max-height:58dvh;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
   #filterPanel .mini-label:first-child{margin-top:10px}
-  .detail-seg{display:flex;background:var(--panel2);border-radius:14px;padding:4px;gap:4px}
-  .detail-seg button{flex:1;min-height:50px;border-radius:10px;font-weight:800;font-size:13.5px;color:var(--muted);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:5px 4px;line-height:1.1}
-  .detail-seg button svg{color:var(--faint)}
-  .detail-seg button.on{background:var(--panel);color:var(--ink);box-shadow:0 1px 5px rgb(10 12 11 / .08)}
-  .detail-seg button.on svg{color:var(--green)}
-  #detailNote,#sortNote{margin:7px 2px 0;font-size:12px}
+  #sortNote{margin:7px 2px 0;font-size:12px}
   .sort-chips button{padding:7px 13px;min-height:42px}
   .sort-chips button.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
   .sort-arrow{font-size:12px;line-height:1}
@@ -1188,7 +1182,7 @@
   .race-card,.charger,.pickrow,.charge-when,.home-note,.qmerit,.brandtile,
   .tree-seg-head,.pd-session,.share-qr,.math-card,#backupSection,.sim-stage,
   .formula,.plug-face,.pd-sil,.adapter-row,.alt{border-radius:var(--radius);box-shadow:none}
-  .presets button,.seg,.seg button,.detail-seg,.detail-seg button,.disclose,
+  .presets button,.seg,.seg button,.disclose,
   .search,select,.clearbtn,.ctl-actions button,.mini-when-btn,.gasprice,
   .raterow,.sim-presets button,.share-row button,.installbtn,.share-main,
   .sim-play,.pd-select,.opt,.opt.car,.var-row,.chiclet,.node .ic,.water-ic{
@@ -1629,10 +1623,6 @@
   #filterPanel .chips button.on{background:#fff;border-color:#fff;color:#101713;
     box-shadow:0 0 0 2px var(--green2)}
   #filterPanel select{background:var(--panel);border:1.5px solid var(--line);color:#fff;min-height:54px}
-  #filterPanel .detail-seg{background:#080d0a;border:1px solid var(--line);border-radius:15px;padding:5px}
-  #filterPanel .detail-seg button{color:var(--muted);border-radius:11px;min-height:54px}
-  #filterPanel .detail-seg button.on{background:#fff;color:#101713;box-shadow:0 0 0 2px var(--green2)}
-  #filterPanel .detail-seg button.on svg{color:#056b4f}
   .filter-foot{display:grid;grid-template-columns:.8fr 1.2fr;gap:10px;flex:none;
     padding:13px 20px calc(15px + var(--safe-b));border-top:1px solid var(--line);background:#0b110d}
   .filter-foot button{min-height:56px;border-radius:15px;font-weight:850;font-size:15px}
@@ -2481,10 +2471,6 @@
     color:var(--sel-ink);box-shadow:none}
   #filterPanel .chips button.on svg{color:var(--sel-ink)}
   #filterPanel select{background:var(--raised);border:1.5px solid var(--line);color:var(--ink)}
-  #filterPanel .detail-seg{background:var(--soft);border:1px solid var(--line)}
-  #filterPanel .detail-seg button{color:var(--muted)}
-  #filterPanel .detail-seg button.on{background:var(--sel);color:var(--sel-ink);box-shadow:none}
-  #filterPanel .detail-seg button.on svg{color:var(--sel-ink)}
   .filter-foot{background:var(--sheet)}
   #clearFilters{background:var(--raised);border:1.5px solid var(--line);color:var(--ink)}
   #applyFilters{background:var(--sel);border:1.5px solid var(--sel);color:var(--sel-ink)}
@@ -7439,6 +7425,216 @@
       top:calc(134px + env(safe-area-inset-top,0px))!important}
   }
 
+  /* ================================================================
+     v91: one vehicle-list look, Charge on one desktop screen,
+     unified sliders.
+     - Clean/Selected/Detailed is gone from Settings and the picker;
+       rows are name, bar and cost per mile, specs behind (i).
+     - From and Charge to are the same card: label left, one percent
+       size right, presets as plain pills in the head (no bordered
+       cluster box), identical tracks, and one bar + one facts line
+       under each. The ladder's staggered 80/90/100 labels (which
+       collided) are gone; the presets already name them.
+     - Desktop Charge is sized to the viewport: header + tabs +
+       section = 100dvh, the bottom row flexes (car art and curve
+       shrink first), so the first page never scrolls.
+     ================================================================ */
+
+  /* ---- Sliders: one card, twice ---- */
+  #s-charge{--pct:34px}
+  #s-charge .charge-now,#s-charge .charge-target{
+    padding:10px 16px 9px;display:flex;flex-direction:column}
+  #s-charge .soc,#s-charge .target-head{min-height:38px;height:auto;
+    display:flex;align-items:center;gap:10px;margin:0}
+  #s-charge .soc{justify-content:space-between}
+  #s-charge .soc-meta{order:1;display:flex;flex-direction:column;
+    align-items:flex-start;gap:1px;min-width:0}
+  #s-charge .soc .pct{order:2}
+  #s-charge .soc-label,#s-charge .target-label{font-family:inherit;
+    height:auto;font-size:10.5px;font-weight:850;letter-spacing:.08em;
+    text-transform:uppercase;color:var(--faint);white-space:nowrap}
+  #s-charge .target-label{margin-right:auto}
+  #s-charge .soc .mi{font-size:13px;font-weight:650;color:var(--muted);
+    line-height:1.2;white-space:nowrap}
+  #s-charge .soc .mi b{display:inline;font-size:13.5px;color:var(--ink)}
+  #s-charge .soc .pct,#s-charge .target-val{font-size:var(--pct);
+    font-weight:900;letter-spacing:-.035em;line-height:1;color:var(--ink);
+    font-variant-numeric:tabular-nums;min-width:2.45em;text-align:right}
+  #s-charge .soc .pct small{font-size:1em;font-weight:900}
+  /* Presets integrated in the head: pills, no cluster box. */
+  #s-charge .target-cluster{display:flex;align-items:center;gap:4px;
+    height:auto;margin:0;padding:0;background:transparent;border:0;
+    border-radius:0;box-shadow:none}
+  #s-charge .target-preset{height:30px;min-width:46px;padding:0 9px;
+    border:1px solid var(--line);border-radius:999px;background:transparent;
+    color:var(--muted);font-size:13px;font-weight:850;line-height:1}
+  #s-charge .target-preset small{display:none}
+  #s-charge .target-preset.on{background:var(--green);border-color:var(--green);
+    color:#fff}
+  html[data-theme="dark"] #s-charge .target-preset.on{
+    background:var(--green2);border-color:var(--green2);color:#06130d}
+  #s-charge .target-preset:disabled{opacity:.32}
+  #s-charge .target-divider,#s-charge .target-cluster .step{display:none}
+  /* Identical tracks and thumbs. */
+  #s-charge .slider-wrap{height:28px;margin-top:3px}
+  #s-charge input[type=range]{height:7px;margin:10px 0 0}
+  #s-charge input[type=range]::-webkit-slider-thumb{width:24px;height:24px}
+  #s-charge input[type=range]::-moz-range-thumb{width:20px;height:20px}
+  #s-charge .detents i{top:14px;width:20px;height:20px}
+  #s-charge .ticks{display:none}
+  /* One bar + one facts line under each slider, same heights. */
+  #s-charge .soc-visual,#s-charge .target-visual{min-height:0;
+    margin-top:7px;padding-top:8px;border-top:1px solid var(--line);
+    display:flex;flex-direction:column;justify-content:flex-start}
+  #s-charge .pack{height:18px;padding:3px;gap:2px;margin-right:8px;
+    border-width:1.5px;border-radius:7px}
+  #s-charge .pack::after{right:-8px;width:4px;height:10px}
+  #s-charge .pack i{border-radius:2px}
+  #s-charge .ladder{height:18px;margin-top:0;border-radius:6px}
+  #s-charge .ladder .mark{top:-2px;bottom:-2px}
+  #s-charge .ladder .mark b{display:none}
+  .visual-facts{display:flex;flex-wrap:wrap;gap:2px 16px;margin-top:6px;
+    font-size:12px;font-weight:700;color:var(--muted);line-height:1.35}
+  .visual-facts b{color:var(--ink)}
+  .visual-facts .gain{color:var(--green);font-weight:850}
+  html[data-theme="dark"] .visual-facts .gain{color:var(--green2)}
+  #s-charge .ladder-facts{margin-top:6px;font-size:12px}
+  @media (max-width:767px){
+    #s-charge{--pct:31px}
+    #s-charge .charge-now,#s-charge .charge-target{padding:9px 13px 8px}
+    #s-charge .soc,#s-charge .target-head{min-height:36px;gap:7px}
+    #s-charge .target-preset{height:31px;min-width:43px;padding:0 7px;
+      font-size:12.5px}
+    .visual-facts{gap:2px 11px;font-size:11.5px}
+    #s-charge .big3 .k{font-size:8.5px;letter-spacing:.02em}
+  }
+  @media (max-width:374px){
+    #s-charge .target-label{display:none}
+    #s-charge .target-head{justify-content:flex-end}
+  }
+
+  /* ---- Desktop: Charge fits the screen, no scroll ---- */
+  @media (min-width:1024px){
+    body[data-screen="charge"] #app{overflow:hidden;padding-bottom:0}
+    body[data-screen="charge"] #s-charge.on{
+      height:calc(100dvh - 126px);min-height:0;overflow:hidden;
+      display:grid;align-items:stretch;
+      grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);
+      grid-template-rows:auto auto auto minmax(0,1fr);
+      gap:8px 18px;padding:8px 38px 10px}
+    body[data-screen="charge"] #s-charge .tonight-chips{
+      grid-column:1/-1;grid-row:1}
+    #s-charge .tonight-chips>.tchip{height:46px;min-height:46px}
+    body[data-screen="charge"] #s-charge .charge-now{
+      grid-column:1;grid-row:2;margin:0}
+    body[data-screen="charge"] #s-charge .charge-target{
+      grid-column:1;grid-row:3;margin:0}
+    body[data-screen="charge"] #s-charge .charge-result{
+      grid-column:2;grid-row:2/4;margin:0;min-height:0}
+    body[data-screen="charge"] #s-charge .charge-when{
+      grid-column:1;grid-row:4;margin:0;min-height:0;overflow:hidden;
+      padding:10px 16px 9px}
+    body[data-screen="charge"] #s-charge .charge-dash{
+      grid-column:2;grid-row:4;margin:0;min-height:0;overflow:hidden;
+      padding:10px 16px 9px}
+    #s-charge{--pct:31px}
+    #s-charge .charge-now,#s-charge .charge-target{padding:8px 16px 7px}
+    #s-charge .soc,#s-charge .target-head{min-height:34px}
+    #s-charge .slider-wrap{height:25px;margin-top:2px}
+    #s-charge input[type=range]{margin-top:8px}
+    #s-charge .detents i{top:12px}
+    #s-charge .soc-visual,#s-charge .target-visual{
+      margin-top:5px;padding-top:6px}
+    #s-charge .pack,#s-charge .ladder{height:15px}
+    .visual-facts{margin-top:4px;font-size:11.5px}
+    /* Result: compact, evenly spread over the two slider rows.
+       Its content height sets those rows, so it stays lean and
+       the bottom row gets the height instead. */
+    #s-charge .charge-result .answer{padding:9px 18px 8px;gap:4px;
+      justify-content:space-between}
+    body[data-screen="charge"] #s-charge .big3 .v{font-size:26px}
+    #s-charge .alt{padding:6px 12px}
+    #s-charge .glance{padding-top:6px}
+    #s-charge .glance .v{font-size:18px}
+    #s-charge .fine{margin-top:4px;padding-top:4px}
+    /* Bottom row flexes: car art and curve give up height first. */
+    #s-charge .charge-when>*,#s-charge .charge-dash>*{flex:none}
+    #s-charge .plug-car{flex:none;height:clamp(46px,6dvh,60px);
+      margin-top:4px;align-items:end;overflow:hidden;
+      grid-template-columns:minmax(0,.85fr) minmax(0,1.65fr)}
+    #s-charge .plug-specs{grid-template-columns:repeat(4,minmax(0,1fr));
+      gap:2px 8px;padding-bottom:6px}
+    #s-charge .plug-specs .v{font-size:13.5px;white-space:nowrap}
+    #s-charge .plug-specs .k{font-size:8.5px;white-space:nowrap}
+    #s-charge .plug-car-art{height:100%;min-height:0}
+    .plug-specs{gap:4px 12px;padding-bottom:2px}
+    .plug-specs .v{font-size:14.5px}
+    #s-charge .plug-facts{margin-top:5px;padding-top:5px;gap:6px}
+    .plug-facts .v{font-size:13.5px}
+    .plug-facts .k{font-size:9px;white-space:nowrap}
+    #s-charge .charge-when .front-bar{flex:none;
+      height:clamp(40px,5.5dvh,48px);margin-top:24px}
+    #s-charge .front-bookend{top:-21px;font-size:11.5px}
+    #s-charge .charge-when .chart-x{height:12px;margin-top:2px;
+      font-size:10px}
+    .cond-head{margin-top:3px}
+    .cond-head .plug-legend span:last-child{display:none}
+    .plug-conditions{gap:6px;margin-top:5px}
+    .cond-cell{padding:4px 8px 5px}
+    .cond-bar{height:10px;margin-top:3px}
+    .cond-sub{display:none}
+    .dash-head .map-open{min-height:31px;padding:4px 11px}
+    #s-charge .dash-curve{flex:none;height:clamp(64px,9.5dvh,88px);
+      margin-top:2px}
+    #s-charge .dash-curve svg{height:100%;max-height:none}
+    .dash-curve-stats{padding:5px 0 6px}
+    .dash-curve-stats .v{font-size:14px}
+    .dash-save{padding-top:6px}
+    .dash-timeline{margin-bottom:4px}
+    .dash-bar{padding:2.5px 0}
+    .db-track{height:11px}
+    .dash-plan-head{margin-top:3px;padding-top:0}
+    #s-charge .charge-dash #windows .row{padding:2.5px 0}
+    #s-charge .charge-dash #planNote{margin-top:4px;
+      -webkit-line-clamp:1}
+  }
+  /* Short laptop windows: same one screen, tighter chrome + cards. */
+  @media (min-width:1024px) and (max-height:860px){
+    body[data-screen="charge"] #s-charge.on{
+      height:calc(100dvh - 112px);gap:7px 16px;padding:7px 38px 8px}
+    #s-charge{--pct:31px}
+    #s-charge .tonight-chips>.tchip{height:44px;min-height:44px}
+    #s-charge .charge-now,#s-charge .charge-target{padding:8px 14px 7px}
+    #s-charge .soc,#s-charge .target-head{min-height:34px}
+    #s-charge .slider-wrap{height:25px}
+    #s-charge input[type=range]{margin-top:8px}
+    #s-charge .detents i{top:12px}
+    #s-charge .soc-visual,#s-charge .target-visual{
+      margin-top:5px;padding-top:6px}
+    #s-charge .pack,#s-charge .ladder{height:15px}
+    .visual-facts{margin-top:4px;font-size:11.5px}
+    body[data-screen="charge"] #s-charge .big3 .v{font-size:28px}
+    #s-charge .charge-result .answer{padding:10px 16px 9px;gap:5px}
+    #s-charge .glance .v{font-size:18px}
+    body[data-screen="charge"] #s-charge .charge-when,
+    body[data-screen="charge"] #s-charge .charge-dash{
+      padding:8px 14px 7px}
+    #s-charge .plug-car{height:clamp(44px,7dvh,60px)}
+    #s-charge .plug-facts{margin-top:5px;padding-top:5px}
+    #s-charge .charge-when .front-bar{height:44px;margin-top:15px}
+    .cond-sub{display:none}
+    #s-charge .dash-curve{height:clamp(56px,9dvh,76px)}
+    .dash-curve-stats{padding:5px 0 6px}
+    #s-charge .charge-dash #planNote{display:none}
+  }
+  @media (min-width:1024px) and (max-height:700px){
+    #s-charge .plug-specs .k,.dash-curve-stats .k{display:none}
+    #s-charge .plug-facts .k{display:none}
+    #s-charge .dash-curve{height:48px}
+    #s-charge .plug-car{height:40px}
+    .cond-head .ch-note{display:none}
+  }
+
 </style>
 
 <script>
@@ -7670,7 +7866,7 @@
 
     <div class="soc">
       <div class="pct"><span id="socPct">30</span><small>%</small></div>
-      <div class="soc-meta"><span class="soc-label">Now</span><div class="mi" id="socMi">—</div></div>
+      <div class="soc-meta"><span class="soc-label">From</span><div class="mi" id="socMi">—</div></div>
     </div>
     <div class="slider-wrap">
       <input type="range" autocomplete="off" id="socStart" min="0" max="100" step="1" value="30" aria-label="Starting charge, percent">
@@ -8143,10 +8339,6 @@
           </select>
         </div>
       </div>
-      <div class="filter-block detail-block">
-        <p class="mini-label">Text on rows</p>
-        <div class="detail-seg" id="detailSeg" role="group" aria-label="How much text on trim rows"></div>
-      </div>
       <div class="filter-block sort-block">
         <p class="mini-label" id="sortLabel">Sort by</p>
         <div class="chips sort-chips" id="sortChips" role="group" aria-label="Sort current level"></div>
@@ -8174,8 +8366,6 @@
     <button data-th="light">Light</button>
     <button data-th="dark">Dark</button>
   </div>
-  <p class="label">Vehicle list text</p>
-  <div class="detail-seg" id="detailSegSettings" role="group" aria-label="How much text on vehicle rows"></div>
   <div class="ctl-head"><p class="label">Outside</p><output id="oTemp">31°F</output></div>
   <input type="range" autocomplete="off" class="thin" id="temp" min="-10" max="110" step="1" value="31" aria-label="Outside temperature">
   <p class="note" style="margin-top:4px">31°F when checked Dec 16, 2026 — a snapshot, not live weather. The temperature chip on Charge sets the same thing. Cold cuts range and slows charging — a little on Level 2, a lot on DC if the battery isn't preconditioned.</p>
@@ -8277,7 +8467,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v90 &middot; Updated Dec 2026</div>
+    <div class="about-version">v91 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -8784,7 +8974,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function rivalById(id){return RIVALS.filter(function(r){return r.id===id})[0]}
   var st={car:findCar(2025,"Cadillac","Optiq AWD"),
           carB:findCar(2026,"Rivian","R1S Dual Max (22in)")||CARS[0],
-          plan:"tod37",custom:{mode:"tou",flat:18,off:14,peak:28,summerPeak:32,winterPeak:28,start:16,end:21,weekdays:true,seasonal:false},charger:"hardwired-48",amps:48,chargeWith:null,home:{mode:"none",reserve:20,load:1},shareMode:"app",rival:rivalById("xt5"),rivalManual:null,rivalManualClass:"",gasOverrides:{},gasKey:"",habit:null,hour:null,startMin:null,pickFor:"car",seg:"",detail:"clean",sort:"brand",sortDir:1,pickPreview:null};
+          plan:"tod37",custom:{mode:"tou",flat:18,off:14,peak:28,summerPeak:32,winterPeak:28,start:16,end:21,weekdays:true,seasonal:false},charger:"hardwired-48",amps:48,chargeWith:null,home:{mode:"none",reserve:20,load:1},shareMode:"app",rival:rivalById("xt5"),rivalManual:null,rivalManualClass:"",gasOverrides:{},gasKey:"",habit:null,hour:null,startMin:null,pickFor:"car",seg:"",sort:"brand",sortDir:1,pickPreview:null};
 
   /* Compare hub slots: position is identity. Slot 1 is always the main
      car (st.car); slots 2-4 live in st.compareExtra. st.carB stays as
@@ -11688,25 +11878,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         cells+='<i style="--fill:'+fill+'%"></i>';
       }
       var inPack=from/100*car.kwh,fullToday=Math.round(car.range*f);
-      socEl.innerHTML='<div class="pack-row">'+
+      socEl.innerHTML=
         '<div class="pack'+(from<12?" crit":from<25?" low":"")+
         '" role="img" aria-label="Battery '+from+' percent, '+
         inPack.toFixed(1)+' of '+car.kwh+' kilowatt hours">'+cells+"</div>"+
-        '<div class="pack-facts">'+
-        '<div><div class="v">'+inPack.toFixed(1)+" / "+car.kwh+' kWh</div>'+
-        '<div class="k">In the pack</div></div>'+
-        '<div><div class="v">'+fullToday+" mi</div>"+
-        '<div class="k">Full at '+temp+"°F · "+car.range+" EPA</div></div>"+
-        "</div></div>";
+        '<div class="visual-facts">'+
+        "<span><b>"+inPack.toFixed(1)+" / "+car.kwh+" kWh</b> in the pack</span>"+
+        "<span><b>"+fullToday+" mi</b> full at "+temp+"°F</span>"+
+        "</div>";
     }
     var tgtEl=$("targetVisual");
     if(tgtEl){
       var rangeFrom=Math.round(from/100*car.range*f),
-          rangeAt=Math.round(to/100*car.range*f),
-          epaAt=Math.round(to/100*car.range);
+          rangeAt=Math.round(to/100*car.range*f);
       var marks=[80,90,100].map(function(p){
-        return '<span class="mark m'+p+(p===to?" on":"")+'" style="left:'+p+'%">'+
-          "<b>"+p+"% · "+Math.round(p/100*car.range*f)+" mi</b></span>";
+        return '<span class="mark m'+p+(p===to?" on":"")+'" style="left:'+p+'%"></span>';
       }).join("");
       tgtEl.innerHTML='<div class="ladder" role="img" aria-label="Charging from '+
         from+" to "+to+" percent adds "+Math.max(0,rangeAt-rangeFrom)+
@@ -11714,11 +11900,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         '<span class="had" style="width:'+from+'%"></span>'+
         '<span class="adds'+(to>=100?" end":"")+'" style="left:'+from+
         "%;width:"+Math.max(0,to-from)+'%"></span>'+marks+"</div>"+
-        '<div class="ladder-facts">'+
+        '<div class="visual-facts ladder-facts">'+
         (needed
           ?'<span class="gain">+'+(rangeAt-rangeFrom)+" mi</span>"+
            "<span><b>+"+s.batt.toFixed(1)+" kWh</b> into the battery</span>"+
-           "<span><b>"+rangeAt+" mi</b> at "+to+"% · "+epaAt+" EPA</span>"
+           "<span><b>"+rangeAt+" mi</b> at "+to+"%</span>"
           :"<span><b>"+rangeAt+" mi</b> at "+to+"% · raise the target to add miles</span>")+
         "</div>";
     }
@@ -11996,7 +12182,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
         ends.map(function(x){
           return '<text x="'+(W-R+7)+'" y="'+(x.y+4)+'" font-size="11.5" font-weight="'+(x.cls==="you"?800:600)+'" fill="'+(x.cls==="you"?"var(--green)":"var(--faint)")+'">'+esc(x.lab)+'</text>';
         }).join("")+
-        '<text x="'+(L+2)+'" y="'+(T-4)+'" font-size="10" fill="var(--faint)" font-family="var(--mono)">kW · charging speed</text></svg>';
+        '<text x="'+(L+2)+'" y="'+(T-4)+'" font-size="12" fill="var(--faint)" font-family="var(--mono)">kW · charging speed</text></svg>';
       $("curveTitle").innerHTML="DC fast charging"+(car.meas?'<span class="tag meas">EVKX measured</span>':'<span class="tag">Modeled curve</span>');
       $("curveTakeaway").innerHTML="Fast when empty, slow near full. Your "+esc(car.base)+
         " peaks at <b>"+car.dc+" kW</b>, is down to <b>"+p80+" kW</b> by 80%, and does "+
@@ -12084,7 +12270,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
        with no published DC peak get their home AC line instead. */
     var dc=!!car.dc,peak=dc?car.dc:homePower(car);
     var ymax=dc?Math.ceil(peak*1.08/50)*50:Math.max(4,Math.ceil(peak*1.15));
-    var W=520,H=148,L=34,R=14,T=14,B=22;
+    var W=700,H=118,L=36,R=16,T=14,B=22;
     function X(v){return L+(W-L-R)*v/100}
     function Y(v){return T+(H-T-B)*(1-v/ymax)}
     function pw(v){return dc?dcPower(car,v):homePower(car)*acFactor(v)}
@@ -12092,9 +12278,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var grid="";
     [0,ymax/2,ymax].forEach(function(g){
       grid+='<line x1="'+L+'" x2="'+(W-R)+'" y1="'+Y(g)+'" y2="'+Y(g)+'" stroke="var(--line)"/>'+
-        '<text x="'+(L-5)+'" y="'+(Y(g)+3.5)+'" text-anchor="end" font-size="10" fill="var(--faint)" font-family="var(--mono)">'+Math.round(g)+'</text>';});
+        '<text x="'+(L-5)+'" y="'+(Y(g)+3.5)+'" text-anchor="end" font-size="12" fill="var(--faint)" font-family="var(--mono)">'+Math.round(g)+'</text>';});
     [0,50,100].forEach(function(g){
-      grid+='<text x="'+X(g)+'" y="'+(H-6)+'" text-anchor="middle" font-size="10" fill="var(--faint)" font-family="var(--mono)">'+g+'%</text>';});
+      grid+='<text x="'+X(g)+'" y="'+(H-6)+'" text-anchor="middle" font-size="12" fill="var(--faint)" font-family="var(--mono)">'+g+'%</text>';});
     var shade=needed?'<rect x="'+X(from)+'" y="'+T+'" width="'+(X(to)-X(from))+'" height="'+(H-T-B)+'" fill="var(--green)" opacity="0.10"/>'+
       '<circle cx="'+X(from)+'" cy="'+Y(pw(from))+'" r="4.5" fill="var(--panel)" stroke="var(--green)" stroke-width="2.6"/>'+
       '<circle cx="'+X(to)+'" cy="'+Y(pw(to))+'" r="4.5" fill="var(--green)"/>':"";
@@ -12104,7 +12290,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
          :esc(car.base)+' home charging power, about '+fmtKW(peak)+' kilowatts')+'">'+
       shade+grid+
       '<path d="'+d+'" fill="none" stroke="var(--green)" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>'+
-      '<text x="'+(L+2)+'" y="'+(T-4)+'" font-size="10" fill="var(--faint)" font-family="var(--mono)">kW</text></svg>';
+      '<text x="'+(L+2)+'" y="'+(T-4)+'" font-size="12" fill="var(--faint)" font-family="var(--mono)">kW</text></svg>';
     var title=$("dashCurveTitle");
     if(title)title.innerHTML=dc
       ?esc(car.base)+' · peak <b>'+car.dc+' kW</b>'
@@ -13445,15 +13631,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      cost per mile is the price sort, at the rate in effect now. */
   var SORTS=[["brand","Default"],["range","Range"],["cost","Cost/mi"],["battery","Battery"],
              ["dc","DC speed"],["speed","Charge speed"],["name","Name"]];
-  var DETAIL_ICONS={
-    clean:'<svg width="22" height="15" viewBox="0 0 22 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 4h9M2 11h18"/></svg>',
-    selected:'<svg width="22" height="15" viewBox="0 0 22 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2.5h9M2 12.5h7"/><rect x="1" y="5.5" width="20" height="5" rx="2.5"/><path d="M5 8h8"/></svg>',
-    detailed:'<svg width="22" height="15" viewBox="0 0 22 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M2 2.5h18M2 7.5h14M2 12.5h18"/></svg>'};
-  var DETAILS=[["clean","Clean","Name, bar and cost per mile. Specs sit behind the info button."],
-               ["selected","Selected","Specs only on the selected car and the group you opened."],
-               ["detailed","Detailed","Battery, DC, AC, consumption and drive on every row."]];
-  /* What the user opened stays open across detail and sort changes,
-     and the last group opened is the one Selected shows text for. */
+  /* What the user opened stays open across sort changes. */
   var pickOpen={groups:{},models:{},segs:{}},pickFocus={kind:"",key:""},pickQuery=null;
   var PICK_LEVELS=["types","brands","models","years","trims"];
   var PICK_LABELS={types:"Type",brands:"Brand",models:"Model",years:"Year",trims:"Trim"};
@@ -13468,38 +13646,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(pickFocus.kind==="segFilter")return g.seg===pickFocus.key;
     return false;
   }
-  function showSpecs(g,c){
-    return st.detail==="detailed"||
-      (st.detail==="selected"&&(c===st[st.pickFor]||inPickFocus(g)));
-  }
+  /* One row look for everyone: specs sit behind the info button,
+     never printed on every row. */
+  function showSpecs(g,c){return false;}
   function widePicker(){return !!(window.matchMedia&&matchMedia("(min-width:768px)").matches)}
   function committedFilters(){
     return {seg:st.seg,brand:pickBrand,year:pickYearFilter,sort:st.sort,
-      sortDir:st.sortDir,detail:st.detail};
+      sortDir:st.sortDir};
   }
-  function renderDetailControls(){
-    [["detailSeg",filterDraft?filterDraft.detail:st.detail],["detailSegSettings",st.detail]]
-    .forEach(function(x){
-      $(x[0]).innerHTML=DETAILS.map(function(d){
-        return '<button data-detail="'+d[0]+'" class="'+(x[1]===d[0]?"on":"")+
-          '" aria-pressed="'+(x[1]===d[0])+'">'+DETAIL_ICONS[d[0]]+d[1]+'</button>';
-      }).join("");
-    });
-  }
-  function setDetail(d){
-    if(!DETAILS.filter(function(x){return x[0]===d})[0])return;
-    st.detail=d;
-    try{localStorage.setItem("ev-charging-detail",d);}catch(e){}
-    renderDetailControls(); renderPicker(); navSyncSoon();
-  }
-  $("detailSeg").addEventListener("click",function(e){
-    var b=e.target.closest("[data-detail]"); if(!b)return;
-    if(filterDraft){filterDraft.detail=b.dataset.detail;renderDetailControls();}
-    else setDetail(b.dataset.detail);
-  });
-  $("detailSegSettings").addEventListener("click",function(e){
-    var b=e.target.closest("[data-detail]"); if(b)setDetail(b.dataset.detail);
-  });
   function sortArrow(sort,state){
     state=state||st;
     if(sort!=="brand"&&sort===state.sort){
@@ -13566,7 +13720,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("yearSel").value=d.year;
     var n=filterModelCount(d);
     $("applyFilters").textContent="Apply · "+n+(n===1?" model":" models");
-    renderDetailControls(); renderSortChips();
+    renderSortChips();
   }
   $("brandSel").addEventListener("change",function(){
     if(!filterDraft)filterDraft=committedFilters();
@@ -13755,9 +13909,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return '<span class="rangebar '+k+'" aria-hidden="true"><i style="width:'+
       (v>0?Math.max(1.5,v/BAR_MAX[k]*100):0).toFixed(1)+'%"></i></span>';
   }
-  /* The spec line, shown per the text-detail setting. The one callout
-     that stays on a clean row is charging that is meaningfully slower
-     than the rest of the model year. */
+  /* The spec line behind the info button. The one callout that stays
+     on the row is charging that is meaningfully slower than the rest
+     of the model year. */
   function infoLine(c){
     var p=[c.drive,kwhText(c)];
     if(trimInfo(c).tag)p.push(trimInfo(c).tag);
@@ -13820,7 +13974,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       '<span class="barline">'+metricBar(c)+
       '<span class="cpm" title="'+(PICK.metric==="cost"?"EPA range":"Per mile at the price in effect now, EPA consumption")+'">'+
       (PICK.metric==="cost"?c.range+" mi":cents(c.combE/100*(PICK.rate||0))+"/mi")+'</span></span></button>'+
-      (st.detail==="detailed"?"":'<button class="info-btn" data-info aria-expanded="'+show+'" aria-label="Specs, '+esc(rowLabel(g,c))+'">'+INFO_IC+'</button>')+
+      '<button class="info-btn" data-info aria-expanded="'+show+'" aria-label="Specs, '+esc(rowLabel(g,c))+'">'+INFO_IC+'</button>'+
       '</div>'+
       '<p class="trim-info"'+(show?"":" hidden")+'>'+esc(infoLine(c))+'</p>';
     if(vars.length){
@@ -13835,7 +13989,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
             '<span class="opt-main"><span class="t">'+esc(variantName(b,x))+
             (x===st[st.pickFor]?' <span class="sel" aria-hidden="true">✓</span>':"")+'</span>'+
             '<span class="r">'+metricText(x)+'</span></span>'+
-            (showSpecs(g,x)?'<span class="var-info">'+esc(infoLine(x))+'</span>':"")+'</button>';
+            '</button>';
         }).join("")+'</div>';
     }
     return h+'</div>';
@@ -14021,7 +14175,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var active=[];
     if(pickYearFilter)active.push(pickYearFilter);
     if(st.sort!=="brand")active.push(sortShort());
-    if(st.detail!=="clean")active.push(st.detail.charAt(0).toUpperCase()+st.detail.slice(1));
     $("filterSummary").textContent=active.length?active.join(" · "):"Filters & sort";
   }
   function trimCount(cars){
@@ -15751,12 +15904,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var current=navLayerOf(navCurrent,"cars");
     if(!current)return false;
     var old=committedFilters(),searching=!!$("carSearch").value.trim();
-    var same=!searching&&["seg","brand","year","sort","sortDir","detail"]
+    var same=!searching&&["seg","brand","year","sort","sortDir"]
       .every(function(k){return draft[k]===old[k]});
     if(same)return navBack();
 
-    st.detail=draft.detail;
-    try{localStorage.setItem("ev-charging-detail",draft.detail);}catch(e){}
     var next=navClone(navCurrent),layer=navLayerOf(next,"cars");
     var pathChanged=draft.seg!==old.seg||draft.brand!==old.brand||searching;
     layer.seg=draft.seg; layer.brand=draft.brand; layer.year=draft.year;
@@ -16633,10 +16784,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       }else if(saved&&saved.charger==="gm-powershift")st.home.mode="full";
       else if(saved&&saved.charger==="ford-pro")st.home.mode="bidirectional";
     }catch(e){}
-    try{
-      var dt=localStorage.getItem("ev-charging-detail");
-      if(DETAILS.filter(function(x){return x[0]===dt})[0])st.detail=dt;
-    }catch(e){}
+    /* The Clean/Selected/Detailed choice is retired; a saved value
+       from an older version is cleared, not honored. */
+    try{localStorage.removeItem("ev-charging-detail");}catch(e){}
     try{
       var tp=JSON.parse(localStorage.getItem("ev-charging-temp")||"null");
       if(tp&&["snapshot","room","custom"].indexOf(tp.mode)>=0&&isFinite(+tp.temp)){
@@ -16707,7 +16857,6 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
      clock only runs while the page is actually on show. */
   try{syncCompareSeg("cars");}catch(e){}
   try{syncGas();}catch(e){}
-  try{renderDetailControls();}catch(e){}
   try{rivalList();}catch(e){}
   try{initLayout();}catch(e){}
   try{setTheme(window.mfDark&&window.mfDark()?"dark":"light");}
