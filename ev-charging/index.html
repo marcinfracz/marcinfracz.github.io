@@ -6280,7 +6280,7 @@
        header rule, Learn kept a wider measure, so the figure,
        "302 mi" and "EPA RANGE" changed spacing on every toggle.
      The chrome now has one geometry per breakpoint, identical on
-     every section, and the top can be pinned on tablet/desktop.
+     every section, and the top is pinned on tablet/desktop.
      ================================================================ */
   :root,body,body[data-sidebar],body[data-focus]{--side:0px!important}
 
@@ -6310,7 +6310,6 @@
     margin:0!important;padding:0!important}
   #appHeader .specstrip .k{font-size:8.5px;line-height:1.15;
     margin:0!important;padding:0!important}
-  .pinbtn{display:none}
 
   /* ---- Page measure: identical on every section ---- */
   body[data-screen] .screen,body[data-screen] #s-learn,
@@ -6344,7 +6343,7 @@
     border:1px solid var(--line);box-shadow:0 4px 14px rgb(8 18 12/.14)}
   .sheet:not(.on) .sheet-close{pointer-events:none}
   .sheet.on .sheet-close{pointer-events:auto}
-  .sheet-close:focus-visible,.pinbtn:focus-visible{
+  .sheet-close:focus-visible{
     outline:2.5px solid var(--green);outline-offset:2px}
 
   @media (min-width:768px){
@@ -6387,29 +6386,22 @@
     #sheet-temp{width:min(520px,calc(100vw - 48px))}
     .sheet-close{top:16px;right:16px}
 
-    /* Pin the top: brand row + section tabs stay, car bar scrolls
-       away with the page. Off unless the pin is tapped. */
-    .pinbtn{display:grid;width:38px;height:38px;flex:none;
-      border-radius:50%;border:1px solid var(--line);
-      background:var(--panel);place-items:center;color:var(--muted)}
-    .pinbtn[aria-pressed="true"]{background:var(--green);
-      border-color:var(--green);color:#fff}
-    html[data-theme="dark"] .pinbtn[aria-pressed="true"]{
-      background:var(--green2);border-color:var(--green2);color:#06130d}
-    body[data-pin="1"] #appHeader{position:sticky;top:0;z-index:36;
+    /* The top is always pinned: brand row + section tabs stay,
+       car bar never shows. There is no unpinned version. */
+    body[data-screen] #appHeader{position:sticky;top:0;z-index:36;
       padding:10px 30px 8px!important}
-    body[data-pin="1"] #appHeader .carbar{display:none!important}
-    body[data-pin="1"] nav{position:sticky!important;top:66px;z-index:35;
+    body[data-screen] #appHeader .carbar{display:none!important}
+    body[data-screen] nav{position:sticky!important;top:66px;z-index:35;
       margin-top:0!important;padding:6px 30px!important;background:var(--bg)}
-    body[data-pin="1"] nav button[data-s]{height:46px;min-height:46px!important}
+    body[data-screen] nav button[data-s]{height:46px;min-height:46px!important}
     /* Board identity heads pin below the pinned top, not under it. */
-    body[data-pin="1"] .board-head,
-    body[data-pin="1"] .car-rank-head,
-    body[data-pin="1"] .util-rank-head{top:126px!important}
-    body[data-pin="1"] .vs-sticky,
-    body[data-pin="1"] .util-sticky{top:134px!important}
-    body[data-pin="1"] .util-sec.stick,
-    body[data-pin="1"] #s-utilities .util-fold>summary{top:200px!important}
+    body[data-screen] .board-head,
+    body[data-screen] .car-rank-head,
+    body[data-screen] .util-rank-head{top:126px!important}
+    body[data-screen] .vs-sticky,
+    body[data-screen] .util-sticky{top:134px!important}
+    body[data-screen] .util-sec.stick,
+    body[data-screen] #s-utilities .util-fold>summary{top:200px!important}
   }
   @media (min-width:1024px){
     body[data-screen] #appHeader{width:min(1340px,100%)!important;
@@ -6427,10 +6419,9 @@
     .hero-car{height:224px}
     .sheet{bottom:24px;max-height:calc(100dvh - 48px)}
     #sheet-cars{height:calc(100dvh - 48px)}
-    body[data-pin="1"] #appHeader{padding:10px 38px 8px!important}
-    body[data-pin="1"] nav{padding:6px 38px!important}
+    body[data-screen] #appHeader{padding:10px 38px 8px!important}
+    body[data-screen] nav{padding:6px 38px!important}
   }
-  html[data-hatch-view="widget"] .pinbtn{display:none!important}
 
   /* ================================================================
      v84: Home picks the job. Tonight does the job.
@@ -6439,7 +6430,7 @@
      drag on the red/green bar, cost/ready/range big. No hero, no
      launcher, no scroll hunt. Utility is its own picker screen.
      Header geometry is v83's, untouched: same box every section,
-     pin still optional on tablet/desktop.
+     top pinned, as everywhere.
      ================================================================ */
 
   /* ---- Home launcher ---- */
@@ -6833,12 +6824,12 @@
     #s-charge .charge-hours #planNote{display:-webkit-box;
       -webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
     #s-charge .tonight-chips>.tchip{height:52px;min-height:52px}
-    body[data-pin="1"] nav button[data-s]{height:46px;min-height:46px!important}
-    body[data-pin="1"] .board-head,body[data-pin="1"] .car-rank-head,
-    body[data-pin="1"] .util-rank-head{top:124px!important}
-    body[data-pin="1"] .vs-sticky,body[data-pin="1"] .util-sticky{top:132px!important}
-    body[data-pin="1"] .util-sec.stick,
-    body[data-pin="1"] #s-utilities .util-fold>summary{top:198px!important}
+    body[data-screen] nav button[data-s]{height:46px;min-height:46px!important}
+    body[data-screen] .board-head,body[data-screen] .car-rank-head,
+    body[data-screen] .util-rank-head{top:124px!important}
+    body[data-screen] .vs-sticky,body[data-screen] .util-sticky{top:132px!important}
+    body[data-screen] .util-sec.stick,
+    body[data-screen] #s-utilities .util-fold>summary{top:198px!important}
   }
   @media (min-width:1024px){
     body[data-screen="charge"] #s-charge .big3 .v{font-size:34px}
@@ -6850,15 +6841,15 @@
 
   /* ---- Short laptop windows: same grid, tighter ---- */
   @media (min-width:768px) and (max-height:860px){
-    body[data-pin="1"] #appHeader{padding:6px 30px!important}
-    body[data-pin="1"] #appHeader .topbar{height:42px;min-height:42px}
-    body[data-pin="1"] nav{top:54px;padding:5px 30px!important}
-    body[data-pin="1"] nav button[data-s]{height:40px;min-height:40px!important}
-    body[data-pin="1"] .board-head,body[data-pin="1"] .car-rank-head,
-    body[data-pin="1"] .util-rank-head{top:114px!important}
-    body[data-pin="1"] .vs-sticky,body[data-pin="1"] .util-sticky{top:122px!important}
-    body[data-pin="1"] .util-sec.stick,
-    body[data-pin="1"] #s-utilities .util-fold>summary{top:188px!important}
+    body[data-screen] #appHeader{padding:6px 30px!important}
+    body[data-screen] #appHeader .topbar{height:42px;min-height:42px}
+    body[data-screen] nav{top:54px;padding:5px 30px!important}
+    body[data-screen] nav button[data-s]{height:40px;min-height:40px!important}
+    body[data-screen] .board-head,body[data-screen] .car-rank-head,
+    body[data-screen] .util-rank-head{top:114px!important}
+    body[data-screen] .vs-sticky,body[data-screen] .util-sticky{top:122px!important}
+    body[data-screen] .util-sec.stick,
+    body[data-screen] #s-utilities .util-fold>summary{top:188px!important}
     body[data-screen="charge"] #s-charge.on{gap:8px 16px;
       padding-top:10px;padding-bottom:12px}
     #s-charge .tonight-chips>.tchip{height:50px;min-height:50px}
@@ -6879,8 +6870,8 @@
     #s-charge .charge-hours .when-learn{min-height:31px;margin-top:6px}
   }
   @media (min-width:1024px) and (max-height:860px){
-    body[data-pin="1"] #appHeader{padding:6px 38px!important}
-    body[data-pin="1"] nav{padding:5px 38px!important}
+    body[data-screen] #appHeader{padding:6px 38px!important}
+    body[data-screen] nav{padding:5px 38px!important}
   }
 
   /* ---- Phone: same equal chips, minimal scroll ---- */
@@ -6911,21 +6902,8 @@
      priced on it), no every-start duplicate. Left card fills with
      the car, its specs and session facts; bottom-right is the
      mini charge curve, session timeline, savings vs peak/gas and
-     the plan windows, compact. Pin is a labelled pill so pinned
-     vs unpinned reads at a glance. Curves tab stays.
+     the plan windows, compact. Curves tab stays.
      ================================================================ */
-
-  /* ---- Pin pill: Pinned (filled) vs Pin (outline, tilted) ---- */
-  @media (min-width:768px){
-    .pinbtn{display:inline-flex;width:auto;height:38px;padding:0 13px;
-      gap:6px;border-radius:99px;font:inherit;font-size:12.5px;
-      font-weight:800;letter-spacing:.01em;place-items:center}
-    .pinbtn svg{flex:none;transition:transform .18s ease}
-    .pinbtn[aria-pressed="false"]{background:transparent;
-      border:1.5px dashed var(--faint);color:var(--muted)}
-    .pinbtn[aria-pressed="false"] svg{transform:rotate(38deg);opacity:.75}
-    .pinbtn[aria-pressed="true"]{box-shadow:0 2px 10px rgb(5 107 79/.28)}
-  }
 
   /* ---- Plug-in card: car, specs, facts, then the bar ---- */
   #s-charge .charge-when{display:flex;flex-direction:column}
@@ -7055,10 +7033,6 @@
     .dash-bar{grid-template-columns:88px minmax(0,1fr) auto;gap:8px}
     #s-charge .charge-dash #windows .row{padding:5px 0}
   }
-  @media (prefers-reduced-motion:reduce){
-    .pinbtn svg{transition:none}
-  }
-
 
   /* v87 fit pass: car art actually fills its column (the base
      chiclet is an 88px tile), and the whole Charge dashboard
@@ -7440,6 +7414,31 @@
     .bars-v .cb-vplot i{width:30px}
   }
 
+
+  /* ================================================================
+     v90: one version of the app. The Pin/Pinned toggle is gone
+     (web and mobile); the pinned look is the only look. The top
+     bar stays put on every width, the car bar never shows, and a
+     saved unpin from an earlier version is ignored and cleared.
+     Tablet/desktop geometry is the old pinned geometry, now
+     unconditional above; phones get the same compact sticky top
+     over their fixed bottom tab bar.
+     ================================================================ */
+  #appHeader .carbar{display:none!important}
+  @media (max-width:767px){
+    body[data-screen] #appHeader{position:sticky;top:0;z-index:36;
+      padding:calc(6px + env(safe-area-inset-top,0px)) var(--pad-r)
+        6px var(--pad-l)!important}
+    /* Identity heads stick below the pinned top, not under it.
+       Header is 48px topbar + 12px padding + safe area. */
+    .board-head,.car-rank-head,.util-rank-head{
+      top:calc(60px + env(safe-area-inset-top,0px))!important}
+    .vs-sticky,.util-sticky{
+      top:calc(68px + env(safe-area-inset-top,0px))!important}
+    .util-sec.stick,#s-utilities .util-fold>summary{
+      top:calc(134px + env(safe-area-inset-top,0px))!important}
+  }
+
 </style>
 
 <script>
@@ -7528,7 +7527,7 @@
   else document.addEventListener("DOMContentLoaded", banner);
 })();
 </script></head>
-<body data-screen="charge" data-sidebar="open" data-header="open" data-focus="0" data-pin="1">
+<body data-screen="charge" data-sidebar="open" data-header="open" data-focus="0">
 
 
 <svg width="0" height="0" style="display:none" aria-hidden="true"><defs>
@@ -7602,9 +7601,8 @@
 
 <div id="app">
 
-  <!-- Chrome: slim top bar + car bar, in the page flow. It scrolls
-       away unless the pin (tablet/desktop) keeps the top bar and
-       section tabs in place. -->
+  <!-- Chrome: slim top bar, always pinned. Section tabs pin under
+       it on tablet/desktop; phones keep the bottom tab bar. -->
   <header id="appHeader">
     <div class="topbar">
       <button class="brandmark" id="brandHome" type="button" aria-label="Optiq, go home">
@@ -7615,9 +7613,6 @@
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 21s-7-5.6-7-11a7 7 0 1 1 14 0c0 5.4-7 11-7 11z"/><circle cx="12" cy="10" r="2.6"/></svg>
         Home · <span id="clock">—</span>
       </span>
-      <button class="pinbtn" id="pinTop" type="button" aria-pressed="true" aria-label="Top bar pinned. Tap to unpin it" title="Pinned — tap to unpin">
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21v-7"/><path d="M9 3h6l1 7 3 3H5l3-3 1-7z"/></svg><span id="pinTopLabel">Pinned</span>
-      </button>
       <button class="easy-pill" id="easyPill" type="button" aria-label="Switch to the easy version">Easy</button>
       <button class="helpbtn" data-tour-help aria-label="Show me around this screen">?</button>
       <button class="iconbtn" data-theme-btn aria-label="Switch light or dark mode"></button>
@@ -8282,7 +8277,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v89 &middot; Updated Dec 2026</div>
+    <div class="about-version">v90 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -15944,37 +15939,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
   var utilQuickSearch=$("utilQuickSearch");
   if(utilQuickSearch)utilQuickSearch.addEventListener("input",renderUtilQuick);
-  /* ---- v83 pin, v86 pinned by default, v87 labelled states ---- */
-  var pinTopBtn=$("pinTop");
-  function setPinTop(on,save){
-    document.body.dataset.pin=on?"1":"0";
-    if(pinTopBtn){
-      pinTopBtn.setAttribute("aria-pressed",on?"true":"false");
-      pinTopBtn.setAttribute("aria-label",on?
-        "Top bar pinned. Tap to unpin it":
-        "Top bar unpinned. Tap to pin it so it stays while you scroll");
-      pinTopBtn.title=on?"Pinned — tap to unpin":"Unpinned — tap to pin";
-      var pinLab=$("pinTopLabel"); if(pinLab)pinLab.textContent=on?"Pinned":"Pin";
-    }
-    if(save){try{localStorage.setItem("ev-charging-pin-top",on?"1":"0");}catch(e){}}
-  }
-  if(pinTopBtn){
-    var pinSaved=true;
-    try{pinSaved=localStorage.getItem("ev-charging-pin-top")!=="0";}catch(e){}
-    setPinTop(pinSaved,false);
-    pinTopBtn.addEventListener("click",function(){
-      var app=$("app"),before=app?app.scrollTop:0,
-          chrome=[$("appHeader"),document.querySelector('nav[aria-label="App"]')],
-          chromeH=function(){return chrome.reduce(function(t,el){
-            return t+(el?el.offsetHeight+
-              (parseFloat(getComputedStyle(el).marginTop)||0):0);},0);},
-          hBefore=chromeH();
-      setPinTop(document.body.dataset.pin!=="1",true);
-      /* Keep the content under the finger where it was: pinning
-         compacts the header, unpinning grows it back. */
-      if(app)app.scrollTop=Math.max(0,before+(chromeH()-hBefore));
-    });
-  }
+  /* ---- v90: no pin toggle. The chrome is always pinned; clear
+     any saved unpin from an earlier version so it is ignored. ---- */
+  try{localStorage.removeItem("ev-charging-pin-top");}catch(e){}
   var brandHome=$("brandHome");
   if(brandHome)brandHome.addEventListener("click",function(){
     if(navCurrent&&navCurrent.tab==="home"&&!navCurrent.layers.length)
@@ -16002,7 +15969,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       ["#easyWant","Pick one","Everyday is fine most of the time. Trip fills it all the way."],
       ["#easyAnswer","That is the answer","When the car will be ready, what it costs, and how many miles you get."]];
     if(id==="charge")return [
-      ["#openCars","Your car","Tap here to change car. Every number in the app follows it."],
+      ["#chipCar","Your car","Tap here to change car. Every number in the app follows it."],
       [".charge-now .slider-wrap","Starting charge","Drag to set your starting charge — what is in the battery right now."],
       [".charge-target","Charge to","80% for daily driving, 100% for trips. The slider snaps to both."],
       [".charge-result .answer","The answer","Range, cost and time for this charge, priced minute by minute. The cheapest start sits above the charger."],
@@ -16032,7 +15999,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(id==="home")return [
       [".launch-tile.primary","Charge","What this charge costs, and the cheapest start. Tap in, drag the start, done."],
       [".launch","Pick a job","Charge, cars, plans, curves, learn, backup. Each tile is priced live."],
-      ["#openCars","Your car","Tap here to change car. Every number follows it."],
+      ["#brandHome","Your car","Your car up top brings you home. Change it from the Car chip on Charge."],
       ["nav","Tabs","Charge does the charging. Your car up top brings you back here."]];
     if(id==="utility")return [
       ["#utilQuickList .util-quick-row","Tap your plan","One tap and Charge reprices. No settings hunt."],
