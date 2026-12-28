@@ -7696,6 +7696,108 @@
     font-size:9.5px;font-weight:900;letter-spacing:.07em;
     text-transform:uppercase}
 
+  /* ================================================================
+     v94: mobile Compare lineup, TL;DR, Electric vs. gas alignment.
+     - The "Main vs challenger" chips named only slots 2-4, wrapped
+       unevenly and left dead white space; slot 1 was missing. Now
+       every slot is one equal box in a single row (1-4 incl. main),
+       filling the card width: slot 1 tagged LEFT - MAIN, the
+       showing challenger tagged RIGHT with a check, the rest
+       "Tap -> right". Selection for the pair below is the boxes.
+     - The dots-only pill on the right lineup card said nothing.
+       It is replaced by a RIGHT tag (LEFT on slot 1); the sticky
+       header pill now reads "switch slot/total" instead of dots.
+     - The takeaway is a TL;DR with the numbers behind it
+       (cents per mile at the chosen rate, EPA miles), scoped to
+       the pair a phone actually shows.
+     - Electric vs. gas: name, spec, stat and action rows reserve
+       identical heights on both sides, so the rule above the
+       cents-per-mile stat and every row under it line up even
+       when the gas name/spec wraps to more lines than the EV's.
+       Board cells likewise: value, two-line sub, bar pinned to
+       the shared baseline.
+     ================================================================ */
+  .tldr-tag{display:inline-block;vertical-align:2px;margin-right:7px;
+    padding:2px 8px;border-radius:999px;background:var(--green);
+    color:#fff;font-size:10.5px;font-weight:900;letter-spacing:.07em}
+  html[data-theme="dark"] .tldr-tag{background:var(--green2);color:#06130d}
+  @media (max-width:767px){
+    #compareTakeaway{font-size:16px;line-height:1.4}
+    .pair-switch{padding:10px;gap:8px}
+    .pair-switch .ps-head{flex:1 1 100%;display:flex;align-items:baseline;
+      gap:10px;min-width:0}
+    .pair-switch .ps-head .ps-k{flex:none;font-size:11px;font-weight:900;
+      letter-spacing:.06em;text-transform:uppercase;color:var(--ink)}
+    .pair-switch .ps-head .ps-why{margin-left:auto;font-size:11px;
+      font-weight:750;color:var(--faint);text-align:right}
+    .pair-switch .ps-grid{flex:1 1 100%;display:grid;gap:6px;
+      grid-template-columns:repeat(var(--ps-n,4),minmax(0,1fr))}
+    .pair-switch .ps-box{display:flex;flex-direction:column;
+      align-items:flex-start;gap:3px;min-width:0;min-height:78px;
+      padding:8px;border:1.5px solid var(--line);border-radius:14px;
+      background:var(--panel);color:var(--ink);text-align:left}
+    .pair-switch button.ps-box{max-width:none}
+    .pair-switch .ps-top{display:flex;align-items:center;gap:4px;
+      width:100%;font-size:9.5px;font-weight:900;letter-spacing:.04em;
+      text-transform:uppercase;color:var(--faint);white-space:nowrap}
+    .pair-switch .ps-top i{width:8px;height:8px;border-radius:50%;
+      flex:none;background:var(--pos,var(--green2))}
+    .pair-switch .ps-top .ps-check{margin-left:auto;flex:none;
+      font-size:12px;color:var(--pos,var(--green2))}
+    .pair-switch .ps-name{width:100%;font-size:12.5px;font-weight:850;
+      line-height:1.18;height:2.36em;overflow:hidden;
+      white-space:normal;overflow-wrap:break-word;
+      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+    .pair-switch .ps-side{margin-top:auto;font-size:9px;font-weight:900;
+      letter-spacing:.04em;text-transform:uppercase;color:var(--faint);
+      white-space:nowrap}
+    .pair-switch .ps-box.is-left{border-color:var(--pos);
+      background:color-mix(in srgb,var(--pos) 13%,var(--panel));
+      box-shadow:inset 0 0 0 1.5px var(--pos)}
+    .pair-switch .ps-box.is-left .ps-side{color:var(--pos)}
+    .pair-switch .ps-box.on{border-color:var(--pos);
+      background:color-mix(in srgb,var(--pos) 16%,var(--panel));
+      box-shadow:inset 0 0 0 1.5px var(--pos);color:var(--ink)}
+    .pair-switch .ps-box.on .ps-side{color:var(--pos)}
+    .pair-switch button.ps-box:active{border-color:var(--pos)}
+    /* Side tags in the lineup slot row replace the dots pill. */
+    .pair-side-tag{flex:none;display:inline-flex;align-items:center;
+      height:26px;padding:0 9px;margin-left:auto;border-radius:999px;
+      border:1.5px solid color-mix(in srgb,var(--pos,var(--green2)) 65%,transparent);
+      background:color-mix(in srgb,var(--pos,var(--green2)) 13%,var(--panel));
+      color:var(--pos,var(--green2));font-size:9.5px;font-weight:900;
+      letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+    .pair-dots-btn{gap:6px;font-size:11px;font-weight:900;
+      color:var(--pos,var(--green2));white-space:nowrap}
+  }
+
+  /* Electric vs. gas: identical row reserves, both sides. */
+  #gasSlots .ccar{gap:3px}
+  #gasSlots .cc-pos{height:20px;flex:none}
+  #gasSlots .vs-logo{height:30px;flex:none}
+  #gasSlots .vs-name{height:2.3em;min-height:2.3em;flex:none;
+    align-items:flex-start}
+  #gasSlots .vs-name span{display:-webkit-box;-webkit-line-clamp:2;
+    -webkit-box-orient:vertical;overflow:hidden}
+  #gasSlots .vs-spec{height:2.7em;min-height:2.7em;flex:none;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;
+    overflow:hidden}
+  #gasSlots .gas-stat{flex-direction:column;align-items:flex-start;
+    gap:2px;flex:none}
+  #gasSlots .gas-stat b{line-height:1.05}
+  #gasSlots .gas-stat span{line-height:1.4;min-height:1.4em}
+  #gasSlots .cc-actions{margin-top:auto}
+  #gasBoard .cb-cell{display:flex;flex-direction:column}
+  #gasBoard .cb-sub{min-height:2.8em;margin-bottom:8px}
+  #gasBoard .cb-bar{margin-top:auto}
+  @media (max-width:767px){
+    /* Phone: the gas spec needs three lines, so both sides
+       reserve three; the stat note reserves two. */
+    #gasSlots .vs-spec{height:4.05em;min-height:4.05em;
+      -webkit-line-clamp:3}
+    #gasSlots .gas-stat span{min-height:2.8em}
+  }
+
 </style>
 
 <script>
@@ -8528,7 +8630,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v93 &middot; Updated Dec 2026</div>
+    <div class="about-version">v94 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -12742,11 +12844,45 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       if(best===null)return -1;
       return vals.filter(function(v){return v===bv}).length>1?-1:best;
     }
-    var cheapI=bestIdx(cars.map(function(c){return c.combE}),-1),
-        farI=bestIdx(cars.map(function(c){return c.range}),1);
+    /* v94 TL;DR: the winners with the numbers behind them, scoped
+       to the cars actually on screen (the left/right pair on a
+       phone, every slot on wider screens). */
+    var visCars=visIdx.map(function(i){return cars[i]}),
+        cheapL=bestIdx(visCars.map(function(c){return c.combE}),-1),
+        farL=bestIdx(visCars.map(function(c){return c.range}),1),
+        cheapI=cheapL<0?-1:visIdx[cheapL],
+        farI=farL<0?-1:visIdx[farL];
+    function cpmOf(c){return cents(c.combE/100*habitRate)+"/mi"}
+    function otherOf(i){return visCars.length===2?
+      visCars[visCars.indexOf(cars[i])===0?1:0]:null}
+    var cheapTxt,farTxt;
+    if(cheapI>=0){
+      var co=otherOf(cheapI);
+      cheapTxt="<b>"+esc(cars[cheapI].make+" "+cars[cheapI].base)+
+        "</b> cheapest per mile at "+cpmOf(cars[cheapI])+
+        (co?" ("+esc(co.base)+" "+cpmOf(co)+", "+
+          esc(st.habit.toLowerCase())+")":
+          " ("+esc(st.habit.toLowerCase())+")");
+    }else{
+      cheapTxt="Even per mile at "+cpmOf(visCars[0])+
+        " ("+esc(st.habit.toLowerCase())+")";
+    }
+    if(farI>=0){
+      var fo=otherOf(farI);
+      farTxt="<b>"+esc(cars[farI].make+" "+cars[farI].base)+
+        "</b> farthest at "+cars[farI].range+" mi EPA"+
+        (fo?" ("+esc(fo.base)+" "+fo.range+" mi)":"");
+    }else{
+      farTxt="same "+visCars[0].range+" mi EPA range";
+    }
     $("compareTakeaway").innerHTML=
-      (cheapI>=0?"<b>"+esc(cars[cheapI].make+" "+cars[cheapI].base)+"</b> cheapest per mile":"Even per mile")+
-      (farI>=0?" · <b>"+esc(cars[farI].make+" "+cars[farI].base)+"</b> farthest.":" · same range.");
+      '<span class="tldr-tag">TL;DR</span>'+
+      (cheapI>=0&&cheapI===farI
+        ?"<b>"+esc(cars[cheapI].make+" "+cars[cheapI].base)+
+         "</b> wins both — cheapest per mile at "+cpmOf(cars[cheapI])+
+         " ("+esc(st.habit.toLowerCase())+") and farthest at "+
+         cars[cheapI].range+" mi EPA."
+        :cheapTxt+" · "+farTxt+".");
     renderRanked(car,habitRate,st.habit);
 
     /* Heads: position + color are the identity, in every module below. */
@@ -16973,18 +17109,19 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   }
   /* The switch itself: prev / next arrows around dots and the
      words that say what tapping does. One per challenger dot. */
-  /* v89: dots only. The arrows + "Slot 2 of 4 · tap to switch"
-     bar ate the sticky header; a slim dots pill says the same
-     thing and tapping it (or the header, or swiping) cycles. */
+  /* v94: the dots-only pill never said what tapping does. The
+     pill now reads as a switch with the slot it is showing
+     ("⇄ 3/4" in the sticky header, "⇄ Switch · slot 3 of 4"
+     where there is room); tapping it still cycles. */
   function pairBar(kind,n,compact){
-    var cur=pair[kind],dots="";
-    for(var i=1;i<n;i++)
-      dots+='<i class="'+(i===cur?"on":"")+'"></i>';
+    var cur=pair[kind];
     return '<button type="button" class="pair-dots-btn" data-pair-cycle="'+
       kind+'" style="--pos:'+pairColor(kind,cur)+
       '" aria-label="Showing slot '+(cur+1)+" of "+n+
-      '. Tap to switch challenger.">'+
-      '<span class="pair-dots" aria-hidden="true">'+dots+"</span></button>";
+      ' on the right. Tap to switch the right-hand '+
+      (kind==="car"?"car":"plan")+'.">'+
+      (compact?"⇄ "+(cur+1)+"/"+n:
+        "⇄ Switch · slot "+(cur+1)+" of "+n)+"</button>";
   }
   function chips(host,kind,label,hint,names,colors,barHtml){
     if(!host)return;
@@ -16994,6 +17131,40 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var s=label+"|"+names.join("|")+"|"+pair[kind];
     if(s===sig[kind]&&host.querySelector("[data-pair-"+kind+"]"))return;
     sig[kind]=s;
+    if(kind==="car"){
+      /* v94: every slot, slot 1 included, as equal boxes in one
+         row filling the card - no wrap, no dead space. Slot 1 is
+         the main car on the left; tapping 2-4 puts that car on
+         the right of the pair below. */
+      host.innerHTML=
+        '<span class="ps-head"><span class="ps-k">'+label+"</span>"+
+        '<span class="ps-why">Phone fits 2 — pick the right one</span></span>'+
+        '<span class="ps-grid" style="--ps-n:'+names.length+'">'+
+        names.map(function(name,i){
+          var safe=name.replace(/[<>&"]/g,"");
+          if(i===0)
+            return '<span class="ps-box is-left" style="--pos:'+colors[i]+
+              '" aria-label="Slot 1, '+safe+
+              ', your main car, showing on the left">'+
+              '<span class="ps-top"><i aria-hidden="true"></i>Slot 1'+
+              '<span class="ps-check" aria-hidden="true">✓</span></span>'+
+              '<span class="ps-name">'+safe+"</span>"+
+              '<span class="ps-side">◀ Left · Main</span></span>';
+          var on=i===pair[kind];
+          return '<button type="button" data-pair-car="'+i+
+            '" class="ps-box'+(on?" on":"")+'" aria-pressed="'+on+
+            '" aria-label="Slot '+(i+1)+", "+safe+(on?
+              ", showing on the right":
+              ". Tap to show it on the right")+
+            '" style="--pos:'+colors[i]+'">'+
+            '<span class="ps-top"><i aria-hidden="true"></i>Slot '+(i+1)+
+            (on?'<span class="ps-check" aria-hidden="true">✓</span>':"")+
+            '</span><span class="ps-name">'+safe+"</span>"+
+            '<span class="ps-side">'+(on?"Right ▶":"Tap → right")+
+            "</span></button>";
+        }).join("")+"</span>";
+      return;
+    }
     host.innerHTML='<span class="ps-k">'+label+"</span>"+(barHtml||"")+
       names.map(function(name,i){
         if(i===0)return "";
@@ -17061,26 +17232,36 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       });
     });
     chips(document.getElementById("carPairSwitch"),"car",
-      "Main vs challenger",
-      "Tap a name, the dots, or swipe the board.",
+      "Left vs right below",
+      "Slot 1 is your main car on the left. Tap slot 2, 3 or 4 to put that car on the right.",
       slots.map(function(el){
         var t=el.querySelector(".vs-name span");
         return t?t.textContent.trim():"Car";}),
       slots.map(function(el,i){return "var(--pos"+i+")"}),"");
-    decorateSticky("car",n,"vsSticky","#vsStickyIn",".ss","Main");
-    /* Lineup switch: dots in the slot row itself, so the
-       challenger card is no taller than slot 1. Re-added
-       whenever a re-render wipes it. */
-    var active=phone()&&n>2,card=slots[pair.car],
-        lineupBar=head.querySelector(".pair-dots-btn");
-    if(active&&card&&(!lineupBar||!card.contains(lineupBar))){
-      if(lineupBar)lineupBar.remove();
-      var grip=card.querySelector(".cc-grip");
-      if(grip)grip.insertAdjacentHTML("beforebegin",
-        pairBar("car",n,false));
-      else card.insertAdjacentHTML("beforeend",pairBar("car",n,false));
-    }else if(!active&&lineupBar){
-      lineupBar.remove();
+    decorateSticky("car",n,"vsSticky","#vsStickyIn",".ss","◀ Left · Main");
+    /* v94 lineup side tags: LEFT on slot 1, RIGHT on the showing
+       challenger, in the slot row itself so neither card grows.
+       The slot boxes above are the switch; these just name the
+       sides. Guarded so the MutationObserver settles. */
+    var active=phone()&&n>2,
+        leftTag=slots[0]?slots[0].querySelector(".pair-side-tag"):null,
+        rightCard=slots[pair.car],
+        rightTag=rightCard?rightCard.querySelector(".pair-side-tag"):null,
+        tagsOk=active?!!(leftTag&&rightTag):
+          !head.querySelector(".pair-side-tag");
+    if(!tagsOk){
+      all(".pair-side-tag",head).forEach(function(el){el.remove()});
+      all(".pair-dots-btn",head).forEach(function(el){el.remove()});
+      if(active){
+        [[slots[0],"◀ Left"],[rightCard,"Right ▶ ✓"]].forEach(function(pairTag){
+          var cardEl=pairTag[0];
+          if(!cardEl)return;
+          var grip=cardEl.querySelector(".cc-grip"),
+              tag='<span class="pair-side-tag">'+pairTag[1]+"</span>";
+          if(grip)grip.insertAdjacentHTML("beforebegin",tag);
+          else cardEl.insertAdjacentHTML("beforeend",tag);
+        });
+      }
     }
   }
   function applyUtils(){
@@ -17116,7 +17297,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       heads.map(function(el,i){return "var(--util-"+(i+1)+")"}),
       phone()&&n>2?pairBar("util",n,false):"");
     decorateSticky("util",n,"utilSticky","#utilStickyIn",".us-cell",
-      "Yours");
+      "◀ Yours");
   }
   var queued=false;
   function apply(){
