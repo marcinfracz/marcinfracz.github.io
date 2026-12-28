@@ -7667,6 +7667,35 @@
     #s-charge .ladder{height:15px}
   }
 
+  /* ================================================================
+     v93: utility picker (phone, light + dark).
+     - State/region dividers sit in the scroll flow. They were
+       sticky with a sheet-colored shadow, so each one pinned at
+       the top and painted over the plan cards scrolling under it.
+       Now a divider scrolls away with its group; nothing covers
+       a card.
+     - Only the true cheapest plan (lowest rate of the whole
+       list) carries the CHEAPEST tag; every other row's number
+       is labelled "low rate", which is what it always was.
+     - The "< Charge" back link gets a full-height row of its
+       own, clear of the pinned top bar, so it is never clipped.
+     ================================================================ */
+  #utilQuickList .ch-group,#planList .ch-group,
+  #utilPickList .util-pick-group{position:static;top:auto;z-index:auto;
+    background:transparent;box-shadow:none}
+  #utilQuickList .ch-group{margin:20px 2px 2px;padding:0}
+  #utilQuickList .ch-group:first-child{margin-top:14px}
+  #planList .ch-group{margin:20px 2px 2px;padding:0}
+  #s-utility .backbtn{display:inline-flex;align-items:center;
+    min-height:44px;margin:0 0 2px;padding:8px 12px 8px 2px;
+    line-height:1.25;overflow:visible;white-space:nowrap}
+  .util-quick-row .uq-r small.cheapest-tag,
+  #planList .opt .r small.cheapest-tag{display:inline-block;
+    margin-top:3px;padding:2px 7px;border-radius:999px;
+    background:var(--sel);color:var(--sel-ink);
+    font-size:9.5px;font-weight:900;letter-spacing:.07em;
+    text-transform:uppercase}
+
 </style>
 
 <script>
@@ -8499,7 +8528,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v92 &middot; Updated Dec 2026</div>
+    <div class="about-version">v93 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
@@ -10015,9 +10044,27 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     planX.season=Math.max(0,pl.seasons.indexOf(seasonOf(pl,now)));
     planX.weekend=!(now.getUTCDay()>=1&&now.getUTCDay()<=5);
   }
+  /* A plan's lowest tier rate, and which plan in a list truly has
+     the lowest one. v93: only that plan may say CHEAPEST; the rest
+     say "low rate" (their own lowest tier). */
+  function planLowCents(pl){
+    return Math.min.apply(null,pl.seasons.reduce(function(a,se){
+      return a.concat(se.wd.concat(se.we||[]).filter(function(x){return x[0]!==x[1]})
+        .map(function(x){return x[3]*(pl.tax||1)}));
+    },[]));
+  }
+  function cheapestPlanId(all){
+    var best=null,bestC=Infinity;
+    all.forEach(function(pl){
+      var c=planLowCents(pl);
+      if(c<bestC-0.001){bestC=c;best=pl.id;}
+    });
+    return best;
+  }
   function renderPlanList(){
     var q=($("planSearch").value||"").toLowerCase().trim();
     var all=PLAN_LIST.concat([customPlanDef()]);
+    var cheapestId=cheapestPlanId(all);
     function hit(pl){
       if(!q)return true;
       var hay=(pl.utility+" "+pl.name+" "+pl.state+" "+pl.group+" "+pl.peak+
@@ -10030,9 +10077,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var rows=all.filter(function(pl){return pl.group===g&&hit(pl)});
       if(!rows.length)return "";
       return '<p class="ch-group">'+esc(g)+'</p>'+rows.map(function(pl){
-        var cheap=Math.min.apply(null,pl.seasons.reduce(function(a,se){
-          return a.concat(se.wd.concat(se.we||[]).filter(function(x){return x[0]!==x[1]}).map(function(x){return x[3]*(pl.tax||1)}));
-        },[]));
+        var cheap=planLowCents(pl);
         var open=planX.open===pl.id;
         return '<div class="plan-row'+(open?" open":"")+'">'+
           '<button class="opt'+(pl.id===st.plan?" on":"")+'" data-plan-toggle="'+pl.id+'" aria-expanded="'+open+'">'+
@@ -10040,7 +10085,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           '<span class="plan-text"><span class="t">'+esc(planTitle(pl))+
           (pl.id===st.plan?'<span class="plan-yours">Your plan</span>':"")+'</span><br><span class="d">'+
           esc((pl.state?pl.state+" · ":"")+pl.peak+" · "+pl.basis)+'</span></span>'+
-          '<span class="r">'+cents(cheap/100)+'<small>cheapest</small></span>'+
+          '<span class="r">'+cents(cheap/100)+(pl.id===cheapestId
+            ?'<small class="cheapest-tag">Cheapest</small>'
+            :'<small>low rate</small>')+'</span>'+
           '<span class="plan-chev" aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m9 6 6 6-6 6"/></svg></span></button>'+
           (open?planExplainHtml(pl):"")+'</div>';
       }).join("");
@@ -16086,21 +16133,21 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
     var groups=[];
     all.forEach(function(pl){if(groups.indexOf(pl.group)<0)groups.push(pl.group)});
+    var cheapestId=cheapestPlanId(all);
     list.innerHTML=groups.map(function(g){
       var rows=all.filter(function(pl){return pl.group===g&&hit(pl)});
       if(!rows.length)return "";
       return '<p class="ch-group">'+esc(g)+'</p>'+rows.map(function(pl){
-        var cheap=Math.min.apply(null,pl.seasons.reduce(function(a,se){
-          return a.concat(se.wd.concat(se.we||[]).filter(function(x){return x[0]!==x[1]})
-            .map(function(x){return x[3]*(pl.tax||1)}));
-        },[]));
+        var cheap=planLowCents(pl);
         var yours=pl.id===st.plan;
         return '<button type="button" class="util-quick-row'+(yours?" on":"")+
           '" data-util-quick="'+pl.id+'" aria-pressed="'+yours+'">'+
           utilityMark(pl,"",yours)+
           '<span class="uq-t"><b>'+esc(planTitle(pl))+'</b><small>'+
           esc((pl.state?pl.state+" · ":"")+pl.peak)+'</small></span>'+
-          '<span class="uq-r">'+cents(cheap/100)+'<small>cheapest</small></span>'+
+          '<span class="uq-r">'+cents(cheap/100)+(pl.id===cheapestId
+            ?'<small class="cheapest-tag">Cheapest</small>'
+            :'<small>low rate</small>')+'</span>'+
           (yours?'<span class="uq-check" aria-hidden="true">✓</span>'
                 :'<span class="uq-chev" aria-hidden="true">›</span>')+'</button>';
       }).join("");
