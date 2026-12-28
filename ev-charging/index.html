@@ -7922,6 +7922,78 @@
     .charge-sticky .cs-sess{display:none}
   }
 
+  /* ================================================================
+     v96: desktop Charge bottom cut off (All Conditions second row
+     clipped at laptop heights). Root cause: an older desktop rule
+     forced padding:24px 38px 48px !important on the Charge
+     section, silently overriding the v91 one-screen padding
+     (8px/10px) inside its fixed height, so the bottom row lost
+     ~54px and overflow:hidden clipped it with no way to scroll.
+     - The section padding is now the one-screen padding, forced.
+     - The shell is a flex column on desktop Charge: header and
+       tabs take their real height, the section takes exactly
+       what is left. No assumed chrome height (126px) to drift.
+     - Laptop heights (<=980px) compact the bottom cards and
+       result a little so both bottom cards' full content fits
+       the row; All Conditions and the plan head anchor to the
+       card bottoms when a taller window leaves spare height.
+     ================================================================ */
+  @media (min-width:1024px){
+    body[data-screen="charge"] #app{display:flex;flex-direction:column;
+      overflow:hidden;padding-bottom:0}
+    body[data-screen="charge"] #appHeader,
+    body[data-screen="charge"] nav{flex:none}
+    body[data-screen="charge"] #s-charge.on{
+      flex:1 1 auto;min-height:0;height:auto;
+      padding:8px 38px 10px!important}
+    #s-charge .charge-when .cond-head{margin-top:auto;padding-top:3px}
+    #s-charge .charge-dash .dash-plan-head{margin-top:auto}
+  }
+  @media (min-width:1024px) and (max-height:980px){
+    body[data-screen="charge"] #s-charge.on{
+      gap:7px 16px;padding:7px 38px 8px!important}
+    #s-charge .tonight-chips>.tchip{height:46px;min-height:46px}
+    #s-charge .charge-now,#s-charge .charge-target{padding:8px 14px 7px}
+    #s-charge .soc,#s-charge .target-head{min-height:34px}
+    #s-charge .slider-wrap{height:25px;margin-top:2px}
+    #s-charge input[type=range]{margin-top:8px}
+    #s-charge .detents i{top:12px}
+    #s-charge .soc-visual,#s-charge .target-visual{
+      margin-top:5px;padding-top:6px}
+    #s-charge .ladder{height:13px}
+    .visual-facts{margin-top:4px}
+    #s-charge .charge-result .answer{padding:8px 16px 7px;gap:3px}
+    body[data-screen="charge"] #s-charge .big3 .v{font-size:24px}
+    #s-charge .alt{padding:5px 12px}
+    #s-charge .glance{padding-top:5px}
+    #s-charge .glance .v{font-size:17px}
+    body[data-screen="charge"] #s-charge .charge-when,
+    body[data-screen="charge"] #s-charge .charge-dash{
+      padding:8px 14px 7px}
+    #s-charge .plug-car{height:clamp(40px,6dvh,56px);margin-top:3px}
+    #s-charge .plug-facts{margin-top:4px;padding-top:4px}
+    #s-charge .charge-when .front-bar{
+      height:clamp(38px,5.2dvh,48px);margin-top:19px}
+    #s-charge .front-bookend{top:-18px;font-size:11px}
+    #s-charge .charge-when .chart-x{height:11px;margin-top:1px}
+    .plug-conditions{gap:5px;margin-top:4px}
+    .cond-cell{padding:3px 8px 4px}
+    .cond-bar{height:9px;margin-top:2px}
+    #s-charge .dash-curve{height:clamp(54px,9dvh,84px)}
+    .dash-curve-stats{padding:4px 0 5px}
+    .dash-save{padding-top:5px}
+    .dash-bar{padding:2px 0}
+  }
+  @media (min-width:1024px) and (max-height:820px){
+    body[data-screen="charge"] #appHeader{padding:5px 38px 5px!important}
+    body[data-screen="charge"] nav{padding:4px 38px!important}
+    #s-charge .tonight-chips>.tchip{height:46px;min-height:46px}
+    #s-charge .plug-car{height:38px}
+    #s-charge .charge-when .front-bar{height:36px;margin-top:17px}
+    #s-charge .dash-curve{height:48px}
+    body[data-screen="charge"] #s-charge .big3 .v{font-size:22px}
+  }
+
 </style>
 
 <script>
@@ -8765,7 +8837,7 @@
       <a class="about-link" href="https://www.linkedin.com/in/marcinfracz/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">&#8599;</span></a>
       <a class="about-link about-coffee" href="https://ko-fi.com/marcinfracz" target="_blank" rel="noopener"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h13v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17"/><path d="M7.5 5.5c0-1 .8-1.2.8-2.2M11.5 5.5c0-1 .8-1.2.8-2.2"/></svg>Buy me a coffee</a>
     </div>
-    <div class="about-version">v95 &middot; Updated Dec 2026</div>
+    <div class="about-version">v96 &middot; Updated Dec 2026</div>
   </div>
 </div>
 <div class="sheet" id="sheet-quick-charger" role="dialog" aria-label="Change the charger for this session">
